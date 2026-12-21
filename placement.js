@@ -107,7 +107,6 @@ function testAnswer(n,i){
  else assessment.misses.push(testItems[n])
  assessment.index++
  testQuestion()
- speak(placementAudio(testItems[n]))
 }
 function reviewPlacement(){
  const questions=assessment.misses.map(q=>({

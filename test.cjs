@@ -45,6 +45,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await p.evaluate(()=>{
  const before=structuredClone(db)
  if(civicQuestions.length!==40||civicQuestions.some(q=>!path.includes(q.lesson)||new Set(q.choices).size!==3))throw Error('civic bank')
+ for(const k of conversationalCards){
+ if(libraryKeys.includes(k)||!entries.some(e=>e.type==='Phrases'&&e.fr===cards[k].fr))throw Error('greeting classification '+k)
+ }
  if(libraryKeys.some(k=>/^(j[’']|l[’']|la |le |les )/i.test(cards[k].fr))||!entries.some(e=>e.type==='Phrases'&&e.fr==='j’ai'))throw Error('contracted phrase')
  db.log.push({lesson:425,day:day(),ok:true,ms:1})
  if(lessonResults().some(r=>r.i===425))throw Error('locked lesson in statistics')
@@ -102,6 +105,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  await click('Meaning matches')
  await click('Learn')
  await click('Level test')
+ await p.evaluate(()=>{window.testSpeech=[];speechSynthesis.speak=u=>testSpeech.push(u.text)})
  await click('Begin level test')
  await click('Not sure')
  await p.evaluate(()=>{for(let i=1;i<4;i++)testAnswer(i,0)})
@@ -111,6 +115,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  assert.deepEqual(await p.evaluate(()=>db.testScores),[7,8,8,9,8,9])
  await click('Review mistakes (1)')
  await click('window')
+ assert.equal(await p.evaluate(()=>{delete speechSynthesis.speak;return testSpeech.length}),0)
  await click('Continue')
  await click('Done')
  assert.deepEqual(await p.evaluate(()=>db.testScores),[7,8,8,9,8,9])
@@ -378,7 +383,15 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict')
  if(!question().prompt.endsWith('(f)'))throw Error('gender hint')
  submitAnswer('AMIE')
  pos++;showQuestion();submitAnswer('FRIEND')
- if(score!==2||utterances.join(',')!=='amie,amie,amie,amie')throw Error('case or automatic audio')
+ if(score!==2||utterances.join(',')!=='amie,amie,amie')throw Error('case or automatic audio')
+ for(const props of [{exam:0},{placement:true}]){
+ utterances.length=0
+ run([{k:'lex-amie',m:1,...props}],'Test',home)
+ if(utterances.length)throw Error('automatic test prompt')
+ model()
+ submitAnswer('amie')
+ if(utterances.length!==1)throw Error('manual test replay')
+ }
  speak=originalSpeak
  const taught=new Set(),seenVerbs=new Set(),examples=new Set()
  for(let j=0;j<idioms.length;j++){

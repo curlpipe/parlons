@@ -4,10 +4,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",sy
 button,input{font:inherit;color:inherit}
 button,summary{cursor:pointer}
 button,.brand,footer,.between,.badge,.entry,header,strong,h3,.streak{display:flex;align-items:center;gap:10px}
-button{display:inline-flex;border:0;background:none;font-weight:600;border-radius:12px;justify-content:center;transition:.16s}
+button{display:inline-flex;vertical-align:middle;line-height:1.4;border:0;background:none;font-weight:600;border-radius:12px;justify-content:center;transition:.16s}
 button:hover{filter:brightness(1.15);background-color:#ffffff0c}
 button:active{transform:translateY(1px)}
-svg{flex:none}
+svg{flex:none;vertical-align:middle}
 aside{position:fixed;inset:0 auto 0 0;width:232px;border-right:1px solid #252632;background:#15161f;padding:38px 20px;display:flex;flex-direction:column}
 .brand{font-size:27px;font-weight:750;letter-spacing:-1px;padding-left:13px;gap:13px}
 .brand i,footer i{width:34px;height:29px;border-radius:10px;background:linear-gradient(90deg,#727fff 33%,#fff 33% 66%,#ff717e 66%);position:relative}
@@ -21,6 +21,13 @@ footer small{margin-left:auto}
 main{margin-left:232px;padding:46px clamp(28px,5vw,88px) 90px}
 main>*{max-width:1130px;margin-inline:auto}
 header,.between{justify-content:space-between}
+.between>p,.between>h2,.between>h3{margin-block:0}
+.rankLine{margin:16px 0 7px}
+.rankLine small,.session>.between small{flex:none}
+.entry .grow>p{margin:4px 0 0}
+.wordHeading{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.wordHeading b{min-width:0}
+.entry>button{flex-shrink:0}
 header{margin-bottom:32px}
 h1,h2,h3,p{margin-block:0}
 h1,h2{letter-spacing:-.035em;line-height:1.22}
@@ -40,7 +47,7 @@ article,.row{background:var(--panel);border:1px solid var(--edge);border-radius:
 strong{font-size:12px;letter-spacing:1.6px;font-weight:750;gap:7px}
 .hero h2{font-size:clamp(28px,2.4vw,38px);margin:20px 0 4px}
 .hero div{font-size:15px;font-weight:500}
-.btn,.dark,.outline{padding:13px 21px;background:var(--accent);color:#161428;font-weight:650;font-size:15px}
+.btn,.dark,.outline{padding:12px 20px;min-height:48px;border:1px solid transparent;background:var(--accent);color:#161428;font-weight:650;font-size:15px}
 .dark{margin-top:26px;background:#19172f;color:white;gap:18px}
 .dark:hover{background:#282445}
 .btn:hover,.selected:hover{background:#b8a8ff}
@@ -90,7 +97,9 @@ summary{color:var(--accent);margin-bottom:6px}
 .quiz strong,.quiz .badge{justify-content:center;color:var(--accent);margin:0 auto 16px}
 .quiz h1{margin:32px auto}
 .quiz button{margin:7px 3px}
-.quiz .link{margin-top:20px}
+.quiz .link{margin-block:12px}
+.quiz .btn,.quiz .outline{margin-block:7px}
+.quiz .sound{margin-block:0}
 input{width:100%;max-width:440px;border:1px solid #47465b;border-radius:12px;background:var(--bg);padding:16px;display:block;margin:12px auto}
 .accents button{background:#2d2e41;padding:4px 9px;border-radius:6px}
 .good{color:#6ae1c3}.bad,#warning{color:#ffad90}
@@ -137,7 +146,7 @@ audio{max-width:100%}
 .sessionSize select{padding:8px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);font:inherit}
 .session .quiz h1{overflow-wrap:anywhere}
 .session .quiz h1:has(button){margin-bottom:10px}
-main article .btn+button{margin:6px 0}
+main article:not(.quiz)>.btn+button{margin-inline-start:6px}
 .path{flex-wrap:wrap}
 .tabs button{padding:5px 12px}
 @media(max-width:540px){.path h2{font-size:19px}.tabs button{padding:5px 8px}.session .quiz h1{font-size:23px}}
@@ -176,7 +185,7 @@ main>.link{width:min(100%,1130px);margin-inline:auto;justify-content:flex-start}
  aside{height:var(--nav-space);padding-bottom:env(safe-area-inset-bottom,0px)}
  main{padding-bottom:calc(var(--nav-space) + 40px);padding-inline:max(16px,env(safe-area-inset-left),env(safe-area-inset-right))}
 }
-.cefr{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;color:#d8ceff;background:#383052}
+.cefr{display:inline-flex;align-items:center;vertical-align:middle;line-height:1.35;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;color:#d8ceff;background:#383052}
 .guide{margin:0 auto 20px}
 .guide summary{font-weight:600}
 .guide p:last-child{margin-bottom:0}
@@ -208,13 +217,14 @@ main>.link{width:min(100%,1130px);margin-inline:auto;justify-content:flex-start}
 .branch .row{padding:13px}
 .branch .badge{height:36px;width:36px}
 .activityPanel .meter{margin:16px 0}
+.activityPanel .between{margin-top:0}
 .activityPanel .row{background:#222331}
 .activityPanel .row:hover{border-color:#a597f6}
 .activityPanel .row:last-child{margin-bottom:0}
 .morePractice summary{font-size:18px;font-weight:650}
 .morePractice[open] summary{margin-bottom:18px}
 .lessonLinks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.lessonLinks button{padding:10px 14px;font-size:15px;margin:0}
+.lessonLinks button{padding:10px 14px;min-height:44px;font-size:15px;margin:0}
 .lessonWords,.cultureCard,.conversationCard,.activityPanel,.guide{scroll-margin-top:20px}
 .cultureCard .culture{margin:0;padding:0;border:0}
 .lessonRun h3{margin-top:0}

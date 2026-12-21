@@ -4,8 +4,11 @@ const normalizeSearch=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLow
 const matches=(query,...values)=>values.some(v=>normalizeSearch(v).includes(normalizeSearch(query.trim())))
 const options=(items,current)=>items.map(v=>`<option ${v===current?'selected':''}>${v}</option>`).join('')
 const vocabularyKeys=keys.filter(k=>cards[k].kind==='word')
+// Classify the conversational sense only, leaving noun and adjective senses searchable.
+const conversationalCards=new Set(['0-bonjour','0-merci','0-salut','0-bonsoir','0-oui','0-non','0-enchanté','0-pardon','lex-désolé'])
 // A lexical apostrophe (aujourd’hui) is different from a contracted subject and verb.
 const libraryKeys=vocabularyKeys.filter(k=>{
+ if(conversationalCards.has(k))return false
  const fr=cards[k].fr
  return /^[\p{L}]+(?:[-‐‑][\p{L}]+)*$/u.test(fr)||fr==='aujourd’hui'||(verbs[fr]&&/^s[’']/i.test(fr))
 })
@@ -61,7 +64,7 @@ function renderWords(){
  ${modeButtons(17)}<article>${wordSet().map(k=>{
  const c=cards[k],index=keys.indexOf(k)
  return `<div class="entry">${button(icon('Volume2',17)+'<span class="sr">Listen</span>','readCard('+index+')','sound')}
- <div class="grow"><b>${c.fr}${c.gender?' ('+c.gender+')':''}</b> ${levelBadge(wordBand(k))}<p>${c.en.slice(0,4).join(' · ')}</p></div>
+ <div class="grow"><div class="wordHeading"><b>${c.fr}${c.gender?' ('+c.gender+')':''}</b> ${levelBadge(wordBand(k))}</div><p>${c.en.slice(0,4).join(' · ')}</p></div>
  ${db.seen[k]?icon('CircleCheck'):button(icon('Plus',16)+'Add','db.seen[keys['+index+']]=true;save();renderWords()','link')}</div>`
  }).join('')}</article>`
 }

@@ -123,6 +123,7 @@ function question(){
  answers:dictation||m===2||m===3?[c.fr]:c.en,hint:c.gender&&[1,2].includes(m)?'Write in French · Include le, la, l’ or les to practise gender':dictation?'Write what you hear in French':m===3?'Say this aloud in French':m===2?'Write in French':num?'Answer in digits':letter?'Type the letter':'Translate into English'}
 }
 function model(slow=false,after){const q=question();if(q.parts||slow)sequence(q.parts||[q.fr],slow,after);else speak(q.fr,after)}
+const manualAudio=q=>q.placement||q.exam!=null
 function showQuestion(){
  if(sessionTitle==='Daily practice'&&pos===queue.length)extendDaily()
  if(pos===queue.length){
@@ -145,7 +146,7 @@ function showQuestion(){
  if(q.order)initOrder(q)
  $('#answer')?.focus()
  start=Date.now()
- if(q.m===1)model()
+ if(q.m===1&&!manualAudio(q))model()
 }
 function accent(c){const el=$('#answer');el.setRangeText(c,el.selectionStart,el.selectionEnd,'end');el.focus()}
 const norm=x=>x.toLowerCase().normalize('NFC').replace(/[’‘]/g,"'").replace(/œ/g,'oe').replace(/[.!?,…«»“”"]/g,'').replace(/[- ]+/g,' ').trim()
@@ -206,6 +207,7 @@ function grade(ok,attempted=true){
  }
  if(answer&&!ok)$('#response').textContent='Your answer · '+answer
  $('#next').focus()
+ if(q.m===1||manualAudio(q))return
  if(q.fr)model()
  else if(q.answers?.[0])speak(q.answers[0])
 }
@@ -221,7 +223,7 @@ function stats(){
  return [...data].map(([k,[r,total]])=>({name:field==='k'?nounLabel(cards[k]):k,r,total,p:Math.round(r*100/total)})).sort((a,b)=>a.p-b.p||b.total-a.total)
  }
  function rank(title,data){
- return '<article><h3>'+title+'</h3>'+ (data.slice(0,5).map(x=>`<div class="between"><p>${escapeText(x.name)}</p><small>${x.r}/${x.total} · ${x.p}%</small></div>${meter(x.p)}`).join('')||'<p>Complete questions to see your results.</p>')+'</article>'
+ return '<article><h3>'+title+'</h3>'+ (data.slice(0,5).map(x=>`<div class="between rankLine"><p>${escapeText(x.name)}</p><small>${x.r}/${x.total} · ${x.p}%</small></div>${meter(x.p)}`).join('')||'<p>Complete questions to see your results.</p>')+'</article>'
  }
  const week=Array.from({length:7},(_,i)=>a.filter(x=>x.day===day()-6+i).length)
  view(head('Statistics','Your progress on this device')+backupPanel()+'<div class="modes">'+
