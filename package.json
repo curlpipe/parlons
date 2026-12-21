@@ -1,0 +1,26 @@
+{
+  "name": "parlons-french",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build-site.cjs",
+    "test": "node build-site.cjs && node scripts/test.cjs && node tests/migration.cjs",
+    "start": "node scripts/serve.cjs",
+    "dev": "node build-site.cjs && node scripts/serve.cjs",
+    "format": "prettier --write src scripts tests build-site.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

@@ -1,12 +1,21 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Parlons · French practice</title>
-<link rel="stylesheet" href="style.css">
-<aside><div class="brand"><i></i>Parlons</div><nav></nav><footer><a href="index.html">About Parlons ↗</a></footer></aside>
-<main></main>
-<script src="icons.js"></script>
-<script src="course.js"></script>
-<script src="verbs.js"></script><script src="practice.js"></script><script src="progress.js"></script><script src="path.js"></script><script src="app.js"></script>
-<script src="manager.js"></script><script src="drills.js"></script><script src="placement.js"></script><script src="culture.js"></script><script src="sentences.js"></script><script src="today.js"></script><script src="reference.js"></script><script src="exams.js"></script><script src="guides.js"></script><script src="grammar-games.js"></script><script src="backup.js"></script><script src="activities.js"></script><script src="prepositions.js"></script><script src="civic.js"></script><script src="session.js"></script></html>
+<script>
+if (location.protocol !== 'file:') {
+ const base = document.createElement('base')
+ base.href = '/'
+ document.head.append(base)
+}
+</script>
+<link rel="stylesheet" href="dist/style.css">
+</head>
+<body>
+<div id="app"><main>Opening Parlons…</main></div>
+<script src="dist/course.js"></script>
+<script src="dist/application.js"></script>
+<script src="dist/exercises.js"></script>
+</body></html>

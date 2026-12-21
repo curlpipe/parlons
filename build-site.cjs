@@ -1,29 +1,102 @@
-// The release uses the committed course. No build-time downloads or model inference.
-const fs=require('node:fs')
-const path=require('node:path')
-const dest=path.join(__dirname,'dist')
-const files=new Set(['index.html','app.html','welcome.html','style.css','paris.svg','lucide-LICENSE.txt',
- 'sources/README.md','sources/GPL-2.txt','sources/LGPL-LR.txt','sources/WordNet-LICENSE.txt'])
-for(const page of ['index.html','app.html']){
- const html=fs.readFileSync(path.join(__dirname,page),'utf8')
- for(const [,name] of html.matchAll(/<script src="([a-z-]+\.js)"/g))files.add(name)
+// Build a self-contained site from checked-in course data. No Python or network at deploy time.
+const fs = require('node:fs')
+const path = require('node:path')
+const esbuild = require('esbuild')
+const dest = path.join(__dirname, 'dist')
+const read = (file) => fs.readFileSync(path.join(__dirname, file), 'utf8')
+function write(file, body) {
+  const target = path.join(dest, file)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, body)
 }
-if(!files.has('course.js'))throw Error('Missing course script')
-const prefix='const course = '
-const source=fs.readFileSync(path.join(__dirname,'course.js'),'utf8')
-if(!source.startsWith(prefix))throw Error('Rebuild course.js with build.py')
-const data=JSON.parse(source.slice(prefix.length))
-for(const card of Object.values(data.cards)){
- if(!card.audio)continue
- if(!/^audio\/[a-f0-9]+\.mp3$/.test(card.audio))throw Error('Unexpected audio path')
- files.add(card.audio)
+function copy(file, target = file) {
+  write(target, fs.readFileSync(path.join(__dirname, file)))
 }
-let size=0
-for(const name of files){
- const output=path.join(dest,name)
- fs.mkdirSync(path.dirname(output),{recursive:true})
- if(name==='course.js')fs.writeFileSync(output,prefix+JSON.stringify(data))
- else fs.copyFileSync(path.join(__dirname,name),output)
- size+=fs.statSync(output).size
+function bundle(entry, out, globalName) {
+  esbuild.buildSync({
+    absWorkingDir: __dirname,
+    entryPoints: [entry],
+    outfile: path.join(dest, out),
+    bundle: true,
+    globalName,
+    jsx: 'automatic',
+    format: 'iife',
+    target: 'es2022',
+    minify: true,
+    legalComments: 'linked',
+    define: { 'process.env.NODE_ENV': '"production"' },
+  })
 }
-console.log('Static site ready in dist with '+files.size+' files, '+(size/1e6).toFixed(2)+' MB')
+
+bundle('src/main.jsx', 'application.js', 'Parlons')
+bundle('src/welcome/progress.js', 'welcome-progress.js')
+copy('src/welcome/samples.js', 'samples.js')
+copy('src/styles/app.css', 'style.css')
+for (const file of ['paris.svg', 'lucide-LICENSE.txt', 'welcome.html']) copy(file)
+for (const file of ['README.md', 'GPL-2.txt', 'LGPL-LR.txt', 'WordNet-LICENSE.txt'])
+  copy('data/sources/' + file, 'sources/' + file)
+
+const data = JSON.parse(read('data/generated/course.json'))
+for (const card of Object.values(data.cards)) {
+  if (!card.audio) continue
+  if (!/^audio\/[a-f0-9]+\.mp3$/.test(card.audio)) throw Error('Unexpected audio path')
+  copy(card.audio)
+}
+write('course.js', 'const course = ' + JSON.stringify(data))
+
+// Classic exercise scripts still share one scope with their inline answer handlers.
+// Keep this order explicit until the remaining exercises are converted to components.
+const engine = [
+  'content/icons',
+  'engine/verbs',
+  'engine/practice',
+  'engine/progress',
+  'screens/path',
+  'screens/app',
+  'screens/decks',
+  'screens/manager',
+  'practice/drills',
+  'screens/placement',
+  'content/culture',
+  'engine/sentences',
+  'screens/today',
+  'screens/reference',
+  'screens/exams',
+  'content/guides',
+  'practice/grammar-games',
+  'storage/backup',
+  'engine/activities',
+  'practice/prepositions',
+  '../data/browser/prepositions',
+  'practice/civic',
+  'practice/audio',
+  'practice/questions',
+  'screens/start',
+]
+const tables = ['placement', 'expressions', 'grammar', 'culture', 'guides', 'lesson-guides']
+const authored = tables.map((name) => read('data/browser/' + name + '.js')).join('\n;\n')
+const civic = 'const civicLines=' + JSON.stringify(read('data/browser/civic.txt').trim())
+write(
+  'exercises.js',
+  authored +
+    '\n;' +
+    civic +
+    '\n;' +
+    engine.map((name) => '// ' + name + '\n' + read('src/' + name + '.js')).join('\n;\n'),
+)
+write('app.html', read('app.html').replaceAll('dist/', ''))
+write(
+  'index.html',
+  read('index.html')
+    .replaceAll('dist/', '')
+    .replace(
+      '</body>',
+      `<script>
+if(location.protocol!=='file:'){
+ const routes={'':'/learn','#first':'/lessons/0','#placement':'/placement','#decks':'/library','#stats':'/statistics'}
+ for(const a of document.querySelectorAll('a[href^="app.html"]'))a.href=routes[a.hash]||'/learn'
+}
+</script></body>`,
+    ),
+)
+console.log('Built dist with ' + data.units.length + ' units.')

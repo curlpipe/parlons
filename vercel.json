@@ -1,7 +1,45 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "node build-site.cjs",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/learn/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/lessons/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/library/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/decks/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/exams/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/practice/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/idioms/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/placement",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/statistics",
+      "destination": "/app.html"
+    }
+  ]
 }

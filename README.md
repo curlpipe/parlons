@@ -1,18 +1,33 @@
 # Parlons
 
-Visit the [welcome page](index.html) for a tour and an interactive sample, or open [app.html](app.html) in Chrome or Edge. No build, server, API key or account is required. For a stable storage origin, run `python -m http.server 8000 --bind 127.0.0.1` in this directory and visit http://127.0.0.1:8000. Keep using the same browser and URL. File URL storage behavior varies by browser.
+Install Node.js 20+ with npm. Run `npm ci` once, then `npm run dev`. Visit http://127.0.0.1:4173. The development command builds once and serves the result. After edits, run `npm run build` in another terminal and refresh. Open the built pages directly for offline use. File storage varies by browser.
+
+## Where to edit
+
+| Task | Start here |
+| --- | --- |
+| Welcome page and samples | `index.html`, `src/welcome/` |
+| Navigation, deep links and history | `src/main.jsx`, `src/routes.js`, `vercel.json` |
+| Learning path, lesson, library and statistics | `src/ui/` |
+| Progress rules, scheduling and lesson activities | `src/engine/` |
+| Audio, questions and games | `src/practice/` |
+| Additional screens and exercise launchers | `src/screens/` |
+| Browser storage and portable backups | `src/storage/` |
+| Presentation | `src/styles/app.css` |
+| Course text and browser tables | `data/*.txt`, `data/browser/` |
+| Python course generation | `tools/` |
+
+React Router owns navigation. Practice rounds keep the launcher's URL so a refresh returns to a stable page. Existing exercise templates still use shared JavaScript functions and inline handlers. Their load order is defined in [the build script](build-site.cjs). Add new screens in React. For a focused edit, start with the relevant row above and skip generated files, source archives and bundled icons.
 
 ## Publish on Vercel
 
-Use this folder as the project root. Import it through Git or run the Vercel CLI from here after signing in. The [static configuration](vercel.json) uses the Other preset, builds with `node build-site.cjs` and serves `dist`. Keep the existing course.js in the upload. No npm dependencies, Python installation, server functions, external database, environment variables or API keys are needed. The landing page opens at `/`, the app at `/app.html`, and the old welcome.html shortcut returns to the landing page.
+Use this directory as the project root. [vercel.json](vercel.json) runs `npm run build`, serves `dist/` and routes app URLs to the React entry point. Retain `data/generated/course.json` in version control. Deployments need no Python, backend or API keys. The public welcome page loads separately from the course. Old app.html links still work. Microphone access needs HTTPS or localhost.
 
-The [build script](build-site.cjs) compacts the generated course and copies the HTML, scripts, styles, illustration and data notices. The [deployment filter](.vercelignore) keeps the local model, source archives, tests and authoring tools out of CLI uploads. Keep the output directory dedicated to this build. Check that the project settings do not override the configured build or restrict access to the production domain. See [Vercel configuration](https://vercel.com/docs/project-configuration/vercel-json) and [deployment exclusions](https://vercel.com/docs/deployments/vercel-ignore). The app and its course are public on an unrestricted deployment. The data credits and licences remain accessible through the landing page.
+## Moving progress
 
-Use `node build-site.cjs` followed by `node test-site.cjs` for local HTTP verification with the test dependencies described below. To preview manually, run `python -m http.server 8000 --bind 127.0.0.1 --directory dist`. The landing page does not fetch the course until a learner opens the app. Speech synthesis depends on the browser’s available French voices. Recording requires microphone permission and a secure context such as the Vercel HTTPS domain or localhost.
+Dexie stores progress in IndexedDB. The first app visit reads an existing `parlons` localStorage save on the same origin and keeps that original copy. Later changes go to IndexedDB. The fallback when IndexedDB is unavailable uses localStorage. Clearing site data erases progress.
 
-### Moving progress
-
-Progress stays in localStorage on the current browser and origin. A different hostname, browser profile, private session or file path may have a separate history. Keep using the same production domain. To migrate, choose **Download progress** on the old landing page when shown, or open **Statistics → Move or back up progress**. On the destination, open the same Statistics section and select the JSON backup. Confirming replaces the destination history. The browser reads the file locally. Keep a backup before clearing site data or changing URLs.
+Before changing domain, port or browser profile, download a JSON backup from **Statistics → Move or back up progress**. Load it there on the new site. Import replaces current progress. For debugging, [the unlocked backup](parlons-debug-unlocked.json) opens 178 lessons and six exams with only the final lesson marked complete. Use a separate browser profile to protect real progress.
 
 ## Learning
 
@@ -24,7 +39,7 @@ Progress stays in localStorage on the current browser and origin. A different ho
 - Library → Conjugation opens all 3,283 verbs (141 reflexive) across 11 tenses and moods. Choose a family, search by French or English, select a tense or open a reference entry to drill that verb. Course verbs uses completed lessons and the starter verbs. Opening the conjugator from a verb lesson selects its specific verbs and tense.
 - Answers ignore case. French spelling counts, including accents. Hear it asks for French transcription. Number and phone drills still accept digits. Write it shows (m) or (f) when a gender is known. Read it and Write it automatically play the French model after grading. English answers use the translations and alternatives in the course. Speaking uses self-assessment. Allow microphone access to replay a recording, or speak aloud and compare with the model. Recordings stop after 15 seconds and are discarded on leaving the question.
 - Audio uses the browser's French speech synthesis voice. The available voices and any network requirements depend on the browser and operating system. If needed, install a French voice and restart your browser. Use localhost or HTTPS if the browser blocks microphone access.
-- Scores, timings, recent activity and review schedules are stored in localStorage under `parlons`. Clearing site data erases progress. There is no cloud sync.
+- Scores, timings, recent activity and review schedules are stored locally in your browser. Clearing site data erases progress. There is no cloud sync.
 
 ## Dictionaries, grammar and progress
 
@@ -65,25 +80,25 @@ From the letter and number lessons you can choose these drills.
 
 ## Course data
 
-Run `python build.py` with Python 3.10+ to regenerate course.json and its file-friendly wrapper course.js. The default build is offline. Keep the sources directory, library.py, patterns.txt and meanings.txt alongside build.py. See [dataset credits](sources/README.md). It parses original lesson material from course.txt, generates numbers and verb forms and includes daily words and idioms. Each pair of lines defines a module header and semicolon-separated cards. Optional :m and :f mark gender. A slash separates accepted English answers. Card identifiers depend on module index and French text.
+Run `python tools/build.py` with Python 3.10+ to regenerate `data/generated/course.json` offline. Then run `npm run build` to refresh the site. Text inputs live in `data/` and Python modules in `tools/`. See [dataset credits](data/sources/README.md). It parses original lesson material from course.txt, generates numbers and verb forms and includes daily words and idioms. Each pair of lines defines a module header and semicolon-separated cards. Optional :m and :f mark gender. A slash separates accepted English answers. Card identifiers depend on module index and French text.
 
 The learning path is assembled by curriculum.py. Edit topics.txt for thematic cards and sentence gaps, actions.txt for verb groups, situations.txt for short conversations, context.txt for sense corrections and extensions.txt for extra decks. Existing card IDs and original lesson IDs 0–15 are preserved. New lesson IDs follow generation order, so reordering the source rows requires a saved-progress migration. Four older prompts are archived but retained in course.json for historic statistics.
 
-B-level materials live in b-path.txt, b-scenes.txt, b-meanings.txt and reflexives.txt. advanced.py joins these with sources/glosses.json and Lefff. To regenerate that intermediate glossary from sources/fr-en.zip run `python import_words.py` before `python build.py`. B-level pack allocation is approximate, based on frequency and English semantic categories. The generated glossary and conjugations have not been individually reviewed. A vocabulary count does not imply verified CEFR mastery.
+B-level materials live in b-path.txt, b-scenes.txt, b-meanings.txt and reflexives.txt. advanced.py joins these with sources/glosses.json and Lefff. To regenerate that intermediate glossary from sources/fr-en.zip run `python tools/import_words.py` before `python tools/build.py`. B-level pack allocation is approximate, based on frequency and English semantic categories. The generated glossary and conjugations have not been individually reviewed. A vocabulary count does not imply verified CEFR mastery.
 
-Immersion content is appended by immersion.py using grammar.txt, c-topics.txt, c-scenes.txt, and the five sentence-pattern files. The vocabulary count excludes multiword entries, all non-infinitive forms found in the Lefff paradigms (even where a noun has the same spelling), and recognisable plural and feminine variants. This is an automated estimate, not a hand-verified lemma count. To regenerate sources/expanded.json run `python import_words.py --expanded`. The generated glossary and optional WordNet groupings can contain context or classification errors.
+Immersion content is appended by immersion.py using grammar.txt, c-topics.txt, c-scenes.txt, and the five sentence-pattern files. The vocabulary count excludes multiword entries, all non-infinitive forms found in the Lefff paradigms (even where a noun has the same spelling), and recognisable plural and feminine variants. This is an automated estimate, not a hand-verified lemma count. To regenerate sources/expanded.json run `python tools/import_words.py --expanded`. The generated glossary and optional WordNet groupings can contain context or classification errors.
 
-For optional pre-generated vocabulary audio, install `edge-tts` in a Python environment and run `python build.py --audio`. This sends the French course text to an external speech service and caches MP3s in audio/. Service availability and terms apply. Keep that directory with the generated files. A normal build restores browser synthesis. Idioms, conjugations, dynamic sequences and slow replay use browser synthesis.
+For optional pre-generated vocabulary audio, install `edge-tts` in a Python environment and run `python tools/build.py --audio`. This sends the French course text to an external speech service and caches MP3s in audio/. Service availability and terms apply. Keep that directory with the generated files. A normal build restores browser synthesis. Idioms, conjugations, dynamic sequences and slow replay use browser synthesis.
 
 Lucide icon data is bundled under [its license](lucide-LICENSE.txt). The Paris illustration is an original SVG.
 
 ## Checks
 
-With Node, Playwright and Google Chrome installed, run `node test.cjs`. The isolated browser test uses a simulated microphone. Set PREVIEWS=1 to refresh [desktop](desktop.png) and [mobile](mobile.png) screenshots.
+Run `npm test` with Google Chrome installed. Playwright uses isolated browser profiles and a simulated microphone. Set PREVIEWS=1 to refresh screenshots in `docs/previews/`. Run `node tests/migration.cjs` against an existing build for a focused check of storage, backup import and route history.
 
 ## Course updates
 
-Edit themes in `themes.txt` and beginner sentence frames in `beginner-lines.txt` and `verb-lines.txt`. Running `python build.py` regenerates [the vocabulary audit](vocabulary-audit.md). Ranks come from exact forms in the local frequency list. Topic fit and prerequisites determine placement. Unranked adverbs use stem frequency as a fallback. Supplementary vocabulary is available within lessons without increasing the mandatory round length.
+Edit themes in `themes.txt` and beginner sentence frames in `beginner-lines.txt` and `verb-lines.txt`. Running `python tools/build.py` regenerates [the vocabulary audit](vocabulary-audit.md). Ranks come from exact forms in the local frequency list. Topic fit and prerequisites determine placement. Unranked adverbs use stem frequency as a fallback. Supplementary vocabulary is available within lessons without increasing the mandatory round length.
 
 The grammar additions use the local open language course as a topic checklist. Country and island usage follows the Québec language office’s [country list](https://vitrinelinguistique.oqlf.gouv.qc.ca/21941/les-noms-propres/noms-geographiques-et-gentiles/liste-de-noms-de-pays) and [island guidance](https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile).
 
@@ -93,4 +108,4 @@ The final path is organised by `tree.py`, `themes_tree.py` and `integrate.py`. E
 
 Each lesson combines its original exercise banks using their saved item slots. The full lesson button runs every activity without the usual round limit. Individual activities still follow the selected session length. The level exam remains separate.
 
-Culture notes live in `culture.js` and `culture-notes.txt`. Library includes 40 original French civic practice questions in `civic.js` covering the [five official themes](https://formation-civique.interieur.gouv.fr/examen-civique/informations-g%C3%A9n%C3%A9rales-sur-lexamen-civique/). These exercises are a study aid. For the official list, consult the [Ministry of the Interior](https://www.immigration.interieur.gouv.fr/documentation/guides-textes-et-brochures/questions-de-connaissance-pour-lexamen-civique-nationalite-francaise.html).
+Culture notes live in `data/browser/culture.js` and `culture-notes.txt`. Library includes 40 original French civic practice questions in `data/browser/civic.txt` covering the [five official themes](https://formation-civique.interieur.gouv.fr/examen-civique/informations-g%C3%A9n%C3%A9rales-sur-lexamen-civique/). These exercises are a study aid. For the official list, consult the [Ministry of the Interior](https://www.immigration.interieur.gouv.fr/documentation/guides-textes-et-brochures/questions-de-connaissance-pour-lexamen-civique-nationalite-francaise.html).

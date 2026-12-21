@@ -1,0 +1,74 @@
+// URLs describe durable screens. A live exercise stays on its launch URL:
+// microphone state and ungraded answers cannot safely be reconstructed by a reload.
+const indexOfLevel = (code) => levels.indexOf(code?.toUpperCase())
+function learn({ band }) {
+  const l = indexOfLevel(band)
+  level = l >= 0 && !levelProgress(l).locked ? l : activeLevel()
+  home()
+}
+function atLesson(open) {
+  return ({ id }) => {
+    const i = Number(id)
+    if (!path.includes(i) || !available(i)) return home()
+    renderer = () => lesson(i)
+    open(i)
+  }
+}
+function atLibrary(open) {
+  return () => {
+    renderer = decks
+    open()
+  }
+}
+function deckRoute({ id }, url) {
+  const i = Number(id),
+    kind = new URLSearchParams(url.search).get('kind') || ''
+  if (!Number.isInteger(i) || !['', 'letter', 'number', 'word'].includes(kind)) return decks()
+  if (i <= -10000) {
+    const parent = packFor(i)?.i
+    if (parent == null || !available(parent)) return decks()
+    renderer = () => lesson(parent)
+  } else if (i <= -100) {
+    if (!units.some((u) => u.id === -100 - i && u.core.some(available))) return home()
+  } else if (!path.includes(i) || !available(i)) return home()
+  else renderer = () => lesson(i)
+  openDeck(i, kind)
+}
+
+export const routes = [
+  ['/learn/:band?', 0, learn],
+  ['/lessons/:id', 0, atLesson((i) => lesson(i))],
+  ['/lessons/:id/verbs', 0, atLesson((i) => conjugate(i))],
+  ['/lessons/:id/grammar', 0, atLesson((i) => grammarMenu(i))],
+  ['/placement', 0, () => testHome()],
+  [
+    '/exams/:band',
+    0,
+    ({ band }) => {
+      const l = indexOfLevel(band)
+      if (l >= 0 && examReady(l)) examHome(l)
+      else home()
+    },
+  ],
+  ['/practice/listening', 0, () => drills()],
+  ['/idioms/:id', 0, ({ id }) => (idioms[Number(id)] ? idiom(Number(id)) : home())],
+  ['/decks/:id', 0, deckRoute],
+  ['/library', 1, () => decks()],
+  ['/library/global', 1, atLibrary(() => openDeck(-1))],
+  ['/library/words', 1, atLibrary(() => library())],
+  ['/library/expressions', 1, atLibrary(() => browseExpressions())],
+  ['/library/verbs', 1, atLibrary(() => conjugate(-1))],
+  ['/statistics', 2, () => stats()],
+  ['*', 0, () => learn({})],
+]
+export function oldAddress() {
+  return (
+    {
+      '#first': '/lessons/0',
+      '#placement': '/placement',
+      '#practice': '/lessons/' + currentLesson(),
+      '#decks': '/library',
+      '#stats': '/statistics',
+    }[location.hash] || '/learn'
+  )
+}

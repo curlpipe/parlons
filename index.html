@@ -111,7 +111,7 @@ details p{margin:12px 0 0;max-width:75ch}
 </section>
 <h2>Find your way into French.</h2>
 <section class="features">
-<article><small>01 &nbsp; STARTING OFF</small><h3>Start at your level</h3><p>Take the placement test or start at A1. Explore 55 themed units across all six CEFR levels, from A1 to C2. Your flashcard deck grows as you answer questions. No account, login, adverts or subscriptions.</p></article>
+<article><small>01 &nbsp; STARTING OFF</small><h3>Start at your level</h3><p>Take the placement test or start at A1. Explore 46 themed units across all six CEFR levels, from A1 to C2. Your flashcard deck grows as you answer questions. No account, login, adverts or subscriptions.</p></article>
 <article><small>02 &nbsp; YOUR ROUTINE</small><h3>Build a streak</h3><p>Come back each day for the word of the day and idiom of the day. Daily practice gives extra attention to the grammar, words and phrases you struggle with, and brings older material back for review.</p></article>
 <article><small>03 &nbsp; PRACTICE ALL SKILLS</small><h3>Use French four ways</h3><p>Practise listening, writing, reading and speaking with themed decks. Type what you hear, read a dialogue and compare your voice with the model. Grammar games help you choose articles, prepositions and pronouns in context.</p></article>
 <article><small>04 &nbsp; THE LIBRARY</small><h3>Find the right words</h3><p>Browse a word list with over 18,000 headwords. The idiom and phrase collection includes 500 expressions and proverbs. Explore 7,965 translated sentences or look up over 3,000 verbs across 11 tenses and forms.</p></article>
@@ -124,21 +124,11 @@ details p{margin:12px 0 0;max-width:75ch}
 <details><summary>How do levels and exams work?</summary><p>A1 and A2 cover everyday situations, B1 and B2 develop independent conversation and C1 and C2 explore nuanced language. There are 178 lessons in 46 units. Answer every item and score at least 80% in each activity to complete a lesson and 16 out of 20 to pass a level exam. You can retry as often as you like. These are practice results, not official qualifications.</p></details>
 <details><summary>Do I need a microphone?</summary><p>Only if you want to record yourself. You can also speak aloud and compare with the model. Recordings are temporary and stay on your device. Audio uses your browser’s French voice, which may need an internet connection or a voice installed on your device.</p></details>
 <details><summary>Where does my progress go?</summary><p>It stays in this browser on this site. Private browsing, clearing site data or moving to a different address can leave you without your history. Before switching, download a backup in <a href="app.html#stats">Statistics</a>. Open Statistics on the new site to load it.</p></details>
-<details><summary>Where do the examples come from?</summary><p>Lessons combine original exercises with examples from Tatoeba and open dictionaries. Sentence translations include machine-generated English, so some nuances may be off. You can follow the source links on individual examples or read the <a href="sources/README.md">data credits</a> and <a href="lucide-LICENSE.txt">icon licence</a>.</p></details>
+<details><summary>Where do the examples come from?</summary><p>Lessons combine original exercises with examples from Tatoeba and open dictionaries. Sentence translations include machine-generated English, so some nuances may be off. You can follow the source links on individual examples or read the <a href="dist/sources/README.md">data credits</a> and <a href="lucide-LICENSE.txt">icon licence</a>.</p></details>
 </section>
-<div hidden id="previous">To move your progress to another browser or site, <button onclick="downloadProgress()">download your backup</button> and load it in the app under Statistics.</div>
+<div hidden id="previous">To move your progress to another browser or site, <button>download your backup</button> and load it in the app under Statistics.</div>
 </main>
 <footer>Free to use. No account required. Progress stays in this browser.<a class="cta" href="app.html">Open Parlons →</a></footer>
-<script src="backup.js"></script>
-<script>
-try{
- const saved=JSON.parse(localStorage.getItem('parlons'))
- if(saved&&(saved.log?.length||saved.done?.length||saved.testScores||Object.keys(saved.seen||{}).length)){
- document.getElementById('previous').hidden=false
- document.querySelector('.hero a').textContent='Continue learning →'
- }
-}catch{}
-
-</script>
-<script src="samples.js"></script>
+<script src="dist/welcome-progress.js"></script>
+<script src="dist/samples.js"></script>
 </body></html>
