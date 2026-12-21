@@ -1,0 +1,42 @@
+0|Introducing yourself|être avoir s’appeler parler habiter vivre
+0|First conversations|dire demander répondre écouter comprendre répéter écrire
+19|Making arrangements|compter commencer finir attendre appeler rappeler noter
+2|Meeting friends|aimer connaître rencontrer inviter voir rire sourire
+2|Learning together|apprendre étudier montrer aider expliquer lire entendre
+3|Food & drink|prendre boire manger vouloir commander servir cuisiner
+3|Sharing a meal|donner apporter préparer cuire ajouter partager offrir
+4|Life at home|ouvrir fermer laisser garder trouver chercher rester
+4|Household tasks|mettre nettoyer ranger jeter allumer éteindre installer
+5|Picking an outfit|porter choisir essayer préférer acheter coûter payer
+6|What shall we do?|aller faire jouer danser chanter nager pleuvoir
+6|Making plans|pouvoir savoir penser croire espérer préférer décider
+7|Getting there|venir partir arriver entrer sortir monter descendre
+7|On the road|marcher conduire suivre traverser avancer tourner arrêter
+8|A typical morning|se_réveiller se_lever se_laver s’habiller se_préparer se_dépêcher
+8|Taking a break|se_promener s’amuser se_reposer se_retrouver s’arrêter se_coucher dormir
+8|Everyday obligations|devoir falloir tenir rendre passer refaire essuyer
+9|Sales & exchanges|vendre peser valoir proposer changer recevoir rendre
+9|Comparing options|suffire contenir réduire garantir vérifier essayer satisfaire
+10|Feeling better|sentir se_sentir souffrir bouger courir tomber protéger
+10|Giving advice|prévenir avertir interdire maigrir grossir nourrir sauver
+11|Telling a travel story|voyager réserver visiter attendre perdre oublier découvrir
+11|A journey by road|parcourir conduire atteindre ralentir suivre choisir rejoindre
+11|A change of plan|revoir prévoir apercevoir décevoir recevoir envoyer renvoyer
+12|Coming & going|venir revenir devenir parvenir intervenir repartir retourner
+12|New surroundings|rentrer entrer sortir naître mourir apparaître disparaître
+12|Setting up home|amener emmener accueillir posséder appartenir construire entretenir
+13|Growing up|grandir vieillir apprendre se_souvenir reconnaître jouer s’intéresser
+13|Creative projects|dessiner peindre créer reproduire décrire relire réécrire
+13|Sports & events|battre gagner entraîner assister applaudir lancer perdre
+14|Career plans|travailler réussir employer investir organiser établir entreprendre
+14|Team projects|produire remplir transmettre soumettre signer annoncer inscrire
+14|Keeping promises|mettre permettre promettre remettre admettre obtenir maintenir
+14|Professional skills|tenir retenir soutenir comprendre reprendre surprendre traduire
+15|Discussing a request|discuter accepter refuser consentir convaincre permettre plaire
+15|Clarifying a point|redire prédire réfléchir se_tromper correspondre confondre résoudre
+15|Expressing a reaction|craindre détester ressentir mentir paraître rougir réagir
+4|Putting things in place|placer lever couvrir utiliser trier tendre regarder
+7|Keeping on course|quitter mener continuer joindre remarquer suivre
+13|A story outdoors|cueillir recueillir fuir survivre combattre vaincre
+14|Developing an idea|concevoir introduire agir dépendre exister percevoir conclure
+15|Rules & consequences|défendre obéir punir commettre détruire rejeter rompre taire

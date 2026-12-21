@@ -1,0 +1,36 @@
+precaution|Planning for risk|aléa menace danger péril vulnérabilité incident crise échéance avertissement dommage sécurité protection prévention vigilance diligence prudence
+precaution|Conditional reasoning|hypothèse éventualité réserve vraisemblance probabilité incertitude supposition condition doute exception possibilité alternative conséquence imprévu précaution
+precaution|Contingency planning|anticiper prévoir éviter prévenir protéger garantir alerter envisager retarder intervenir reporter réagir épargner remédier limiter
+sequence|Chronology|antériorité délai échéance intervalle phase période ordre interruption transition durée étape succession début fin déroulement commencement
+sequence|Temporal markers|auparavant autrefois jadis désormais simultanément aussitôt ensuite immédiatement provisoirement finalement naguère récemment longtemps tard tôt
+sequence|Milestones|achever accomplir précéder succéder avancer repousser ajourner retarder reprendre terminer suspendre poursuivre commencer reporter arriver
+passive|Institutions|parlement assemblée gouvernement sénat conseil ministre administration commission autorité institution organisation mandat chambre bureau député citoyen
+passive|Rules & instruments|loi décret règlement arrêté amendement disposition directive convention protocole accord texte réforme mesure charte procédure obligation
+passive|From proposal to law|adopter ratifier approuver voter modifier publier abroger rejeter proposer examiner signer présenter établir contester appliquer
+concede|Counterarguments|concession objection réserve contradiction argument justification critique reproche nuance position raisonnement contestation point remarque réplique
+concede|Qualifying a claim|néanmoins toutefois pourtant cependant certes malgré nonobstant presque guère vraiment seulement encore plutôt assurément absolument
+concede|Measured judgement|modéré prudent discret relatif certain possible incertain probable évident manifeste partiel léger ambigu subtil faible
+narrative|Story structure|intrigue récit chapitre ouvrage scène dénouement personnage protagoniste héros narrateur roman conte légende portrait passage fiction
+narrative|A setting in motion|aube crépuscule nuit brume brouillard silence ombre lumière lueur murmure frisson écho clarté vent pluie
+narrative|Narrating events|surgir disparaître apercevoir franchir saisir hésiter fuir traverser apparaître atteindre quitter rejoindre avancer reconnaître tourner
+evidence|Assessing a source|indice preuve témoignage témoin source fiabilité crédibilité document dossier information rumeur allégation démenti déclaration constat
+evidence|Attributing a claim|affirmer prétendre déclarer confirmer nier rapporter démentir révéler soutenir contester admettre annoncer vérifier reconnaître préciser
+evidence|Degrees of confidence|probable plausible douteux certain incertain fiable véritable exact faux crédible évident sûr manifeste incontestable discutable
+literary|Fate & agency|hasard destin fatalité sort nécessité liberté volonté choix responsabilité regret remords hasard décision contrainte hasard chance
+literary|Counterfactual thought|hypothèse supposition condition vraisemblance possibilité éventualité alternative fiction paradoxe illusion réalité imagination rêve préférence désir
+literary|Literary action|contempler songer désirer regretter souhaiter croire vouloir espérer apercevoir demeurer attendre revenir connaître ignorer oublier
+inversion|Focus & syntax|phrase sujet verbe complément syntaxe construction ordre inversion pronom adverbe forme proposition vocabulaire accord tournure
+inversion|Emphasis|insistance contraste opposition relief effet nuance importance valeur portée place expression accent intensité force répétition
+inversion|Transitions|aussi ainsi encore peut-être cependant certes désormais néanmoins seulement rarement souvent jamais toujours soudain finalement
+irony|Reading between the lines|ironie humour sarcasme moquerie allusion sous-entendu implicite nuance intention ambiguïté double sens mot esprit plaisanterie
+irony|Tone of voice|amer sec tendre froid léger moqueur sérieux subtil délicat souriant poli discret sévère cruel prudent
+irony|Indirect criticism|suggérer insinuer évoquer signifier laisser supposer entendre prétendre minimiser exagérer critiquer reprocher cacher taire feindre
+negotiate|Terms of a deal|clause contrat condition concession contrepartie garantie préavis accord compromis engagement promesse délai obligation disposition projet
+negotiate|Resolving a dispute|désaccord conflit opposition arbitrage médiation négociation refus réclamation plainte proposition solution dialogue discussion échange entente
+negotiate|Bargaining|accepter exiger refuser concéder céder proposer renoncer autoriser permettre maintenir imposer garantir promettre négocier conclure
+editorial|Building an argument|thèse argument prémisse conclusion raisonnement inférence preuve exemple argumentation hypothèse affirmation démonstration analyse synthèse logique
+editorial|Continuity|reprise répétition liaison lien articulation enchaînement transition suite ordre progression cohésion cohérence rapport structure unité
+editorial|Revision|corriger reformuler rédiger modifier vérifier préciser relire supprimer remplacer résumer développer expliquer publier traduire écrire
+rhetoric|Public speaking|discours orateur éloquence plaidoyer débat déclaration allocution parole formule style registre expression public auditoire tribune
+rhetoric|Persuasion|convaincre persuader démontrer défendre souligner insister réfuter contester justifier répondre inviter dénoncer rappeler expliquer affirmer
+rhetoric|Choosing a register|formel familier courant soutenu officiel ordinaire populaire poli direct simple solennel intime public littéraire classique

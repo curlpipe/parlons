@@ -1,0 +1,48 @@
+inscription:f:registration/enrolment/enrollment
+bourse:f:scholarship/grant
+compétence:f:skill/competence
+orientation:f:career guidance/orientation
+licence:f:bachelor’s degree/degree
+parcours:m:academic path/path
+épreuve:f:test/exam
+tâche:f:task/job
+personnel:m:staff/personnel
+carrière:f:career
+couple:m:couple
+relation:f:relationship/relation
+solitude:f:loneliness/solitude
+jalousie:f:jealousy/envy
+déchet:m:waste/rubbish
+consommation:f:consumption
+appareil:m:device/appliance
+numérique::digital
+sécurité:f:security/safety
+donnée:f:data/data point
+accès:m:access
+application:f:application/app
+critique:f:review/criticism
+personnage:m:character
+représentation:f:performance/show
+défaut:m:defect/fault
+gouvernement:m:government
+politique:f:politics/policy
+pouvoir:m:power
+chômage:m:unemployment
+tribunal:m:court/tribunal
+procès:m:trial/lawsuit
+source:f:source
+reportage:m:news report/report
+enquête:f:investigation/survey
+fait:m:fact
+actualité:f:current affairs/news
+journaliste:m:journalist/reporter
+publicité:f:advertising/publicity
+terrain:m:land/plot of land
+recherche:f:research
+éthique:f:ethics
+résultat:m:result/outcome
+connaissance:f:knowledge
+compromis:m:compromise
+effort:m:effort/attempt
+proposition:f:proposal/suggestion
+thèse:f:thesis/argument

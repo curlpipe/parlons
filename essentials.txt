@@ -1,0 +1,44 @@
+5|m|le tee-shirt|T-shirt|tee shirt|tshirt
+5|m|le pull|sweater|jumper
+5|m|le jean|jeans
+5|f|la jupe|skirt
+5|m|le short|shorts
+5|f|la veste|jacket
+5|f|la chaussette|sock
+5|f|la chaussure|shoe
+5|f|la basket|trainer|sneaker
+5|f|la botte|boot
+5|f|la ceinture|belt
+5|f|l’écharpe|scarf
+5|m|le gant|glove
+5|m|le costume|suit
+5|f|la cravate|tie
+5|m|le maillot de bain|swimsuit|swimming costume
+5|f|la casquette|cap
+5|m|le sweat à capuche|hoodie
+5|m|le pyjama|pyjamas|pajamas
+5|f|la taille|size|waist
+5|f|la manche|sleeve
+5|f|la poche|pocket
+5|m|le bouton|button
+5|f|la fermeture éclair|zip|zipper
+4|f|la clé|key
+4|m|le réfrigérateur|fridge|refrigerator
+4|m|le four|oven
+4|m|le lave-linge|washing machine
+4|m|le canapé|sofa|couch
+4|f|la serviette|towel|napkin
+4|m|le savon|soap
+4|f|la brosse à dents|toothbrush
+4|m|le dentifrice|toothpaste
+3|f|la fourchette|fork
+3|m|le couteau|knife
+3|f|la cuillère|spoon
+3|f|l’assiette|plate
+3|m|le verre|glass
+3|f|la tasse|cup
+7|m|le portefeuille|wallet
+7|m|le parapluie|umbrella
+7|m|le sac à dos|backpack|rucksack
+7|m|le téléphone portable|mobile phone|cell phone
+7|m|le chargeur|charger

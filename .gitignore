@@ -1,0 +1,4 @@
+.translate/
+__pycache__/
+.vercel/
+dist/

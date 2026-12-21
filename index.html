@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parlons · Learn French for free</title>
+<meta name="description" content="Free French practice from A1 to C2. Learn at your own pace with lessons, listening, grammar games and unlimited retries.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#101118;color:#f7f6ff;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+body{width:min(1160px,92%);margin:0 auto}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:25px 0}
+.logo{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:750;letter-spacing:-1px}
+.logo i{height:26px;width:34px;border-radius:9px;background:linear-gradient(90deg,#8587ff 33%,#fff 33% 66%,#ff7883 66%);position:relative}
+.logo i:after{content:"";position:absolute;left:6px;bottom:-5px;border:5px solid transparent;border-left-color:#8587ff}
+a{color:#cdc2ff;font-weight:650;text-underline-offset:5px}
+a:focus-visible,button:focus-visible{outline:3px solid #f8a24b;outline-offset:4px}
+.cta{display:inline-flex;align-items:center;gap:20px;text-decoration:none;border-radius:14px;background:#b4a4ff;color:#161426;padding:13px 21px;font-weight:750}
+.cta:hover{background:#cbbfff}
+.hero{background:#9389ff url(paris.svg) right bottom/auto 100% no-repeat;color:#15132a;padding:clamp(25px,5vw,68px);border-radius:30px;position:relative;isolation:isolate;overflow:hidden}
+.hero:before{position:absolute;inset:0;z-index:-1;content:"";background:linear-gradient(90deg,#9389ff 32%,#9389ffe0 48%,transparent 69%)}
+h1,h2,h3,p{margin:0}
+h1,h2{line-height:1.05;letter-spacing:-.055em}
+h1{font-size:clamp(48px,6.7vw,87px);margin:19px 0 24px}
+.hero p{max-width:430px;font-weight:500;margin-bottom:28px}
+.hero .cta{background:#171628;color:white}
+.hero .cta:hover{background:#322d54}
+small{font-weight:750;font-size:12px;letter-spacing:.14em}
+.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center;margin:64px auto}
+h2{font-size:clamp(32px,4vw,54px);margin:15px 0 20px}
+.intro p,article p,footer{color:#bfc1d5}
+.intro small{color:#aa99ff}
+.demo,article{border-radius:22px;background:#1d1e2c;border:1px solid #343649;padding:clamp(20px,3vw,34px)}
+.demo small{color:#8ee7cf}
+.demo b{display:block;font-size:28px;margin:16px 0 0}
+.demo button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #54536f;background:#242638;padding:9px 14px;color:white;border-radius:12px}
+.demo button:hover{background:#38334d}
+.demo button[aria-pressed=true]{background:#b4a4ff;color:#161426}
+.answers{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 14px}
+#reason{font-size:15px;color:#a8e7dc}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:32px 0 50px}
+article small{color:#b5a4ff}
+article:nth-child(3n+2) small{color:#8ee7cf}
+article:nth-child(3n) small{color:#ffb690}
+h3{margin:12px 0 8px;font-size:21px}
+article p{font-size:16px}
+footer{border-top:1px solid #343649;font-size:15px}
+@media(max-width:850px){.features{grid-template-columns:1fr 1fr}.hero{padding-bottom:210px;background-size:100% auto}.hero:before{background:linear-gradient(#9389ff 46%,transparent 75%)}.intro{grid-template-columns:1fr;gap:24px;margin:40px 0}}
+@media(max-width:580px){header{padding:16px 0}.features{grid-template-columns:1fr}.hero{padding-bottom:39vw;border-radius:20px}.hero:before{background:linear-gradient(#9389ff 64%,transparent 82%)}.logo{font-size:22px}footer{align-items:flex-start;flex-direction:column}.line{flex-wrap:wrap}}
+nav{display:flex;align-items:center;gap:22px;font-size:15px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.routes{border-block:1px solid #343649;margin:0 0 54px;padding:42px 0}
+.routes h2{margin-bottom:28px}
+.routes small{color:#92e7d8}
+.route{display:grid;grid-template-columns:1fr 1.6fr auto;gap:24px;align-items:center;padding:20px 0;border-top:1px solid #303340}
+.route h3{margin:0}.route p,details p{color:#c6c7db;font-size:16px}
+.route a{min-width:145px}
+.faq{margin:0 0 54px}
+details{padding:17px 0;border-top:1px solid #343649}
+summary{cursor:pointer;font-weight:650;font-size:19px}
+details p{margin:12px 0 0;max-width:75ch}
+#previous{background:#25233a;padding:18px;border-radius:16px;margin:0 0 20px}
+#previous button{color:#cdc2ff;font:inherit;text-decoration:underline;cursor:pointer;border:0;background:none}
+@media(max-width:750px){.route{grid-template-columns:1fr;gap:8px}nav a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<header><div class="logo"><i></i>Parlons</div><nav><a href="#start">Where to start</a><a href="#faq">Questions</a><a href="app.html">Open app ↗</a></nav></header>
+<div hidden id="previous">To move your progress to another browser or site, <button onclick="downloadProgress()">download your backup</button> and load it in the app under Statistics.</div>
+<main>
+<section class="hero">
+<small>FRENCH FROM A1 TO C2</small>
+<h1>Language<br>should be free.</h1>
+<p>Everyone should be able to learn French. No adverts, subscriptions or lives. Just time to practise, make mistakes and try again whenever you like.</p>
+<a class="cta" href="app.html">Start learning <span aria-hidden="true">→</span></a>
+</section>
+<section class="intro">
+<div><small>TRY A QUESTION</small>
+<h2>Take as many tries as you need.</h2>
+<p>Maybe it’s the little words that keep tripping you up. Parlons remembers what you find awkward and brings it back for another go. You’ll never have to wait, pay or watch an advert to keep practising.</p></div>
+<div class="demo">
+<div class="line"><small>A1 &nbsp; / &nbsp; AT THE CAFÉ</small><span>1 of 1</span></div>
+<b lang="fr">Je voudrais <span id="gap">___</span> eau.</b>
+<p>I’d like some water.</p>
+<div class="answers" lang="fr"><button>du</button><button>de la</button><button>de l’</button><button>des</button></div>
+<div id="reason" aria-live="polite">Choose the missing words to see why they fit.</div>
+</div>
+</section>
+<section class="routes" id="start">
+<small>CHOOSE A STARTING POINT</small>
+<h2>What would you like to do today?</h2>
+<div class="route"><h3>Say your first hello</h3><p>Start with <i lang="fr">bonjour</i> and <i lang="fr">je m’appelle</i>. Listen to a greeting, build your first sentence and learn when to use <i lang="fr">tu</i> or <i lang="fr">vous</i>.</p><a href="app.html#first">First lesson →</a></div>
+<div class="route"><h3>Pick up where you left off</h3><p>Already know some French? Try vocabulary, dictation and grammar from A1 to C2. Choose “Not sure” when you don’t know. Your result opens a suggested starting point without marking lessons complete.</p><a href="app.html#placement">Find my level →</a></div>
+<div class="route"><h3>Practise one tricky skill</h3><p>If you keep mixing up <i lang="fr">du</i> and <i lang="fr">de la</i>, try a grammar game. If numbers fly past you, slow down a phone number and type it in pairs. Choose 5 to 50 cards for ordinary practice.</p><a href="app.html#practice">Pick a workout →</a></div>
+<div class="route"><h3>Look something up</h3><p>Search in English or French. Filter by level, check a noun’s gender or hear an expression in French. Listening leaves your review deck unchanged.</p><a href="app.html#decks">Explore the decks →</a></div>
+</section>
+<h2>Find your way into French.</h2>
+<section class="features">
+<article><small>01 &nbsp; THE COURSE</small><h3>Start at your level</h3><p>Begin with greetings or take the 50-question placement test. Work through 55 themed units, conversations and a 20-question exam at the end of each level.</p></article>
+<article><small>02 &nbsp; YOUR ROUTINE</small><h3>Make a little time daily</h3><p>Discover a word and an expression each day. A 30-question practice mixes flashcards, sentence games and grammar with spaced reviews of older material.</p></article>
+<article><small>03 &nbsp; REAL CONVERSATIONS</small><h3>Train your ear</h3><p>Hear French, type what you hear and compare a recording of your voice with the model. Try phone numbers in pairs, prices, spelling and email dictation.</p></article>
+<article><small>04 &nbsp; THE LIBRARY</small><h3>Find the right words</h3><p>Search vocabulary by level and word type. Explore 500 idioms and turns of phrase, connectors and 8,070 translated sentences. Save words in your personal deck.</p></article>
+<article><small>05 &nbsp; HOW FRENCH WORKS</small><h3>Get the details right</h3><p>Compare examples, explore French-speaking cultures and practise articles, pronouns, prepositions and sentence building. Look up 780 verbs across 11 tenses and forms.</p></article>
+<article><small>06 &nbsp; YOUR PROGRESS</small><h3>Go back to the tricky bits</h3><p>See your strongest and weakest lessons, choose the length of a practice session and replay missed questions until they click. There’s no limit on retries.</p></article>
+</section>
+<section class="faq" id="faq">
+<h2>Before you begin</h2>
+<details open><summary>How does a daily session work?</summary><p>Start with 12 word cards, then work through 10 sentences and 8 grammar or conversation questions. The selection favours words you’ve missed and material you haven’t seen in a while. A daily session is for revision. To open the next lesson, complete the current one on your learning path.</p></details>
+<details><summary>How do levels and exams work?</summary><p>A1 and A2 cover everyday situations, B1 and B2 develop independent conversation and C1 and C2 explore nuanced language. There are 351 core lessons. Score 80% to complete a lesson and 16 out of 20 to pass a level exam. You can retry as often as you like. These are practice results, not official qualifications.</p></details>
+<details><summary>Do I need a microphone?</summary><p>Only if you want to record yourself. You can also speak aloud and compare with the model. Recordings are temporary and stay on your device. Audio uses your browser’s French voice, which may need an internet connection or a voice installed on your device.</p></details>
+<details><summary>Where does my progress go?</summary><p>It stays in this browser on this site. Private browsing, clearing site data or moving to a different address can leave you without your history. Before switching, download a backup in <a href="app.html#stats">Statistics</a>. Open Statistics on the new site to load it.</p></details>
+<details><summary>Where do the examples come from?</summary><p>Lessons combine original exercises with examples from Tatoeba and open dictionaries. Sentence translations include machine-generated English, so some nuances may be off. You can follow the source links on individual examples or read the <a href="sources/README.md">data credits</a> and <a href="lucide-LICENSE.txt">icon licence</a>.</p></details>
+</section>
+</main>
+<footer>Free to use. No account required. Progress stays in this browser.<a class="cta" href="app.html">Open Parlons →</a></footer>
+<script src="backup.js"></script>
+<script>
+try{
+ const saved=JSON.parse(localStorage.getItem('parlons'))
+ if(saved&&(saved.log?.length||saved.done?.length||saved.testScores||Object.keys(saved.seen||{}).length)){
+ document.getElementById('previous').hidden=false
+ document.querySelector('.hero a').textContent='Continue learning →'
+ }
+}catch{}
+
+const messages=['Du goes with masculine nouns such as pain. Eau starts with a vowel sound. Try again.','Eau is feminine, but la loses its vowel before eau. Try the shorter form.','Exactly! De la shortens to de l’ before a vowel sound. Je voudrais de l’eau.','Des is plural. Here you’re asking for an amount of water. Try again.']
+const buttons=document.querySelectorAll('.answers button')
+buttons.forEach((button,i)=>button.onclick=()=>{
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+ document.getElementById('gap').textContent=i===2?'de l’':'___'
+ document.getElementById('gap').nextSibling.textContent=i===2?'eau.':' eau.'
+ document.getElementById('reason').textContent=messages[i]
+})
+</script>
+</body></html>

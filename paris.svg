@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8881ee"/><stop offset=".68" stop-color="#f5a6bc"/><stop offset="1" stop-color="#ffcf95"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#9389ff"/><stop offset="1" stop-color="#9389ff" stop-opacity="0"/></linearGradient>
+<pattern id="w" width="17" height="23" patternUnits="userSpaceOnUse"><path fill="#373060" d="M4 3h7v13H4z"/><path fill="#ffca93" d="M5 4h5v9H5z"/><path stroke="#39305e" stroke-width="2" d="M2 14h11"/></pattern>
+<g id="house"><path fill="#65549e" d="M0 0h85v120H0z"/><path fill="url(#w)" d="M0 3h85v114H0z"/><path fill="#332e61" d="M-4 0l10-26h72L89 0zM13-20v-21h8v21M65-20v-15h8v15"/><path stroke="#252451" stroke-width="4" d="M-4 1h93M0 42h85M0 88h85"/><path fill="#a088c1" d="M10-8v-10l5-5 5 5v10m17 0v-10l5-5 5 5v10m17 0v-10l5-5 5 5v10"/></g>
+<path id="star" fill="#fff3de" d="M0-6Q0 0 5 0 0 0 0 6 0 0-5 0 0 0 0-6"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v260H0z"/>
+<circle cx="420" cy="125" r="65" fill="#ffdb9d"/>
+<path fill="#ffd6d6" opacity=".6" d="M163 99q6-10 29-10 24-36 54-3 30-6 41 13zm280-33q9-12 32-9 25-36 54-3 25-4 38 12zM275 147q20-13 58-9 28-21 53 9z"/>
+<use href="#star" x="289" y="43"/><use href="#star" x="550" y="95"/><use href="#star" x="335" y="106"/><use href="#star" x="196" y="56"/><use href="#star" x="457" y="23"/>
+<path fill="none" stroke="#453772" stroke-width="2" stroke-linecap="round" d="M300 74q7-1 10 5 2-8 10-9m-39 17q5 0 7 4 2-5 7-6m199 23q6-1 9 4 2-7 8-7"/>
+<path fill="#9777b6" d="M0 200h192v-22h32v11h30v-28h30v14h37v-13h19v24h36v-8h68v-16h27v-19l12-18 12 18v33h27v-20h78v104H0"/>
+<g transform="translate(385 0)" fill="#292654">
+<path d="M-1 18h2v16H-1zM-4 32h8l2 14h-12zM-4 45C-10 135-26 180-75 242h30Q0 145 45 242h30C26 180 10 135 4 45H0Q0 155 26 185h-52Q0 155 0 45z" fill-rule="evenodd"/>
+<path d="M-18 124h36v6h-36zM-38 177h76v8h-76zM-8 43h16v4H-8z"/>
+<path fill="none" stroke="#292654" stroke-width="3" d="M-6 78l13 15-16 14 19 15m-21 8 24 15-30 14 39 18m-11-47-24 15 30 14-39 18"/>
+</g>
+<use href="#house" x="171" y="191"/><use href="#house" x="257" y="213"/><use href="#house" x="462" y="186"/><use href="#house" x="544" y="150"/>
+<path fill="#25214f" d="M0 234h225q14-35 42-13 19-8 30 19 23-13 32 1 20-8 26 19h40q4-22 26-17 9-27 32-17 12-37 45-13 22-12 33 21 43-32 69-10v36H0"/>
+<path fill="url(#fade)" d="M0 0h266v260H0z"/>
+</svg>

@@ -1,0 +1,461 @@
+A2
+Ça tombe bien|That works out well
+Ça tombe mal|That’s bad timing
+Ça me dit|I’m up for that
+Ça ne me dit rien|That doesn’t ring a bell
+Ça me revient|It’s coming back to me
+Ça me dépasse|It’s beyond me
+Ça m’est égal|I don’t mind either way
+Ça m’arrange|That suits me
+Ça roule|All good
+Ça fait du bien|That feels good
+Ça fait un bail|It’s been ages
+Ça va de soi|That goes without saying
+Ça ne fait rien|Never mind
+Ça ne presse pas|There’s no rush
+Ça ne va pas la tête ?|Are you out of your mind?
+Ça vaut le coup|It’s worth it
+Ça ne vaut pas la peine|It’s not worth the trouble
+C’est parti !|Here we go!
+C’est gagné !|We’ve done it!
+C’est raté|That didn’t work out
+C’est fichu|It’s ruined
+C’est dans la poche|It’s in the bag
+C’est du gâteau|It’s a piece of cake
+C’est la vie|That’s life
+C’est la galère|It’s a real struggle
+C’est le pied|It’s fantastic
+C’est le top|It’s the best
+C’est l’occasion ou jamais|It’s a golden opportunity
+C’est une autre histoire|That’s another matter
+C’est dommage|That’s a shame
+C’est pas mal|That’s pretty good
+C’est bon à savoir|That’s good to know
+C’est pour moi|It’s on me
+C’est ton tour|It’s your turn
+C’est comme ça|That’s how it is
+C’est tout vu|My mind is made up
+C’est tout à fait ça|That’s exactly it
+C’est le moment ou jamais|It’s now or never
+Pas de souci|No worries
+Pas de chance|Bad luck
+Pas question !|No way!
+Pas la peine|No need
+Pas du tout|Not at all
+Pas si vite !|Not so fast!
+Pas à pas|Step by step
+Petit à petit|Little by little
+Tout à coup|All of a sudden
+Tout de suite|Right away
+Tout à l’heure|A little earlier or later today
+Tout à fait|Absolutely
+Tout de même|All the same
+Tout le temps|All the time
+Tout va bien|Everything’s fine
+C’est la poule aux œufs d’or|It’s the goose that lays the golden eggs
+C’est la cerise sur le gâteau|That’s the icing on the cake
+C’est la fin des haricots|That’s the end of the road
+C’est une histoire à dormir debout|It’s an unbelievable story
+C’est un jeu d’enfant|It’s child’s play
+C’est un vrai casse-tête|It’s a real headache
+C’est un coup de chance|It’s a stroke of luck
+C’est un coup dur|It’s a heavy blow
+C’est un coup monté|It’s a set-up
+C’est une question de vie ou de mort|It’s a matter of life and death
+C’est le monde à l’envers|The world’s turned upside down
+C’est le jour et la nuit|The difference is like night and day
+C’est le bouquet !|That just takes the cake!
+C’est le comble !|That really is the limit!
+C’est la croix et la bannière|It’s an uphill struggle
+C’est la mer à boire|It’s a huge undertaking
+C’est la porte ouverte à tous les abus|It opens the floodgates to abuse
+C’est l’hôpital qui se moque de la charité|That’s the pot calling the kettle black
+C’est du pareil au même|It amounts to the same thing
+C’est du chinois pour moi|It’s all Greek to me
+C’est du tout cuit|It’s a sure thing
+C’est du pain bénit|It’s a godsend
+C’est du vent|It’s all hot air
+C’est de la poudre aux yeux|It’s all for show
+C’est de l’histoire ancienne|It’s ancient history
+C’est de l’eau sous les ponts|It’s water under the bridge
+C’est une autre paire de manches|That’s a different kettle of fish
+C’est une aiguille dans une botte de foin|It’s a needle in a haystack
+C’est une goutte d’eau dans l’océan|It’s a drop in the ocean
+C’est un cercle vicieux|It’s a vicious circle
+C’est un mal pour un bien|It’s a blessing in disguise
+C’est un secret de Polichinelle|It’s an open secret
+C’est un coup d’épée dans l’eau|It’s a wasted effort
+C’est un coup de cœur|It’s an instant favourite
+C’est un peu fort de café|That’s a bit much
+C’est clair comme de l’eau de roche|It’s crystal clear
+C’est écrit noir sur blanc|It’s there in black and white
+C’est tiré par les cheveux|It’s far-fetched
+C’est cousu de fil blanc|It’s painfully obvious
+C’est monnaie courante|It’s commonplace
+C’est peine perdue|It’s a lost cause
+C’est mission impossible|It’s an impossible task
+C’est une tempête dans un verre d’eau|It’s a storm in a teacup
+C’est loin d’être gagné|It’s far from a sure thing
+C’est à mourir de rire|It’s absolutely hilarious
+C’est à prendre ou à laisser|Take it or leave it
+C’est sans queue ni tête|It makes no sense
+B1
+J’ai la dalle|I’m starving
+J’ai une faim de loup|I’m as hungry as a wolf
+J’ai un petit creux|I’m a bit peckish
+J’ai mangé comme quatre|I ate enough for four
+J’ai les dents qui rayent le parquet|I’m fiercely ambitious
+J’ai un chat dans la gorge|I have a frog in my throat
+J’ai la gorge nouée|I’m choked up
+J’ai la tête qui tourne|I feel dizzy
+J’ai la tête ailleurs|My mind is elsewhere
+J’ai un trou de mémoire|My mind has gone blank
+J’ai la mémoire courte|I have a short memory
+J’ai le mot sur le bout de la langue|The word is on the tip of my tongue
+J’ai les mains liées|My hands are tied
+J’ai du mal à suivre|I’m having trouble keeping up
+J’ai du boulot par-dessus la tête|I’m snowed under with work
+J’ai besoin de souffler|I need a breather
+J’ai la tête sous l’eau|I’m overwhelmed
+J’ai les jambes en coton|My legs feel like jelly
+J’ai des fourmis dans les jambes|I have pins and needles in my legs
+J’ai la chair de poule|I’ve got goosebumps
+J’ai froid dans le dos|I’ve got chills down my spine
+J’ai le cœur qui bat la chamade|My heart is pounding
+J’ai le cœur gros|My heart is heavy
+J’ai le cœur sur les lèvres|I feel sick
+J’ai le moral à zéro|My spirits are rock bottom
+J’ai le blues|I’m feeling blue
+J’ai la boule au ventre|My stomach is in knots
+J’ai une peur bleue|I’m terrified
+J’ai le trac|I have stage fright
+J’ai la trouille|I’m scared stiff
+J’ai eu chaud|That was a close call
+J’ai du bol|I’m lucky
+J’ai la poisse|I have rotten luck
+J’ai un coup de barre|I’ve suddenly run out of energy
+J’ai un coup de mou|I’m in a slump
+J’ai la forme|I feel fit
+J’ai la patate|I’m bursting with energy
+J’ai du mal à y croire|I can hardly believe it
+J’ai un faible pour lui|I have a soft spot for him
+J’ai le béguin pour elle|I have a crush on her
+J’ai d’autres chats à fouetter|I have other fish to fry
+J’ai du temps à tuer|I have time to kill
+J’ai perdu le fil|I’ve lost the thread
+J’ai fait le tour de la question|I’ve looked at it from every angle
+J’ai vendu la mèche|I’ve let the secret slip
+J’ai raté le coche|I missed my chance
+J’ai eu le dernier mot|I got the last word
+J’ai trouvé chaussure à mon pied|I’ve found my perfect match
+J’ai mis le doigt dessus|I’ve put my finger on it
+J’ai fait un saut chez lui|I popped round to his place
+Je suis à plat|I’m exhausted
+Je suis sur les rotules|I’m worn out
+Je suis à bout|I’m at the end of my tether
+Je suis dans le pétrin|I’m in a pickle
+Je suis dans les choux|I’m out of the running
+Je suis dans le rouge|I’m overdrawn
+Je suis à sec|I’m out of cash
+Je suis fauché|I’m broke
+Je suis aux anges|I’m over the moon
+Je suis sur un petit nuage|I’m on cloud nine
+Je suis tout ouïe|I’m all ears
+Je suis à côté de la plaque|I’m way off the mark
+Je suis de la partie|Count me in
+Je suis partant|I’m game
+Je suis de bonne humeur|I’m in a good mood
+Je suis mal à l’aise|I feel awkward
+Je suis tombé de haut|I was in for a shock
+Je suis tombé sur lui|I bumped into him
+Je suis passé à côté|I missed out
+Je suis au bout du rouleau|I’m completely spent
+Je suis dans le brouillard|My head is in a fog
+Je suis sur la bonne voie|I’m on the right track
+Je suis dans le même bateau|I’m in the same boat
+Je suis à deux doigts de partir|I’m on the verge of leaving
+C’est le calme avant la tempête|It’s the calm before the storm
+Je n’en peux plus|I can’t take it anymore
+Je n’y suis pour rien|It has nothing to do with me
+Je n’en reviens pas|I can’t get over it
+Je n’en crois pas mes yeux|I can’t believe my eyes
+Je n’en crois pas mes oreilles|I can’t believe my ears
+Je n’ai pas fermé l’œil|I didn’t sleep a wink
+Je n’ai pas le cœur à rire|I don’t feel like laughing
+Je n’ai pas une minute à moi|I haven’t a moment to myself
+Je n’ai pas un sou|I haven’t got a penny
+Je n’y vois rien|I can’t see a thing
+Je n’y comprends rien|I can’t make sense of it
+Je n’ai rien à perdre|I’ve got nothing to lose
+Je n’ai pas le choix|I have no choice
+Je n’ai pas dit mon dernier mot|I’m not finished yet
+Je ne sais plus où donner de la tête|I don’t know which way to turn
+Je me débrouille|I get by
+Je me régale|I’m really enjoying this food
+Je me fais du souci|I’m worried
+Je me fais des idées|I’m imagining things
+Je me creuse la tête|I’m racking my brains
+Je me suis fait avoir|I got taken in
+Je me suis trompé de chemin|I took a wrong turn
+Je me suis mis dans de beaux draps|I’ve landed myself in a fine mess
+Je m’en fiche|I don’t care
+Je m’en sors|I’m managing
+B2
+Il a les pieds sur terre|He’s down to earth
+Il a la grosse tête|He’s got a big head
+Il a la tête sur les épaules|He’s got a good head on his shoulders
+Il a la tête dure|He’s stubborn
+Il a bon dos|He makes a convenient scapegoat
+Il a le dos large|He can take a lot of blame
+Il a les yeux partout|He has eyes everywhere
+Il a le nez fin|He has good instincts
+Il a les dents longues|He’s very ambitious
+Il a la dent dure|He’s a harsh critic
+Il a le sens de la répartie|He’s quick with a comeback
+Il a la langue bien pendue|He has the gift of the gab
+Il a un cœur d’or|He has a heart of gold
+Il a un cœur de pierre|He has a heart of stone
+Il a le cœur bien accroché|He has a strong stomach
+Il a les nerfs à vif|His nerves are on edge
+Il a la main lourde|He’s heavy-handed
+Il a le pied marin|He has good sea legs
+C’est une épine dans le pied|It’s a thorn in the side
+Il a du cran|He’s got guts
+Il a du flair|He has a keen instinct
+Il a du plomb dans la tête|He has a sensible head on his shoulders
+Il a plus d’un tour dans son sac|He has more than one trick up his sleeve
+Il a le vent en poupe|Things are going his way
+Il a mis les voiles|He took off
+Il a pris la poudre d’escampette|He made a quick getaway
+Il a tourné les talons|He turned on his heel
+Il a cassé sa pipe|He kicked the bucket
+Il a touché le fond|He hit rock bottom
+Il a brûlé les étapes|He skipped essential steps
+Il a perdu la face|He lost face
+Il a fait marche arrière|He backed down
+Il a joué le jeu|He played along
+Il a vu rouge|He saw red
+Il a eu carte blanche|He was given free rein
+Il a pris le large|He slipped away
+Il a fait mouche|He hit the mark
+Il a tiré le gros lot|He hit the jackpot
+Il a vendu la peau de l’ours avant de l’avoir tué|He counted his chickens before they hatched
+Il a mordu à l’hameçon|He took the bait
+Elle tire les ficelles|She pulls the strings
+Elle mène la danse|She calls the shots
+Elle prend les devants|She takes the initiative
+Elle met les bouchées doubles|She doubles her efforts
+Elle fait des pieds et des mains|She goes to great lengths
+Elle met les petits plats dans les grands|She pulls out all the stops for her guests
+Elle fait bonne figure|She puts on a brave face
+Elle garde la tête froide|She keeps a cool head
+Elle garde les pieds sur terre|She stays grounded
+Elle voit grand|She thinks big
+Elle voit tout en noir|She sees everything in a negative light
+Elle broie du noir|She’s feeling gloomy
+Elle ronge son frein|She’s champing at the bit
+Elle prend son mal en patience|She waits it out patiently
+Elle met de côté|She puts money aside
+Elle joint les deux bouts|She makes ends meet
+Elle roule sur l’or|She’s rolling in money
+Elle jette l’argent par les fenêtres|She throws money away
+Elle vit au jour le jour|She lives from day to day
+Elle vit au-dessus de ses moyens|She lives beyond her means
+Elle donne le ton|She sets the tone
+Elle donne le change|She keeps up appearances
+Elle donne un coup de main|She lends a hand
+Elle tend l’oreille|She listens closely
+Elle ferme les yeux là-dessus|She turns a blind eye to it
+Elle garde un œil sur nous|She keeps an eye on us
+Elle fait la pluie et le beau temps|She rules the roost
+Elle se met en quatre|She bends over backwards
+C’est la partie émergée de l’iceberg|It’s the tip of the iceberg
+Elle se coupe en quatre|She does everything she can to help
+Elle se met le doigt dans l’œil|She’s completely mistaken
+Elle se fait un sang d’encre|She worries herself sick
+Elle se fait toute petite|She tries to go unnoticed
+Elle se donne à fond|She gives it her all
+Elle se repose sur ses lauriers|She rests on her laurels
+C’est un pas dans la bonne direction|It’s a step in the right direction
+Elle se jette à l’eau|She takes the plunge
+Elle se noie dans un verre d’eau|She gets overwhelmed by the smallest problem
+Elle se lève du pied gauche|She gets up on the wrong side of the bed
+Elle se voile la face|She refuses to face the truth
+Elle se débrouille comme un chef|She handles it like a pro
+Elle ne mâche pas ses mots|She doesn’t mince her words
+Elle ne fait pas de cadeaux|She shows no mercy
+Elle ne perd pas le nord|She keeps her wits about her
+Elle ne tient pas en place|She can’t sit still
+Elle ne sait pas sur quel pied danser|She doesn’t know where she stands
+Elle ne fait pas les choses à moitié|She doesn’t do things by halves
+Elle n’a pas froid aux yeux|She’s fearless
+Elle n’a pas sa langue dans sa poche|She speaks her mind
+Elle n’y va pas de main morte|She doesn’t hold back
+Elle tourne la page|She turns over a new leaf
+Elle fait table rase du passé|She wipes the slate clean
+Elle prend la vie du bon côté|She looks on the bright side
+Elle prend la clé des champs|She runs off to freedom
+Elle prend le taureau par les cornes|She takes the bull by the horns
+Elle tire son épingle du jeu|She comes out of a tricky situation well
+Elle tire le diable par la queue|She struggles to make ends meet
+Elle cherche la petite bête|She nitpicks
+Elle met la charrue avant les bœufs|She puts the cart before the horse
+Elle remue ciel et terre|She moves heaven and earth
+B1
+On croise les doigts|Fingers crossed
+On touche du bois|Touch wood
+On s’en sort bien|We’re getting off lightly
+On y est presque|We’re nearly there
+On fait avec|We make do
+On remet ça ?|Shall we do it again?
+On se tient au courant|Let’s keep each other posted
+On se donne un coup de fil|Let’s give each other a call
+On se serre les coudes|We stick together
+On fait la queue|We’re standing in line
+On tourne en rond|We’re going round in circles
+C’est l’arbre qui cache la forêt|That detail obscures the bigger picture
+C’est le revers de la médaille|That’s the downside
+On garde le contact|Let’s keep in touch
+On verra bien|We’ll see how it goes
+On ne sait jamais|You never know
+On n’est pas sortis de l’auberge|We’re not out of the woods yet
+On n’arrête pas le progrès|There’s no stopping progress
+On n’a rien sans rien|You get nothing for nothing
+On ne vit qu’une fois|You only live once
+Ça fait froid dans le dos|It sends shivers down your spine
+Ça me prend la tête|It’s doing my head in
+Ça me coupe l’appétit|It puts me off my food
+Ça me fait une belle jambe|A fat lot of good that does me
+Ça me fait chaud au cœur|That warms my heart
+Ça me met l’eau à la bouche|It makes my mouth water
+Ça me sort par les yeux|I’m sick of the sight of it
+Ça me laisse de marbre|It leaves me cold
+Ça m’a échappé|It slipped out
+Ça m’a ouvert les yeux|It opened my eyes
+Ça se tient|That makes sense
+Ça se voit comme le nez au milieu de la figure|It’s as plain as the nose on your face
+Ça ne tient pas debout|That doesn’t add up
+Ça ne casse pas trois pattes à un canard|It’s nothing to write home about
+Ça ne mange pas de pain|It can’t hurt to try
+Ça ne court pas les rues|It’s hard to come by
+Ça ne tient qu’à toi|It’s entirely up to you
+Ça ne sent pas bon|Something smells fishy
+Ça va sans dire|It goes without saying
+Ça va faire du bruit|That’ll cause a stir
+Laisse tomber !|Forget it!
+Lâche-moi les baskets !|Get off my case!
+Tiens bon !|Hang in there!
+Prends soin de toi|Take care of yourself
+Prends-le bien|Take it in good part
+Fais comme chez toi|Make yourself at home
+Fais attention !|Watch out!
+Fais de ton mieux|Do your best
+Fais-moi signe|Let me know
+C’est un coup de théâtre|It’s a dramatic twist
+Ne t’en fais pas|Don’t worry
+Ne te prends pas la tête|Don’t overthink it
+Ne mets pas tous tes œufs dans le même panier|Don’t put all your eggs in one basket
+Ne joue pas avec le feu|Don’t play with fire
+Ne fais pas la tête|Don’t sulk
+Ne baisse pas les bras|Don’t give up
+Ne perds pas le fil|Don’t lose track
+C’est la loi de la jungle|It’s the law of the jungle
+N’en fais pas tout un plat|Don’t make such a fuss
+N’en parlons plus|Let’s say no more about it
+C1
+Les carottes sont cuites|The game is up
+Les dés sont jetés|The die is cast
+Les murs ont des oreilles|Walls have ears
+Les bras m’en tombent|I’m dumbfounded
+Les jeux sont faits|It’s all decided
+Les grands esprits se rencontrent|Great minds think alike
+Les apparences sont trompeuses|Appearances can be deceptive
+Les bons comptes font les bons amis|Clear accounts keep friendships healthy
+Les chiens aboient, la caravane passe|Critics may complain but life goes on
+Les cordonniers sont les plus mal chaussés|The shoemaker’s children go barefoot
+Le jeu en vaut la chandelle|It’s worth the effort
+Le cœur n’y est pas|My heart isn’t in it
+Le courant passe|We hit it off
+Le torchon brûle|There’s serious trouble brewing
+Le vent tourne|The tide is turning
+C’est fait dans les règles de l’art|It’s done by the book
+Le monde est petit|It’s a small world
+Le temps presse|Time is running out
+Le temps, c’est de l’argent|Time is money
+Le silence est d’or|Silence is golden
+La goutte d’eau qui fait déborder le vase|The last straw
+La balle est dans ton camp|The ball is in your court
+La nuit porte conseil|Sleep on it
+La fin justifie les moyens|The end justifies the means
+La roue tourne|Fortunes change
+La coupe est pleine|Enough is enough
+La messe est dite|It’s all over
+La montagne a accouché d’une souris|It was a huge build-up for a tiny result
+La parole est d’argent|Speech is silver
+La vérité sort de la bouche des enfants|Out of the mouths of babes
+Il y a anguille sous roche|Something fishy is going on
+Il y a de l’eau dans le gaz|There’s tension in the air
+C’est réglé comme du papier à musique|It runs like clockwork
+Il y a un hic|There’s a catch
+Il y a de quoi rire|It’s quite laughable
+Il y a belle lurette|A very long time ago
+Il n’y a pas un chat|There’s not a soul around
+Il n’y a pas de fumée sans feu|There’s no smoke without fire
+Il n’y a pas de quoi fouetter un chat|It’s nothing to make a fuss about
+Il n’y a pas le feu au lac|There’s no rush
+C’est à double tranchant|It cuts both ways
+Il faut battre le fer tant qu’il est chaud|Strike while the iron is hot
+Il faut de tout pour faire un monde|It takes all sorts
+Il faut mettre les points sur les i|Things need to be spelled out clearly
+Il faut tourner sept fois sa langue dans sa bouche|Think before you speak
+C2
+Qui vivra verra|Time will tell
+Qui ne risque rien n’a rien|Nothing ventured, nothing gained
+Qui dort dîne|Sleep takes the place of supper
+Qui se ressemble s’assemble|Birds of a feather flock together
+Qui sème le vent récolte la tempête|Sow the wind and reap the whirlwind
+Qui aime bien châtie bien|Those who love well discipline well
+Qui peut le plus peut le moins|Anyone who can do the harder task can do the easier one
+Qui va à la chasse perd sa place|Move your feet and lose your seat
+Qui vole un œuf vole un bœuf|A petty thief can become a major thief
+Qui trop embrasse mal étreint|Take on too much and you’ll do nothing well
+Mieux vaut tard que jamais|Better late than never
+Mieux vaut prévenir que guérir|Prevention is better than cure
+Mieux vaut être seul que mal accompagné|Better alone than in bad company
+Mieux vaut tenir que courir|A bird in the hand is worth two in the bush
+Tout vient à point à qui sait attendre|Good things come to those who wait
+Tout est bien qui finit bien|All’s well that ends well
+Tout ce qui brille n’est pas or|All that glitters is not gold
+Tous les chemins mènent à Rome|All roads lead to Rome
+Toutes les bonnes choses ont une fin|All good things come to an end
+Tant va la cruche à l’eau qu’à la fin elle se casse|Take the same risk often enough and it will backfire
+Une hirondelle ne fait pas le printemps|One swallow does not make a summer
+Une fois n’est pas coutume|Once won’t make a habit
+Un malheur n’arrive jamais seul|When it rains, it pours
+Un de perdu, dix de retrouvés|There are plenty more fish in the sea
+Un tiens vaut mieux que deux tu l’auras|A sure thing beats two promises
+À bon chat, bon rat|Two can play at that game
+À cœur vaillant rien d’impossible|Nothing is impossible for a brave heart
+À chacun son métier|Everyone has their own trade
+À chaque jour suffit sa peine|Take one day at a time
+À quelque chose malheur est bon|Every cloud has a silver lining
+À l’impossible nul n’est tenu|Nobody is expected to do the impossible
+À malin, malin et demi|There’s always someone cleverer
+À Rome, fais comme les Romains|When in Rome, do as the Romans do
+Aux grands maux les grands remèdes|Desperate times call for desperate measures
+Après la pluie, le beau temps|Better days follow hard times
+Aussitôt dit, aussitôt fait|No sooner said than done
+Chassez le naturel, il revient au galop|Old habits die hard
+Chat échaudé craint l’eau froide|Once bitten, twice shy
+Chacun voit midi à sa porte|Everyone sees things from their own viewpoint
+L’habit ne fait pas le moine|Don’t judge a book by its cover
+L’union fait la force|There’s strength in numbers
+L’appétit vient en mangeant|Appetite comes with eating
+L’occasion fait le larron|Opportunity makes the thief
+Loin des yeux, loin du cœur|Out of sight, out of mind
+Nul n’est prophète en son pays|No one is a prophet in their own land
+Pierre qui roule n’amasse pas mousse|A rolling stone gathers no moss
+Petit poisson deviendra grand|Small beginnings can lead to great things
+Quand le chat n’est pas là, les souris dansent|When the cat’s away, the mice will play
+Rien ne sert de courir, il faut partir à point|Slow and steady wins the race
+Tel père, tel fils|Like father, like son
