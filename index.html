@@ -62,12 +62,26 @@ summary{cursor:pointer;font-weight:650;font-size:19px}
 details p{margin:12px 0 0;max-width:75ch}
 #previous{background:#25233a;padding:18px;border-radius:16px;margin:0 0 20px}
 #previous button{color:#cdc2ff;font:inherit;text-decoration:underline;cursor:pointer;border:0;background:none}
-@media(max-width:750px){.route{grid-template-columns:1fr;gap:8px}nav a:not(:last-child){display:none}}
+@media(max-width:750px){.route{grid-template-columns:1fr;gap:8px}nav{gap:14px;font-size:14px}header{flex-wrap:wrap;gap:10px}}
+
+@media(max-width:400px){nav{width:100%;justify-content:space-between}}
+.demo{min-width:0}
+.demo .controls{border-top:1px solid #393b50;padding-top:15px;margin-top:18px;font-size:15px}
+.controls button{padding:8px 12px}
+.controls button:last-child{background:#b4a4ff;color:#161426}
+.controls button:disabled{opacity:.45;cursor:default}
+#reason{min-height:3.2em}
+#reason[data-wrong=true]{color:#ffc6a2}
+.demo input{border:1px solid #646580;border-radius:10px;background:#101118;color:white;font:inherit;padding:10px;min-width:0;flex:1}
+.answers button:disabled{opacity:.4;cursor:default}
+.answers button[aria-pressed=true][data-wrong=true]{color:#ffd0b4;background:#452c2e;border-color:#db9677}
+.demo b:focus{outline:none}
+#start,#faq{scroll-margin-top:20px}
 </style>
 </head>
 <body>
-<header><div class="logo"><i></i>Parlons</div><nav><a href="#start">Where to start</a><a href="#faq">Questions</a><a href="app.html">Open app ↗</a></nav></header>
-<div hidden id="previous">To move your progress to another browser or site, <button onclick="downloadProgress()">download your backup</button> and load it in the app under Statistics.</div>
+<header><div class="logo"><i></i>Parlons</div><nav><a href="#start">Get started</a><a href="#faq">FAQ</a><a href="app.html">Open app →</a></nav></header>
+
 <main>
 <section class="hero">
 <small>FRENCH FROM A1 TO C2</small>
@@ -76,33 +90,33 @@ details p{margin:12px 0 0;max-width:75ch}
 <a class="cta" href="app.html">Start learning <span aria-hidden="true">→</span></a>
 </section>
 <section class="intro">
-<div><small>TRY A QUESTION</small>
+<div><small>TRY SIX EXERCISES</small>
 <h2>Take as many tries as you need.</h2>
-<p>Maybe it’s the little words that keep tripping you up. Parlons remembers what you find awkward and brings it back for another go. You’ll never have to wait, pay or watch an advert to keep practising.</p></div>
-<div class="demo">
-<div class="line"><small>A1 &nbsp; / &nbsp; AT THE CAFÉ</small><span>1 of 1</span></div>
-<b lang="fr">Je voudrais <span id="gap">___</span> eau.</b>
-<p>I’d like some water.</p>
-<div class="answers" lang="fr"><button>du</button><button>de la</button><button>de l’</button><button>des</button></div>
-<div id="reason" aria-live="polite">Choose the missing words to see why they fit.</div>
+<p>Order a drink, put a sentence together or try a French idiom. Choose any exercise and get a hint if you’re stuck. You can try again straight away.</p></div>
+<div class="demo" role="region" aria-label="Sample exercises">
+<div class="line"><small id="topic"></small><span id="counter"></span></div>
+<b lang="fr" tabindex="-1" id="prompt"></b>
+<p id="hint"></p>
+<form class="answers" autocomplete="off"></form>
+<div id="reason" role="status"></div>
+<div class="line controls"><button id="prevSample">← Back</button><button id="nextSample">Next exercise →</button></div>
 </div>
 </section>
 <section class="routes" id="start">
 <small>CHOOSE A STARTING POINT</small>
 <h2>What would you like to do today?</h2>
-<div class="route"><h3>Say your first hello</h3><p>Start with <i lang="fr">bonjour</i> and <i lang="fr">je m’appelle</i>. Listen to a greeting, build your first sentence and learn when to use <i lang="fr">tu</i> or <i lang="fr">vous</i>.</p><a href="app.html#first">First lesson →</a></div>
-<div class="route"><h3>Pick up where you left off</h3><p>Already know some French? Try vocabulary, dictation and grammar from A1 to C2. Choose “Not sure” when you don’t know. Your result opens a suggested starting point without marking lessons complete.</p><a href="app.html#placement">Find my level →</a></div>
-<div class="route"><h3>Practise one tricky skill</h3><p>If you keep mixing up <i lang="fr">du</i> and <i lang="fr">de la</i>, try a grammar game. If numbers fly past you, slow down a phone number and type it in pairs. Choose 5 to 50 cards for ordinary practice.</p><a href="app.html#practice">Pick a workout →</a></div>
-<div class="route"><h3>Look something up</h3><p>Search in English or French. Filter by level, check a noun’s gender or hear an expression in French. Listening leaves your review deck unchanged.</p><a href="app.html#decks">Explore the decks →</a></div>
+<div class="route"><h3>Say your first hello</h3><p>If you’re new to French, you can get started with simple greetings and build from there.</p><a href="app.html#first">First lesson →</a></div>
+<div class="route"><h3>Pick up where you left off</h3><p>If you’ve studied French before and aren’t sure of your level, take our placement test and pick up where you left off, whether that’s A1 or C2.</p><a href="app.html#placement">Find my level →</a></div>
+<div class="route"><h3>Look something up</h3><p>Search vocabulary lists, idioms, phrases and example sentences in French or English. Check a word’s gender or listen to its pronunciation.</p><a href="app.html#decks">Explore the library →</a></div>
 </section>
 <h2>Find your way into French.</h2>
 <section class="features">
-<article><small>01 &nbsp; THE COURSE</small><h3>Start at your level</h3><p>Begin with greetings or take the 50-question placement test. Work through 55 themed units, conversations and a 20-question exam at the end of each level.</p></article>
-<article><small>02 &nbsp; YOUR ROUTINE</small><h3>Make a little time daily</h3><p>Discover a word and an expression each day. A 30-question practice mixes flashcards, sentence games and grammar with spaced reviews of older material.</p></article>
-<article><small>03 &nbsp; REAL CONVERSATIONS</small><h3>Train your ear</h3><p>Hear French, type what you hear and compare a recording of your voice with the model. Try phone numbers in pairs, prices, spelling and email dictation.</p></article>
-<article><small>04 &nbsp; THE LIBRARY</small><h3>Find the right words</h3><p>Search vocabulary by level and word type. Explore 500 idioms and turns of phrase, connectors and 8,070 translated sentences. Save words in your personal deck.</p></article>
-<article><small>05 &nbsp; HOW FRENCH WORKS</small><h3>Get the details right</h3><p>Compare examples, explore French-speaking cultures and practise articles, pronouns, prepositions and sentence building. Look up 780 verbs across 11 tenses and forms.</p></article>
-<article><small>06 &nbsp; YOUR PROGRESS</small><h3>Go back to the tricky bits</h3><p>See your strongest and weakest lessons, choose the length of a practice session and replay missed questions until they click. There’s no limit on retries.</p></article>
+<article><small>01 &nbsp; STARTING OFF</small><h3>Start at your level</h3><p>Take the placement test or start at A1. Explore 55 themed units across all six CEFR levels, from A1 to C2. Your flashcard deck grows as you answer questions. No account, login, adverts or subscriptions.</p></article>
+<article><small>02 &nbsp; YOUR ROUTINE</small><h3>Build a streak</h3><p>Come back each day for the word of the day and idiom of the day. Daily practice gives extra attention to the grammar, words and phrases you struggle with, and brings older material back for review.</p></article>
+<article><small>03 &nbsp; PRACTICE ALL SKILLS</small><h3>Use French four ways</h3><p>Practise listening, writing, reading and speaking with themed decks. Type what you hear, read a dialogue and compare your voice with the model. Grammar games help you choose articles, prepositions and pronouns in context.</p></article>
+<article><small>04 &nbsp; THE LIBRARY</small><h3>Find the right words</h3><p>Browse a word list with over 17,000 vocabulary cards. The idiom and phrase collection includes 500 expressions and proverbs. Explore 8,070 translated sentences or look up 780 verbs across 11 tenses and forms.</p></article>
+<article><small>05 &nbsp; THE CULTURE</small><h3>Explore the French-speaking world</h3><p>Cultural notes throughout the course bring the language to life. Discover what goes into Senegal’s <i lang="fr">ceebu jën</i>, meet the Gilles of Binche in Belgium and find out why a lunch invitation in Québec might mention <i lang="fr">dîner</i>.</p></article>
+<article><small>06 &nbsp; YOUR PROGRESS</small><h3>See how far you’ve come</h3><p>Track your accuracy, average answer time and weekly activity. See your strongest and weakest lessons, then revisit missed questions. To advance to the next level, you must score at least 16 out of 20 on the end-of-level test.</p></article>
 </section>
 <section class="faq" id="faq">
 <h2>Before you begin</h2>
@@ -112,6 +126,7 @@ details p{margin:12px 0 0;max-width:75ch}
 <details><summary>Where does my progress go?</summary><p>It stays in this browser on this site. Private browsing, clearing site data or moving to a different address can leave you without your history. Before switching, download a backup in <a href="app.html#stats">Statistics</a>. Open Statistics on the new site to load it.</p></details>
 <details><summary>Where do the examples come from?</summary><p>Lessons combine original exercises with examples from Tatoeba and open dictionaries. Sentence translations include machine-generated English, so some nuances may be off. You can follow the source links on individual examples or read the <a href="sources/README.md">data credits</a> and <a href="lucide-LICENSE.txt">icon licence</a>.</p></details>
 </section>
+<div hidden id="previous">To move your progress to another browser or site, <button onclick="downloadProgress()">download your backup</button> and load it in the app under Statistics.</div>
 </main>
 <footer>Free to use. No account required. Progress stays in this browser.<a class="cta" href="app.html">Open Parlons →</a></footer>
 <script src="backup.js"></script>
@@ -124,13 +139,6 @@ try{
  }
 }catch{}
 
-const messages=['Du goes with masculine nouns such as pain. Eau starts with a vowel sound. Try again.','Eau is feminine, but la loses its vowel before eau. Try the shorter form.','Exactly! De la shortens to de l’ before a vowel sound. Je voudrais de l’eau.','Des is plural. Here you’re asking for an amount of water. Try again.']
-const buttons=document.querySelectorAll('.answers button')
-buttons.forEach((button,i)=>button.onclick=()=>{
- buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
- document.getElementById('gap').textContent=i===2?'de l’':'___'
- document.getElementById('gap').nextSibling.textContent=i===2?'eau.':' eau.'
- document.getElementById('reason').textContent=messages[i]
-})
 </script>
+<script src="samples.js"></script>
 </body></html>
