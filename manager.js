@@ -3,11 +3,23 @@ let libraryGroup='All words',wordLevel='All levels',libraryQuery='',libraryPage=
 const normalizeSearch=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/’/g,"'")
 const matches=(query,...values)=>values.some(v=>normalizeSearch(v).includes(normalizeSearch(query.trim())))
 const options=(items,current)=>items.map(v=>`<option ${v===current?'selected':''}>${v}</option>`).join('')
-const libraryKeys=keys.filter(k=>cards[k].kind==='word')
+const vocabularyKeys=keys.filter(k=>cards[k].kind==='word')
+// A lexical apostrophe (aujourd’hui) is different from a contracted subject and verb.
+const libraryKeys=vocabularyKeys.filter(k=>{
+ const fr=cards[k].fr
+ return /^[\p{L}]+(?:[-‐‑][\p{L}]+)*$/u.test(fr)||fr==='aujourd’hui'||(verbs[fr]&&/^s[’']/i.test(fr))
+})
+const verbIndices=new Map(Object.keys(verbs).map((v,n)=>[v,n]))
+function lessonVerbs(i,words=studyKeys(i)){
+ return [...new Set([...modules[i].verbs,...words.filter(k=>cards[k].group==='Verbs').map(k=>cards[k].fr)])].filter(v=>verbIndices.has(v))
+}
 const wordLesson=new Map(),verbLesson=new Map()
 for(const u of units)for(const i of [...u.core,...u.extra]){
  if(modules[i].type==='verb')for(const v of modules[i].verbs)if(!verbLesson.has(v))verbLesson.set(v,i)
- for(const k of deck(i))if(!wordLesson.has(k))wordLesson.set(k,i)
+ for(const k of studyKeys(i)){
+ if(!wordLesson.has(k))wordLesson.set(k,i)
+ if(cards[k].group==='Verbs'&&!verbLesson.has(cards[k].fr))verbLesson.set(cards[k].fr,i)
+ }
 }
 const wordBand=k=>wordLesson.has(k)?pathLevel(wordLesson.get(k)):0
 const levelBadge=l=>'<span class="cefr">'+levels[l]+'</span>'
@@ -25,7 +37,7 @@ const searchIndex=libraryKeys.map(k=>[cards[k].fr,cards[k].originalFr||'',...car
 function library(restore=false){
  if(!restore)libraryBack=origin()
  remember(()=>library(true))
- view(previous('libraryBack()')+head('Word library',libraryKeys.length+' entries · Levels estimate when words appear in the course.')+referenceLink()+
+ view(previous('libraryBack()')+head('Word library',libraryKeys.length+' entries · Levels estimate when words appear in the course.')+sessionControl()+
  `<div class="filters"><select aria-label="Word group" onchange="libraryGroup=this.value;libraryPage=0;renderWords()">${options(['All words','Nouns','Adjectives','Adverbs','Verbs','Other'],libraryGroup)}</select>
  <select aria-label="Word level" onchange="wordLevel=this.value;libraryPage=0;renderWords()">${options(['All levels',...levels],wordLevel)}</select>
  <input type="search" aria-label="Find a word" placeholder="Search French or English" oninput="libraryQuery=this.value;libraryPage=0;renderWords()"></div><section id="results"></section>`)
@@ -49,7 +61,7 @@ function renderWords(){
  ${modeButtons(17)}<article>${wordSet().map(k=>{
  const c=cards[k],index=keys.indexOf(k)
  return `<div class="entry">${button(icon('Volume2',17)+'<span class="sr">Listen</span>','readCard('+index+')','sound')}
- <div class="grow"><b>${nounLabel(c)}</b> ${levelBadge(wordBand(k))}<p>${c.en.slice(0,4).join(' · ')}</p></div>
+ <div class="grow"><b>${c.fr}${c.gender?' ('+c.gender+')':''}</b> ${levelBadge(wordBand(k))}<p>${c.en.slice(0,4).join(' · ')}</p></div>
  ${db.seen[k]?icon('CircleCheck'):button(icon('Plus',16)+'Add','db.seen[keys['+index+']]=true;save();renderWords()','link')}</div>`
  }).join('')}</article>`
 }
@@ -64,17 +76,19 @@ function courseVerbs(i){
  return [...new Set([0,...path.filter(finished)].flatMap(j=>modules[j].verbs))]
 }
 function managerPool(i){
- return (family==='Lesson verbs'?modules[i].verbs:family==='Course verbs'?courseVerbs(i):Object.keys(verbs)).filter(v=>
+ return (family==='Lesson verbs'?lessonVerbs(i):family==='Course verbs'?courseVerbs(i):Object.keys(verbs)).filter(v=>
  (family==='All verbs'||family==='Course verbs'||family==='Lesson verbs'||verbs[v].family===family)&&matches(verbSearch,v,...verbs[v].glosses))
 }
+let conjugationBack
 function conjugate(i,restore=false){
+ if(!restore)conjugationBack=origin()
  remember(()=>conjugate(i,true))
  courseFromProgress=i<0
  const limit=i<0?path.filter(finished).at(-1)??0:i
- if(!restore){family=i<0?'All verbs':modules[i].type==='verb'?'Lesson verbs':'Course verbs';verbSearch='';tense=family==='Lesson verbs'?focusedTense(i):'Mixed practice'}
- view(previous(i<0?'practice()':'lesson('+i+')')+head('Conjugation',Object.keys(verbs).length+' verbs · '+familyNames.length+' families · '+Object.keys(tenses).length+' tenses')+
+ if(!restore){family=i<0?'All verbs':lessonVerbs(i).length?'Lesson verbs':'Course verbs';verbSearch='';tense=family==='Lesson verbs'?focusedTense(i):'Mixed practice'}
+ view(previous('conjugationBack()')+head('Conjugation',Object.keys(verbs).length+' verbs · '+familyNames.length+' families · '+Object.keys(tenses).length+' tenses')+
  `<div class="filters">
- <select aria-label="Verb family" onchange="family=this.value;verbSearch='';$('.filters input').value='';renderVerbs(${i},${limit})">${options(['All verbs','Course verbs',...(i>=0&&modules[i].verbs.length?['Lesson verbs']:[]),...familyNames],family)}</select>
+ <select aria-label="Verb family" onchange="family=this.value;verbSearch='';$('.filters input').value='';renderVerbs(${i},${limit})">${options(['All verbs','Course verbs',...(i>=0&&lessonVerbs(i).length?['Lesson verbs']:[]),...familyNames],family)}</select>
  <input type="search" aria-label="Find a verb" placeholder="Search French or English" oninput="verbSearch=this.value;renderVerbs(${i},${limit})">
  <select aria-label="Tense" onchange="tense=this.value;renderVerbs(${i},${limit})">${options(['Mixed practice',...Object.keys(tenses)],tense)}</select>
  </div><section id="results"></section>`)
@@ -88,7 +102,7 @@ function renderVerbs(i,limit){
  const count=Math.min(limitSize(),list.reduce((n,v)=>n+verbs[v].persons.length,0)*available.length)
  $('#results').innerHTML=!list.length?'<p>No matching verbs. Try a different family.</p>':
  `<div class="between"><p>${list.length} verbs · ${available.length} tenses</p>${button('Practice '+count+icon('ArrowRight',16),`startVerbs(${i},${limit})`)}</div>
- <article><h3>Verb reference</h3>${list.map(v=>`<details ontoggle="if(this.open)reference(this,${Object.keys(verbs).indexOf(v)},${i},${limit})"><summary>${v} · ${verbs[v].meaning}</summary><section></section></details>`).join('')}</article>`
+ <article><h3>Verb reference</h3>${list.map(v=>`<details ontoggle="if(this.open)reference(this,${verbIndices.get(v)},${i},${limit})"><summary>${v} · ${verbs[v].meaning}</summary><section></section></details>`).join('')}</article>`
 }
 function reference(el,index,i,limit){
  const v=Object.keys(verbs)[index]

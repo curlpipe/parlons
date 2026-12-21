@@ -37,8 +37,8 @@ function examItems(l){
  const q=verbsHere.length?verbQuiz(i,focusedTense(i),1,modules[i].verbs)[0]:sentenceQuestions(i,6,'gap').find(x=>!items.some(y=>y.id===x.id))
  items.push({...q,lesson:i})
  }
- for(const i of shuffle(ids.filter(i=>modules[i].type==='scene')).slice(0,4)){
- items.push({...pick(scenario(i)),lesson:i})
+ for(const i of shuffle(ids.filter(i=>modules[i].dialogue!=null)).slice(0,4)){
+ items.push({...pick(scenario(modules[i].dialogue)),lesson:i})
  }
  return items.map(q=>({...q,exam:l}))
 }
@@ -55,8 +55,8 @@ function startExam(l){
 function lessonResults(){
  const summary=new Map()
  for(const e of db.log){
- const i=e.lesson??wordLesson.get(e.k)
- if(i==null||!modules[i]?.examples)continue
+ const raw=e.lesson??wordLesson.get(e.k),i=modules[raw]?.alias??raw
+ if(i==null||!path.includes(i)||!available(i))continue
  const item=summary.get(i)||{i,right:0,total:0}
  item.right+=Number(e.ok)
  item.total++
@@ -68,7 +68,7 @@ function lessonRanks(){
  const results=lessonResults()
  function panel(title,list){
  return '<article><h3>'+title+'</h3>'+ (list.slice(0,5).map(({i,p,right,total})=>{
- const sub=levels[pathLevel(i)]+' · '+right+'/'+total+' correct · '+p+'%'
+ const sub=levels[pathLevel(i)]+' · '+unitOf(i).title+' · '+right+'/'+total+' correct · '+p+'%'
  return pathRow(modules[i].title,sub,'BookOpen',pathLevel(i),'page=0;lesson('+i+')',!available(i),false,p/100,false)
  }).join('')||'<p>Answer lesson questions to see your results.</p>')+'</article>'
  }

@@ -1,8 +1,8 @@
 // Synthetic strings stay out of the vocabulary library.
 const ranges=[
- ['All numbers',0,1000000],['0–99',0,99],['0–999',0,999],['60–99',60,99],
+ ['All numbers',0,1e12],['0–99',0,99],['0–999',0,999],['60–99',60,99],
  ['100–999',100,999],['1,000–9,999',1000,9999],['10,000–99,999',10000,99999],
- ['100,000–1,000,000',100000,1000000],['Years · 1900–2099',1900,2099]
+ ['100,000–1,000,000',100000,1000000],['Years · 1900–2099',1900,2099],['Millions',1e6,999999999],['Billions to one trillion',1e9,1e12]
 ]
 const integer=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1))
 const smallNumbers=deck(1).map(k=>cards[k].fr)
@@ -10,7 +10,10 @@ const numberKeys=new Map([...deck(1),...deck(20)].map(k=>[+cards[k].en[0],k]))
 const numberId=(n,m)=>numberKeys.has(n)?cardId(numberKeys.get(n),m):'number:'+m+':'+n
 function frenchNumber(n,beforeMille=false){
  if(n<100)return n===80&&beforeMille?'quatre-vingt':smallNumbers[n]
- if(n===1000000)return 'un million'
+ if(n>=1e6){
+ const base=n>=1e9?1e9:1e6,count=Math.floor(n/base),rest=n%base
+ return frenchNumber(count)+' '+(base===1e9?'milliard':'million')+(count>1?'s':'')+(rest?' '+frenchNumber(rest):'')
+ }
  const unit=n>=1000?1000:100,q=Math.floor(n/unit),r=n%unit
  const prefix=q===1?'':frenchNumber(q,unit===1000)+' '
  const name=unit===1000?'mille':'cent'+(q>1&&!r&&!beforeMille?'s':'')
@@ -18,7 +21,7 @@ function frenchNumber(n,beforeMille=false){
 }
 function randomNumber(index){
  // Balance magnitudes so that smaller numbers still appear in a mixed round.
- const [,lo,hi]=index===0?pick([ranges[1],...ranges.slice(4,8)]):ranges[index]
+ const [,lo,hi]=index===0?pick([ranges[1],...ranges.slice(4,8),...ranges.slice(9)]):ranges[index]
  return integer(lo,hi)
 }
 function numberPrompt(n,m){
@@ -81,8 +84,8 @@ function drills(restore=false){
  ${button('Start dictation',"streamRun('letters',1)")}</article>`)
 }
 let playback=0
-function sequence(parts,slow){
- if(!window.speechSynthesis)return audioError()
+function sequence(parts,slow,after){
+ if(!window.speechSynthesis){audioError();after?.();return}
  const token=++playback
  speechSynthesis.cancel()
  function play(i){
@@ -91,8 +94,12 @@ function sequence(parts,slow){
  u.lang='fr-FR'
  u.voice=speechSynthesis.getVoices().find(v=>v.lang==='fr-FR')||null
  u.rate=slow ? .62 : .92
- u.onend=()=>setTimeout(()=>play(i+1),slow?550:180)
- u.onerror=()=>{if(token===playback)audioError()}
+ u.onend=()=>{
+ if(token!==playback)return
+ if(i+1===parts.length)after?.()
+ else setTimeout(()=>play(i+1),slow?550:180)
+ }
+ u.onerror=()=>{if(token===playback){audioError();after?.()}}
  speechSynthesis.speak(u)
  }
  play(0)

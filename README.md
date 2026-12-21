@@ -16,21 +16,21 @@ Progress stays in localStorage on the current browser and origin. A different ho
 
 ## Learning
 
-- Learn has 55 units and 351 core lessons. A1 has 77, A2 has 66, B1 and B2 each have 74, and C1 and C2 each have 30. Each unit opens at the next unfinished lesson. Scroll to **In this unit** for every lesson or choose **Extra decks** to explore optional vocabulary. A score of at least 80% completes a standard lesson. Conversation checkpoints require both comprehension and response questions to be correct. These are practice scores, not a CEFR proficiency assessment.
-- Daily practice includes 12 word cards, 10 sentence games and 8 grammar or conversation questions. It draws from the current and earlier lessons, prioritising due reviews and past mistakes. It records practice separately from lesson completion. Focused number and alphabet drills stay inside the selected deck.
+- Learn has 46 units and 178 lessons. A1 has 51, A2 has 40, B1 has 21, B2 has 18, and C1 and C2 each have 24. Open a unit to see its lessons and combined deck. Each level has a cumulative Preposition Buster review.
+- Daily practice offers up to 200 questions, including global and weak-area review, previously studied conjugations and current lesson work. It continues into newly unlocked lessons and stops at an exam or when the current material is exhausted.
 - Word and idiom picks stay fixed for the local calendar day. **Practise in context** offers five exercises, ending with a translation at your current level. Compare alternative translations with the model and self-assess.
-- Use **Practise unattempted cards** after a round to cover more of a deck. The 187 larger optional decks include specialist vocabulary and are excluded from required progress.
+- Every item must be attempted and the latest answers must reach 80% within each required activity. Revealing answers gives no credit. Correcting a mistake replaces that item’s result. Previously completed lessons stay complete. New required work can change the next suggested lesson.
 - Each seen vocabulary item has four independent schedules shared by themed and global decks. Only attempted skills are scheduled. A correct answer starts at about a day, progressing to 3, 7, 15, 32, 65 and 125 days with up to 30% timing variation and spacing between skills. Browsing, listening and revealing answers leave the global deck unchanged. Explicit saves and graded attempts add cards. A missed answer returns after roughly six hours or more. Each day the app recommends at most 15 distinct words, one skill per word, in batches up to the chosen session size. The remaining backlog carries forward. Deck workouts also allow early practice.
-- Practice → Conjugation opens all 780 verbs (141 reflexive) across 11 tenses and moods. Choose a family, search by French or English, select a tense or open a reference entry to drill that verb. Course verbs uses completed lessons and the starter verbs. Opening the conjugator from a verb lesson selects its specific verbs and tense.
+- Library → Conjugation opens all 3,283 verbs (141 reflexive) across 11 tenses and moods. Choose a family, search by French or English, select a tense or open a reference entry to drill that verb. Course verbs uses completed lessons and the starter verbs. Opening the conjugator from a verb lesson selects its specific verbs and tense.
 - Answers ignore case. French spelling counts, including accents. Hear it asks for French transcription. Number and phone drills still accept digits. Write it shows (m) or (f) when a gender is known. Read it and Write it automatically play the French model after grading. English answers use the translations and alternatives in the course. Speaking uses self-assessment. Allow microphone access to replay a recording, or speak aloud and compare with the model. Recordings stop after 15 seconds and are discarded on leaving the question.
 - Audio uses the browser's French speech synthesis voice. The available voices and any network requirements depend on the browser and operating system. If needed, install a French voice and restart your browser. Use localhost or HTTPS if the browser blocks microphone access.
 - Scores, timings, recent activity and review schedules are stored in localStorage under `parlons`. Clearing site data erases progress. There is no cloud sync.
 
 ## Dictionaries, grammar and progress
 
-Open **Expressions & sentences** from Decks, Practice or the word library. Filter by level and category, search in French or by English gloss where supplied, play the audio or start idiom practice. Sentences show their source lesson. Levels indicate where items occur in the course, with suggested levels for standalone content. Word search ignores accents, spaces and hyphens. Add new lesson words in essentials.txt and rebuild.
+Open **Expressions & sentences** from Library or the word library. Filter by level and category, search in French or by English gloss where supplied, play the audio or start idiom practice. Sentences show their source lesson. Levels indicate where items occur in the course, with suggested levels for standalone content. Word search ignores accents, spaces and hyphens. Add new lesson words in essentials.txt and rebuild.
 
-Each unit has a **Worked examples** panel with two translated examples and a usage note. Statistics ranks lessons by accuracy with the number of attempts shown. Earlier records with a known vocabulary card are matched to the first lesson that teaches it. Daily practice reserves sentence questions for up to three accessible core lessons below 80%.
+Each lesson has a grammar guide with two translated examples and a usage note. Statistics ranks lessons by accuracy with the number of attempts shown. Earlier records with a known vocabulary card are matched to the first lesson that teaches it. Daily practice reserves sentence questions for up to three accessible core lessons below 80%.
 
 Each level ends with a 20-question exam. Pass with at least 16 correct to progress. Retakes keep your best score. Completing C2 also requires its exam. The placement test can still establish a starting level, but it cannot bypass an exam already due. Exam results are local practice indicators without official CEFR certification.
 
@@ -40,27 +40,27 @@ The expressions collection includes 500 idioms, conversational turns and proverb
 
 ## Placement and immersion
 
-Choose **Level test** under Learn or Practice for 50 questions across six bands. Each includes multiple choice, dictation, recall and written grammar. Choose **Not sure** to skip. A score of 75% advances to the next band. Partial scores place you within the first band below the threshold. Placement unlocks earlier material and preserves previous access. Lesson completion still requires passing the lesson.
+Choose **Level test** under Learn for 50 questions across six bands. Each includes multiple choice, dictation, recall and written grammar. Choose **Not sure** to skip. A score of 75% advances to the next band. Partial scores place you within the first band below the threshold. Placement unlocks earlier material and preserves previous access. Lesson completion still requires passing the lesson.
 
-The 351 core lessons and 187 optional decks each offer 15 distinct sentences across Fill the gap, Choose the gap and Sentence builder. The build checks all 8,070 for duplication. The examples include automatically matched [Tatoeba contributions](sources/README.md), authored dialogue and grammar exercises. Some word senses, difficulty estimates and cues may need correction. Use the checked-in examples for a normal build. To refresh matches after changing content, run `python make_examples.py` with the current course.json and then update sources/english.json for any changed sentences before running `python build.py`.
+The 178 lessons include 7,965 translated examples. Merged workshops retain the examples from their component lessons. Some examples are automatically selected and translated, so individual glosses and level estimates may need review. See [sources](sources/README.md).
  
 ## Session settings and dictation
 
-Practice → Cards per session saves a default limit of 5, 10, 15, 20, 30 or 50. The initial setting is 15. Short decks, single-verb exercises and two-question conversations may finish sooner. Exit and Done return to the screen that launched the session.
+Library → Practice settings & help → Cards per session saves a default limit of 5, 10, 15, 20, 30 or 50. The initial setting is 50. Short decks, single-verb exercises and two-question conversations may finish sooner. Exit and Done return to the screen that launched the session.
 
 For cards with a review history, the selector samples without replacement. Longer intervals since an answer, a higher fraction of errors and a due review increase the odds. Themed practice stays inside its selection. Daily sessions can also bring in earlier lessons. Older saved answers are imported with day-level timing.
 
-Under Practice → Listening & numbers you can choose these drills.
+From the letter and number lessons you can choose these drills.
 
-- Random numbers draws new examples up to one million. All numbers balances the ranges to keep small numbers in rotation. Up to a third of a session can revisit previous difficulties. The 1,046 permanent number cards share progress with the random generator.
+- Random numbers draws new examples up to one trillion. All numbers balances the ranges to keep small numbers in rotation. Up to a third of a session can revisit previous difficulties. The 1,046 permanent number cards share progress with the random generator.
 - Phone numbers uses synthetic domestic ten-digit strings in five spoken pairs. Leading zeroes are spoken explicitly. Type all digits or record yourself and compare with the model.
 - Email dictation uses fictional addresses with arobase, point, tiret and tiret bas.
 - Letter dictation plays 3 to 16 letter names. Case and spaces are ignored. Replay uses the original sequence. Slower replay gives extra time between parts.
 
 ## Extra practice
 
-- Numbers 0–100 has six ranges and a full-deck review. Numbers 101–1,000,000 covers every integer through 999 plus 46 larger examples in ten ranges plus a full-deck review. Its lessons, daily rounds, skills and due reviews use numbers only. Alphabet and Days & time have separate decks. Existing review IDs have been retained.
-- Practice or Decks → Word library has 17,337 vocabulary cards, including approximately 15,100 single headwords after filtering, organized by part of speech in sets of 50. Search French or English, practice the current set, or add individual words to the global deck. General global review intentionally spans all topics.
+- Numbers is one seven-lesson unit, covering digits, teens, 20–29, multiples of ten and cumulative ranges ending at 99, 999 and one trillion.
+- Library → Word library has over 18,000 vocabulary cards, organized by part of speech in sets of 50. Search French or English, practice the current set, or add individual words to the global deck. General global review intentionally spans all topics.
 - The library extends beyond the guided A1–C2 syllabus. Dictionary translations may not cover every synonym. The conjugator uses one meaning and auxiliary per verb, for example sortir for going out and passer for spending time. Impersonal falloir and weather pleuvoir use il.
 
 ## Course data
@@ -80,3 +80,17 @@ Lucide icon data is bundled under [its license](lucide-LICENSE.txt). The Paris i
 ## Checks
 
 With Node, Playwright and Google Chrome installed, run `node test.cjs`. The isolated browser test uses a simulated microphone. Set PREVIEWS=1 to refresh [desktop](desktop.png) and [mobile](mobile.png) screenshots.
+
+## Course updates
+
+Edit themes in `themes.txt` and beginner sentence frames in `beginner-lines.txt` and `verb-lines.txt`. Running `python build.py` regenerates [the vocabulary audit](vocabulary-audit.md). Ranks come from exact forms in the local frequency list. Topic fit and prerequisites determine placement. Unranked adverbs use stem frequency as a fallback. Supplementary vocabulary is available within lessons without increasing the mandatory round length.
+
+The grammar additions use the local open language course as a topic checklist. Country and island usage follows the Québec language office’s [country list](https://vitrinelinguistique.oqlf.gouv.qc.ca/21941/les-noms-propres/noms-geographiques-et-gentiles/liste-de-noms-de-pays) and [island guidance](https://vitrinelinguistique.oqlf.gouv.qc.ca/23913/la-syntaxe/les-prepositions/preposition-devant-un-nom/les-prepositions-devant-un-nom-dile).
+
+The final path is organised by `tree.py`, `themes_tree.py` and `integrate.py`. Edit `advanced-notes.txt` for the paired B2–C2 grammar examples. Regenerate the course after editing these files. The frequency audit records the initial vocabulary changes before the final regrouping.
+
+## Integrated lessons and civic practice
+
+Each lesson combines its original exercise banks using their saved item slots. The full lesson button runs every activity without the usual round limit. Individual activities still follow the selected session length. The level exam remains separate.
+
+Culture notes live in `culture.js` and `culture-notes.txt`. Library includes 40 original French civic practice questions in `civic.js` covering the [five official themes](https://formation-civique.interieur.gouv.fr/examen-civique/informations-g%C3%A9n%C3%A9rales-sur-lexamen-civique/). These exercises are a study aid. For the official list, consult the [Ministry of the Interior](https://www.immigration.interieur.gouv.fr/documentation/guides-textes-et-brochures/questions-de-connaissance-pour-lexamen-civique-nationalite-francaise.html).

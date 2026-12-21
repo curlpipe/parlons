@@ -9,7 +9,7 @@ function origin(){
  window.scrollTo(0,y)
  }
 }
-const limit=()=>db.size||15
+const limit=()=>db.size||50
 function sessionControl(){
  return `<label class="sessionSize">Cards per session <select aria-label="Cards per session" onchange="db.size=Number(this.value);save();renderer()">${[5,10,15,20,30,50].map(n=>'<option '+(n===limit()?'selected':'')+'>'+n+'</option>').join('')}</select></label>`
 }

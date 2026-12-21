@@ -12,47 +12,88 @@ const lessonLabel=i=>{
  const m=modules[i]
  if(m.type==='scene')return 'Conversation · 2 questions'
  if(m.type==='verb')return m.verbs.length+' verbs · '+focusedTense(i)
- return deck(i).length+' cards'+(m.type==='extension'?' · Extra practice':'')
+ return deck(i).length+' cards'+(m.type==='extension'?' · Vocabulary':'')
 }
 
-function unitList(l,asDeck=false){
+const expandedUnits=new Set()
+function toggleUnit(id){
+ const open=!expandedUnits.has(id)
+ if(open)expandedUnits.add(id)
+ else expandedUnits.delete(id)
+ const group=$('#unit-'+id)
+ group.hidden=!open
+ group.previousElementSibling.setAttribute('aria-expanded',String(open))
+ if(open)group.innerHTML=unitContents(id)
+}
+function unitList(l){
  return units.filter(u=>u.level===l+1).map((u,n)=>{
  const m=modules[u.id],done=u.core.filter(finished).length
  const target=nextLesson(u),locked=!available(target)
- const desc=asDeck&&!locked?unitCards(u.id).length+' unlocked cards':'Unit '+(n+1)+' · '+done+' / '+u.core.length+' lessons'
- return pathRow(m.title,desc,m.icon,n,asDeck?'unitDecks('+u.id+')':'lesson('+target+')',locked,done===u.core.length,done/u.core.length,target===currentLesson()&&!finished(target))
+ const open=!locked&&expandedUnits.has(u.id)
+ const desc='Unit '+(n+1)+' · '+done+' / '+u.core.length+' lessons'
+ const trigger=pathRow(u.title,desc,m.icon,n,'toggleUnit('+u.id+')',locked,done===u.core.length,done/u.core.length,target===currentLesson()&&!finished(target))
+ return '<section class="unit">'+trigger.replace('<button ',`<button aria-controls="unit-${u.id}" aria-expanded="${open}" `)+
+ `<div class="branch" id="unit-${u.id}" ${open?'':'hidden'}>${open?unitContents(u.id):''}</div></section>`
  }).join('')
 }
-function outline(u,current,asDeck=false){
- const list=items=>items.filter(i=>!asDeck||modules[i].type!=='scene').map(i=>{
- const m=modules[i],status=lessonStatus(i)
- return pathRow(m.title,status.desc,m.icon,i,(asDeck?'openDeck':'lesson')+'('+i+')',!available(i),finished(i),status.ratio,i===currentLesson()&&!finished(i))
- }).join('')
- return '<div class="list">'+list(u.core)+'</div>'+(u.extra.length?
- `<details class="extras" ${u.extra.includes(current)?'open':''}><summary>Extra practice · ${u.extra.length} larger decks</summary>
- <p>Finish this unit to unlock extra practice. These decks are optional.</p>${list(u.extra)}</details>`:'')
-}
-function unitDecks(id){
- if(!unitOf(id).core.some(available))return
- remember(()=>unitDecks(id))
+function unitContents(id){
  const u=unitOf(id)
- view(previous('decks()')+head(modules[id].title,levels[u.level-1]+' · Themed decks')+mergedDeck(id)+'<details><summary>Individual lessons</summary>'+outline(u,null,true)+'</details>')
+ const list=items=>items.map((i,n)=>{
+ const status=lessonStatus(i),done=activityCount(i)
+ const label=u.core.includes(i)?'Lesson '+(n+1)+' · ':''
+ return pathRow(modules[i].title+(reviewLesson(pathLevel(i))===i?' · Preposition Buster review':''),label+done+' · '+status.desc,modules[i].icon,n,'enterLesson('+i+')',!available(i),finished(i),activityRatio(i),i===currentLesson()&&!finished(i))
+ }).join('')
+ return list(u.core)+mergedDeck(id)+(u.extra.length?'<details><summary>Vocabulary · '+u.extra.length+'</summary>'+list(u.extra)+'</details>':'')
 }
-function lesson(i){
+let learnBack
+function enterLesson(i){
+ learnBack=origin()
+ lesson(i,true)
+}
+function lesson(i,restore=false){
+ if(!restore)learnBack=null
  if(!requireLesson(i))return
  level=pathLevel(i)
- remember(()=>lesson(i))
+ remember(()=>lesson(i,true))
  const m=modules[i],u=unitOf(i),index=u.core.indexOf(i)
- const checkpoint=m.type==='scene'
- const goal=checkpoint?'Read or listen, then answer both questions.':'Score at least 80% to complete this lesson.'
- const intro=checkpoint?`<h3>${icon('MessagesSquare')}Conversation</h3><p lang="fr" id="speech">${m.text}</p>${button(icon('Volume2')+'Listen','speak(modules['+i+'].text)','outline')}`:''
- view(previous('go(0)')+head(m.title,levels[u.level-1]+' · '+modules[u.id].title+' · '+(index<0?'Extra practice':'Lesson '+(index+1)+' of '+u.core.length))+
- `<article class="lessonStart">${intro}<div><p>${goal}</p><small>${finished(i)?'Completed · ':''}${lessonStatus(i).desc}</small></div>
- ${button('Start lesson '+icon('ArrowRight'),'moduleRun('+i+')')}</article>
+ const checkpoint=m.dialogue!=null
+ const links=[['Activities','activityPanel'],['Grammar','guide'],['Culture','cultureCard'],['Vocabulary','lessonWords']]
+ if(checkpoint)links.push(['Conversation','conversationCard'])
+ const intro=checkpoint?`<h3>${icon('MessagesSquare')}Conversation</h3><p lang="fr" id="speech">${modules[m.dialogue].text}</p>${button(icon('Volume2')+'Listen','speak(modules['+m.dialogue+'].text)','outline')}`:''
+ view(previous('returnToPath('+i+')')+head(m.title,levels[u.level-1]+' · '+u.title+' · '+(index<0?'Vocabulary':'Lesson '+(index+1)+' of '+u.core.length))+
+ `<div class="lessonLinks" role="group" aria-label="Jump to lesson section">${links.map(([text,target])=>button(text,"jumpToLessonSection('"+target+"')",'outline')).join('')}</div>
+ ${activityPanel(i)}
  ${workedGuide(i)}
- ${checkpoint?'':'<h2>Practice by skill</h2>'+modeButtons(i)+'<div class="list">'+row('Vocabulary deck',deck(i).length+' cards','Layers',0,'openDeck('+i+')')+games(i)+'</div>'}
- ${mergedDeck(u.id)}${!isDrill(i)?grammarLink(i):''}${sentenceLinks(i)}
- <div class="between"><h2>In this unit</h2>${u.extra.length?button('Extra decks ('+u.extra.length+')',"$('.extras').open=true;$('.extras').scrollIntoView()",'link'):''}</div>${outline(u,i)}`)
+ <article class="cultureCard">${culturalNote(i)}</article>
+ ${checkpoint?'<article class="conversationCard">'+intro+'</article>':''}
+ <details class="morePractice"><summary>Study tools & session length</summary>${sessionControl()}
+ ${modeButtons(i)+'<div class="list">'+games(i)+'</div>'}
+ ${sentenceLinks(i)}</details>`)
+}
+function jumpToLessonSection(target){
+ const section=$('.'+target)
+ section.tabIndex=-1
+ section.focus({preventScroll:true})
+ section.scrollIntoView({block:'start'})
+}
+function returnToPath(i){
+ if(learnBack){learnBack();return}
+ page=0
+ level=pathLevel(i)
+ expandedUnits.add(unitOf(i).id)
+ home()
+ $('#unit-'+unitOf(i).id)?.previousElementSibling.scrollIntoView({block:'start'})
+}
+function lessonPacks(i){
+ const packs=packCatalog.map((p,n)=>({...p,n})).filter(p=>p.i===i)
+ const all=studyKeys(i)
+ const entry=(title,items,id,n)=>{
+ const practiced=items.filter(practised).length
+ return row(title,practiced+' / '+items.length+' cards practised','Layers',n,'openDeck('+id+')')
+ }
+ return '<div class="lessonWords"><h3>Vocabulary</h3>'+
+ packs.map(p=>entry(p.title,p.keys,packId(p.n),p.n)).join('')+
+ entry('Vocabulary deck',all,i,0)+'</div>'
 }
 function example(k){
  const c=cards[k]
@@ -65,21 +106,3 @@ function scenario(i){
  area:j?'Responding':'Comprehension',english:j?course.english[answer]:undefined,scene:true
  }))
 }
-function continuePath(i){
- if(pendingExam()===pathLevel(i))return button('Take final exam','examHome('+pathLevel(i)+')')
- const u=unitOf(i)
- if(u.extra.includes(i))return button('Back to unit','lesson('+nextLesson(u)+')')
- const next=path.slice(path.indexOf(i)+1).find(j=>!finished(j)&&available(j))??path.find(j=>!finished(j)&&available(j))
- return next===undefined?'':button('Next lesson '+icon('ArrowRight',16),'level='+pathLevel(next)+';lesson('+next+')')
-}
-function remainingPractice(i){
- if(i===undefined)return ''
- const count=deck(i).filter(k=>!practised(k)).length
- return count?button('Practise unattempted cards ('+count+')','unseenRun('+i+')','outline'):''
-}
-function unseenRun(i){
- if(!requireLesson(i))return
- const items=shuffle(deck(i).filter(k=>!practised(k))).slice(0,limit()).map((k,j)=>({k,m:j%4}))
- if(items.length)run(items,modules[i].title,()=>lesson(i),undefined,i)
-}
-

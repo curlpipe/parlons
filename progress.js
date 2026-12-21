@@ -5,15 +5,19 @@ function bands(){
  return cachedBands??=levels.map((_,l)=>path.filter(i=>pathLevel(i)===l))
 }
 function examPassed(l){return db.exams?.[l]>=16}
+// A previously completed later lesson keeps the path open across inserted sports lessons.
+function traversed(i){
+ return finished(i)
+}
 function examReady(l){
  const start=path.indexOf(db.placedAt)
- return bands()[l].every(i=>finished(i)||path.indexOf(i)<start)
+ return bands()[l].every(i=>traversed(i)||path.indexOf(i)<start)
 }
 function frontier(){
  const start=Math.max(0,path.indexOf(db.placedAt))
  for(let j=start;j<path.length;j++){
  const i=path[j]
- if(!finished(i))return j
+ if(!traversed(i))return j
  if(bands()[pathLevel(i)].at(-1)===i&&!examPassed(pathLevel(i)))return j
  }
  return path.length
@@ -54,14 +58,17 @@ function practised(k){
 }
 function lessonStatus(i){
  const best=db.best?.[i]||0
- const covered=deck(i).filter(practised).length
- const count=deck(i).length
+ const covered=studyKeys(i).filter(practised).length
+ const count=studyKeys(i).length
  const words=count?covered+' / '+count+' practised':lessonLabel(i)
  return {desc:words+(best?' · Best '+best+'%':''),ratio:finished(i)?1:best?best/100:count?covered/count:0}
 }
+const bankKeys=i=>[...new Set([...deck(i),...Object.values(modules[i].packs||{}).flat()])]
+const sourcesFor=i=>[i,...modules[i].banks||[],...modules[i].dialogue!=null?[modules[i].dialogue]:[]]
+const studyKeys=i=>[...new Set(sourcesFor(i).flatMap(bankKeys))]
 function unitCards(id){
  const u=unitOf(id)
- return [...new Set([...u.core,...u.extra].filter(available).flatMap(deck))]
+ return [...new Set([...u.core,...u.extra].filter(available).flatMap(studyKeys))]
 }
 function mergedDeck(id){
  const u=unitOf(id)

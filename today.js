@@ -73,46 +73,39 @@ function idiom(id){
 }
 function dailyItems(i){
  const allowed=path.slice(0,frontier()+1)
- const weak=lessonResults().filter(r=>r.p<80&&allowed.includes(r.i)).slice(0,3).map(r=>r.i)
- const recent=[...new Set([...allowed.filter(j=>finished(j)||j===i).slice(-10),...weak])]
- const scope=new Set(allowed.flatMap(deck))
- const pool=[...new Set([...deck(i),...recent.flatMap(deck),...allowed.slice(-4).flatMap(deck)])]
- const vocab=due(scope).slice(0,6)
- // Give due reviews their scheduled skill. Mix recall, writing, dictation and speech for the rest.
- const sequence=[0,0,0,2,1,3,2,1,0,3,2,1]
- for(const m of sequence){
- if(vocab.length===12)break
- const eligible=pool.filter(k=>!vocab.some(q=>q.k===k))
- const candidates=eligible.length?eligible:pool.filter(k=>!vocab.some(q=>q.k===k&&q.m===m))
- const k=priority(candidates,k=>cardId(k,m))[0]
- if(k)vocab.push({k,m})
+ const global=globalKeys()
+ const review=due()
+ const weak=lessonResults().filter(r=>r.p<80&&allowed.includes(r.i)&&finished(r.i)).slice(0,4)
+ for(const r of weak)review.push(...sentenceQuestions(r.i,3,'choice'))
+ const seen=new Set(review.map(q=>q.k))
+ for(const k of priority(global.filter(k=>!seen.has(k)),k=>cardId(k,0)).slice(0,50-review.length)){
+ const m=[0,1,2,3].sort((a,b)=>weight(cardId(k,b))-weight(cardId(k,a)))[0]
+ review.push({k,m})
  }
- vocab.sort((a,b)=>Number(b.m===0)-Number(a.m===0))
- const lessons=[...new Set([i,...recent.reverse()])]
- const sentences=lessons.flatMap(j=>sentenceQuestions(j,15,'choice'))
- const focus=weak.map(id=>priority(sentences.filter(q=>q.lesson===id),q=>q.id)[0])
- const mixed=priority(sentences.filter(q=>!focus.includes(q)),q=>q.id)
- const round2=[...focus,...mixed].slice(0,10).map((q,j)=>{
- if(j%3===1)return {...q,choices:null,area:'Sentence builder',hint:'Rebuild the sentence',prompt:'',order:true,answers:[q.fr]}
- if(j%3===2)return {...q,choices:null,area:'Fill the gap',hint:q.hint+' · '+q.answers[0][0]+'…'}
- return q
- })
- const games=[]
- const groups=grammarQuestions.filter((_,g)=>grammarSets[g][2]<=pathLevel(i))
- games.push(...priority(groups.flat(),q=>q.id).slice(0,2).map(q=>({...q,choices:shuffle(q.choices)})))
- const nouns=priority(pool.filter(k=>cards[k].gender),k=>'gender:'+k)
- for(const k of nouns.slice(0,3))games.push(genderItem(k))
- const scene=lessons.find(j=>modules[j].type==='scene')
- if(scene!==undefined)games.push(...scenario(scene))
- if(modules[i].stage>=11)games.push(...pastQuiz(i).slice(0,2))
- if(games.length<8)games.push(...verbQuiz(i,'',8-games.length))
- games.length=Math.min(games.length,8)
- return [vocab,round2,games].flatMap((items,j)=>items.map(q=>({...q,round:['1/3 · Word practice','2/3 · Sentences','3/3 · Grammar & games'][j]})))
+ const studied=[...new Set(allowed.filter(finished).flatMap(j=>lessonVerbs(j)))]
+ const verbsRound=studied.length?verbQuiz(i,'',30,shuffle(studied).slice(0,40)):[]
+ const focus=activities(i).filter(a=>!activityPassed(i,a.id))
+ const work=[]
+ for(const a of focus){
+ const remaining=a.total-result(i,a).attempted
+ const n=Math.min(200-review.length-verbsRound.length-work.length,remaining||a.total-result(i,a).right)
+ if(n>0)work.push(...a.items(n))
+ }
+ const rounds=[review,verbsRound,work]
+ return rounds.flatMap((r,j)=>r.map(q=>({...q,round:['Global review','Conjugation review','Learning path · '+modules[i].title][j]})))
+}
+function extendDaily(){
+ if(queue.length>=200||pendingExam()>=0)return
+ const i=currentLesson()
+ if(finished(i)||queue.some(q=>q.owner===i))return
+ const more=dailyItems(i).filter(q=>q.owner===i).slice(0,200-queue.length)
+ queue.push(...more)
 }
 function dailyRun(){
  const items=dailyItems(currentLesson())
+ if(!items.length)return examHome(activeLevel())
  run(items,'Daily practice',home,()=>{
  db.daily[day()]=(db.daily[day()]||0)+1
- return 'Three rounds complete. Continue your learning path when you’re ready.'
+ return 'Daily practice complete. Your lesson progress is saved.'
  })
 }

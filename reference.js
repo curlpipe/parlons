@@ -85,15 +85,16 @@ for(const [type,rows] of [['Connectors',expressions],['Phrases',turns]]){
  }
 }
 const knownTurns=new Set(entries.map(x=>lookupText(x.fr)))
-for(const k of libraryKeys){
+const singleWords=new Set(libraryKeys)
+for(const k of vocabularyKeys){
  const c=cards[k]
  if(c.originalEn)addEntry('Phrases',wordBand(k),c.originalFr,c.originalEn.join(' · '))
- if(c.group||c.gender||!c.fr.includes(' ')||knownTurns.has(lookupText(c.fr)))continue
+ if(singleWords.has(k)||knownTurns.has(lookupText(c.fr)))continue
  addEntry('Phrases',wordBand(k),c.fr,c.en.join(' · '))
  knownTurns.add(lookupText(c.fr))
 }
 for(const u of units)for(const i of [...u.core,...u.extra]){
- for(const q of sentenceBank(i)){
+ for(const q of sourcesFor(i).flatMap(sentenceBank)){
  addEntry('Sentences',u.level-1,q.prompt.replace('___',q.answer),q.english,{...q,i,title:modules[i].title})
  }
 }

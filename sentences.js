@@ -10,6 +10,7 @@ function sentenceQuestions(i,n=limit(),game='gap'){
  // A written form can belong to several tenses. Let the context disambiguate.
  if(ref)hint=hint.replace(/ · (present|future|imperfect|conditional|subjunctive|past participle)$/,'')
  if(norm(hint||'').split(' ').includes(norm(answer)))hint=''
+ if(!ref&&english&&!isDrill(i))hint=english
  const tip=(hint||'Fill the gap')+' · '+answer[0]+'… · '+answer.length+' characters'
  const item={lesson:i,ref,author,id:'gap:'+i+':'+prompt,area:'Sentence gaps',prompt,answers:[answer],fr,hint:tip,english}
  if(game==='order')return {...item,area:'Sentence builder',hint:'Tap the words in order. Tap a chosen word to return it.',prompt:'',answers:[fr],order:true}

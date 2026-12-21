@@ -31,6 +31,9 @@ function checkedProgress(text){
  !bag(data.reviews,r=>record(r)&&integer(r.box)&&Number.isFinite(r.due))||
  !Array.isArray(data.log)||!data.log.every(e=>record(e)&&integer(e.day)&&typeof e.ok==='boolean'&&Number.isFinite(e.ms)&&
  typeof e.area==='string'&&(e.k==null||card(e.k))&&(e.lesson==null||lesson(e.lesson))))throw Error()
+ if(data.mastery&&!bag(data.mastery,x=>bag(x,s=>typeof s==='string'&&/^[01-]+$/.test(s))))throw Error()
+ if(data.placedAt!=null)data.placedAt=modules[data.placedAt]?.alias??data.placedAt
+ if(data.activities&&!bag(data.activities,x=>bag(x,integer)))throw Error()
  if(data.history&&!bag(data.history,h=>record(h)&&integer(h.total)&&integer(h.wrong)&&Number.isFinite(h.last)))throw Error()
  if(data.size!=null&&![5,10,15,20,30,50].includes(data.size))throw Error()
  if(data.placedAt!=null&&!path.includes(data.placedAt))throw Error()
@@ -39,7 +42,7 @@ function checkedProgress(text){
  if(data.reviewBudget&&(!integer(data.reviewBudget.day)||!Array.isArray(data.reviewBudget.used)||!data.reviewBudget.used.every(card)))throw Error()
  for(const key of ['best','exams'])if(data[key]&&!bag(data[key],integer))throw Error()
  if(data.picks&&(!integer(data.picks.day)||!integer(data.picks.id)||!card(data.picks.k)))delete data.picks
- return Object.fromEntries('seen reviews log done daily history size best exams placement placedAt testScores reviewBudget picks'.split(' ').filter(k=>Object.hasOwn(data,k)).map(k=>[k,data[k]]))
+ return Object.fromEntries('seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores reviewBudget picks'.split(' ').filter(k=>Object.hasOwn(data,k)).map(k=>[k,data[k]]))
 }
 async function loadProgress(input){
  const file=input.files[0]

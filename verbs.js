@@ -50,8 +50,8 @@ function lessonItems(i){
  if(m.type==='scene')return scenario(i)
  const quiz=m.type==='grammar'?sentenceQuestions(i,Math.min(6,limit()-1),'choice'):m.type==='verb'?verbQuiz(i,focusedTense(i),4,m.verbs):
  isDrill(i)||m.type==='extension'?[]:[11,12].includes(i)?pastQuiz(i).slice(0,3):
- verbQuiz(i,focusedTense(i),2,m.verbs.length?m.verbs:known(i))
- if(!m.sample&&!isDrill(i)&&m.type!=='grammar'&&m.type!=='verb'&&quiz.length<limit()-1)quiz.push(...sentenceQuestions(i,1,'choice'))
+ m.verbs.length?verbQuiz(i,focusedTense(i),2,m.verbs):sentenceQuestions(i,2,'choice')
+ if(m.verbs.length&&!m.sample&&!isDrill(i)&&m.type!=='grammar'&&m.type!=='verb'&&quiz.length<limit()-1)quiz.push(...sentenceQuestions(i,1,'choice'))
  if(m.sample){
  const example=cards[m.sample]
  quiz[1]={prompt:m.sentence,hint:example.en[0]+' · Fill the gap',answers:[m.gap],area:'Grammar',fr:example.fr,english:example.en[0]}
@@ -69,15 +69,4 @@ function lessonItems(i){
  }
  return [...chosen,...quiz]
 }
-function completeModule(i){
- saveBest(i,Math.round(score*100/queue.length))
- const needed=Math.ceil(queue.length*.8)
- if(score<needed)return 'Reach '+needed+'/'+queue.length+' to complete '+modules[i].title+'.'
- if(!finished(i))db.done.push(i)
- level=activeLevel()
- return modules[i].title+' complete!'
-}
-function moduleRun(i){
- if(!requireLesson(i))return
- run(lessonItems(i),modules[i].title,()=>lesson(i),()=>completeModule(i),i)
-}
+function moduleRun(i){startActivity(i,'core')}

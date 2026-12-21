@@ -82,30 +82,104 @@ function guideTable(rows){
  const cells=(row,tag)=>'<tr>'+row.split('|').map(cell=>'<'+tag+'>'+cell+'</'+tag+'>').join('')+'</tr>'
  return '<table><thead>'+cells(rows[0],'th')+'</thead><tbody>'+rows.slice(1).map(row=>cells(row,'td')).join('')+'</tbody></table>'
 }
+const lessonGuides=new Map(`37|When two words sound like one|Listen for a little z between vous and a vowel. The usually silent s joins the next syllable. This is called liaison.|Vous êtes ici ?|Are you here?|Vous habitez ici ?|Do you live here?|Habitez starts with a silent h. Before a consonant, as in vous parlez, keep the s silent.
+39|Three ways to ask|Start with a statement and lift your voice at the end. For a clearly marked question, put est-ce que in front and keep the same word order.|Tu comprends ?|Do you understand?|Est-ce que tu comprends ?|Do you understand?|You may also hear Comprends-tu ? The verb comes first in this more formal version.
+43|Who’s coming with you?|After avec, pour and chez, use a stressed pronoun. Think of the short answer to “Who?” — moi, toi, lui, elle, nous, vous, eux or elles.|Elle vient avec moi.|She’s coming with me.|Je vais chez eux.|I’m going to their place.|Lui means him here. For a group of women use elles.
+44|Describing someone|An adjective usually matches the person it describes. Try saying the feminine form first. You can often hear a final consonant that disappears in the masculine.|Il est petit.|He’s short.|Elle est petite.|She’s short.|Some adjectives already end in e. Calme stays the same for both.
+47|Shopping by weight|Name the measure, add de and finish with the food. Use the plural for things you count individually, even when you buy one kilo.|Un kilo de pommes, merci.|One kilo of apples, please.|Un litre d’eau, merci.|One litre of water, please.|Before a vowel, de shortens to d’. You can use this pattern with beaucoup too.
+51|Where did I put it?|Sur and sous can sit directly before the article. À côté needs de. Keep an ear out for de + le turning into du.|Les clés sont sur le bureau.|The keys are on the desk.|Elles sont à côté du lit.|They’re next to the bed.|With la the words stay separate, as in à côté de la porte.
+54|Where does the colour go?|Put the colour after the thing it describes. A short adjective like petit usually goes in front. You can use both at once.|Une petite chemise blanche.|A small white shirt.|Deux petits sacs blancs.|Two small white bags.|The written s often makes no sound. Listen for une or deux to tell you how many.
+58|How are you travelling?|Use en with common forms of transport such as a train, car or bus. Learn à pied and à vélo as everyday pairs.|Je viens en train.|I’m coming by train.|Je rentre à pied.|I’m walking home.|When you mean a particular vehicle, use dans le train for “on the train”.
+63|One subject, two verbs|Conjugate the first verb to say who has to do something. Leave the next verb in the dictionary form.|Je dois partir.|I have to leave.|Nous devons partir.|We have to leave.|English has “to” here. Do not add à or de after devoir.
+65|Comparing two things|Put plus, moins or aussi before the adjective. Que introduces the other thing in all three comparisons.|Ce vélo est moins cher que le mien.|This bike is cheaper than mine.|Cette robe est aussi chère que la jupe.|This dress is as expensive as the skirt.|Cher agrees with vélo and chère with robe. The item after que has no effect on that ending.
+67|Whose hands?|With se laver, the little word before the verb already tells us whose body we mean. Use the ordinary definite article with the body part.|Je me lave les mains.|I wash my hands.|Tu te laves le visage.|You wash your face.|Change me to te when the subject changes. Keep les before mains.
+75|Play a sport or an instrument?|French uses jouer for both. Choose à for a game and de for an instrument, then combine it with the article.|Je joue du piano.|I play the piano.|Je joue au tennis.|I play tennis.|Compare de la guitare and à la pétanque. La stays separate in both.
+77|Saying what you do|When être simply gives someone’s occupation, leave the article out. When you introduce someone with c’est, include it.|Elle est médecin.|She’s a doctor.|C’est une médecin.|She’s a doctor.|Try the same switch with Il est professeur and C’est un professeur.
+81|Asking someone to help|In demander à quelqu’un de faire quelque chose, à points to the person. De introduces what you want them to do.|Je demande à Léa de venir.|I ask Léa to come.|Je lui demande de venir.|I ask her to come.|Lui replaces à Léa. The de before venir stays exactly where it was.
+14|Still going or already over?|Use depuis with the present when something began in the past and continues now. Use il y a to place a finished event a certain distance back in time.|J’habite ici depuis deux ans.|I’ve lived here for two years.|Je suis arrivé ici il y a deux ans.|I arrived here two years ago.|Ask “Is it still happening?” before choosing a tense. The English present perfect can point you towards a French present.
+1475|Join a team|For a game, start with jouer à. Look up the sport with its article. Le football gives à + le, which becomes au.|Je joue au football.|I play football.|Nous jouons au basket.|We play basketball.|To name a teammate, add avec. Je joue avec Léa means I play with Léa.
+1476|One game, several articles|Say the name of the game with its article, then add jouer à. À + les becomes aux and à la stays in two words.|Tu joues aux échecs ?|Do you play chess?|Elle joue à la pétanque.|She plays pétanque.|The plural belongs to the name les échecs. Even a single game takes aux.
+1477|What do you do to keep fit?|Use faire de to describe an activity. Try the four shapes du vélo, de la natation, de l’aviron and des exercices.|Je fais de la natation.|I go swimming.|Nous faisons des exercices.|We do exercises.|With a simple negative, use de. Je ne fais pas de vélo means I don’t cycle.
+1478|Separate the destination from the activity|Imagine two questions. Where are you heading? Use aller à. What are you doing there? Use faire de. Pour plus an infinitive joins the answers.|Je vais à la salle pour faire de la musculation.|I’m going to the gym to lift weights.|Nous allons au parc pour faire du sport.|We’re going to the park to exercise.|Aller faire du sport also works. Here faire follows aller directly because you have left out the destination.`.split('\n').map(line=>{
+ const [id,...fields]=line.split('|')
+ return [Number(id),fields]
+}))
+const numberNotes={
+ 21:['Hearing digits','Use un for the digit 1. Une is the feminine form when counting a feminine noun.','un','one','une pomme','one apple','For a code, pronounce every zero, even at the beginning.'],
+ 22:['The teens','Learn onze through seize by ear. From seventeen, build the number by adding a digit to dix.','seize','sixteen','dix-sept','seventeen','Dix-huit sounds like diz-uit. The x joins the vowel sound.'],
+ 23:['Adding units','Start with vingt and attach the last digit. Insert et only before un in this series.','vingt et un','twenty-one','vingt-deux','twenty-two','With a feminine noun, say vingt et une pages.'],
+ 24:['Tens and hundreds','Cent gains an s when multiplied and left at the end. Mille never takes a plural s as a number.','deux cents','two hundred','deux mille','two thousand','A following number removes the s from cent. Compare deux cent trois.'],
+ 1:['Counting beyond sixty','In France, add ten to sixty for seventy and multiply twenty by four for eighty. Ninety combines eighty and ten.','soixante et onze','seventy-one','quatre-vingt-onze','ninety-one','Keep et in 71. Leave it out in 81 and 91. Quatre-vingts loses its s before another number.'],
+ 27:['Combining hundreds','Say the number of hundreds, then the remaining two digits. French leaves out the English “and” after hundred.','trois cent vingt et un','three hundred and twenty-one','neuf cent quatre-vingt-dix-neuf','nine hundred and ninety-nine','Use cent on its own for one hundred, without un.'],
+ 20:['Reading large numbers','Read groups of three digits. French million and milliard are nouns and take plural s. A billion in English is un milliard.','deux millions de personnes','two million people','mille milliards','one trillion','Use de before a noun after an exact million or milliard. Compare deux mille personnes.']
+}
+for(const [id,parts] of Object.entries(numberNotes))lessonGuides.set(+id,parts)
+lessonGuides.set(56,['Games, training and equipment','Use jouer à for a game, faire de for an activity and jouer de for an instrument. Start with the article of the thing you play.','Je joue au tennis et aux échecs.','I play tennis and chess.','Je fais de la natation et du vélo.','I swim and cycle.','Le gives au or du. Les gives aux or des. Listen for de l’ in je fais de l’aviron.'])
+const lessonNoteCache=new Map()
+function guideFor(i){
+ if(lessonNoteCache.has(i))return lessonNoteCache.get(i)
+ const m=modules[i],u=unitOf(i)
+ if(m.guide)return m.guide
+ if(lessonGuides.has(i))return lessonGuides.get(i)
+ if(guideByUnit.has(i))return guideByUnit.get(i)
+ const bank=sentenceBank(i),full=q=>q.prompt.replace('___',q.answer)
+ const a=bank[0],b=bank.find(q=>q.answer!==a.answer)||bank[1]
+ let rule=m.grammar,tip='Read “'+full(a)+'” aloud. Cover “'+a.answer+'” and use the surrounding words to reconstruct the missing part.'
+ let title=m.title
+ if(m.type==='verb'){
+ const v=m.verbs[0],t=focusedTense(i)
+ rule='Start with '+v+' ('+verbs[v].meaning+'). Find the subject in the table and compare the stem with the infinitive. Then try the same subject with '+(m.verbs[1]||v)+'.'
+ tip='For '+v+', compare '+withSubject('je',form(v,t,0),t)+' with '+withSubject('nous',form(v,t,3),t)+'. Check both the stem and the ending before changing the subject.'
+ }else if(m.type==='extension'){
+ const words=studyKeys(i).map(k=>cards[k]),noun=words.find(c=>c.gender&&!c.plural),v=lessonVerbs(i)[0]
+ if(noun){
+ const article=withArticle(noun)
+ title='Determiners · '+m.title
+ rule='When introducing '+noun.fr+' ('+noun.en[0]+'), choose '+(noun.gender==='f'?'une':'un')+' for a single countable example. To refer back to something already identified, use '+article+'.'
+ tip=article.startsWith('l’')?'The apostrophe in '+article+' hides its gender. Check the '+(noun.gender==='f'?'feminine':'masculine')+' agreement on any adjective that describes it.':'In a phrase with de, use '+article.replace(/^le /,'du ').replace(/^la /,'de la ')+'. With à, use '+article.replace(/^le /,'au ').replace(/^la /,'à la ')+'.'
+ }else if(v&&verbs[v].persons.includes(2)){
+ title='Verb forms · '+v
+ rule='For '+v+' ('+verbs[v].meaning+'), the past participle is '+verbs[v].pp+'. Form a completed action with '+verbs[v].aux+' as the auxiliary.'
+ tip='Compare '+withSubject('il',form(v,'Présent',2),'Présent')+' and '+withSubject('il',form(v,'Passé composé',2),'Passé composé')+'. The auxiliary carries the change of person.'
+ }else if(words.some(c=>c.group==='Adverbs')){
+ title='Adverb position · '+m.title
+ rule='An adverb like '+words[0].fr+' modifies an action, a description or a whole statement. It keeps the same spelling even when the subject becomes plural.'
+ tip='Find the word modified by “'+a.answer+'” in the first example. A modifier of an adjective normally comes before it. A comment on the whole sentence can stand apart with a comma.'
+ }else{
+ title='Agreement · '+m.title
+ rule='Check the gender and number of the noun described by '+words[0].fr+'. An adjective can agree across a verb such as être or sembler, even when the noun is several words away.'
+ tip='In “'+full(a)+'”, identify the noun or pronoun first. Read the ending of “'+a.answer+'” on the page as well as listening. A plural s is often silent.'
+ }
+ }
+ const guide=[title,rule,full(a),a.english,full(b),b.english,tip]
+ lessonNoteCache.set(i,guide)
+ return guide
+}
+
 function workedGuide(i){
  const u=unitOf(i),m=modules[i]
- const [title,rule,a,enA,b,enB,note]=guideByUnit.get(u.id)
+ const [title,rule,a,enA,b,enB,note]=guideFor(i)
  const pairExample=(fr,en)=>`<div class="example">${button(icon('Volume2',17)+'<span class="sr">Listen</span>','speak(this.nextElementSibling.firstElementChild.textContent)','sound')}<div><b lang="fr">${fr}</b><small>${en}</small></div></div>`
- let rows=patterns[u.id]
+ let rows=guideByUnit.has(i)&&!m.guide&&!lessonGuides.has(i)&&patterns[i]
  if(m.type==='verb'){
  const v=m.verbs[0],t=focusedTense(i)
  rows=['Subject|'+v+'|'+t,...verbs[v].persons.map(p=>subjects[p]+'|'+form(v,t,p)+'|'+withSubject(subjects[p],form(v,t,p),t))]
  }
  const verb=m.type==='verb',tense=focusedTense(i)
- const focus=verb||m.type==='extension'||m.type==='scene'||i===u.id?'':m.grammar
+ const focus=''
  const conjugations=m.verbs.map(v=>'<details><summary>'+v+' · '+verbs[v].meaning+'</summary><b>'+tense+'</b>'+forms(v,tense)+'</details>').join('')
  return `<article class="guide"><small>${levels[u.level-1]} &nbsp; / &nbsp; GRAMMAR GUIDE</small>
  <h2>${verb?tense+' · '+m.verbs[0]:title}</h2>
- ${focus?'<p>'+focus+'</p>':''}${m.sample?example(m.sample):''}${grammarDetail(i)}
+ ${focus?'<p>'+focus+'</p>':''}${m.sample?example(m.sample):''}${verb?grammarDetail(i):''}
  ${verb?'':'<p>'+rule+'</p>'}
  ${rows?guideTable(rows):guideTable(['French|English',a+'|'+enA,b+'|'+enB])}
- ${i===u.id&&m.grammar?'<details><summary>Further explanation</summary><p>'+m.grammar+'</p></details>':''}
+ ${i===u.source&&!isDrill(i)&&m.grammar?'<details><summary>Further explanation</summary><p>'+m.grammar+'</p></details>':''}
  ${conjugations?'<details class="verbList"><summary>Verb forms · '+tense+'</summary>'+conjugations+'</details>':''}
  ${verb?'<h3>'+title+'</h3><p>'+rule+'</p>':''}
- ${rows?'<h3>Listen and compare</h3>'+pairExample(a,enA)+pairExample(b,enB):button(icon('Volume2',16)+'Listen to both examples','listenGuide('+u.id+')','link')}
- <div class="marginNote"><b>Notice the difference</b><p>${note}</p></div>${culturalNote(i)}</article>`
+ ${rows?'<h3>Listen and compare</h3>'+pairExample(a,enA)+pairExample(b,enB):button(icon('Volume2',16)+'Listen to both examples','listenGuide('+i+')','link')}
+ <div class="marginNote"><b>Notice the difference</b><p>${note}</p></div>${prepGroups.filter(g=>g.lesson===i).map(g=>'<h3>'+g.title.replace('Preposition Buster · ','')+'</h3><p>'+g.rule+'</p>'+pairExample(g.questions[0].fr,g.questions[0].english)).join('')}</article>`
 }
 function listenGuide(id){
- const [, ,a,,b]=guideByUnit.get(id)
+ const [, ,a,,b]=guideFor(id)
  sequence([a,b],false)
 }

@@ -76,9 +76,9 @@ function grammarMenu(i,restore=false){
  const unit=i<0?null:unitOf(i)?.id
  const focus=({3:1,7:2,967:2,9:3,10:2,389:3})[unit]??0
  view(previous('grammarBack()')+head('Grammar games','Choose the missing form. Each answer includes a reason and a translation.')+
- grammarSets.map(([title,options,l],g)=>row(title,levels[l]+' · '+options.split(' ').map(x=>x.replace('_',' ')).join(' / ')+(i>=0&&g===focus?' · Suggested':' '),'PenLine',g,'grammarRun('+g+')')).join(''))
+ grammarSets.map(([title,options,l],g)=>!lessonGrammar(i).includes(g)?'':row(title,levels[l]+' · '+options.split(' ').map(x=>x.replace('_',' ')).join(' / ')+(i>=0&&g===focus?' · Suggested':' '),'PenLine',g,'grammarRun('+g+')')).join(''))
 }
 function grammarRun(g){
- run(priority(grammarQuestions[g],q=>q.id).map(q=>({...q,choices:shuffle(q.choices)})),grammarSets[g][0],practice)
+ run(priority(grammarQuestions[g],q=>q.id).map(q=>({...q,choices:shuffle(q.choices)})),grammarSets[g][0],home)
 }
 

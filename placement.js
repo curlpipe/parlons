@@ -96,17 +96,23 @@ function testTyped(n){
  const value=$('#answer').value.trim()
  if(value)testAnswer(n,testItems[n].answers.some(a=>norm(a)===norm(value))?0:1)
 }
+function placementAudio(q){
+ const answer=q.answers?.[0]||q.choices?.[0]
+ if(q.listen||q.task==='Choose the meaning')return q.prompt
+ return q.prompt.includes('___')?q.prompt.split(' (')[0].replace('___',answer):answer
+}
 function testAnswer(n,i){
  if(n!==assessment.index)return
  if(i===0)assessment.scores[testItems[n].l]++
  else assessment.misses.push(testItems[n])
  assessment.index++
  testQuestion()
+ speak(placementAudio(testItems[n]))
 }
 function reviewPlacement(){
  const questions=assessment.misses.map(q=>({
  placement:true,area:levels[q.l]+' · Placement review',hint:q.task,
- prompt:q.listen?'':q.prompt,m:q.listen?1:undefined,fr:q.listen?q.prompt:undefined,
+ prompt:q.listen?'':q.prompt,m:q.listen?1:undefined,fr:placementAudio(q),
  choices:q.choices?shuffle(q.choices):undefined,answers:q.answers||[q.choices[0]]
  }))
  run(questions,'Placement review',testHome)
