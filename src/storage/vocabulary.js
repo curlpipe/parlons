@@ -1,5 +1,27 @@
 // Re-index positional mastery from the saved order, once per legacy profile.
 // Completed lessons and historical answer logs keep their original identifiers.
+function upgradePackScores() {
+  if (db.packFilterVersion === 1) return false
+  for (const [i, previous] of previousPackWords) {
+    const record = db.mastery?.[i]
+    if (!record) continue
+    const current = (modules[i].importKeys || []).filter((k) => !isPhrase(k))
+    for (const task of ['core', 'write', 'dictation', 'say', 'gender']) {
+      const name = 'extra-' + task
+      if (!record[name]) continue
+      const before = [...previous.keys()].filter(
+        (k) => task !== 'gender' || ['m', 'f'].includes(previous.get(k)),
+      )
+      const marks = new Map(before.map((k, index) => [k, record[name][index]]))
+      record[name] = current
+        .filter((k) => task !== 'gender' || cards[k].gender)
+        .map((k) => marks.get(k) || '-')
+        .join('')
+    }
+  }
+  db.packFilterVersion = 1
+  return previousPackWords.size > 0
+}
 function upgradeVocabulary() {
   if (db.vocabularyVersion === 1) return false
   const canonical = (k) => course.aliases[k] || k

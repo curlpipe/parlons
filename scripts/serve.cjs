@@ -10,9 +10,11 @@ const types = {
   '.md': 'text/plain',
 }
 const root = path.resolve(__dirname, '../dist')
-function server() {
+function server(importFile) {
+  const imports = require('./local-imports.cjs')(importFile)
   return http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost')
+    if (url.pathname === '/__parlons/imports') return imports(req, res)
     const name =
       url.pathname === '/' ? '/index.html' : path.extname(url.pathname) ? url.pathname : '/app.html'
     const file = path.resolve(root, '.' + name)

@@ -2,115 +2,13 @@
 // checked-in packs use the same parser. Never treat AI output as HTML or JS.
 const { modules, cards, verbs, idioms } = course
 const importStorage = 'parlons-course-packs-v1'
-const importFields = { words: 3, phrases: 2, sentences: 2, idioms: 7, grammar: 7 }
-const importGroups = {
-  m: 'Nouns',
-  f: 'Nouns',
-  adj: 'Adjectives',
-  adv: 'Adverbs',
-  v: 'Verbs',
-  other: 'Other',
-}
-const importKey = (s) =>
-  s
-    .normalize('NFC')
-    .toLowerCase()
-    .replace(/['‘]/g, '’')
-    .replace(/œ/g, 'oe')
-    .replace(/[.!?…]+$/u, '')
-    .replace(/\s+/g, ' ')
-    .trim()
 function parseCoursePacks(raw, expected) {
-  const parsed = JSON.parse(raw)
-  const packs = Array.isArray(parsed) ? parsed : [parsed]
-  if (!packs.length) throw Error('No packs found.')
-  const seen = new Set()
-  const notes = new Set()
-  const remember = (fr) => seen.add(importKey(fr))
-  for (const c of Object.values(course.cards))
-    if (!c.archived) {
-      remember(c.fr)
-      if (c.originalFr) remember(c.originalFr)
-    }
-  for (const fr of Object.keys(course.english)) remember(fr)
-  for (const [fr] of course.idioms) remember(fr)
-  for (const [fr] of course.idiomExamples) remember(fr)
-  for (const line of (expressions + '\n' + turns).split('\n')) if (line) remember(line.split('|')[1])
-  for (const i of path) {
-    const m = course.modules[i]
-    for (const [fr] of [...(m.cultureExamples || []), ...(m.importSentences || [])]) remember(fr)
-    for (const row of [m.clinic, m.guide, ...(m.importGrammar || [])])
-      if (row) {
-        notes.add(importKey(row[1]))
-        remember(row[2])
-        remember(row[4])
-      }
-  }
-  // Preview can also consult the complete rendered dictionary.
-  if (expected != null) for (const e of expressionIndex()) remember(e.fr)
-  const skipped = []
-  const clean = []
-  for (const pack of packs) {
-    if (
-      !pack ||
-      !path.includes(pack.lesson) ||
-      pack.level !== levels[pathLevel(pack.lesson)] ||
-      (expected != null && expected !== 'all' && pack.lesson !== expected)
-    )
-      throw Error(
-        'Select the matching CEFR level and lesson. Keep the numeric lesson ID from the prompt.',
-      )
-    const out = { lesson: pack.lesson, level: pack.level }
-    for (const key of Object.keys(pack))
-      if (!Object.hasOwn(importFields, key) && !Object.hasOwn(out, key))
-        throw Error('Unknown field ' + key)
-    for (const [key, width] of Object.entries(importFields)) {
-      const rows = pack[key] === undefined ? [] : pack[key]
-      if (!Array.isArray(rows) || rows.length > 500)
-        throw Error(key + ' must be an array of up to 500 rows.')
-      out[key] = []
-      for (const [index, row] of rows.entries()) {
-        const label = key + ' row ' + (index + 1)
-        if (!Array.isArray(row) || row.length !== width)
-          throw Error(label + ' needs ' + width + ' fields.')
-        const values = row.map((value) => {
-          if (
-            typeof value !== 'string' ||
-            !value.trim() ||
-            value.length > 2000 ||
-            /[<>|\u0000-\u001f]/.test(value)
-          )
-            throw Error(label + ' needs nonempty plain text without tags, pipes or line breaks.')
-          return value.trim().normalize('NFC')
-        })
-        const [fr, , tag] = values
-        if (key === 'words') {
-          if (!Object.hasOwn(importGroups, tag))
-            throw Error(label + ' needs m, f, adj, adv, v or other.')
-          if (
-            !/^(?:se |s['’])?[\p{L}’'-]+$/u.test(fr) ||
-            /^(?:l['’]|j['’])/i.test(fr) ||
-            (/^se /i.test(fr) && tag !== 'v')
-          )
-            throw Error(label + ' must be a bare headword. Put phrases in phrases.')
-        }
-        if (key === 'idioms' && new Set(values.slice(4).map(importKey)).size !== 3)
-          throw Error(label + ' needs three different situations.')
-        const grammar = key === 'grammar'
-        const id = importKey(grammar ? values[1] : fr)
-        const registry = grammar ? notes : seen
-        if (!id || !/\p{L}/u.test(id)) throw Error(label + ' needs text.')
-        if (registry.has(id)) {
-          skipped.push(fr)
-          continue
-        }
-        registry.add(id)
-        out[key].push(values)
-      }
-    }
-    if (Object.keys(importFields).some((k) => out[k].length)) clean.push(out)
-  }
-  return { clean, skipped }
+  const extra = (expressions + '\n' + turns)
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => line.split('|')[1])
+  if (expected != null) for (const e of expressionIndex()) extra.push(e.fr)
+  return validatePacks(raw, course, extra, expected)
 }
 function attachCoursePacks(packs) {
   for (const pack of packs) {
@@ -125,7 +23,12 @@ function attachCoursePacks(packs) {
           kind,
           module: i,
           gender: ['m', 'f'].includes(tag) ? tag : undefined,
-          group: importGroups[tag],
+          group:
+            kind === 'word'
+              ? Object.hasOwn(importGroups, tag)
+                ? importGroups[tag]
+                : 'Other'
+              : undefined,
         }
         ;(m.importKeys ??= []).push(key)
       }
@@ -138,25 +41,56 @@ function attachCoursePacks(packs) {
       course.scenarios.push(situations)
     }
     ;(m.importGrammar ??= []).push(...pack.grammar)
-    const known = new Set((m.importSentences || []).map(([fr]) => importKey(fr)))
-    const examples = [...pack.sentences, ...pack.grammar.flatMap((r) => [r.slice(2, 4), r.slice(4, 6)])]
+    ;(m.importCulture ??= []).push(...pack.culture)
+    const known = new Set((m.importSentences || []).map(([fr]) => importMatchKey(fr)))
+    const examples = [
+      ...pack.sentences,
+      ...pack.grammar.flatMap((r) => [r.slice(2, 4), r.slice(4, 6)]),
+      ...pack.culture.map((r) => r.slice(2, 4)),
+    ]
     for (const pair of examples) {
-      const id = importKey(pair[0])
+      const id = importMatchKey(pair[0])
       if (known.has(id)) continue
       known.add(id)
       ;(m.importSentences ??= []).push(pair)
     }
   }
 }
+// Older browser packs used positional scores including now-excluded function words.
+const previousPackWords = new Map()
+function restorePacks(raw) {
+  const { clean, filtered } = parseCoursePacks(raw)
+  if (filtered.length) {
+    const stored = JSON.parse(raw)
+    for (const pack of Array.isArray(stored) ? stored : [stored]) {
+      const words =
+        previousPackWords.get(pack.lesson) ??
+        new Map(
+          (modules[pack.lesson].importKeys || [])
+            .filter((k) => cards[k].kind === 'word')
+            .map((k) => [k, cards[k].gender]),
+        )
+      previousPackWords.set(pack.lesson, words)
+      for (const [fr, en, tag] of pack.words || []) {
+        const k = 'extra-' + encodeURIComponent(importKey(fr))
+        if (!cards[k] && !words.has(k)) {
+          words.set(k, tag)
+          if (!contentWord(fr, tag)) cards[k] = { fr, en: [en], kind: 'word', archived: true }
+        }
+      }
+    }
+  }
+  attachCoursePacks(clean)
+  return clean
+}
 let localPacks = [],
   importWarning = '',
   initialPackText = null
-if (course.imports?.length) attachCoursePacks(parseCoursePacks(JSON.stringify(course.imports)).clean)
+if (course.imports?.length) restorePacks(JSON.stringify(course.imports))
 try {
   const raw = (initialPackText = localStorage.getItem(importStorage))
   if (raw && raw !== '[]') {
-    localPacks = parseCoursePacks(raw).clean
-    attachCoursePacks(localPacks)
+    localPacks = restorePacks(raw)
   }
 } catch (error) {
   importWarning = 'Local content could not be loaded. ' + error.message

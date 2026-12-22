@@ -12,54 +12,137 @@ const attribution = (q) =>
   q.ref
     ? `<small class="credit">Adapted from <a href="https://tatoeba.org/en/sentences/show/${q.ref}" target="_blank" rel="noopener">Tatoeba #${q.ref}</a> · ${q.author.replace(/[^a-z0-9_.-]/gi, '') || 'contributor'} · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener">CC BY 2.0 FR</a></small>`
     : ''
-function sentenceQuestions(i, n = limit(), game = 'gap') {
-  const bank = sentenceBank(i)
+function sentenceQuestions(
+  i,
+  n = limit(),
+  game = 'gap',
+  bank = [...sentenceBank(i), ...importedGaps(i)],
+) {
   const ordered = priority(bank, (item) => 'gap:' + i + ':' + item.prompt)
-  return ordered.slice(0, n).map(({ prompt, answer, hint, ref, author, english }) => {
-    const fr = prompt.replace('___', answer)
-    // A written form can belong to several tenses. Let the context disambiguate.
-    if (ref)
-      hint = hint.replace(/ · (present|future|imperfect|conditional|subjunctive|past participle)$/, '')
-    if (
-      norm(hint || '')
-        .split(' ')
-        .includes(norm(answer))
+  return ordered.slice(0, n).map((row) => sentenceItem(i, game, bank, row))
+}
+function sentenceItem(i, game, bank, { prompt, answer, hint, ref, author, english }) {
+  const fr = prompt.replace('___', answer)
+  // A written form can belong to several tenses. Let the context disambiguate.
+  if (ref)
+    hint = hint.replace(/ · (present|future|imperfect|conditional|subjunctive|past participle)$/, '')
+  if (
+    norm(hint || '')
+      .split(' ')
+      .includes(norm(answer))
+  )
+    hint = ''
+  if (!ref && english && !isDrill(i)) hint = english
+  const tip = (hint || 'Fill the gap') + ' · ' + answer[0] + '… · ' + answer.length + ' characters'
+  const item = {
+    lesson: i,
+    ref,
+    author,
+    id: 'gap:' + i + ':' + prompt,
+    area: 'Sentence gaps',
+    prompt,
+    answers: [answer],
+    fr,
+    hint: tip,
+    english,
+  }
+  if (game === 'order')
+    return {
+      ...item,
+      area: 'Sentence builder',
+      hint: 'Tap the words in order. Tap a chosen word to return it.',
+      prompt: '',
+      answers: [fr],
+      order: true,
+    }
+  if (game === 'choice') {
+    const others = shuffle(
+      [...new Set(bank.map((b) => b.answer))].filter((a) => norm(a) !== norm(answer)),
     )
-      hint = ''
-    if (!ref && english && !isDrill(i)) hint = english
-    const tip = (hint || 'Fill the gap') + ' · ' + answer[0] + '… · ' + answer.length + ' characters'
-    const item = {
-      lesson: i,
-      ref,
-      author,
-      id: 'gap:' + i + ':' + prompt,
-      area: 'Sentence gaps',
-      prompt,
-      answers: [answer],
+    item.choices = shuffle([answer, ...others.slice(0, 3)])
+    item.hint =
+      hint === answer ? 'Choose the missing expression' : hint || 'Choose the missing expression'
+    item.area = 'Choose the gap'
+  }
+  return item
+}
+// Keep imported tasks in source order. Existing lesson slots must not shift
+// when a new pack adds sentences earlier in alphabetical order.
+function importedGaps(i) {
+  const m = modules[i]
+  if (!m.importSentences) return []
+  const targets = new Set((m.importKeys || []).map((k) => importKey(cards[k].fr)))
+  const gaps = []
+  for (const [fr, english] of m.importSentences) {
+    const tokens = [...fr.matchAll(/\p{L}+(?:[-‐‑]\p{L}+)*/gu)]
+    if (tokens.length < 2) continue
+    const score = ([word]) => (targets.has(importKey(word)) ? 100 : 0) + word.length
+    const best =
+      tokens
+        .filter(([w]) => !functionWords.has(importKey(w)) && w.length > 1)
+        .sort((a, b) => score(b) - score(a))[0] || tokens.at(-1)
+    const answer = best[0]
+    const prompt = fr.slice(0, best.index) + '___' + fr.slice(best.index + answer.length)
+    gaps.push({ prompt, answer, english })
+  }
+  return gaps
+}
+function importedSentenceTasks(i, add) {
+  const pairs = modules[i].importSentences
+  if (!pairs?.length) return
+  const base = sentenceBank(i)
+  const meanings = [
+    ...new Set([...pairs.map((r) => r[1]), ...base.map((r) => r.english)].filter(Boolean)),
+  ]
+  add(
+    'reading',
+    'Read the sentences',
+    'BookOpen',
+    pairs.map(([fr, english]) => ({
+      id: 'reading:' + i + ':' + fr,
+      area: 'Reading',
+      prompt: fr,
       fr,
-      hint: tip,
       english,
-    }
-    if (game === 'order')
-      return {
-        ...item,
-        area: 'Sentence builder',
-        hint: 'Tap the words in order. Tap a chosen word to return it.',
-        prompt: '',
-        answers: [fr],
-        order: true,
-      }
-    if (game === 'choice') {
-      const others = shuffle(
-        [...new Set(bank.map((b) => b.answer))].filter((a) => norm(a) !== norm(answer)),
-      )
-      item.choices = shuffle([answer, ...others.slice(0, 3)])
-      item.hint =
-        hint === answer ? 'Choose the missing expression' : hint || 'Choose the missing expression'
-      item.area = 'Choose the gap'
-    }
-    return item
-  })
+      hint: 'Choose the English meaning',
+      answers: [english],
+      choices: [english, ...shuffle(meanings.filter((en) => norm(en) !== norm(english))).slice(0, 3)],
+    })),
+  )
+  add(
+    'listening',
+    'Sentence dictation',
+    'Headphones',
+    pairs.map(([fr, english]) => ({
+      id: 'listening:' + i + ':' + fr,
+      area: 'Listening',
+      m: 1,
+      prompt: '',
+      fr,
+      english,
+      hint: 'Write the sentence you hear in French',
+      answers: [fr],
+    })),
+  )
+  const gaps = importedGaps(i)
+  const bank = [...base, ...gaps]
+  for (const [mode, id, title] of [
+    ['choice', 'sentences', 'Sentences in context'],
+    ['gap', 'gap', 'Fill the gap'],
+    ['order', 'order', 'Rebuild the sentences'],
+  ]) {
+    add(
+      id,
+      title,
+      'Layers',
+      gaps
+        .map((row) => {
+          const q = sentenceItem(i, mode, bank, row)
+          return { ...q, id: 'import:' + mode + ':' + i + ':' + q.fr }
+        })
+        .filter((q) => !q.order || q.fr.trim().split(/\s+/).length > 1),
+    )
+  }
 }
 function sentenceRun(i, game) {
   if (!requireLesson(i)) return

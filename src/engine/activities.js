@@ -67,7 +67,12 @@ function bankPlan(i) {
   }
   if (m.type === 'scene') {
     add('core', 'Read & respond', 'BookOpen', scenario(i))
-    add('sentences', 'Sentences in context', 'Layers', sentenceQuestions(i, Infinity, 'choice'))
+    add(
+      'sentences',
+      'Sentences in context',
+      'Layers',
+      sentenceQuestions(i, Infinity, 'choice', sentenceBank(i)),
+    )
   } else {
     // Share the legacy ordering across all four modes.
     const sorted = [...all].sort((a, b) => a.localeCompare(b, 'en'))
@@ -151,7 +156,7 @@ function bankPlan(i) {
         ['gap', 'Fill the gap', 'gap'],
         ['order', 'Rebuild the sentences', 'order'],
       ])
-        add(id, title, 'Layers', sentenceQuestions(i, Infinity, mode))
+        add(id, title, 'Layers', sentenceQuestions(i, Infinity, mode, sentenceBank(i)))
     }
   }
   for (const g of lessonGrammar(i))
@@ -207,6 +212,7 @@ function bankPlan(i) {
         size: items.length,
         slots: items.map((_, j) => j),
       })
+    importedSentenceTasks(i, extra)
     const words = (m.importKeys || []).filter((k) => !isPhrase(k))
     const phrases = (m.importKeys || []).filter(isPhrase)
     for (const [mode, id, title, icon] of [
@@ -289,6 +295,8 @@ function activities(i) {
     'past',
     'write',
     'say',
+    'reading',
+    'listening',
     'sentences',
     'gap',
     'order',

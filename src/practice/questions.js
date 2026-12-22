@@ -120,7 +120,7 @@ function showQuestion() {
             .map((c, i) => button(c, 'submitAnswer(question().choices[' + i + '])', 'outline'))
             .join(' ')
         : `<form onsubmit="submitAnswer($('#answer').value);return false"><input id="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off" spellcheck="false" required>
- ${q.m === 2 || q.m === undefined || (q.m === 1 && (q.phrase || (q.k && cards[q.k].kind === 'word'))) ? '<div class="accents">' + [...'àâçéèêëîïôœùûü'].map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`).join('') + '</div>' : ''}
+ ${q.m === 2 || q.m === undefined || (q.m === 1 && (q.english || q.phrase || (q.k && cards[q.k].kind === 'word'))) ? '<div class="accents">' + [...'àâçéèêëîïôœùûü'].map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`).join('') + '</div>' : ''}
  <button class="btn">Check answer</button></form>`
   view(`<div class="session"><div class="between">${button(icon('X') + '<span class="sr">Exit</span>', 'back()', 'link')}<b>${sessionTitle === 'Review mistakes' ? sessionTitle : q.round || sessionTitle}</b><small>${pos + 1}/${target}</small></div>${meter((pos * 100) / target)}
  <article class="quiz ${q.scene ? 'dialogue' : ''}"><strong>${icon(symbols[q.m] || 'PenLine')}${q.area}</strong><p>${q.hint}</p><h1 lang="fr">${q.m === 1 ? button(icon('Volume2', 32) + 'Replay', 'model()', 'outline') : q.prompt}</h1>${q.m === 1 ? button('Slower replay', 'model(true)', 'link') : q.scene ? button(icon('Volume2') + 'Listen', 'model()', 'link') : ''}<small id="audioNote"></small>

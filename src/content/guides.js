@@ -92,12 +92,18 @@ function lessonExamples(i) {
     return true
   })
 }
+function grammarSupplement(row) {
+  return (
+    '<div class="supplement">' +
+    lessonExplanation(row, bilingualExample) +
+    '</div>'
+  )
+}
 function workedGuide(i) {
   const u = unitOf(i),
     m = modules[i]
   const [title, rule, a, enA, b, enB, note] = guideFor(i)
-  const pairExample = (fr, en) =>
-    `<div class="example">${button(icon('Volume2', 17) + '<span class="sr">Listen</span>', 'speak(this.nextElementSibling.firstElementChild.textContent)', 'sound')}<div><b lang="fr">${fr}</b><small>${en}</small></div></div>`
+  const pairExample = bilingualExample
   let rows = guideByUnit.has(i) && !m.guide && !lessonGuides.has(i) && patterns[i]
   if (m.type === 'verb') {
     const v = m.verbs[0],
@@ -135,7 +141,7 @@ function workedGuide(i) {
  ${m.sample && ![a, b].includes(cards[m.sample].fr) ? example(m.sample) : ''}
  ${reasoning}
  ${lessonExplanation(m.clinic, pairExample)}
- ${(m.importGrammar || []).map((row) => lessonExplanation(row, pairExample)).join('')}
+ ${m.importGrammar?.length ? '<hr class="noteDivider">' + m.importGrammar.map(grammarSupplement).join('') : ''}
  ${[37].includes(i) ? nounGuide(i) : ''}
  ${conjugationGuide(i)}
  ${gameGuide(i, pairExample)}

@@ -74,7 +74,7 @@ function checkedProgress(text) {
   if (data.picks && (!integer(data.picks.day) || !integer(data.picks.id) || !card(data.picks.k)))
     delete data.picks
   return Object.fromEntries(
-    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores testLength vocabularyVersion reviewBudget picks collapsedGuides'
+    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
       .split(' ')
       .filter((k) => Object.hasOwn(data, k))
       .map((k) => [k, data[k]]),

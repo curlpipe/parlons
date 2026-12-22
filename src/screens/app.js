@@ -50,7 +50,8 @@ async function boot() {
   newLearner =
     !db.tutorial && !db.done.length && !db.log.length && !db.testScores && !Object.keys(db.seen).length
   migrate()
-  const upgraded = upgradeVocabulary()
+  const packsChanged = upgradePackScores()
+  const upgraded = upgradeVocabulary() || packsChanged
   if (db.placedAt != null) db.placedAt = modules[db.placedAt]?.alias ?? db.placedAt
   level = activeLevel()
   // Even when both storage APIs are blocked, allow temporary practice and backup export.

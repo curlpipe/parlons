@@ -1357,3 +1357,47 @@ details.guide {
   display: block;
   line-height: 1.4;
 }
+
+.developer label.reviewItem {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--edge);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.reviewItem input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0;
+  accent-color: var(--accent);
+}
+.reviewItem small {
+  display: block;
+}
+.reviewItem:has(:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+.noteDivider {
+  border: 0;
+  border-top: 1px solid var(--edge);
+  margin: 1.25rem 0;
+}
+.supplement + .supplement {
+  margin-top: 1.25rem;
+}
+.supplement .example > div {
+  min-width: 0;
+}
+.notePreview {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+}
+.notePreview p {
+  margin-block: 0.5rem;
+}

@@ -79,6 +79,7 @@ const engine = [
   'engine/practice',
   'engine/progress',
   'screens/path',
+  'content/pack-schema',
   'content/imports',
   'screens/app',
   'screens/decks',

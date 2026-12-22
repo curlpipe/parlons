@@ -1,1 +1,235 @@
-[]
+[
+  {
+    "lesson": 46,
+    "level": "A1",
+    "words": [
+      [
+        "viennoiserie",
+        "breakfast pastry",
+        "f"
+      ],
+      [
+        "kiwi",
+        "kiwi",
+        "m"
+      ],
+      [
+        "granola",
+        "granola",
+        "m"
+      ],
+      [
+        "brouillé",
+        "scrambled",
+        "adj"
+      ],
+      [
+        "cuit",
+        "cooked",
+        "adj"
+      ],
+      [
+        "bon",
+        "good",
+        "adj"
+      ],
+      [
+        "doré",
+        "golden",
+        "adj"
+      ],
+      [
+        "croquant",
+        "crunchy",
+        "adj"
+      ],
+      [
+        "allongé",
+        "americano",
+        "m"
+      ],
+      [
+        "décaféiné",
+        "decaf",
+        "m"
+      ],
+      [
+        "sucrette",
+        "sweetener",
+        "f"
+      ],
+      [
+        "mie",
+        "crumb",
+        "f"
+      ],
+      [
+        "brioché",
+        "brioche-style",
+        "adj"
+      ],
+      [
+        "céréalier",
+        "cereal-based",
+        "adj"
+      ],
+      [
+        "pressé",
+        "freshly squeezed",
+        "adj"
+      ]
+    ],
+    "phrases": [
+      [
+        "Un café crème, s’il vous plaît.",
+        "A white coffee, please."
+      ],
+      [
+        "Je prends la formule du matin.",
+        "I’ll have the morning set menu."
+      ],
+      [
+        "Vous avez du thé noir ?",
+        "Do you have black tea?"
+      ],
+      [
+        "Sans sucre, merci.",
+        "No sugar, thanks."
+      ],
+      [
+        "Encore un peu de lait, s’il vous plaît.",
+        "A little more milk, please."
+      ],
+      [
+        "Une petite cuillère, s’il vous plaît.",
+        "A teaspoon, please."
+      ],
+      [
+        "Je préfère une table en terrasse.",
+        "I prefer a table outside."
+      ],
+      [
+        "C’est chaud et frais.",
+        "It’s hot and fresh."
+      ],
+      [
+        "L’addition pour le petit-déjeuner, s’il vous plaît.",
+        "The breakfast bill, please."
+      ],
+      [
+        "On peut partager une crêpe ?",
+        "Can we share a crepe?"
+      ]
+    ],
+    "sentences": [
+      [
+        "Le matin, je bois un café noir.",
+        "In the morning, I drink a black coffee."
+      ],
+      [
+        "Elle prend du pain complet et du fromage.",
+        "She has wholemeal bread and cheese."
+      ],
+      [
+        "Nous commandons deux tasses de thé.",
+        "We order two cups of tea."
+      ],
+      [
+        "Il verse un peu de lait dans sa tasse.",
+        "He pours a little milk into his cup."
+      ],
+      [
+        "Vous mangez une crêpe chaude sur la terrasse ?",
+        "Are you eating a hot crepe on the terrace?"
+      ],
+      [
+        "Je ne prends pas de sucre dans mon café.",
+        "I don’t take sugar in my coffee."
+      ],
+      [
+        "Tu préfères une gaufre ou une salade de fruits ?",
+        "Do you prefer a waffle or a fruit salad?"
+      ],
+      [
+        "Le serveur apporte le plateau et une serviette.",
+        "The waiter brings the tray and a napkin."
+      ],
+      [
+        "Aujourd’hui, nous arrivons tôt au comptoir.",
+        "Today, we arrive early at the counter."
+      ],
+      [
+        "Elles partagent une assiette de pommes et de poires.",
+        "They share a plate of apples and pears."
+      ],
+      [
+        "J’aime beaucoup le chocolat chaud en hiver.",
+        "I really like hot chocolate in winter."
+      ],
+      [
+        "Il coupe une tranche de pain avec un couteau.",
+        "He cuts a slice of bread with a knife."
+      ],
+      [
+        "Nous n’avons pas de place à l’intérieur.",
+        "We don’t have a seat inside."
+      ],
+      [
+        "Elle réchauffe la boisson et remplit le verre.",
+        "She warms the drink and fills the glass."
+      ],
+      [
+        "Merci pour le service et la formule rapide.",
+        "Thank you for the service and the quick set menu."
+      ]
+    ],
+    "idioms": [
+      [
+        "avoir la tête dans le brouillard",
+        "to feel groggy",
+        "J’ai encore la tête dans le brouillard avant mon café.",
+        "I still feel groggy before my coffee.",
+        "Why aren’t you reading the menu yet?",
+        "Are you ready to order your drink?",
+        "How do you feel right after waking up?"
+      ],
+      [
+        "se lever du bon pied",
+        "to wake up in a good mood",
+        "Je me lève du bon pied avec ce soleil sur la terrasse.",
+        "I’m in a great mood this morning with this sun on the terrace.",
+        "Why are you smiling at the waiter?",
+        "What makes this morning feel so easy?",
+        "How are you starting your day today?"
+      ],
+      [
+        "couper la faim",
+        "to take the edge off hunger",
+        "Une compote suffit pour couper la faim ce matin.",
+        "A fruit sauce is enough to take the edge off hunger this morning.",
+        "Do you need a big meal before walking?",
+        "Will a small bowl hold you until lunch?",
+        "Why aren’t you ordering the full set menu?"
+      ]
+    ],
+    "grammar": [
+      [
+        "Whole foods vs. part of a food",
+        "Use a definite article (**le**, **la**, **les**) when talking about a food in general (likes, dislikes, or whole items), and use a partitive (**du**, **de la**, **de l’**) when ordering an unmeasured share. A common mistake is using **du** or **de la** after **aimer** or **préférer**.",
+        "J’aime le café noir le matin.",
+        "I like black coffee in the morning.",
+        "Je prends du café noir ce matin.",
+        "I’m having black coffee this morning.",
+        "Avoid **j’aime du café** for general preference; use **le**/**la**/**les** with verbs of preference."
+      ]
+    ],
+    "culture": [
+      [
+        "Breakfast at the counter vs. table",
+        "In many French cafés, standing at the comptoir (counter) is often faster and cheaper than sitting at a table or en terrasse (outside), where service charges can raise the price. A formule (set menu) usually pairs one hot drink with a pastry or bread.",
+        "Je prends un expresso au comptoir, s’il vous plaît.",
+        "An espresso at the counter, please."
+      ]
+    ]
+  }
+]

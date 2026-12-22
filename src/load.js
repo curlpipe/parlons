@@ -25,7 +25,23 @@ async function loadCourse() {
   }
   await loadScript('course.js')
 }
-loadCourse()
+// A local server reads the tracked packs on each reload. Static builds ship
+// the same content inside the compressed course and require no API.
+const localEditor = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+const livePacks = localEditor
+  ? fetch('/__parlons/imports', { cache: 'no-store' })
+      .then((res) =>
+        res.ok && res.headers.get('content-type')?.includes('application/json') ? res.json() : null,
+      )
+      .catch(() => null)
+  : null
+Promise.all([loadCourse(), livePacks])
+  .then(([, packs]) => {
+    if (Array.isArray(packs)) {
+      course.imports = packs
+      window.parlonsLocalWriter = true
+    }
+  })
   .then(() => loadScript('exercises.js'))
   .catch(() => {
     document.querySelector('main').textContent = 'Could not load the course. Please reload to try again.'
