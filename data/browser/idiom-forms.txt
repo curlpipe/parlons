@@ -1,0 +1,207 @@
+145|Avoir la dalle|To be starving
+146|Avoir une faim de loup|To be as hungry as a wolf
+147|Avoir un petit creux|To feel peckish
+148|Manger comme quatre|To eat enough for four
+149|Avoir les dents qui rayent le parquet|To be fiercely ambitious
+150|Avoir un chat dans la gorge|To have a frog in one’s throat
+151|Avoir la gorge nouée|To feel choked up
+152|Avoir la tête qui tourne|To feel dizzy
+153|Avoir la tête ailleurs|To be distracted
+154|Avoir un trou de mémoire|To have a mental blank
+155|Avoir la mémoire courte|To have a short memory
+156|Avoir le mot sur le bout de la langue|To have a word on the tip of one’s tongue
+157|Avoir les mains liées|To have one’s hands tied
+158|Avoir du mal à suivre|To struggle to keep up
+159|Avoir du boulot par-dessus la tête|To be snowed under with work
+160|Avoir besoin de souffler|To need a breather
+161|Avoir la tête sous l’eau|To feel overwhelmed
+162|Avoir les jambes en coton|To have legs like jelly
+163|Avoir des fourmis dans les jambes|To have pins and needles in one’s legs
+164|Avoir la chair de poule|To get goosebumps
+165|Avoir froid dans le dos|To feel a chill down one’s spine
+166|Avoir le cœur qui bat la chamade|To feel one’s heart pounding
+167|Avoir le cœur gros|To have a heavy heart
+168|Avoir le cœur sur les lèvres|To feel sick
+169|Avoir le moral à zéro|To feel utterly demoralised
+170|Avoir le blues|To feel blue
+171|Avoir la boule au ventre|To have knots in one’s stomach
+172|Avoir une peur bleue|To be terrified
+173|Avoir le trac|To have stage fright
+174|Avoir la trouille|To be scared stiff
+175|Avoir chaud|To feel hot or have a close call
+176|Avoir du bol|To be lucky
+177|Avoir la poisse|To have rotten luck
+178|Avoir un coup de barre|To suddenly run out of energy
+179|Avoir un coup de mou|To feel sluggish
+180|Avoir la forme|To feel fit
+181|Avoir la patate|To be full of energy
+182|Avoir du mal à y croire|To find it hard to believe
+183|Avoir un faible pour lui|To have a soft spot for him
+184|Avoir le béguin pour elle|To have a crush on her
+185|Avoir d’autres chats à fouetter|To have other fish to fry
+186|Avoir du temps à tuer|To have time to kill
+187|Perdre le fil|To lose the thread
+188|Faire le tour de la question|To look at the issue from every angle
+189|Vendre la mèche|To let the secret slip
+190|Rater le coche|To miss one’s chance
+191|Avoir le dernier mot|To get the last word
+192|Trouver chaussure à son pied|To find one’s perfect match
+193|Mettre le doigt dessus|To put one’s finger on it
+194|Faire un saut chez lui|To pop round to his place
+195|Être à plat|To be exhausted
+196|Être sur les rotules|To be worn out
+197|Être à bout|To be at the end of one’s tether
+198|Être dans le pétrin|To be in a pickle
+199|Être dans les choux|To be out of the running
+200|Être dans le rouge|To be overdrawn
+201|Être à sec|To be out of cash
+202|Être fauché|To be broke
+203|Être aux anges|To be over the moon
+204|Être sur un petit nuage|To be on cloud nine
+205|Être tout ouïe|To be all ears
+206|Être à côté de la plaque|To be way off the mark
+207|Être de la partie|To join in
+208|Être partant|To be up for it
+209|Être de bonne humeur|To be in a good mood
+210|Être mal à l’aise|To feel awkward
+211|Tomber de haut|To be in for a shock
+212|Tomber sur lui|To bump into him
+213|Passer à côté|To miss out
+214|Être au bout du rouleau|To be completely spent
+215|Être dans le brouillard|To feel foggy
+216|Être sur la bonne voie|To be on the right track
+217|Être dans le même bateau|To be in the same boat
+218|Être à deux doigts de partir|To be on the verge of leaving
+220|Ne plus en pouvoir|To be unable to take any more
+221|N’y être pour rien|To have nothing to do with it
+222|Ne pas en revenir|To be unable to get over it
+223|Ne pas en croire ses yeux|To hardly believe one’s eyes
+224|Ne pas en croire ses oreilles|To hardly believe one’s ears
+225|Ne pas fermer l’œil|To not sleep a wink
+226|Ne pas avoir le cœur à rire|To not feel like laughing
+227|Ne pas avoir une minute à soi|To have no time to oneself
+228|Ne pas avoir un sou|To be penniless
+229|Ne rien y voir|To be unable to see a thing
+230|Ne rien y comprendre|To make no sense of it
+231|N’avoir rien à perdre|To have nothing to lose
+232|Ne pas avoir le choix|To have no choice
+233|Ne pas avoir dit son dernier mot|To still have something to say
+234|Ne plus savoir où donner de la tête|To not know which way to turn
+235|Se débrouiller|To get by
+236|Se régaler|To really enjoy a meal
+237|Se faire du souci|To worry
+238|Se faire des idées|To imagine things
+239|Se creuser la tête|To rack one’s brains
+240|Se faire avoir|To get taken in
+241|Se tromper de chemin|To take a wrong turn
+242|Se mettre dans de beaux draps|To get into a fine mess
+243|S’en ficher|To not care
+244|S’en sortir|To manage
+245|Avoir les pieds sur terre|To be down to earth
+246|Avoir la grosse tête|To be big-headed
+247|Avoir la tête sur les épaules|To have a good head on one’s shoulders
+248|Avoir la tête dure|To be stubborn
+249|Avoir bon dos|To make a convenient scapegoat
+250|Avoir le dos large|To be able to take a lot of blame
+251|Avoir les yeux partout|To have eyes everywhere
+252|Avoir le nez fin|To have good instincts
+253|Avoir les dents longues|To be very ambitious
+254|Avoir la dent dure|To be a harsh critic
+255|Avoir le sens de la répartie|To be quick with a comeback
+256|Avoir la langue bien pendue|To have the gift of the gab
+257|Avoir un cœur d’or|To have a heart of gold
+258|Avoir un cœur de pierre|To have a heart of stone
+259|Avoir le cœur bien accroché|To have a strong stomach
+260|Avoir les nerfs à vif|To be on edge
+261|Avoir la main lourde|To be heavy-handed
+262|Avoir le pied marin|To have good sea legs
+264|Avoir du cran|To have guts
+265|Avoir du flair|To have a keen instinct
+266|Avoir du plomb dans la tête|To have a sensible head on one’s shoulders
+267|Avoir plus d’un tour dans son sac|To have more than one trick up one’s sleeve
+268|Avoir le vent en poupe|To have the wind in one’s sails
+269|Mettre les voiles|To take off
+270|Prendre la poudre d’escampette|To make a quick getaway
+271|Tourner les talons|To turn on one’s heel
+272|Casser sa pipe|To kick the bucket
+273|Toucher le fond|To hit rock bottom
+274|Brûler les étapes|To skip essential steps
+275|Perdre la face|To lose face
+276|Faire marche arrière|To back down
+277|Jouer le jeu|To play along
+278|Voir rouge|To see red
+279|Avoir carte blanche|To be given free rein
+280|Prendre le large|To slip away
+281|Faire mouche|To hit the mark
+282|Tirer le gros lot|To hit the jackpot
+283|Vendre la peau de l’ours avant de l’avoir tué|To count one’s chickens before they hatch
+284|Mordre à l’hameçon|To take the bait
+285|Tirer les ficelles|To pull the strings
+286|Mener la danse|To call the shots
+287|Prendre les devants|To take the initiative
+288|Mettre les bouchées doubles|To double one’s efforts
+289|Faire des pieds et des mains|To go to great lengths
+290|Mettre les petits plats dans les grands|To pull out all the stops for guests
+291|Faire bonne figure|To put on a brave face
+292|Garder la tête froide|To keep a cool head
+293|Garder les pieds sur terre|To stay grounded
+294|Voir grand|To think big
+295|Voir tout en noir|To see everything in a negative light
+296|Broyer du noir|To feel gloomy
+297|Ronger son frein|To champ at the bit
+298|Prendre son mal en patience|To wait patiently
+299|Mettre de côté|To save money
+300|Joindre les deux bouts|To make ends meet
+301|Rouler sur l’or|To be rolling in money
+302|Jeter l’argent par les fenêtres|To throw money away
+303|Vivre au jour le jour|To live from day to day
+304|Vivre au-dessus de ses moyens|To live beyond one’s means
+305|Donner le ton|To set the tone
+306|Donner le change|To keep up appearances
+307|Donner un coup de main|To lend a hand
+308|Tendre l’oreille|To listen closely
+309|Fermer les yeux là-dessus|To turn a blind eye to it
+310|Garder un œil sur nous|To keep an eye on us
+311|Faire la pluie et le beau temps|To rule the roost
+312|Se mettre en quatre|To bend over backwards
+314|Se couper en quatre|To do everything possible to help
+315|Se mettre le doigt dans l’œil|To be completely mistaken
+316|Se faire un sang d’encre|To worry oneself sick
+317|Se faire tout petit|To try to go unnoticed
+318|Se donner à fond|To give it one’s all
+319|Se reposer sur ses lauriers|To rest on one’s laurels
+321|Se jeter à l’eau|To take the plunge
+322|Se noyer dans un verre d’eau|To be overwhelmed by the smallest problem
+323|Se lever du pied gauche|To get up on the wrong side of the bed
+324|Se voiler la face|To refuse to face the truth
+325|Se débrouiller comme un chef|To handle it like a pro
+326|Ne pas mâcher ses mots|To speak bluntly
+327|Ne pas faire de cadeaux|To show no mercy
+328|Ne pas perdre le nord|To keep one’s wits about one
+329|Ne pas tenir en place|To be unable to sit still
+330|Ne pas savoir sur quel pied danser|To not know where one stands
+331|Ne pas faire les choses à moitié|To do things thoroughly
+332|Ne pas avoir froid aux yeux|To be fearless
+333|Ne pas avoir sa langue dans sa poche|To speak one’s mind
+334|Ne pas y aller de main morte|To go all out
+335|Tourner la page|To turn over a new leaf
+336|Faire table rase du passé|To wipe the slate clean
+337|Prendre la vie du bon côté|To look on the bright side
+338|Prendre la clé des champs|To run off to freedom
+339|Prendre le taureau par les cornes|To take the bull by the horns
+340|Tirer son épingle du jeu|To come out of a tricky situation well
+341|Tirer le diable par la queue|To struggle to make ends meet
+342|Chercher la petite bête|To nitpick
+343|Mettre la charrue avant les bœufs|To put the cart before the horse
+344|Remuer ciel et terre|To move heaven and earth
+345|Croiser les doigts|To cross one’s fingers
+346|Toucher du bois|To touch wood
+347|Bien s’en sortir|To get off lightly
+348|Y être presque|To be nearly there
+349|Faire avec|To make do
+351|Se tenir au courant|To keep each other posted
+352|Se donner un coup de fil|To give each other a call
+353|Se serrer les coudes|To stick together
+354|Faire la queue|To stand in line
+355|Tourner en rond|To go round in circles
+358|Garder le contact|To keep in touch

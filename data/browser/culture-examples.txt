@@ -1,0 +1,11 @@
+0|Une baguette, s’il vous plaît.|One baguette, please.
+37|On peut se tutoyer ?|Shall we use tu with each other?
+39|Ce sera tout, merci.|That will be all, thanks.
+69|J’ai appelé le quinze.|I called the emergency medical service on 15.
+69|Une personne est tombée.|Someone has fallen.
+70|Vous restez bien deux nuits ?|You’re staying two nights, is that right?
+107|Quel document acceptez-vous ?|Which document do you accept?
+370|La réunion de jeudi est avancée à mardi.|Thursday’s meeting has been brought forward to Tuesday.
+374|Vous êtes ici chez vous.|Make yourself at home.
+382|Je joins l’article.|I’m attaching the article.
+989|Un car prendra le relais, car la voie est fermée.|A coach will take over because the track is closed.

@@ -61,6 +61,9 @@ function Activities({ id }) {
           Start full lesson
         </button>
       </article>
+      <article className="cultureCard">
+        <ExerciseContent html={culturalNote(id)} />
+      </article>
       <ExerciseContent key={id} html={workedGuide(id)} />
       <article className="activityPanel">
         <div className="between">
@@ -93,7 +96,26 @@ function Activities({ id }) {
             {list.filter((a) => a.phrase).map(activityRow)}
           </section>
         )}
-        <h3>Practise the skills</h3>
+        {modules[id].idiomIds && (
+          <details className="lessonPhrases lessonIdioms">
+            <summary>Idioms in context · {modules[id].idiomIds.length}</summary>
+            {modules[id].idiomIds.map((j) => (
+              <div className="example" key={j}>
+                <div className="grow">
+                  <b lang="fr">{idioms[j][0]}</b>
+                  <small>{idioms[j][1]}</small>
+                </div>
+                <button
+                  className="link"
+                  onClick={() => run(idiomItems(j), 'Idiom practice', () => lesson(id))}
+                >
+                  Practise
+                </button>
+              </div>
+            ))}
+          </details>
+        )}
+        <h3 className="skillsHeading">Practise the skills</h3>
         <p>
           Answer every item and get at least 80% right in each activity. Your latest answer counts.
           Resume across sessions or in daily practice.
@@ -109,10 +131,11 @@ export function Lesson({ id }) {
     conversation = modules[m.dialogue]
   const links = [
     ['Activities', 'activityPanel'],
+    ['Francophonie', 'cultureCard'],
     ['Grammar', 'guide'],
-    ['Culture', 'cultureCard'],
     ...(studyKeys(id).length ? [['Vocabulary', 'lessonWords']] : []),
     ...(phraseKeys(id).length ? [['Phrases', 'lessonPhrases']] : []),
+    ...(m.idiomIds ? [['Idioms', 'lessonIdioms']] : []),
   ]
   if (conversation) links.push(['Conversation', 'conversationCard'])
   return (
@@ -155,9 +178,6 @@ export function Lesson({ id }) {
         ))}
       </div>
       <Activities id={id} />
-      <article className="cultureCard">
-        <ExerciseContent html={culturalNote(id)} />
-      </article>
       {conversation && (
         <article className="conversationCard">
           <h3>

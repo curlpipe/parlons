@@ -1,4 +1,3 @@
-const { modules, cards, verbs, idioms } = course
 const escapeText = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const $ = (s) => document.querySelector(s)
 const icon = (name, size = 20) =>
@@ -51,11 +50,12 @@ async function boot() {
   newLearner =
     !db.tutorial && !db.done.length && !db.log.length && !db.testScores && !Object.keys(db.seen).length
   migrate()
+  const upgraded = upgradeVocabulary()
   if (db.placedAt != null) db.placedAt = modules[db.placedAt]?.alias ?? db.placedAt
   level = activeLevel()
   // Even when both storage APIs are blocked, allow temporary practice and backup export.
   // Writes stay ordered without delaying the first paint. Storage reports errors.
-  save().catch(() => {})
+  Parlons.saveProgress(db, upgraded).catch(() => {})
   Parlons.mount()
   if (newLearner) tutorial()
 }

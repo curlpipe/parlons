@@ -14,6 +14,27 @@ module.exports = function addLessons(data, read) {
     modules[id].cultureContext = context
   }
   if (cultureIds.size) throw Error('Missing culture for ' + [...cultureIds])
+  for (const [id, name, explanation, url, ...rest] of lines('culture-terms')) {
+    const lesson = modules[id]
+    if (
+      !lesson?.cultureContext ||
+      !name ||
+      !explanation ||
+      rest.length ||
+      (url && !url.startsWith('https://'))
+    )
+      throw Error('Invalid cultural term ' + id)
+    ;(lesson.terms ??= []).push({ name, explanation, url })
+  }
+  for (const [id, ...row] of lines('guide-revisions')) {
+    if (!modules[id]?.cultureContext || row.length !== 7 || row.some((x) => !x))
+      throw Error('Invalid guide ' + id)
+    modules[id].guide = row
+  }
+  for (const [id, fr, en, ...extra] of lines('culture-examples')) {
+    if (!modules[id]?.cultureContext || !fr || !en || extra.length) throw Error('Invalid example ' + id)
+    ;(modules[id].cultureExamples ??= []).push([fr, en])
+  }
   // These longer worked examples belong to the shared grammar of a unit.
   const upper = new Map(units.filter((u) => u.level >= 3).map((u) => [u.source, u]))
   for (const [id, ...steps] of lines('grammar/reasoning')) {

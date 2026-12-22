@@ -43,6 +43,7 @@ for (const card of Object.values(data.cards)) {
   copy(card.audio)
 }
 require('./scripts/lessons.cjs')(data, read)
+require('./scripts/vocabulary.cjs')(data, read)
 const scenarios = new Map(
   read('data/browser/scenarios.txt')
     .trim()
@@ -59,8 +60,10 @@ data.scenarios = data.idioms.map(([phrase]) => {
   return prompts
 })
 
+require('./scripts/idioms.cjs')(data, read)
 // The offline entry cannot fetch local JSON. HTTP uses compressed data with
 // an immutable URL that changes only when course content changes.
+data.imports = JSON.parse(read('data/browser/imports.json'))
 const payload = JSON.stringify(data)
 const hash = require('node:crypto').createHash('sha256').update(payload).digest('hex').slice(0, 16)
 const courseFile = 'course-' + hash + '.bin'
@@ -76,6 +79,7 @@ const engine = [
   'engine/practice',
   'engine/progress',
   'screens/path',
+  'content/imports',
   'screens/app',
   'screens/decks',
   'screens/manager',
@@ -90,6 +94,7 @@ const engine = [
   'content/guides',
   'practice/grammar-games',
   'storage/backup',
+  'storage/vocabulary',
   'engine/activities',
   'practice/prepositions',
   '../data/browser/prepositions',

@@ -42,7 +42,7 @@ const cultureEnglish={
 Object.assign(cultureNotes,{
  1475:['Foot or soccer?', 'In Québec, listen for le soccer. In France, friends arranging a kickabout will often shorten football to foot.', 'On joue au soccer samedi ?'],
  1476:['A game of pétanque', 'In the south of France you may hear someone ask whether to pointer or tirer. The first means placing a ball near the small target, the second means trying to knock another ball away.', 'Tu tires ou tu pointes ?'],
- 1477:['A length of the pool', 'At a pool in francophone Canada, look for bain libre on the timetable. It means a public swimming session. Check the price separately.', 'À quelle heure commence le bain libre ?'],
+ 1477:['A length of the pool', 'At a pool in francophone Canada, look for bain libre on the timetable. It means a public swimming session. A swimming pool timetable might list bain libre beside cours de natation. The first is open swimming and the second is a lesson. Gratuit is the word for free admission.', 'À quelle heure commence le bain libre ?'],
  1478:['A winter invitation', 'In Québec, les raquettes can take you out on a snowy trail. The same word also refers to rackets on a tennis court. The activity gives the clue.', 'On va faire de la raquette en forêt.']
 })
 Object.assign(cultureEnglish,{1475:'Shall we play football on Saturday?',1476:'Are you shooting or placing?',1477:'What time does the public swim start?',1478:'We’re going snowshoeing in the forest.'})

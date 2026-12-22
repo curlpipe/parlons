@@ -231,7 +231,7 @@ export function Learn({ picks }) {
             subtitle={
               db.testScores
                 ? 'Suggested start · ' + levels[pathLevel(recommendation(db.testScores))]
-                : 'Unlock later lessons · 50 questions'
+                : 'Unlock later lessons · 60 questions'
             }
             tone={0}
             onClick={testHome}

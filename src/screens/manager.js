@@ -98,7 +98,13 @@ const lookupText = (s) =>
 let searchIndex
 function wordIndex() {
   return (searchIndex ??= libraryKeys.map((k) =>
-    [cards[k].fr, cards[k].originalFr || '', ...cards[k].en].map(lookupText),
+    [
+      cards[k].fr,
+      cards[k].originalFr || '',
+      ...cards[k].en,
+      modules[wordLesson.get(k)]?.title || '',
+      unitOf(wordLesson.get(k))?.title || '',
+    ].map(lookupText),
   ))
 }
 function library(restore = false) {
@@ -132,6 +138,11 @@ function selection() {
 function wordSet() {
   return selection().slice(libraryPage * 50, libraryPage * 50 + 50)
 }
+function librarySource(i) {
+  if (i == null) return ''
+  const title = unitOf(i).title + ' · ' + modules[i].title
+  return '<small class="librarySource">' + escapeText(title) + '</small>'
+}
 function renderWords() {
   const total = selection().length,
     pages = Math.ceil(total / 50)
@@ -145,7 +156,7 @@ function renderWords() {
      const c = cards[k],
        index = keys.indexOf(k)
      return `<div class="entry">${button(icon('Volume2', 17) + '<span class="sr">Listen</span>', 'readCard(' + index + ')', 'sound')}
- <div class="grow"><div class="wordHeading"><b>${c.fr}${c.gender ? ' (' + c.gender + ')' : ''}</b> ${levelBadge(wordBand(k))}</div><p>${c.en.slice(0, 4).join(' · ')}</p></div>
+ <div class="grow"><div class="wordHeading"><b>${c.fr}${c.gender ? ' (' + c.gender + ')' : ''}</b> ${levelBadge(wordBand(k))}</div><p>${c.en.slice(0, 4).join(' · ')}</p>${librarySource(wordLesson.get(k))}</div>
  ${db.seen[k] ? icon('CircleCheck') : button(icon('Plus', 16) + 'Add', 'collect(keys[' + index + ']);save();renderWords()', 'link')}</div>`
    })
    .join('')}</article>`

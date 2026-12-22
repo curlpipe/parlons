@@ -99,10 +99,11 @@ const { chromium } = require('playwright'),
         (el) => el.textContent,
       )
       if (
-        packs.join('|') !== 'Meeting someone|Greetings & introductions|Origins|All vocabulary' ||
+        packs.filter((t) => !t.endsWith(' · More words')).join('|') !==
+          'Meeting someone|Greetings & introductions|Origins|First conversations|All vocabulary' ||
         $('.activityPanel .row b').textContent !== packs[0]
       )
-        throw Error('pack sequence')
+        throw Error('pack sequence ' + packs.join('|'))
       $('.lessonWords .row').click()
       if (!document.querySelector('.entry')) throw Error('pack did not open')
       deckBack()
@@ -194,16 +195,25 @@ const { chromium } = require('playwright'),
     await click('Begin level test')
     await click('Not sure')
     await p.evaluate(() => {
+      for (const l of levels.keys()) {
+        const block = testItems.filter((q) => q.l === l)
+        if (
+          block.length !== 10 ||
+          block.filter((q) => q.listen).length !== 2 ||
+          block.some((q) => !q.prompt || !(q.answers || q.choices)[0])
+        )
+          throw Error('placement band ' + l)
+      }
       for (let i = 1; i < 4; i++) testAnswer(i, 0)
     })
-    await p.fill('#answer', 'Le chat dort')
+    await p.fill('#answer', await p.evaluate(() => testItems[4].answers[0]))
     await click('Submit')
     await p.evaluate(() => {
-      for (let i = 5; i < 50; i++) testAnswer(i, 0)
+      for (let i = 5; i < 60; i++) testAnswer(i, 0)
     })
-    assert.deepEqual(await p.evaluate(() => db.testScores), [7, 8, 8, 9, 8, 9])
+    assert.deepEqual(await p.evaluate(() => db.testScores), [9, 10, 10, 10, 10, 10])
     await click('Review mistakes (1)')
-    await click('window')
+    await click(await p.evaluate(() => assessment.misses[0].choices[0]))
     assert.equal(
       await p.evaluate(() => {
         delete speechSynthesis.speak
@@ -213,7 +223,7 @@ const { chromium } = require('playwright'),
     )
     await click('Continue')
     await click('Done')
-    assert.deepEqual(await p.evaluate(() => db.testScores), [7, 8, 8, 9, 8, 9])
+    assert.deepEqual(await p.evaluate(() => db.testScores), [9, 10, 10, 10, 10, 10])
     assert.deepEqual(await p.evaluate(() => dailyPicks()), pinned)
     await click('Start here')
     await click('Study tools & session length')
@@ -631,19 +641,42 @@ const { chromium } = require('playwright'),
         if (utterances.length !== 1) throw Error('manual test replay')
       }
       speak = originalSpeak
+      for (const [fr, level] of [
+        ['lumière', 0],
+        ['sapin', 2],
+      ]) {
+        const instances = libraryKeys.filter((k) => cards[k].fr === fr)
+        if (instances.length !== 1 || wordBand(instances[0]) !== level) throw Error('level for ' + fr)
+      }
+      if (
+        !lessonExamples(69).some(([fr]) => fr === 'J’ai appelé le quinze.') ||
+        !culturalNote(69).includes('Service d’aide médicale urgente')
+      )
+        throw Error('SAMU')
+      if (path.filter((i) => workedGuide(i).includes('Choosing the article')).length !== 1)
+        throw Error('article guide')
+      if (idioms.filter((_, id) => idiomVariation(id, idiomBands[id])).length < 180)
+        throw Error('Missing conjugated idioms')
       const taught = new Set(),
         seenVerbs = new Set(),
         examples = new Set()
       for (let j = 0; j < idioms.length; j++) {
-        const scenes = idiomItems(j).filter((q) => q.scenario)
+        const items = idiomItems(j, 5)
+        if (
+          !items.at(-1).hint.endsWith(levels[idiomBands[j]]) ||
+          items.some((q) => !q.answers[0] || q.fr.includes('undefined'))
+        )
+          throw Error('idiom level ' + j)
+        const scenes = items.filter((q) => q.scenario)
         if (
           scenes.length !== 3 ||
           new Set(scenes.map((q) => q.prompt)).size !== 3 ||
           scenes.some((q) => q.choices || q.order || !q.answers[0])
         )
           throw Error('scenario coverage ' + j)
-        const targets = levels.map((_, l) => idiomItems(j, l).at(-1).fr)
-        if (new Set(targets).size !== 6) throw Error('idiom progression')
+        const targets = path.filter((i) => modules[i].idiomIds?.includes(j))
+        if (targets.length !== 1 || pathLevel(targets[0]) !== idiomBands[j])
+          throw Error('idiom progression')
       }
       for (const u of units)
         for (const i of [...u.core, ...u.extra]) {
@@ -831,7 +864,7 @@ const { chromium } = require('playwright'),
         )
           throw Error('review ' + l)
       }
-      if (expressionIndex().filter((x) => x.type === 'Sentences').length !== 7965)
+      if (expressionIndex().filter((x) => x.type === 'Sentences').length <= 7965)
         throw Error('missing sentences')
       for (const u of units) if (guideByUnit.get(u.source)?.length !== 7) throw Error('guide ' + u.id)
       db.done = []
@@ -896,7 +929,7 @@ const { chromium } = require('playwright'),
       true,
     )
     await p.evaluate(() => {
-      if (idioms.length !== 500 || new Set(idioms.map((x) => x[0])).size !== 500)
+      if (idioms.length < 500 || new Set(idioms.map((x) => x[0])).size !== idioms.length)
         throw Error('idiom coverage')
       if (wordBand('lex-maillot') !== 0 || !deck(53).includes('lex-maillot'))
         throw Error('early vocabulary')

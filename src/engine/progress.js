@@ -54,13 +54,22 @@ function lessonStatus(i) {
     ratio: finished(i) ? 1 : best ? best / 100 : count ? covered / count : 0,
   }
 }
-const bankKeys = (i) => [...new Set([...deck(i), ...Object.values(modules[i].packs || {}).flat()])]
+const bankKeys = (i) => [
+  ...new Set([
+    ...deck(i),
+    ...Object.values(modules[i].packs || {}).flat(),
+    ...(modules[i].additions || []),
+    ...Object.values(modules[i].themes || {}).flat(),
+  ]),
+]
 const sourcesFor = (i) => [
   i,
   ...(modules[i].banks || []),
   ...(modules[i].dialogue != null ? [modules[i].dialogue] : []),
 ]
-const lessonKeys = (i) => [...new Set(sourcesFor(i).flatMap(bankKeys))]
+const lessonKeys = (i) => [
+  ...new Set([...sourcesFor(i).flatMap(bankKeys), ...(modules[i].importKeys || [])]),
+]
 const studyKeys = (i) => lessonKeys(i).filter((k) => !isPhrase(k))
 const phraseKeys = (i) => lessonKeys(i).filter(isPhrase)
 function unitCards(id) {

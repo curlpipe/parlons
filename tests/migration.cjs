@@ -19,8 +19,8 @@ async function verify(url) {
       tutorial: true,
       done: [0],
       daily: {},
-      reviews: { '0-bonjour|0': { box: 1, due: 12345 } },
-      seen: { '0-bonjour': true },
+      reviews: { '0-bonjour|0': { box: 1, due: 12345 }, 'lex-oncle|1': { box: 3, due: 123 } },
+      seen: { '0-bonjour': true, 'lex-oncle': true },
       log: [{ day: 123, k: '0-bonjour', lesson: 0, ok: true, area: 'Read it', ms: 500 }],
       size: 10,
     }
@@ -45,6 +45,9 @@ async function verify(url) {
     assert.equal(saved.history['lex-carte|0'].total, 1)
     assert.equal(saved.seen['lex-carte'], true)
     assert.equal(saved.reviews['lex-carte|0'].box, 1)
+    assert.equal(saved.seen['lex-oncle'], undefined)
+    assert.equal(saved.seen['2-mon oncle'], true)
+    assert.deepEqual(saved.reviews['2-mon oncle|1'], { box: 3, due: 123 })
     assert.equal(saved.size, 10)
     await p.locator('nav a[href="/library"]').click()
     await p.getByText('Word library', { exact: true }).click()
@@ -86,8 +89,8 @@ async function verify(url) {
       'inline',
     )
     await p.locator('.guide > summary').click()
-    await p.waitForFunction(()=>db.collapsedGuides?.includes(64))
-    await p.evaluate(()=>Parlons.flushProgress())
+    await p.waitForFunction(() => db.collapsedGuides?.includes(64))
+    await p.evaluate(() => Parlons.flushProgress())
     await p.reload()
     await p.locator('.guide:not([open])').waitFor()
     await p.getByRole('button', { name: 'Next lesson →' }).click()

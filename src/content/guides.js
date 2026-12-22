@@ -30,12 +30,7 @@ function guideFor(i) {
   const a = bank[0],
     b = bank.find((q) => q.answer !== a.answer) || bank[1]
   let rule = m.grammar,
-    tip =
-      'Read “' +
-      full(a) +
-      '” aloud. Cover “' +
-      a.answer +
-      '” and use the surrounding words to reconstruct the missing part.'
+    tip = m.clinic?.[6] || m.grammar
   let title = m.title
   if (m.type === 'verb') {
     const v = m.verbs[0],
@@ -55,76 +50,7 @@ function guideFor(i) {
       withSubject('je', form(v, t, 0), t) +
       ' with ' +
       withSubject('nous', form(v, t, 3), t) +
-      '. Check both the stem and the ending before changing the subject.'
-  } else if (m.type === 'extension') {
-    const words = studyKeys(i).map((k) => cards[k]),
-      noun = words.find((c) => c.gender && !c.plural),
-      v = lessonVerbs(i)[0]
-    if (noun) {
-      const article = withArticle(noun)
-      title = 'Determiners · ' + m.title
-      rule =
-        'When introducing ' +
-        noun.fr +
-        ' (' +
-        noun.en[0] +
-        '), choose ' +
-        (noun.gender === 'f' ? 'une' : 'un') +
-        ' for a single countable example. To refer back to something already identified, use ' +
-        article +
-        '.'
-      tip = article.startsWith('l’')
-        ? 'The apostrophe in ' +
-          article +
-          ' hides its gender. Check the ' +
-          (noun.gender === 'f' ? 'feminine' : 'masculine') +
-          ' agreement on any adjective that describes it.'
-        : 'In a phrase with de, use ' +
-          article.replace(/^le /, 'du ').replace(/^la /, 'de la ') +
-          '. With à, use ' +
-          article.replace(/^le /, 'au ').replace(/^la /, 'à la ') +
-          '.'
-    } else if (v && verbs[v].persons.includes(2)) {
-      title = 'Verb forms · ' + v
-      rule =
-        'For ' +
-        v +
-        ' (' +
-        verbs[v].meaning +
-        '), the past participle is ' +
-        verbs[v].pp +
-        '. Form a completed action with ' +
-        verbs[v].aux +
-        ' as the auxiliary.'
-      tip =
-        'Compare ' +
-        withSubject('il', form(v, 'Présent', 2), 'Présent') +
-        ' and ' +
-        withSubject('il', form(v, 'Passé composé', 2), 'Passé composé') +
-        '. The auxiliary carries the change of person.'
-    } else if (words.some((c) => c.group === 'Adverbs')) {
-      title = 'Adverb position · ' + m.title
-      rule =
-        'An adverb like ' +
-        words[0].fr +
-        ' modifies an action, a description or a whole statement. It keeps the same spelling even when the subject becomes plural.'
-      tip =
-        'Find the word modified by “' +
-        a.answer +
-        '” in the first example. A modifier of an adjective normally comes before it. A comment on the whole sentence can stand apart with a comma.'
-    } else {
-      title = 'Agreement · ' + m.title
-      rule =
-        'Check the gender and number of the noun described by ' +
-        words[0].fr +
-        '. An adjective can agree across a verb such as être or sembler, even when the noun is several words away.'
-      tip =
-        'In “' +
-        full(a) +
-        '”, identify the noun or pronoun first. Read the ending of “' +
-        a.answer +
-        '” on the page as well as listening. A plural s is often silent.'
-    }
+      '.'
   }
   const guide = [title, rule, full(a), a.english, full(b), b.english, tip]
   lessonNoteCache.set(i, guide)
@@ -148,6 +74,23 @@ function rememberGuide(id, open) {
   else collapsed.add(id)
   db.collapsedGuides = [...collapsed]
   save()
+}
+// Draw on the same bilingual examples shown above the lesson activities.
+function lessonExamples(i) {
+  if (!path.includes(i) || isDrill(i)) return []
+  const m = modules[i],
+    culture = lessonCulture(i),
+    guide = guideFor(i)
+  const seen = new Set(sentenceBank(i).map((q) => norm(q.prompt.replace('___', q.answer))))
+  const pairs = [[culture.fr, culture.en], ...(m.cultureExamples || [])]
+  for (const row of [guide, m.clinic]) if (row) pairs.push(row.slice(2, 4), row.slice(4, 6))
+  const u = unitOf(i)
+  if (i === u.source && u.reasoning) pairs.push(u.reasoning.slice(1, 3))
+  return pairs.filter(([fr, en]) => {
+    if (!fr || !en || !fr.includes(' ') || seen.has(norm(fr))) return false
+    seen.add(norm(fr))
+    return true
+  })
 }
 function workedGuide(i) {
   const u = unitOf(i),
@@ -173,7 +116,7 @@ function workedGuide(i) {
       : ''
   const [reason, fr, en, check] = u.reasoning || []
   const reasoning =
-    reason && m.type !== 'verb'
+    reason && i === u.source && m.type !== 'verb'
       ? '<p>' +
         escapeText(reason) +
         '</p>' +
@@ -187,12 +130,13 @@ function workedGuide(i) {
  <p>${rule}</p>
  ${rows ? guideTable(rows) : ''}
  ${pairExample(a, enA)}${pairExample(b, enB)}
- <p>${note}</p>
+ ${note === m.clinic?.[6] || note === rule ? '' : '<p>' + note + '</p>'}
  ${explanation}
  ${m.sample && ![a, b].includes(cards[m.sample].fr) ? example(m.sample) : ''}
  ${reasoning}
  ${lessonExplanation(m.clinic, pairExample)}
- ${nounGuide(i)}
+ ${(m.importGrammar || []).map((row) => lessonExplanation(row, pairExample)).join('')}
+ ${[37].includes(i) ? nounGuide(i) : ''}
  ${conjugationGuide(i)}
  ${gameGuide(i, pairExample)}
  </details>`

@@ -185,6 +185,70 @@ function bankPlan(i) {
       },
     })
   }
+  add(
+    'examples',
+    'Grammar & culture in context',
+    'BookOpen',
+    lessonExamples(i).map(([fr, en]) => ({
+      id: 'example:' + i + ':' + fr,
+      fr,
+      english: en,
+      prompt: en,
+      answers: [fr],
+      hint: 'Translate into French',
+      translation: true,
+    })),
+  )
+  // Imported tasks append in file order. Keep the original mastery slots intact.
+  if (m.importKeys || m.importSentences) {
+    const extra = (id, title, icon, items) =>
+      add(id, title, icon, items, {
+        task: 'extra-' + id,
+        size: items.length,
+        slots: items.map((_, j) => j),
+      })
+    const words = (m.importKeys || []).filter((k) => !isPhrase(k))
+    const phrases = (m.importKeys || []).filter(isPhrase)
+    for (const [mode, id, title, icon] of [
+      [0, 'core', 'Read and translate', 'BookOpen'],
+      [1, 'dictation', 'Listening check', 'Headphones'],
+      [2, 'write', 'Write in French', 'PenLine'],
+      [3, 'say', 'Say it aloud', 'Mic'],
+    ]) {
+      extra(
+        id,
+        title,
+        icon,
+        words.map((k) => ({ k, m: mode })),
+      )
+      extra(
+        'phrase-' + id,
+        title,
+        icon,
+        phrases.map((k) => phraseTask(k, mode)),
+      )
+    }
+    extra(
+      'gender',
+      'Masculine or feminine?',
+      'Languages',
+      words.filter((k) => cards[k].gender).map((k) => genderItem(k, i)),
+    )
+    extra(
+      'examples',
+      'Grammar & culture in context',
+      'BookOpen',
+      (m.importSentences || []).map(([fr, en]) => ({
+        id: 'extra:' + i + ':' + fr,
+        fr,
+        english: en,
+        prompt: en,
+        answers: [fr],
+        hint: 'Translate into French',
+        translation: true,
+      })),
+    )
+  }
   plans.set(i, list)
   return list
 }

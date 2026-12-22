@@ -8,6 +8,8 @@
 !/scripts/
 /scripts/*
 !/scripts/lessons.cjs
+!/scripts/vocabulary.cjs
+!/scripts/idioms.cjs
 !/vercel.json
 !/package.json
 !/package-lock.json

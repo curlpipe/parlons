@@ -49,6 +49,7 @@ function checkedProgress(text) {
     throw Error()
   if (data.size != null && ![5, 10, 15, 20, 30, 50].includes(data.size)) throw Error()
   if (data.placedAt != null && !path.includes(data.placedAt)) throw Error()
+  if (data.testLength != null && data.testLength !== 60) throw Error()
   if (data.testScores && !scores(data.testScores)) throw Error()
   if (
     data.placement &&
@@ -65,11 +66,15 @@ function checkedProgress(text) {
   )
     throw Error()
   for (const key of ['best', 'exams']) if (data[key] && !bag(data[key], integer)) throw Error()
-  if (data.collapsedGuides != null && (!Array.isArray(data.collapsedGuides) || !data.collapsedGuides.every(i=>path.includes(i)))) throw Error()
+  if (
+    data.collapsedGuides != null &&
+    (!Array.isArray(data.collapsedGuides) || !data.collapsedGuides.every((i) => path.includes(i)))
+  )
+    throw Error()
   if (data.picks && (!integer(data.picks.day) || !integer(data.picks.id) || !card(data.picks.k)))
     delete data.picks
   return Object.fromEntries(
-    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores reviewBudget picks collapsedGuides'
+    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores testLength vocabularyVersion reviewBudget picks collapsedGuides'
       .split(' ')
       .filter((k) => Object.hasOwn(data, k))
       .map((k) => [k, data[k]]),

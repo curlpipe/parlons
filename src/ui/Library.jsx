@@ -1,3 +1,4 @@
+import { Developer } from './Developer'
 import { Row, SessionSize } from './shared'
 
 export function Library() {
@@ -62,6 +63,7 @@ export function Library() {
           About Parlons · Learn for free ↗
         </a>
       </details>
+      <Developer />
     </>
   )
 }

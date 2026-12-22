@@ -1,0 +1,108 @@
+37|First conversations|âge étudiant étudiante nationalité bienvenue
+38|Staying in touch|appel voix contact télé page
+39|Questions and short answers|comment pourquoi combien quoi ici avec mais aussi alors encore déjà seulement tout peu mieux jamais souvent toujours
+39|Understanding each other|besoin aide attention raison excuse
+967|School and work|travail bureau lycée livre cours emploi
+40|Everyday time|hier début fin plusieurs
+41|Celebrations|noël cadeau vacances
+42|Making plans|longtemps
+2|People and relationships|vie
+43|People you meet|invité
+44|Faces and features|tête visage yeux œil bouche nez main bras pied dos cheveux dent corps jambe
+44|Describing people|gros pauvre important
+45|How you feel|malade cœur mal chance
+3|Ordering and paying|argent monnaie euro faim soif
+48|On the menu|sorbet bifteck
+4|Rooms at home|appartement balcon étage
+50|Light and heat|lumière électricité chauffage
+50|Furniture and appliances|télévision
+51|Inside and outside|dedans dehors haut
+51|Personal belongings|brosse
+52|Places in town|pharmacie police endroit
+54|Choosing clothes|neuf autre même cher moins plus
+55|The sky and the weather|lune
+56|Free time|chanson
+57|Invitation and reply|vite parfait
+38|Using a phone|internet
+85|Everyday actions|dormir rentrer travailler passer
+88|At the counter|vendre
+90|At home|laver
+92|Trying things on|changer
+93|Making plans|skier
+95|On the move|retourner visiter
+365|Study and development|adolescence récréation pensionnat cartable
+373|Stronger emotions|effroi ferveur frayeur mélancolie abomination délice furie zèle dégoût caprice optimisme espérance nostalgie consolation détachement sincérité vanité frisson admiration agonie fureur compassion terreur jalousie angoisse gratitude rancune dépit déception horreur panique désir crainte alerte pitié confus paisible ému mélancolique serein stupéfait peiné las
+373|Describing character|hypocrite dévoué audacieux cynique rusé ingrat héroïque autoritaire astucieux vigilant courtois tenace charitable indulgent négligent spontané méfiant docile avare obstiné vaniteux rigoureux altruiste
+373|Family ties|veuf veuve orphelin parente parrain amant
+74|School equipment and shapes|triangle cercle angle cube
+74|Colours and materials|souple épais mou solide rigide pointu lisse glissant fragile
+75|Textiles and craft|velours dentelle semelle manchette kimono châle étoffe soie couture tablier toque
+76|Devices and connections|disquette télégraphe satellite interface cassette
+70|Travel and accommodation|pavillon vestiaire bungalow habitation demeure
+71|On the road|tracteur accélérateur locomotive péage rail frein détour chargement chantier
+72|Inside a building|cloison corridor seuil grenier crémaillère plancher tuile rampe
+73|Household equipment|balai bassine chiffon rangement bougie allumette épingle flacon corbeille tonneau cendrier bac
+67|Health and the body|pus virus bactérie torse
+69|Emergency care|alarme sirène
+401|Trade and finance|yen bourse marchandise consommation
+405|Conflict and public safety|drogue stupéfiant artillerie dynamite fouet barricade bazooka projectile commando torture oppression
+413|Buildings and structures|observatoire souterrain égout moulin couvent crucifix synagogue autel hutte grange poteau écurie abattoir architecture barreau brique
+413|Industry and works|bulldozer mortier tôle usine structure
+417|Science and technology|réacteur rayonnement cylindre spirale sphère énergie trajectoire soude pôle astéroïde comète orbite cosmos laboratoire
+417|Science of time|intervalle cycle phase rapidité prématuré perpétuel précoce
+445|Physical geography|continent péninsule marécage récif dune ravin écume massif plaine cascade golfe détroit abîme roc gouffre falaise delta torrent étang pente ruisseau vallée col cap marais crête horizon prairie pré rocher volcan mont
+446|Trees and woodland|sapin chêne érable écorce pin branche racine graine gland gui
+446|Crops and flowers|pavot seigle bambou lavande lys lilas violette marguerite dahlia narcisse vigne moisson vignoble récolte blé cactus semence sève charrue iris
+444|Birds and insects|faisan bourdon mouette paon coccinelle hirondelle moineau rossignol merle hibou vautour corbeau faucon moustique pou puce larve griffe chouette colombe pie cygne
+444|Wildlife and habitats|zèbre chacal buffle puma babouin punaise lézard gorille rhinocéros panthère chenille étalon cobra crapaud chameau crocodile coyote sanglier lièvre truie phoque bélier ruche poulailler hameçon appât oie écureuil sabot
+444|Coasts and rivers|huître hareng anchois anguille maquereau morue pieuvre carpe truite crabe dauphin requin
+377|Severe weather|canicule ouragan inondation grêle étouffant tropical
+13|Sports and games|aviron haltères équitation patinage athlétisme judo volley-ball luge musculation
+385|Food and regional tastes|absinthe cognac andouille garniture confiserie fourneau persil cumin thym basilic piment pistache ragoût vinaigre bouillon tisane aubergine amande noisette asperge navet myrtille
+385|Objects in a story|amulette perruque marionnette phénix cercueil
+377|Countryside and farming|champ verger
+37|Getting acquainted|accent invitation camarade traduction
+38|Phones and computers|ordinateur vidéo radio journal application appareil
+39|Everyday questions|donc mauvais normal différent rapide intéressant exemple
+40|A day in order|enfin habitude
+41|Days off|visite
+42|Meeting up|environ debout exact certain
+44|Appearance|peau épaule doigt oreille
+45|How you feel|santé fatigué tranquille douleur mignon humeur
+46|Food and drink|nourriture boulanger goût
+47|Buying food|client liste moitié morceau paquet caisse choix meilleur
+48|Ordering a meal|portion champagne
+49|A place at the table|vide plein propre sale
+50|At home|logement garage
+52|Around town|docteur maire tour université
+54|Comparing things|pareil juste
+55|Outdoors|chaleur ombre
+56|Going out|spectacle joueur course
+58|On the move|vol voyager
+85|Daily routines|revenir
+86|Spending time together|revoir
+37|Introductions|identité groupe amitié
+38|Contact details|site information
+39|Keeping a conversation going|exactement presque simplement absolument probablement surtout partout
+41|Dates and events|date troisième
+42|Meeting up|avance pause
+43|People around you|infirmière policier directeur secrétaire journaliste artiste acteur
+44|Faces and features|cou ventre gorge
+45|Feelings and opinions|agréable amusant adorable bizarre excellent merveilleux rêve
+46|Starting the day|sommeil repos bain
+47|At the market|produit odeur vente
+48|Ordering food|commande
+49|At the table|couper
+50|Things around the house|machine bois bruit sombre
+52|Around town|boutique parking château théâtre ambulance
+53|Getting dressed|poche taille style
+55|Outdoors|nature marche
+56|Sport and competition|champion victoire
+57|Out and about|histoire image art programme
+58|Travelling|danger dangereux sécurité accident secours urgence
+59|Directions|proche autour passage distance
+60|Tickets and destinations|annonce pièce
+967|School and work|leçon prof note examen chef patron entreprise réunion projet
+85|Making plans|oublier accepter rejoindre
+86|Talking together|discuter raconter
+90|At home|tomber bouger

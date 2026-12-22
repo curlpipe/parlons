@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node build-site.cjs",
-    "test": "node build-site.cjs && node scripts/test.cjs && node tests/migration.cjs",
+    "test": "node build-site.cjs && node scripts/test.cjs && node tests/migration.cjs && node tests/imports.cjs",
     "start": "node scripts/serve.cjs",
     "dev": "node build-site.cjs && node scripts/serve.cjs",
     "format": "prettier --write src scripts tests build-site.cjs"

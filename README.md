@@ -72,9 +72,9 @@ The expressions collection includes 500 idioms, conversational turns and proverb
 
 ## Placement and immersion
 
-Choose **Level test** under Learn for 50 questions across six bands. Each includes multiple choice, dictation, recall and written grammar. Choose **Not sure** to skip. A score of 75% advances to the next band. Partial scores place you within the first band below the threshold. Placement unlocks earlier material and preserves previous access. Lesson completion still requires passing the lesson.
+Choose **Level test** under Learn for 60 questions across six bands. Each includes multiple choice, dictation, recall and written grammar. Choose **Not sure** to skip. A score of 75% advances to the next band. Partial scores place you within the first band below the threshold. Placement unlocks earlier material and preserves previous access. Lesson completion still requires passing the lesson.
 
-The 178 lessons include 7,965 translated examples. Merged workshops retain the examples from their component lessons. Some examples are automatically selected and translated, so individual glosses and level estimates may need review. See [sources](sources/README.md).
+The 178 lessons include 7,965 base examples plus bilingual sentences from grammar and culture notes. Edit `data/browser/vocabulary-plan.txt` for reviewed placements and `lesson-idioms.txt` for lesson assignments. Idiom IDs are zero-based scenario rows. Keep the original utterance in the scenario source and put dictionary forms in `idiom-forms.txt`. Merged workshops retain the examples from their component lessons. Some examples are automatically selected and translated, so individual glosses and level estimates may need review. See [sources](sources/README.md).
  
 ## Session settings and dictation
 
@@ -126,3 +126,11 @@ The final path is organised by `tree.py`, `themes_tree.py` and `integrate.py`. E
 Each lesson combines its original exercise banks using their saved item slots. The full lesson button runs every activity without the usual round limit. Individual activities still follow the selected session length. The level exam remains separate.
 
 Culture notes live in `data/browser/culture.js` and `culture-notes.txt`. Library includes 40 original French civic practice questions in `data/browser/civic.txt` covering the [five official themes](https://formation-civique.interieur.gouv.fr/examen-civique/informations-g%C3%A9n%C3%A9rales-sur-lexamen-civique/). These exercises are a study aid. For the official list, consult the [Ministry of the Interior](https://www.immigration.interieur.gouv.fr/documentation/guides-textes-et-brochures/questions-de-connaissance-pour-lexamen-civique-nationalite-francaise.html).
+
+## Adding lesson material
+
+Open **Library → Developer panel** and select the level, unit and lesson. Copy the prompt into an AI tool and paste its JSON reply back into the panel. Use a smaller word count if the reply is truncated. Review the level, translations and examples before applying them. The checker matches French text across the course, ignoring case, apostrophe style, œ/oe, spacing and final punctuation. It keeps accents distinct. It cannot assess meaning or grammatical accuracy.
+
+**Add to this browser** stores packs in local storage on this origin. Export local packs separately from progress. When moving browsers, restore the packs before importing any progress that refers to their cards. **Download clean JSON** saves the current validated additions without installing them.
+
+For a shared release, start from the latest build, apply your reviewed packs, then use **Export merged course additions**. Put that array in [data/browser/imports.json](data/browser/imports.json) and run `npm test` before deploying. When using individual clean files instead, append their array entries to the existing array in order. Keep existing packs in place to preserve activity slots. The original generated course archive stays unchanged.

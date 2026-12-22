@@ -1286,3 +1286,74 @@ details.guide {
 .lessonPhrases {
   scroll-margin-top: 20px;
 }
+
+.activityPanel .lessonPhrases,
+.activityPanel .skillsHeading {
+  margin: 24px 0 0;
+  padding: 0;
+}
+.activityPanel .lessonPhrases details,
+.activityPanel details.lessonIdioms {
+  margin-bottom: 0;
+  border: 0;
+  padding-bottom: 0;
+}
+.cultureTerms {
+  border-left: 3px solid #6ae1c3;
+  padding-left: 1rem;
+  line-height: 1.6;
+}
+.cultureTerms dt {
+  font-weight: 700;
+  color: #90e9d5;
+  margin-top: 1rem;
+}
+.cultureTerms dd {
+  margin: 0.35rem 0 0;
+}
+.cultureTerms a {
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+.developer {
+  overflow-wrap: anywhere;
+}
+.developer details p {
+  white-space: pre-line;
+  line-height: 1.6;
+}
+.developer input {
+  max-width: 100%;
+}
+.developer label {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+.developer select,
+.developer textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.developer textarea {
+  display: block;
+  resize: vertical;
+  padding: 14px;
+  margin: 14px 0;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  font: 14px/1.5 monospace;
+}
+.developer h3 {
+  margin: 24px 0 12px;
+}
+.developer button {
+  margin: 6px 8px 6px 0;
+}
+.librarySource {
+  display: block;
+  line-height: 1.4;
+}

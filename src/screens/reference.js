@@ -1,6 +1,7 @@
 const idiomBands = course.idiomBands
 const entries = []
 function addEntry(type, l, fr, en, extra = {}) {
+  if (extra.i != null) extra.title = unitOf(extra.i).title + ' · ' + modules[extra.i].title
   entries.push({
     type,
     l,
@@ -13,11 +14,21 @@ function addEntry(type, l, fr, en, extra = {}) {
 }
 function expressionIndex() {
   if (entries.length) return entries
+  const phraseOwners = new Map(),
+    idiomOwners = new Map()
+  for (const i of path) {
+    for (const id of modules[i].idiomIds || []) idiomOwners.set(id, i)
+    for (const k of phraseKeys(i)) {
+      const key = importKey(cards[k].fr)
+      if (!phraseOwners.has(key)) phraseOwners.set(key, i)
+    }
+  }
   idioms.forEach(([fr, en], id) =>
     addEntry('Idioms', idiomBands[id], fr, en, {
       id,
+      i: idiomOwners.get(id),
       example:
-        course.idiomExamples[id].length > 2 ? course.idiomExamples[id].slice(0, 2).join(' · ') : '',
+        course.idiomExamples[id][0] !== fr ? course.idiomExamples[id].slice(0, 2).join(' · ') : '',
     }),
   )
   for (const [type, rows] of [
@@ -26,15 +37,16 @@ function expressionIndex() {
   ]) {
     for (const line of rows.split('\n')) {
       const [band, fr, en] = line.split('|')
-      addEntry(type, levels.indexOf(band), fr, en)
+      addEntry(type, levels.indexOf(band), fr, en, { i: phraseOwners.get(importKey(fr)) })
     }
   }
   const knownTurns = new Set(entries.map((x) => lookupText(x.fr)))
   for (const k of keys) {
     const c = cards[k]
-    if (c.originalEn) addEntry('Phrases', wordBand(k), c.originalFr, c.originalEn.join(' · '))
+    if (c.originalEn)
+      addEntry('Phrases', wordBand(k), c.originalFr, c.originalEn.join(' · '), { i: wordLesson.get(k) })
     if (c.kind !== 'phrase' || knownTurns.has(lookupText(c.fr))) continue
-    addEntry('Phrases', wordBand(k), c.fr, c.en.join(' · '))
+    addEntry('Phrases', wordBand(k), c.fr, c.en.join(' · '), { i: wordLesson.get(k) })
     knownTurns.add(lookupText(c.fr))
   }
   for (const u of units)
@@ -46,6 +58,14 @@ function expressionIndex() {
           title: modules[i].title,
         })
       }
+    }
+  const existing = new Set(entries.map((x) => lookupText(x.fr)))
+  for (const i of path)
+    for (const [fr, en] of [...lessonExamples(i), ...(modules[i].importSentences || [])]) {
+      const key = lookupText(fr)
+      if (existing.has(key)) continue
+      existing.add(key)
+      addEntry('Sentences', pathLevel(i), fr, en, { i, title: modules[i].title })
     }
   return entries
 }

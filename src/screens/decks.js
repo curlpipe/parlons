@@ -19,6 +19,10 @@ const packCatalog = path.flatMap((i) => {
     keys: keys.filter((k) => !isPhrase(k)),
   }))
 })
+// Existing numeric URLs must keep pointing to the same original packs.
+for (const i of path)
+  for (const [title, items] of Object.entries(modules[i].themes || {}))
+    packCatalog.push({ i, title, keys: items })
 // Append missing themes after all existing packs to preserve saved deck URLs.
 const lessonPacks = new Map(path.map((i) => [i, []]))
 packCatalog.forEach((p, n) => {
@@ -27,12 +31,19 @@ packCatalog.forEach((p, n) => {
 for (const i of path) {
   const indexes = lessonPacks.get(i)
   const assigned = new Set(indexes.flatMap((n) => packCatalog[n].keys))
-  const remaining = studyKeys(i).filter((k) => !assigned.has(k))
+  const remaining = studyKeys(i).filter((k) => !assigned.has(k) && !modules[i].importKeys?.includes(k))
   if (!remaining.length) continue
   const title = modules[i].type === 'verb' ? unitOf(i).title + ' · Verbs' : modules[i].title
   const existing = indexes.map((n) => packCatalog[n]).find((p) => p.title === title)
   if (existing) existing.keys.unshift(...remaining)
   else indexes.unshift(packCatalog.push({ i, title, keys: remaining }) - 1)
+}
+for (const i of path) {
+  const extra = modules[i].importKeys?.filter((k) => !isPhrase(k))
+  if (extra?.length)
+    lessonPacks
+      .get(i)
+      .push(packCatalog.push({ i, title: modules[i].title + ' · More words', keys: extra }) - 1)
 }
 const packId = (n) => -10000 - n
 const packFor = (i) => packCatalog[-10000 - i]
