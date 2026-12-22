@@ -1237,3 +1237,52 @@ nav a:hover {
     border-radius: 0;
   }
 }
+
+.backup .dangerReset {
+  color: #a11e33;
+  border-color: currentColor;
+  margin-top: 1rem;
+}
+.lessonLinks button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+.guide .clinic {
+  margin: 1.25rem 0;
+  line-height: 1.65;
+}
+.guide .clinic h3 {
+  margin-bottom: 0.4rem;
+}
+
+details.guide {
+  padding: clamp(16px, 3vw, 25px);
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 19px;
+  overflow-wrap: anywhere;
+}
+.guide > summary {
+  font-size: 1.1rem;
+  margin: 0;
+}
+.guide[open] > summary {
+  margin-bottom: 1rem;
+}
+.guide strong,
+.guide code,
+.guide p b {
+  display: inline;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  color: #d7c9ff;
+  white-space: normal;
+}
+.guide .example > div,
+.lessonPhrases .example > div {
+  min-width: 0;
+}
+.lessonPhrases {
+  scroll-margin-top: 20px;
+}

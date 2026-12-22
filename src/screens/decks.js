@@ -13,8 +13,27 @@ const packCatalog = path.flatMap((i) => {
     const name = modules[j].packTitle
     groups.set(name, [...new Set([...(groups.get(name) || []), ...bankKeys(j)])])
   }
-  return [...groups].map(([title, keys]) => ({ i, title, keys }))
+  return [...groups].map(([title, keys]) => ({
+    i,
+    title: title?.trim() || modules[i].title,
+    keys: keys.filter((k) => !isPhrase(k)),
+  }))
 })
+// Append missing themes after all existing packs to preserve saved deck URLs.
+const lessonPacks = new Map(path.map((i) => [i, []]))
+packCatalog.forEach((p, n) => {
+  if (p.keys.length) lessonPacks.get(p.i).push(n)
+})
+for (const i of path) {
+  const indexes = lessonPacks.get(i)
+  const assigned = new Set(indexes.flatMap((n) => packCatalog[n].keys))
+  const remaining = studyKeys(i).filter((k) => !assigned.has(k))
+  if (!remaining.length) continue
+  const title = modules[i].type === 'verb' ? unitOf(i).title + ' · Verbs' : modules[i].title
+  const existing = indexes.map((n) => packCatalog[n]).find((p) => p.title === title)
+  if (existing) existing.keys.unshift(...remaining)
+  else indexes.unshift(packCatalog.push({ i, title, keys: remaining }) - 1)
+}
 const packId = (n) => -10000 - n
 const packFor = (i) => packCatalog[-10000 - i]
 const pool = (i) =>
@@ -27,9 +46,16 @@ const pool = (i) =>
         : i === 17
           ? wordSet()
           : studyKeys(i)
+// Keep one scheduling key per card even when lessons teach different senses.
+function lessonCard(k, owner) {
+  const en = modules[owner]?.senses?.[k]
+  return en ? { ...cards[k], en } : cards[k]
+}
 function openDeck(i, kind = '', restore = false) {
   if (i >= 0 && ![1, 17, 18, 19, 20].includes(i) && !requireLesson(i)) return
   if (i <= -10000 && !requireLesson(packFor(i).i)) return
+  if (i <= -10000 && !packFor(i).keys.length) return lesson(packFor(i).i)
+  if (path.includes(i) && !studyKeys(i).length) return lesson(i)
   if (!restore) deckBack = origin()
   remember(
     () => openDeck(i, kind, true),
@@ -56,7 +82,7 @@ function openDeck(i, kind = '', restore = false) {
                   ? 'Alphabet'
                   : i === 19
                     ? 'Days & time'
-                    : modules[i].title,
+                    : 'All vocabulary · ' + modules[i].title,
         all.length + ' cards',
       ) +
       (all.length
@@ -71,7 +97,7 @@ function openDeck(i, kind = '', restore = false) {
           '<article>' +
           all
             .map((k) => {
-              let c = cards[k]
+              let c = lessonCard(k, i <= -10000 ? packFor(i).i : i)
               return `<div class="entry">${button(icon('Volume2', 17) + '<span class="sr">Listen</span>', 'readCard(' + keys.indexOf(k) + ')', 'sound')}<div class="grow"><b>${nounLabel(c)}</b><p>${c.en[0]}</p></div><small>${modes.filter((_, m) => review(k, m)?.box > 0).length}/4 skills passed</small></div>`
             })
             .join('') +
@@ -129,22 +155,28 @@ function skill(i, m, kind) {
 }
 function reviewDue(i = -1) {
   const scope = new Set(pool(i))
-  run(due(scope).slice(0, limit()), 'Spaced repetition', () => openDeck(i))
+  run(
+    due(scope)
+      .slice(0, limit())
+      .map((q) => ({ ...q, senseOwner: i <= -10000 ? packFor(i).i : i })),
+    'Spaced repetition',
+    () => openDeck(i),
+  )
 }
 function gender(i) {
   run(
     priority(
-      (i < 0 ? keys : deck(i)).filter((k) => cards[k].gender),
+      (i < 0 ? keys : studyKeys(i)).filter((k) => cards[k].gender),
       (k) => 'gender:' + k,
     )
       .slice(0, limit())
-      .map(genderItem),
+      .map((k) => genderItem(k, i)),
     'Noun gender',
     () => (i < 0 ? decks() : lesson(i)),
   )
 }
-function genderItem(k) {
-  let c = cards[k]
+function genderItem(k, owner) {
+  let c = lessonCard(k, owner)
   return {
     id: 'gender:' + k,
     source: k,

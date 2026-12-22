@@ -90,7 +90,15 @@ function idiomItems(id, l = activeLevel()) {
           .map((r) => r[1]),
       ]),
     }),
-    item('', fr, 'Build the sentence · ' + en, { order: true, english: en }),
+    ...course.scenarios[id].map((scene, index) =>
+      item(
+        scene,
+        fr,
+        'Situation ' + (index + 1) + ' of 3 · Respond in French using today’s expression',
+        { translation: true, english: en, scenario: true },
+      ),
+    ),
+
     item(
       source,
       target,
@@ -110,7 +118,7 @@ function idiom(id) {
       head(phrase, 'Idiom of the day · ' + levels[activeLevel()]) +
       `<article><h3>${meaning}</h3><p>Listen to the expression, then try using it in context.</p>
  <div class="example">${button(icon('Volume2') + '<span class="sr">Listen</span>', "speak($('#idiomSample').textContent)", 'sound')}<div><b id="idiomSample" lang="fr">${fr}</b><small>${en}</small></div></div>
- <p>Recall the expression, complete it, build a sentence and translate a new prompt. Compare your own wording with the model.</p>
+ <p>Recall the expression, then type what you would say in three different situations. Finish with a translation. Compare your own wording with the model.</p>
  ${button('Start idiom practice', `run(idiomItems(${id}),'Idiom of the day',home)`)}</article>`,
   )
 }

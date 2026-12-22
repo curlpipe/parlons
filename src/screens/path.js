@@ -16,7 +16,13 @@ const lessonLabel = (i) => {
   const m = modules[i]
   if (m.type === 'scene') return 'Conversation · 2 questions'
   if (m.type === 'verb') return m.verbs.length + ' verbs · ' + focusedTense(i)
-  return deck(i).length + ' cards' + (m.type === 'extension' ? ' · Vocabulary' : '')
+  return [
+    [studyKeys(i).length, isDrill(i) ? 'cards' : 'words'],
+    [phraseKeys(i).length, 'phrases'],
+  ]
+    .filter(([n]) => n)
+    .map(([n, label]) => n + ' ' + (n === 1 ? label.slice(0, -1) : label))
+    .join(' · ')
 }
 
 const expandedUnits = new Set()
@@ -36,6 +42,7 @@ function lesson(i, restore = false) {
 }
 function jumpToLessonSection(target) {
   const section = $('.' + target)
+  if (section.matches('details')) section.open = true
   section.tabIndex = -1
   section.focus({ preventScroll: true })
   section.scrollIntoView({ block: 'start' })

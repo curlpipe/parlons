@@ -11,40 +11,44 @@ function addEntry(type, l, fr, en, extra = {}) {
     ...extra,
   })
 }
-idioms.forEach(([fr, en], id) =>
-  addEntry('Idioms', idiomBands[id], fr, en, {
-    id,
-    example: course.idiomExamples[id].length > 2 ? course.idiomExamples[id].slice(0, 2).join(' · ') : '',
-  }),
-)
-for (const [type, rows] of [
-  ['Connectors', expressions],
-  ['Phrases', turns],
-]) {
-  for (const line of rows.split('\n')) {
-    const [band, fr, en] = line.split('|')
-    addEntry(type, levels.indexOf(band), fr, en)
-  }
-}
-const knownTurns = new Set(entries.map((x) => lookupText(x.fr)))
-const singleWords = new Set(libraryKeys)
-for (const k of vocabularyKeys) {
-  const c = cards[k]
-  if (c.originalEn) addEntry('Phrases', wordBand(k), c.originalFr, c.originalEn.join(' · '))
-  if (singleWords.has(k) || knownTurns.has(lookupText(c.fr))) continue
-  addEntry('Phrases', wordBand(k), c.fr, c.en.join(' · '))
-  knownTurns.add(lookupText(c.fr))
-}
-for (const u of units)
-  for (const i of [...u.core, ...u.extra]) {
-    for (const q of sourcesFor(i).flatMap(sentenceBank)) {
-      addEntry('Sentences', u.level - 1, q.prompt.replace('___', q.answer), q.english, {
-        ...q,
-        i,
-        title: modules[i].title,
-      })
+function expressionIndex() {
+  if (entries.length) return entries
+  idioms.forEach(([fr, en], id) =>
+    addEntry('Idioms', idiomBands[id], fr, en, {
+      id,
+      example:
+        course.idiomExamples[id].length > 2 ? course.idiomExamples[id].slice(0, 2).join(' · ') : '',
+    }),
+  )
+  for (const [type, rows] of [
+    ['Connectors', expressions],
+    ['Phrases', turns],
+  ]) {
+    for (const line of rows.split('\n')) {
+      const [band, fr, en] = line.split('|')
+      addEntry(type, levels.indexOf(band), fr, en)
     }
   }
+  const knownTurns = new Set(entries.map((x) => lookupText(x.fr)))
+  for (const k of keys) {
+    const c = cards[k]
+    if (c.originalEn) addEntry('Phrases', wordBand(k), c.originalFr, c.originalEn.join(' · '))
+    if (c.kind !== 'phrase' || knownTurns.has(lookupText(c.fr))) continue
+    addEntry('Phrases', wordBand(k), c.fr, c.en.join(' · '))
+    knownTurns.add(lookupText(c.fr))
+  }
+  for (const u of units)
+    for (const i of [...u.core, ...u.extra]) {
+      for (const q of sourcesFor(i).flatMap(sentenceBank)) {
+        addEntry('Sentences', u.level - 1, q.prompt.replace('___', q.answer), q.english, {
+          ...q,
+          i,
+          title: modules[i].title,
+        })
+      }
+    }
+  return entries
+}
 let refGroup = 'All types',
   refBand = 'All levels',
   refQuery = '',
@@ -73,7 +77,7 @@ function filterEntries() {
 }
 function renderEntries() {
   const term = lookupText(refQuery.trim())
-  const filtered = entries.filter(
+  const filtered = expressionIndex().filter(
     (e) =>
       (refGroup === 'All types' || refGroup === e.type) &&
       (refBand === 'All levels' || levels[e.l] === refBand) &&

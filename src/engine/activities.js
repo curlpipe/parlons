@@ -1,3 +1,24 @@
+// A phrase is a production/listening prompt, never a flashcard or a scheduled review.
+function phraseTask(key, m) {
+  const { fr, en } = cards[key]
+  return {
+    id: 'phrase:' + key + ':' + m,
+    phrase: true,
+    m,
+    fr,
+    meaning: en[0],
+    area: 'Phrases',
+    prompt: m === 1 ? '' : m === 2 ? en[0] : fr,
+    answers: m === 0 ? en : [fr],
+    hint: [
+      'Translate the phrase into English',
+      'Write the phrase you hear',
+      'Write the phrase in French',
+      'Say the phrase aloud',
+    ][m],
+    english: m === 2 ? en[0] : undefined,
+  }
+}
 // Each slot records the latest answer for one distinct task. A short round cannot certify a larger bank.
 const reviewLesson = (l) => bands()[l].findLast((i) => modules[i].type === 'grammar')
 const plans = new Map()
@@ -6,10 +27,10 @@ function bankPlan(i) {
   const m = modules[i],
     list = [],
     all = bankKeys(i)
-  const add = (id, title, icon, bank) => {
+  const add = (id, title, icon, bank, layout) => {
     if (!bank.length) return
     const stable =
-      m.type === 'scene'
+      m.type === 'scene' || layout
         ? bank
         : bank.sort((a, b) =>
             String(a.k || a.id || a.hint).localeCompare(String(b.k || b.id || b.hint), 'en'),
@@ -19,9 +40,11 @@ function bankPlan(i) {
       title,
       icon,
       total: stable.length,
+      layout,
+      phrase: !!stable[0].phrase,
       slot: (k) => stable.findIndex((q) => q.k === k),
       items: (n = limit()) => {
-        const state = marks(i, id)
+        const state = localMarks(i, { id, layout })
         const ranked = stable.map((q, j) => ({
           ...q,
           lesson: id === 'review' ? q.lesson : i,
@@ -46,25 +69,37 @@ function bankPlan(i) {
     add('core', 'Read & respond', 'BookOpen', scenario(i))
     add('sentences', 'Sentences in context', 'Layers', sentenceQuestions(i, Infinity, 'choice'))
   } else {
+    // Share the legacy ordering across all four modes.
+    const sorted = [...all].sort((a, b) => a.localeCompare(b, 'en'))
+    const partitions = [[], []]
+    sorted.forEach((key, index) => partitions[Number(isPhrase(key))].push(index))
     for (const [mode, id, title, icon] of [
       [0, 'core', 'Read and translate', 'BookOpen'],
       [1, 'dictation', 'Listening check', 'Headphones'],
       [2, 'write', 'Write in French', 'PenLine'],
       [3, 'say', 'Say it aloud', 'Mic'],
     ]) {
-      add(
-        id,
-        title,
-        icon,
-        all.map((k) => ({ k, m: mode })),
-      )
+      // Keep each old answer at its original sorted index. Both activity groups
+      // project onto that same mastery string, even after a backup import.
+      for (const phrase of [false, true]) {
+        const slots = partitions[Number(phrase)]
+        const mixed = slots.length !== sorted.length
+        const activity = phrase && mixed ? 'phrase-' + id : id
+        add(
+          activity,
+          title,
+          icon,
+          slots.map((j) => (phrase ? phraseTask(sorted[j], mode) : { k: sorted[j], m: mode })),
+          { slots, size: sorted.length, task: id },
+        )
+      }
     }
     if (!isDrill(i)) {
       add(
         'gender',
         'Masculine or feminine?',
         'Languages',
-        all.filter((k) => cards[k].gender).map(genderItem),
+        all.filter((k) => cards[k].gender).map((k) => genderItem(k, i)),
       )
       const vs = lessonVerbs(i, all)
       if (vs.length && m.stage >= 11) {
@@ -153,6 +188,18 @@ function bankPlan(i) {
   plans.set(i, list)
   return list
 }
+function localMarks(bank, a) {
+  const state = marks(bank, a.layout?.task ?? a.id)
+  return a.layout ? a.layout.slots.map((j) => state[j] || '-').join('') : state
+}
+function originalSlot(bank, a, slot) {
+  return {
+    bank,
+    slot: a.layout?.slots[slot] ?? slot,
+    bankSize: a.layout?.size ?? a.total,
+    taskId: a.layout?.task ?? a.id,
+  }
+}
 // Keep progress slots tied to the original banks when lessons are combined.
 const lessonPlans = new Map()
 function activities(i) {
@@ -160,8 +207,14 @@ function activities(i) {
   const groups = new Map()
   for (const bank of sourcesFor(i))
     for (const a of bankPlan(bank)) {
-      const id = bank === modules[i].dialogue && a.id === 'core' ? 'dialogue' : a.id
-      if (!groups.has(id)) groups.set(id, { id, title: a.title, icon: a.icon, parts: [] })
+      const id =
+        bank === modules[i].dialogue && a.id === 'core'
+          ? 'dialogue'
+          : a.phrase && studyKeys(i).length && !a.id.startsWith('phrase-')
+            ? 'phrase-' + a.id
+            : a.id
+      if (!groups.has(id))
+        groups.set(id, { id, title: a.title, icon: a.icon, phrase: a.phrase, parts: [] })
       groups.get(id).parts.push({ bank, a })
     }
   const order = [
@@ -186,20 +239,18 @@ function activities(i) {
     g.state = () =>
       g.parts
         .map(({ a, bank }) =>
-          bank !== i && finished(bank) ? '1'.repeat(a.total) : marks(bank, a.id).padEnd(a.total, '-'),
+          bank !== i && finished(bank) ? '1'.repeat(a.total) : localMarks(bank, a).padEnd(a.total, '-'),
         )
         .join('')
     g.items = (n = limit()) => {
       const rows = []
       for (const { bank, a } of g.parts) {
-        const state = marks(bank, a.id)
+        const state = localMarks(bank, a)
         for (const q of a.items(n)) {
           const seen = bank !== i && finished(bank) ? '1' : state[q.slot]
           rows.push({
             ...q,
-            bank,
-            bankSize: a.total,
-            taskId: a.id,
+            ...originalSlot(bank, a, q.slot),
             owner: i,
             lesson: g.id === 'review' ? q.lesson : i,
             activity: g.id,
@@ -212,7 +263,7 @@ function activities(i) {
     g.locate = (k) => {
       for (const { a, bank } of g.parts) {
         const slot = a.slot?.(k)
-        if (slot >= 0) return { slot, bank, bankSize: a.total, taskId: a.id }
+        if (slot >= 0) return originalSlot(bank, a, slot)
       }
     }
   }
@@ -288,7 +339,7 @@ function startActivity(i, id) {
   const a = activities(i).find((a) => a.id === id)
   run(
     a.items(),
-    a.title,
+    a.phrase ? 'Phrases · ' + a.title : a.title,
     () => lesson(i),
     () =>
       finished(i) ? modules[i].title + ' complete!' : activityCount(i) + ' complete · Progress saved.',

@@ -65,10 +65,11 @@ function checkedProgress(text) {
   )
     throw Error()
   for (const key of ['best', 'exams']) if (data[key] && !bag(data[key], integer)) throw Error()
+  if (data.collapsedGuides != null && (!Array.isArray(data.collapsedGuides) || !data.collapsedGuides.every(i=>path.includes(i)))) throw Error()
   if (data.picks && (!integer(data.picks.day) || !integer(data.picks.id) || !card(data.picks.k)))
     delete data.picks
   return Object.fromEntries(
-    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores reviewBudget picks'
+    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores reviewBudget picks collapsedGuides'
       .split(' ')
       .filter((k) => Object.hasOwn(data, k))
       .map((k) => [k, data[k]]),
@@ -101,6 +102,30 @@ async function loadProgress(input) {
   } catch {
     status.textContent = 'Your browser could not store this backup. Your progress is unchanged.'
     return
+  }
+  location.replace(location.protocol === 'file:' ? 'app.html' : '/learn')
+}
+
+async function resetProgress(event) {
+  if (
+    !confirm(
+      'Delete all Parlons progress in this browser? This removes your lessons, placement, scores, streak, settings and review history. This cannot be undone. Download a backup first if you want to keep them.',
+    )
+  )
+    return
+  event.currentTarget.disabled = true
+  try {
+    await Parlons.saveProgress({ seen: {}, reviews: {}, log: [], done: [], daily: {} }, true)
+  } catch {
+    $('#importStatus').textContent = 'Could not reset progress. Reload and try again.'
+    return
+  }
+  try {
+    localStorage.removeItem('parlons')
+    for (const key of Object.keys(localStorage))
+      if (key.startsWith('parlons-picks-')) localStorage.removeItem(key)
+  } catch {
+    /* IndexedDB remains authoritative when local storage is restricted. */
   }
   location.replace(location.protocol === 'file:' ? 'app.html' : '/learn')
 }

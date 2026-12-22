@@ -93,9 +93,7 @@ function sentenceLinks(i) {
  ${row('Choose the gap', 'Pick the expression that fits', 'Target', 1, `sentenceRun(${i},'choice')`)}
  ${row('Sentence builder', 'Put the words back in order', 'Layers', 2, `sentenceRun(${i},'order')`)}</div>`
 }
-function grammarDetail(i) {
-  const m = modules[i],
-    u = unitOf(i)
+function tenseNote(tense) {
   const notes = {
     Présent:
       'Identify the subject first. In regular -er verbs, je, tu, il and ils often sound alike. Compare the written endings -e, -es, -e and -ent.',
@@ -120,9 +118,5 @@ function grammarDetail(i) {
     'Subjonctif passé':
       'The auxiliary takes the subjunctive. Compare je doute qu’il vienne with je doute qu’il soit venu. The second sentence looks back at a possible arrival.',
   }
-  if (isDrill(i)) return ''
-  if (m.type === 'verb') return '<p>' + notes[focusedTense(i)] + '</p>'
-  if (m.sample || m.type === 'grammar' || u.level <= 2) return ''
-  const example = sentenceBank(i)[0]
-  return `<div class="example">${button(icon('Volume2', 16) + '<span class="sr">Listen</span>', "speak($('#illustration').textContent)", 'sound')}<div><small>In context</small><b id="illustration" lang="fr">${example.prompt.replace('___', '<mark>' + example.answer + '</mark>')}</b><small>${escapeText(example.english)}</small>${attribution(example)}</div></div>`
+  return notes[tense]
 }

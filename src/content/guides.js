@@ -131,6 +131,24 @@ function guideFor(i) {
   return guide
 }
 
+// The authoring format only allows inline emphasis. Escape text before rendering it.
+function lessonExplanation(note, example) {
+  if (!note) return ''
+  const [title, rule, fr, en, other, translation, tip] = note.map(escapeText)
+  const rich = (text) => text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  return `<section class="clinic"><h3>${title}</h3><p>${rich(rule)}</p>
+  ${example(fr, en)}${example(other, translation)}
+  <div class="marginNote"><b>What to watch for</b><p>${rich(tip)}</p></div></section>`
+}
+// Store only exceptions so older saves and newly added lessons start open.
+function rememberGuide(id, open) {
+  const collapsed = new Set(db.collapsedGuides)
+  if (collapsed.has(id) === !open) return
+  if (open) collapsed.delete(id)
+  else collapsed.add(id)
+  db.collapsedGuides = [...collapsed]
+  save()
+}
 function workedGuide(i) {
   const u = unitOf(i),
     m = modules[i]
@@ -148,46 +166,34 @@ function workedGuide(i) {
       ),
     ]
   }
-  const verb = m.type === 'verb',
-    tense = focusedTense(i)
-  const focus = ''
-  const conjugations = m.verbs
-    .map(
-      (v) =>
-        '<details><summary>' +
-        v +
-        ' · ' +
-        verbs[v].meaning +
-        '</summary><b>' +
-        tense +
-        '</b>' +
-        forms(v, tense) +
-        '</details>',
-    )
-    .join('')
-  return `<article class="guide"><small>${levels[u.level - 1]} &nbsp; / &nbsp; GRAMMAR GUIDE</small>
- <h2>${verb ? tense + ' · ' + m.verbs[0] : title}</h2>
- ${focus ? '<p>' + focus + '</p>' : ''}${m.sample ? example(m.sample) : ''}${verb ? grammarDetail(i) : ''}
- ${verb ? '' : '<p>' + rule + '</p>'}
- ${rows ? guideTable(rows) : guideTable(['French|English', a + '|' + enA, b + '|' + enB])}
- ${i === u.source && !isDrill(i) && m.grammar ? '<details><summary>Further explanation</summary><p>' + m.grammar + '</p></details>' : ''}
- ${conjugations ? '<details class="verbList"><summary>Verb forms · ' + tense + '</summary>' + conjugations + '</details>' : ''}
- ${verb ? '<h3>' + title + '</h3><p>' + rule + '</p>' : ''}
- ${rows ? '<h3>Listen and compare</h3>' + pairExample(a, enA) + pairExample(b, enB) : button(icon('Volume2', 16) + 'Listen to both examples', 'listenGuide(' + i + ')', 'link')}
- <div class="marginNote"><b>Notice the difference</b><p>${note}</p></div>${prepGroups
-   .filter((g) => g.lesson === i)
-   .map(
-     (g) =>
-       '<h3>' +
-       g.title.replace('Preposition Buster · ', '') +
-       '</h3><p>' +
-       g.rule +
-       '</p>' +
-       pairExample(g.questions[0].fr, g.questions[0].english),
-   )
-   .join('')}</article>`
-}
-function listenGuide(id) {
-  const [, , a, , b] = guideFor(id)
-  sequence([a, b], false)
+  // Place the rule beside its own example. Avoid repeating an identical sentence.
+  const explanation =
+    !isDrill(i) && m.type !== 'verb' && m.grammar && m.grammar !== rule
+      ? '<p>' + escapeText(m.grammar) + '</p>'
+      : ''
+  const [reason, fr, en, check] = u.reasoning || []
+  const reasoning =
+    reason && m.type !== 'verb'
+      ? '<p>' +
+        escapeText(reason) +
+        '</p>' +
+        pairExample(escapeText(fr), escapeText(en)) +
+        '<p>' +
+        escapeText(check) +
+        '</p>'
+      : ''
+  return `<details class="guide" ${db.collapsedGuides?.includes(i) ? '' : 'open'} ontoggle="rememberGuide(${i},this.open)"><summary>Grammar guide · ${levels[u.level - 1]}</summary>
+ <h2>${title}</h2>
+ <p>${rule}</p>
+ ${rows ? guideTable(rows) : ''}
+ ${pairExample(a, enA)}${pairExample(b, enB)}
+ <p>${note}</p>
+ ${explanation}
+ ${m.sample && ![a, b].includes(cards[m.sample].fr) ? example(m.sample) : ''}
+ ${reasoning}
+ ${lessonExplanation(m.clinic, pairExample)}
+ ${nounGuide(i)}
+ ${conjugationGuide(i)}
+ ${gameGuide(i, pairExample)}
+ </details>`
 }

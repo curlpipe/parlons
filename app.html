@@ -15,7 +15,7 @@ if (location.protocol !== 'file:') {
 </head>
 <body>
 <div id="app"><main>Opening Parlons…</main></div>
-<script src="dist/course.js"></script>
+<link rel="preload" href="dist/exercises.js" as="script">
 <script src="dist/application.js"></script>
-<script src="dist/exercises.js"></script>
+<script src="dist/load.js" data-course="dist/course.js"></script>
 </body></html>

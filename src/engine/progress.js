@@ -60,7 +60,9 @@ const sourcesFor = (i) => [
   ...(modules[i].banks || []),
   ...(modules[i].dialogue != null ? [modules[i].dialogue] : []),
 ]
-const studyKeys = (i) => [...new Set(sourcesFor(i).flatMap(bankKeys))]
+const lessonKeys = (i) => [...new Set(sourcesFor(i).flatMap(bankKeys))]
+const studyKeys = (i) => lessonKeys(i).filter((k) => !isPhrase(k))
+const phraseKeys = (i) => lessonKeys(i).filter(isPhrase)
 function unitCards(id) {
   const u = unitOf(id)
   return [...new Set([...u.core, ...u.extra].filter(available).flatMap(studyKeys))]

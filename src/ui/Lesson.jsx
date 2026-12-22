@@ -1,6 +1,8 @@
 import { Icon, Row, Meter, SessionSize, ExerciseContent } from './shared'
 
 function Vocabulary({ id }) {
+  const words = studyKeys(id)
+  if (!words.length) return null
   function pack(title, items, deckId, n) {
     return (
       <Row
@@ -16,14 +18,37 @@ function Vocabulary({ id }) {
   return (
     <div className="lessonWords">
       <h3>Vocabulary</h3>
-      {packCatalog.map((p, n) => p.i === id && pack(p.title, p.keys, packId(n), n))}
-      {pack('Vocabulary deck', studyKeys(id), id, 0)}
+      {lessonPacks.get(id).map((n) => pack(packCatalog[n].title, packCatalog[n].keys, packId(n), n))}
+      {!isDrill(id) && pack('All vocabulary', words, id, 0)}
     </div>
   )
 }
 function Activities({ id }) {
   const list = activities(id),
     total = list.reduce((n, a) => n + a.total, 0)
+  function activityRow(a, n) {
+    const { attempted, right } = result(id, a),
+      done = activityPassed(id, a.id)
+    const tip =
+      done && !attempted
+        ? 'Previously completed'
+        : (done ? 'Complete · ' : '') +
+          attempted +
+          ' / ' +
+          a.total +
+          ' answered' +
+          (attempted ? ' · ' + Math.floor((100 * right) / attempted) + '% correct' : '')
+    return (
+      <Row
+        key={a.id}
+        title={a.phrase ? 'Phrases · ' + a.title : a.title}
+        subtitle={tip}
+        name={done ? 'CircleCheck' : a.icon}
+        tone={n}
+        onClick={() => startActivity(id, a.id)}
+      />
+    )
+  }
   return (
     <>
       <article className="lessonRun">
@@ -36,6 +61,7 @@ function Activities({ id }) {
           Start full lesson
         </button>
       </article>
+      <ExerciseContent key={id} html={workedGuide(id)} />
       <article className="activityPanel">
         <div className="between">
           <h3>{finished(id) ? 'Lesson complete' : 'Lesson activities'}</h3>
@@ -43,34 +69,36 @@ function Activities({ id }) {
         </div>
         <Meter ratio={activityRatio(id)} />
         <Vocabulary id={id} />
+        {phraseKeys(id).length > 0 && (
+          <section className="lessonPhrases">
+            <h3>Phrases</h3>
+            <details>
+              <summary>Listen and read · {phraseKeys(id).length} expressions</summary>
+              {phraseKeys(id).map((k) => (
+                <div className="example" key={k}>
+                  <button
+                    className="sound"
+                    aria-label={'Listen to ' + cards[k].fr}
+                    onClick={() => speak(cards[k].fr)}
+                  >
+                    <Icon name="Volume2" />
+                  </button>
+                  <div>
+                    <b lang="fr">{cards[k].fr}</b>
+                    <small>{cards[k].en[0]}</small>
+                  </div>
+                </div>
+              ))}
+            </details>
+            {list.filter((a) => a.phrase).map(activityRow)}
+          </section>
+        )}
         <h3>Practise the skills</h3>
         <p>
           Answer every item and get at least 80% right in each activity. Your latest answer counts.
           Resume across sessions or in daily practice.
         </p>
-        {list.map((a, n) => {
-          const { attempted, right } = result(id, a),
-            done = activityPassed(id, a.id)
-          const tip =
-            done && !attempted
-              ? 'Previously completed'
-              : (done ? 'Complete · ' : '') +
-                attempted +
-                ' / ' +
-                a.total +
-                ' answered' +
-                (attempted ? ' · ' + Math.floor((100 * right) / attempted) + '% correct' : '')
-          return (
-            <Row
-              key={a.id}
-              title={a.title}
-              subtitle={tip}
-              name={done ? 'CircleCheck' : a.icon}
-              tone={n}
-              onClick={() => startActivity(id, a.id)}
-            />
-          )
-        })}
+        {list.filter((a) => !a.phrase).map(activityRow)}
       </article>
     </>
   )
@@ -83,7 +111,8 @@ export function Lesson({ id }) {
     ['Activities', 'activityPanel'],
     ['Grammar', 'guide'],
     ['Culture', 'cultureCard'],
-    ['Vocabulary', 'lessonWords'],
+    ...(studyKeys(id).length ? [['Vocabulary', 'lessonWords']] : []),
+    ...(phraseKeys(id).length ? [['Phrases', 'lessonPhrases']] : []),
   ]
   if (conversation) links.push(['Conversation', 'conversationCard'])
   return (
@@ -92,6 +121,27 @@ export function Lesson({ id }) {
         <Icon name="ArrowLeft" size={17} />
         Back
       </button>
+      <div className="lessonLinks" role="group" aria-label="Adjacent lessons">
+        {[-1, 1].map((step) => {
+          const next = path[path.indexOf(id) + step]
+          if (next == null) return null
+          const locked = !available(next)
+          return (
+            <button
+              key={step}
+              className="outline"
+              disabled={locked}
+              onClick={() => lesson(next)}
+              title={
+                locked ? 'Complete the current lesson or level exam to unlock' : modules[next].title
+              }
+            >
+              {step < 0 ? '← Previous lesson' : 'Next lesson →'}
+              {locked ? ' (locked)' : ''}
+            </button>
+          )
+        })}
+      </div>
       <h1>{m.title}</h1>
       <p>
         {levels[unit.level - 1]} · {unit.title} · Lesson {unit.core.indexOf(id) + 1} of{' '}
@@ -105,7 +155,6 @@ export function Lesson({ id }) {
         ))}
       </div>
       <Activities id={id} />
-      <ExerciseContent html={workedGuide(id)} />
       <article className="cultureCard">
         <ExerciseContent html={culturalNote(id)} />
       </article>
@@ -127,14 +176,16 @@ export function Lesson({ id }) {
       <details className="morePractice">
         <summary>Study tools & session length</summary>
         <SessionSize />
-        <div className="modes">
-          {modes.map((label, index) => (
-            <button key={label} className="outline" onClick={() => skill(id, index, '')}>
-              <Icon name={symbols[index]} />
-              {label}
-            </button>
-          ))}
-        </div>
+        {studyKeys(id).length > 0 && (
+          <div className="modes">
+            {modes.map((label, index) => (
+              <button key={label} className="outline" onClick={() => skill(id, index, '')}>
+                <Icon name={symbols[index]} />
+                {label}
+              </button>
+            ))}
+          </div>
+        )}
         <ExerciseContent className="list" html={games(id)} />
         <ExerciseContent html={sentenceLinks(id)} />
       </details>

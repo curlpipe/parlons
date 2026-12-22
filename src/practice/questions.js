@@ -55,7 +55,7 @@ function withArticle(c) {
 function question() {
   const q = queue[pos]
   if (!q.k) return q
-  const c = cards[q.k],
+  const c = lessonCard(q.k, q.senseOwner ?? q.owner ?? q.lesson),
     m = q.m,
     num = c.kind === 'number',
     letter = c.kind === 'letter'
@@ -120,7 +120,7 @@ function showQuestion() {
             .map((c, i) => button(c, 'submitAnswer(question().choices[' + i + '])', 'outline'))
             .join(' ')
         : `<form onsubmit="submitAnswer($('#answer').value);return false"><input id="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off" spellcheck="false" required>
- ${q.m === 2 || q.m === undefined || (q.m === 1 && q.k && cards[q.k].kind === 'word') ? '<div class="accents">' + [...'àâçéèêëîïôœùûü'].map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`).join('') + '</div>' : ''}
+ ${q.m === 2 || q.m === undefined || (q.m === 1 && (q.phrase || (q.k && cards[q.k].kind === 'word'))) ? '<div class="accents">' + [...'àâçéèêëîïôœùûü'].map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`).join('') + '</div>' : ''}
  <button class="btn">Check answer</button></form>`
   view(`<div class="session"><div class="between">${button(icon('X') + '<span class="sr">Exit</span>', 'back()', 'link')}<b>${sessionTitle === 'Review mistakes' ? sessionTitle : q.round || sessionTitle}</b><small>${pos + 1}/${target}</small></div>${meter((pos * 100) / target)}
  <article class="quiz ${q.scene ? 'dialogue' : ''}"><strong>${icon(symbols[q.m] || 'PenLine')}${q.area}</strong><p>${q.hint}</p><h1 lang="fr">${q.m === 1 ? button(icon('Volume2', 32) + 'Replay', 'model()', 'outline') : q.prompt}</h1>${q.m === 1 ? button('Slower replay', 'model(true)', 'link') : q.scene ? button(icon('Volume2') + 'Listen', 'model()', 'link') : ''}<small id="audioNote"></small>
@@ -164,7 +164,7 @@ function submitAnswer(value) {
   if (q.format === 'letters') return grade(value.toUpperCase().replace(/[ -]/g, '') === q.answers[0])
   if (q.format === 'digits') return grade(value.replace(/[ , ]/g, '') === q.answers[0])
   const clean = (s) =>
-    q.m === 0 && cards[q.k]?.kind === 'word'
+    q.m === 0 && (q.phrase || cards[q.k]?.kind === 'word')
       ? norm(s)
           .replace(/^(the|an|a) /, '')
           .replace(/^to /, '')
@@ -199,7 +199,7 @@ function grade(ok, attempted = true) {
   if (attempted) {
     track(q.k ? cardId(q.k, q.m) : q.id, ok, now)
     const reviewed = q.k || q.numberKey
-    if (reviewed) scheduleReview(reviewed, q.m, ok, now)
+    if (reviewed && !isPhrase(reviewed)) scheduleReview(reviewed, q.m, ok, now)
     db.log.push({
       day: day(),
       k,
@@ -220,8 +220,10 @@ function grade(ok, attempted = true) {
   const displayed = cards[k]?.gender ? withArticle(cards[k]) + ' (' + cards[k].gender + ')' : q.fr
   $('#controls').hidden = true
   $('#feedback').innerHTML =
-    `<h2 class="${ok ? 'good' : 'bad'}">${ok ? 'Correct!' : 'Keep practicing'}</h2><small id="response"></small><p>${q.fr && !q.scene && q.fr !== q.answers[0] && !q.english ? displayed + ' · ' : ''}${q.fr === q.answers[0] || (q.english && !q.scene) ? displayed : q.answers[0]} ${q.m === 1 && q.k && cards[q.k].kind === 'word' ? ' · ' + cards[q.k].en[0] : ''} ${q.fr ? button(icon('Volume2') + '<span class="sr">Listen</span>', 'model()', 'sound') : ''}</p><p id="english" hidden></p>${q.explain ? '<p>' + q.explain + '</p>' : ''}${attribution(q)}<button id="next"  class="btn" onclick="pos++;showQuestion()">Continue ${icon('ArrowRight')}</button>`
-  const meaning = q.english || (q.k && [2, 3].includes(q.m) ? cards[q.k].en[0] : '')
+    `<h2 class="${ok ? 'good' : 'bad'}">${ok ? 'Correct!' : 'Keep practicing'}</h2><small id="response"></small><p>${q.fr && !q.scene && q.fr !== q.answers[0] && !q.english ? displayed + ' · ' : ''}${q.fr === q.answers[0] || (q.english && !q.scene) ? displayed : q.answers[0]} ${q.m === 1 && (q.phrase || (q.k && cards[q.k].kind === 'word')) ? ' · ' + (q.phrase ? q.meaning : lessonCard(q.k, q.senseOwner ?? q.owner ?? q.lesson).en[0]) : ''} ${q.fr ? button(icon('Volume2') + '<span class="sr">Listen</span>', 'model()', 'sound') : ''}</p><p id="english" hidden></p>${q.explain ? '<p>' + q.explain + '</p>' : ''}${attribution(q)}<button id="next"  class="btn" onclick="pos++;showQuestion()">Continue ${icon('ArrowRight')}</button>`
+  const meaning =
+    q.english ||
+    (q.k && [2, 3].includes(q.m) ? lessonCard(q.k, q.senseOwner ?? q.owner ?? q.lesson).en[0] : '')
   if (meaning) {
     $('#english').textContent = meaning
     $('#english').hidden = false

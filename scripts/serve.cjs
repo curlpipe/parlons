@@ -21,6 +21,10 @@ function server() {
       return
     }
     res.setHeader('Content-Type', (types[path.extname(file)] || 'text/plain') + '; charset=utf-8')
+    if (/^\/course-[a-f0-9]{16}\.bin$/.test(name)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+      res.setHeader('Content-Type', 'application/octet-stream')
+    }
     fs.createReadStream(file).pipe(res)
   })
 }

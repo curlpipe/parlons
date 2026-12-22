@@ -14,26 +14,7 @@ const matches = (query, ...values) =>
 const options = (items, current) =>
   items.map((v) => `<option ${v === current ? 'selected' : ''}>${v}</option>`).join('')
 const vocabularyKeys = keys.filter((k) => cards[k].kind === 'word')
-// Classify the conversational sense only, leaving noun and adjective senses searchable.
-const conversationalCards = new Set([
-  '0-bonjour',
-  '0-merci',
-  '0-salut',
-  '0-bonsoir',
-  '0-oui',
-  '0-non',
-  '0-enchanté',
-  '0-pardon',
-  'lex-désolé',
-])
-// A lexical apostrophe (aujourd’hui) is different from a contracted subject and verb.
-const libraryKeys = vocabularyKeys.filter((k) => {
-  if (conversationalCards.has(k)) return false
-  const fr = cards[k].fr
-  return (
-    /^[\p{L}]+(?:[-‐‑][\p{L}]+)*$/u.test(fr) || fr === 'aujourd’hui' || (verbs[fr] && /^s[’']/i.test(fr))
-  )
-})
+const libraryKeys = vocabularyKeys
 const verbIndices = new Map(Object.keys(verbs).map((v, n) => [v, n]))
 function lessonVerbs(i, words = studyKeys(i)) {
   return [
@@ -49,7 +30,7 @@ for (const u of units)
   for (const i of [...u.core, ...u.extra]) {
     if (modules[i].type === 'verb')
       for (const v of modules[i].verbs) if (!verbLesson.has(v)) verbLesson.set(v, i)
-    for (const k of studyKeys(i)) {
+    for (const k of lessonKeys(i)) {
       if (!wordLesson.has(k)) wordLesson.set(k, i)
       if (cards[k].group === 'Verbs' && !verbLesson.has(cards[k].fr)) verbLesson.set(cards[k].fr, i)
     }
@@ -114,10 +95,12 @@ const lookupText = (s) =>
   normalizeSearch(s)
     .replace(/[-‐‑– …]+/g, '')
     .replace(/teeshirt/g, 'tshirt')
-const searchIndex = libraryKeys.map((k) =>
-  [cards[k].fr, cards[k].originalFr || '', ...cards[k].en].map(lookupText),
-)
-
+let searchIndex
+function wordIndex() {
+  return (searchIndex ??= libraryKeys.map((k) =>
+    [cards[k].fr, cards[k].originalFr || '', ...cards[k].en].map(lookupText),
+  ))
+}
 function library(restore = false) {
   if (!restore) libraryBack = origin()
   remember(() => library(true), '/library/words')
@@ -142,7 +125,7 @@ function selection() {
     return (
       (libraryGroup === 'All words' || wordGroup(c) === libraryGroup) &&
       (wordLevel === 'All levels' || levels[wordBand(k)] === wordLevel) &&
-      (!term || searchIndex[index].some((x) => x.includes(term)))
+      (!term || wordIndex()[index].some((x) => x.includes(term)))
     )
   })
 }

@@ -182,7 +182,7 @@ function lessonItems(i) {
       mode = [2, 1, 0, 3].find((m) => !chosen.some((q) => q.k === k && q.m === m))
     if (mode !== undefined) chosen.push({ k, m: mode })
   }
-  return [...chosen, ...quiz]
+  return [...chosen.map((q) => (isPhrase(q.k) ? phraseTask(q.k, q.m) : q)), ...quiz]
 }
 function moduleRun(i) {
   startActivity(i, 'core')

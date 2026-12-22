@@ -155,6 +155,9 @@ everyday(cards,modules,units)
 idiom_bands,english=enrich(idioms,idiom_examples,modules)
 from revision import revise
 revise(units,modules,cards,verbs,english)
+from classify import classify
+classify(cards,verbs)
+
 async def audio():
     import edge_tts
     import hashlib

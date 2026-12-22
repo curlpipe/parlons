@@ -139042,7 +139042,7 @@
         "good afternoon"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-merci": {
@@ -139052,7 +139052,7 @@
         "thanks"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-au revoir": {
@@ -139062,7 +139062,7 @@
         "bye"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-salut": {
@@ -139073,7 +139073,7 @@
         "bye"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-bonsoir": {
@@ -139082,7 +139082,7 @@
         "good evening"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-s’il vous plaît": {
@@ -139091,7 +139091,7 @@
         "please"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-oui": {
@@ -139100,7 +139100,7 @@
         "yes"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-non": {
@@ -139109,7 +139109,7 @@
         "no"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-comment ça va ?": {
@@ -139119,7 +139119,7 @@
         "how's it going"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-je m’appelle": {
@@ -139128,7 +139128,7 @@
         "my name is"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-je suis": {
@@ -139137,7 +139137,7 @@
         "I am"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-j’ai": {
@@ -139146,7 +139146,7 @@
         "I have"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-enchanté": {
@@ -139155,7 +139155,7 @@
         "nice to meet you"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-à demain": {
@@ -139164,7 +139164,7 @@
         "see you tomorrow"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-pardon": {
@@ -139174,7 +139174,7 @@
         "sorry"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "0-de rien": {
@@ -139184,7 +139184,7 @@
         "you are welcome"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 0
     },
     "1-un an": {
@@ -139219,7 +139219,7 @@
         "it is noon"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 19
     },
     "1-minuit": {
@@ -140599,7 +140599,7 @@
         "we speak"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 2
     },
     "2-il est gentil": {
@@ -140608,7 +140608,7 @@
         "he is kind"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 2
     },
     "2-elle est drôle": {
@@ -140617,7 +140617,7 @@
         "she is funny"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 2
     },
     "3-le café": {
@@ -140767,7 +140767,7 @@
         "I am hungry"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 3
     },
     "3-j’ai soif": {
@@ -140776,7 +140776,7 @@
         "I am thirsty"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 3
     },
     "3-je voudrais": {
@@ -140785,7 +140785,7 @@
         "I would like"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 3
     },
     "4-la maison": {
@@ -140942,7 +140942,7 @@
         "at home"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 4
     },
     "5-la robe": {
@@ -141094,7 +141094,7 @@
         "I finish"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 5
     },
     "6-il pleut": {
@@ -141103,7 +141103,7 @@
         "it is raining"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-il neige": {
@@ -141112,7 +141112,7 @@
         "it is snowing"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-il fait beau": {
@@ -141121,7 +141121,7 @@
         "the weather is nice"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-il fait froid": {
@@ -141130,7 +141130,7 @@
         "it is cold"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-j’ai chaud": {
@@ -141139,7 +141139,7 @@
         "I am hot"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-le soleil": {
@@ -141210,7 +141210,7 @@
         "this evening"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-je vais sortir": {
@@ -141219,7 +141219,7 @@
         "I am going to go out"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "6-nous allons partir": {
@@ -141228,7 +141228,7 @@
         "we are going to leave"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 6
     },
     "7-la gare": {
@@ -141310,7 +141310,7 @@
         "on foot"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-à gauche": {
@@ -141320,7 +141320,7 @@
         "to the left"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-à droite": {
@@ -141330,7 +141330,7 @@
         "to the right"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-tout droit": {
@@ -141339,7 +141339,7 @@
         "straight ahead"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-où est la gare ?": {
@@ -141348,7 +141348,7 @@
         "where is the station"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-je ne sais pas": {
@@ -141357,7 +141357,7 @@
         "I don’t know"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-vous pouvez entrer": {
@@ -141366,7 +141366,7 @@
         "you can come in"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "7-attendez ici": {
@@ -141375,7 +141375,7 @@
         "wait here"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 7
     },
     "8-se réveiller": {
@@ -141449,7 +141449,7 @@
         "usually"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 8
     },
     "8-toujours": {
@@ -141494,7 +141494,7 @@
         "I get up early"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 8
     },
     "8-elle se couche tard": {
@@ -141503,7 +141503,7 @@
         "she goes to bed late"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 8
     },
     "8-je ne cours jamais": {
@@ -141512,7 +141512,7 @@
         "I never run"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 8
     },
     "9-le prix": {
@@ -141591,7 +141591,7 @@
         "cheaper"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-plus grand": {
@@ -141601,7 +141601,7 @@
         "larger"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-combien ça coûte ?": {
@@ -141610,7 +141610,7 @@
         "how much does it cost"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-je la prends": {
@@ -141620,7 +141620,7 @@
         "I’ll take it"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-j’en prends deux": {
@@ -141629,7 +141629,7 @@
         "I’ll take two"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-je les achète": {
@@ -141638,7 +141638,7 @@
         "I buy them"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-c’est trop petit": {
@@ -141647,7 +141647,7 @@
         "it is too small"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "9-le meilleur": {
@@ -141656,7 +141656,7 @@
         "the best"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 9
     },
     "10-la tête": {
@@ -141766,7 +141766,7 @@
         "my back hurts"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 10
     },
     "10-je suis malade": {
@@ -141776,7 +141776,7 @@
         "I am ill"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 10
     },
     "10-je lui téléphone": {
@@ -141786,7 +141786,7 @@
         "I call her"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 10
     },
     "10-je leur parle": {
@@ -141795,7 +141795,7 @@
         "I speak to them"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 10
     },
     "10-il faut dormir": {
@@ -141804,7 +141804,7 @@
         "you need to sleep"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 10
     },
     "11-hier": {
@@ -141913,7 +141913,7 @@
         "I took the train"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 11
     },
     "11-on a raté le bus": {
@@ -141922,7 +141922,7 @@
         "we missed the bus"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 11
     },
     "11-ils ont attendu": {
@@ -141931,7 +141931,7 @@
         "they waited"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 11
     },
     "11-elle a fait ses bagages": {
@@ -141940,7 +141940,7 @@
         "she packed her bags"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 11
     },
     "11-nous avons voyagé": {
@@ -141950,7 +141950,7 @@
         "we traveled"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 11
     },
     "12-le loyer": {
@@ -142056,7 +142056,7 @@
         "she arrived"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 12
     },
     "12-ils sont partis": {
@@ -142065,7 +142065,7 @@
         "they left"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 12
     },
     "12-elles sont venues": {
@@ -142074,7 +142074,7 @@
         "they came"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 12
     },
     "12-j’y habite": {
@@ -142083,7 +142083,7 @@
         "I live there"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 12
     },
     "12-nous y sommes allés": {
@@ -142092,7 +142092,7 @@
         "we went there"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 12
     },
     "12-elle s’est levée": {
@@ -142101,7 +142101,7 @@
         "she got up"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 12
     },
     "13-autrefois": {
@@ -142120,7 +142120,7 @@
         "at that time"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "13-le journal": {
@@ -142199,7 +142199,7 @@
         "when I was little"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "13-je lisais tous les soirs": {
@@ -142208,7 +142208,7 @@
         "I used to read every evening"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "13-il faisait beau": {
@@ -142217,7 +142217,7 @@
         "the weather was nice"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "13-le téléphone a sonné": {
@@ -142226,7 +142226,7 @@
         "the phone rang"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "13-je ne voyais personne": {
@@ -142235,7 +142235,7 @@
         "I saw nobody"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "13-il ne disait rien": {
@@ -142244,7 +142244,7 @@
         "he said nothing"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 13
     },
     "14-le métier": {
@@ -142328,7 +142328,7 @@
         "since Monday"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-il y a deux ans": {
@@ -142337,7 +142337,7 @@
         "two years ago"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-pendant trois mois": {
@@ -142346,7 +142346,7 @@
         "for three months"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-la semaine prochaine": {
@@ -142355,7 +142355,7 @@
         "next week"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-je travaillerai demain": {
@@ -142364,7 +142364,7 @@
         "I will work tomorrow"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-nous serons prêts": {
@@ -142373,7 +142373,7 @@
         "we will be ready"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-elle aura le temps": {
@@ -142382,7 +142382,7 @@
         "she will have time"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "14-ils feront un stage": {
@@ -142391,7 +142391,7 @@
         "they will do an internship"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 14
     },
     "15-pourriez-vous répéter ?": {
@@ -142400,7 +142400,7 @@
         "could you repeat that"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-je voudrais réserver": {
@@ -142409,7 +142409,7 @@
         "I would like to book"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-ce serait possible": {
@@ -142418,7 +142418,7 @@
         "it would be possible"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-auriez-vous le temps ?": {
@@ -142427,7 +142427,7 @@
         "would you have time"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-quelque chose": {
@@ -142436,7 +142436,7 @@
         "something"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-personne": {
@@ -142455,7 +142455,7 @@
         "because"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-donc": {
@@ -142493,7 +142493,7 @@
         "neither nor"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-le livre que je lis": {
@@ -142503,7 +142503,7 @@
         "the book I am reading"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-la ville où je vis": {
@@ -142512,7 +142512,7 @@
         "the city where I live"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-la femme qui parle": {
@@ -142521,7 +142521,7 @@
         "the woman who is speaking"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "15-je vous remercie": {
@@ -142530,7 +142530,7 @@
         "I thank you"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 15
     },
     "16-la lumière": {
@@ -168714,7 +168714,7 @@
         "sorry"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 17,
       "group": "Adjectives"
     },
@@ -188402,7 +188402,7 @@
         "I speak English"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 37
     },
     "topic-code-m": {
@@ -188438,7 +188438,7 @@
         "What is your address"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 38
     },
     "example-Je ne comprends pas": {
@@ -188448,7 +188448,7 @@
         "I don’t understand"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 39
     },
     "topic-matin-m": {
@@ -188484,7 +188484,7 @@
         "I work in the morning"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 40
     },
     "topic-mars-m": {
@@ -188538,7 +188538,7 @@
         "My birthday is in May"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 41
     },
     "topic-bientôt- ": {
@@ -188593,7 +188593,7 @@
         "See you at noon"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 42
     },
     "topic-enfant-m": {
@@ -188638,7 +188638,7 @@
         "Here is my brother"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 43
     },
     "topic-gentil- ": {
@@ -188656,7 +188656,7 @@
         "She has blue eyes"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 44
     },
     "topic-drôle- ": {
@@ -188674,7 +188674,7 @@
         "He is afraid of dogs"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 45
     },
     "topic-céréales-f": {
@@ -188710,7 +188710,7 @@
         "I eat eggs"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 46
     },
     "topic-légume-m": {
@@ -188746,7 +188746,7 @@
         "I will take two kilos of rice"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 47
     },
     "topic-plat-m": {
@@ -188774,7 +188774,7 @@
         "The dish of the day for me"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 48
     },
     "topic-salé- ": {
@@ -188792,7 +188792,7 @@
         "The soup is hot"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 49
     },
     "topic-frigo-m": {
@@ -188810,7 +188810,7 @@
         "There is a sofa"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 50
     },
     "topic-extérieur-m": {
@@ -188855,7 +188855,7 @@
         "The lamp is near the bed"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 51
     },
     "topic-poste-f": {
@@ -188873,7 +188873,7 @@
         "I am going to the post office"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 52
     },
     "topic-pull-m": {
@@ -188909,7 +188909,7 @@
         "I wear glasses"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 53
     },
     "topic-rose- ": {
@@ -188936,7 +188936,7 @@
         "This jacket is too long"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 54
     },
     "topic-orage-m": {
@@ -188954,7 +188954,7 @@
         "It is twenty degrees"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 55
     },
     "topic-match-m": {
@@ -188981,7 +188981,7 @@
         "We are going to go cycling"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 56
     },
     "topic-libre- ": {
@@ -189017,7 +189017,7 @@
         "Do you want to come with us"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 57
     },
     "topic-trajet-m": {
@@ -189035,7 +189035,7 @@
         "I come by bus"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 58
     },
     "topic-centre-m": {
@@ -189062,7 +189062,7 @@
         "Take the first street on the right"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 59
     },
     "topic-aller-retour-m": {
@@ -189080,7 +189080,7 @@
         "What time does the train leave"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 60
     },
     "topic-brosse-f": {
@@ -189116,7 +189116,7 @@
         "I brush my teeth"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 61
     },
     "topic-normalement- ": {
@@ -189152,7 +189152,7 @@
         "I no longer work here"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 62
     },
     "topic-vaisselle-f": {
@@ -189179,7 +189179,7 @@
         "We must do the dishes"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 63
     },
     "topic-euro-m": {
@@ -189215,7 +189215,7 @@
         "Can I pay by card"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 64
     },
     "topic-aussi- ": {
@@ -189242,7 +189242,7 @@
         "This model is cheaper"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 65
     },
     "topic-vendeur-m": {
@@ -189324,7 +189324,7 @@
         "I would like to exchange it"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 66
     },
     "topic-pied-m": {
@@ -189342,7 +189342,7 @@
         "My feet hurt"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 67
     },
     "topic-toux-f": {
@@ -189369,7 +189369,7 @@
         "I have been coughing since Monday"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 68
     },
     "topic-urgence-f": {
@@ -189405,7 +189405,7 @@
         "You need to call an ambulance"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 69
     },
     "topic-complet- ": {
@@ -189425,7 +189425,7 @@
         "I booked a double room"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 70
     },
     "topic-changement-m": {
@@ -189452,7 +189452,7 @@
         "We missed the train"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 71
     },
     "example-Nous y sommes allés hier": {
@@ -189461,7 +189461,7 @@
         "We went there yesterday"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 72
     },
     "topic-internet-m": {
@@ -189479,7 +189479,7 @@
         "She left this morning"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 73
     },
     "topic-élève-m": {
@@ -189534,7 +189534,7 @@
         "I used to play in the playground"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 74
     },
     "topic-spectacle-m": {
@@ -189561,7 +189561,7 @@
         "I was reading when he called"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 75
     },
     "topic-vidéo-f": {
@@ -189598,7 +189598,7 @@
         "I sent a message"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 76
     },
     "topic-poste-m": {
@@ -189625,7 +189625,7 @@
         "I have worked here for two years"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 77
     },
     "topic-collègue-m": {
@@ -189661,7 +189661,7 @@
         "I will send you the report"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 78
     },
     "topic-réussite-f": {
@@ -189679,7 +189679,7 @@
         "We will leave in June"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 79
     },
     "example-Je pense que c’est possible": {
@@ -189688,7 +189688,7 @@
         "I think it is possible"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 80
     },
     "topic-aide-f": {
@@ -189724,7 +189724,7 @@
         "Could you help me"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 81
     },
     "topic-cependant- ": {
@@ -189761,7 +189761,7 @@
         "It is the cafe where I work"
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 82
     },
     "verb-sourire": {
@@ -270462,7 +270462,7 @@
         "I had already sent my application when she called."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 365
     },
     "example-Nous aurions pu reporter la réunion.": {
@@ -270471,7 +270471,7 @@
         "We could have postponed the meeting."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 369
     },
     "example-Je suis contente que tu sois là.": {
@@ -270480,7 +270480,7 @@
         "I am glad you are here."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 373
     },
     "example-Il faut que nous réduisions nos déchets.": {
@@ -270489,7 +270489,7 @@
         "We need to reduce our waste."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 377
     },
     "example-Voici le logiciel dont j’ai besoin.": {
@@ -270498,7 +270498,7 @@
         "Here is the software I need."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 381
     },
     "example-Bien que le film soit long, il reste passionnant.": {
@@ -270507,7 +270507,7 @@
         "Although the film is long, it remains exciting."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 385
     },
     "example-Je le lui ai déjà expliqué.": {
@@ -270516,7 +270516,7 @@
         "I have already explained it to him."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 389
     },
     "example-Si je pouvais, je voyagerais davantage.": {
@@ -270525,7 +270525,7 @@
         "If I could, I would travel more."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 393
     },
     "example-Quand nous aurons voté, nous rentrerons.": {
@@ -270534,7 +270534,7 @@
         "Once we have voted, we will go home."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 397
     },
     "example-Les prix auraient augmenté en janvier.": {
@@ -270543,7 +270543,7 @@
         "Prices reportedly rose in January."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 401
     },
     "example-Si elle avait témoigné, le juge aurait compris.": {
@@ -270552,7 +270552,7 @@
         "If she had testified, the judge would have understood."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 405
     },
     "example-Je doute que le journal ait vérifié cette information.": {
@@ -270561,7 +270561,7 @@
         "I doubt the newspaper checked this information."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 409
     },
     "example-Voici le projet auquel la ville participe.": {
@@ -270570,7 +270570,7 @@
         "Here is the project the city is taking part in."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 413
     },
     "example-Ce qui compte, c’est le consentement.": {
@@ -270579,7 +270579,7 @@
         "What matters is consent."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 417
     },
     "example-Nous accepterons à condition que vous fassiez un effort.": {
@@ -270588,7 +270588,7 @@
         "We will agree provided you make an effort."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 421
     },
     "example-Bien que nous ayons gagné, le débat continue.": {
@@ -270597,7 +270597,7 @@
         "Although we won, the debate continues."
       ],
       "gender": "",
-      "kind": "word",
+      "kind": "phrase",
       "module": 425
     },
     "lex-fin": {
@@ -335528,7 +335528,7 @@
       "group": null
     },
     "theme-39-poser une question": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 39,
       "fr": "poser une question",
       "gender": "",
@@ -335558,7 +335558,7 @@
       "group": "Nouns"
     },
     "theme-42-plus tard": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 42,
       "fr": "plus tard",
       "gender": "",
@@ -335808,7 +335808,7 @@
       "group": "Nouns"
     },
     "theme-48-à emporter": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 48,
       "fr": "à emporter",
       "gender": "",
@@ -335818,7 +335818,7 @@
       "group": null
     },
     "theme-48-sur place": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 48,
       "fr": "sur place",
       "gender": "",
@@ -336068,7 +336068,7 @@
       "group": null
     },
     "theme-53-à pois": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 53,
       "fr": "à pois",
       "gender": "",
@@ -336178,7 +336178,7 @@
       "group": "Nouns"
     },
     "theme-59-en face de": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 59,
       "fr": "en face de",
       "gender": "",
@@ -336188,7 +336188,7 @@
       "group": null
     },
     "theme-59-à côté de": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 59,
       "fr": "à côté de",
       "gender": "",
@@ -336248,7 +336248,7 @@
       "group": "Nouns"
     },
     "theme-61-se brosser les dents": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 61,
       "fr": "se brosser les dents",
       "gender": "",
@@ -336458,7 +336458,7 @@
       "group": "Nouns"
     },
     "theme-68-sans gluten": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 68,
       "fr": "sans gluten",
       "gender": "",
@@ -336478,7 +336478,7 @@
       "group": "Nouns"
     },
     "theme-69-appeler les secours": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 69,
       "fr": "appeler les secours",
       "gender": "",
@@ -336538,7 +336538,7 @@
       "group": "Nouns"
     },
     "theme-70-petit déjeuner compris": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 70,
       "fr": "petit déjeuner compris",
       "gender": "",
@@ -336788,7 +336788,7 @@
       "group": "Nouns"
     },
     "theme-80-à mon avis": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 80,
       "fr": "à mon avis",
       "gender": "",
@@ -336798,7 +336798,7 @@
       "group": null
     },
     "theme-80-selon moi": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 80,
       "fr": "selon moi",
       "gender": "",
@@ -336808,7 +336808,7 @@
       "group": null
     },
     "theme-80-être d’accord": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 80,
       "fr": "être d’accord",
       "gender": "",
@@ -337168,7 +337168,7 @@
       "group": "Nouns"
     },
     "theme-1478-faire du sport": {
-      "kind": "word",
+      "kind": "phrase",
       "module": 1478,
       "fr": "faire du sport",
       "gender": "",

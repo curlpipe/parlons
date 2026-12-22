@@ -38,13 +38,15 @@ let db = { seen: {}, reviews: {}, log: [], done: [], daily: {} }
 function save() {
   return Parlons.saveProgress(db)
 }
+const isPhrase = (k) => cards[k]?.kind === 'phrase'
 function collect(k) {
+  if (isPhrase(k)) return
   db.seen[k] = true
   Parlons.changed('seen', k)
 }
 let newLearner
 async function boot() {
-  const previous = await Parlons.readProgress()
+  const previous = await initialProgress
   if (previous) Object.assign(db, previous)
   newLearner =
     !db.tutorial && !db.done.length && !db.log.length && !db.testScores && !Object.keys(db.seen).length
@@ -52,11 +54,8 @@ async function boot() {
   if (db.placedAt != null) db.placedAt = modules[db.placedAt]?.alias ?? db.placedAt
   level = activeLevel()
   // Even when both storage APIs are blocked, allow temporary practice and backup export.
-  try {
-    await save()
-  } catch {
-    /* The storage adapter has displayed a persistent warning. */
-  }
+  // Writes stay ordered without delaying the first paint. Storage reports errors.
+  save().catch(() => {})
   Parlons.mount()
   if (newLearner) tutorial()
 }
@@ -81,7 +80,7 @@ function go(i) {
   ;[home, decks, stats][i]()
 }
 const nounLabel = (c) => withArticle(c) + (c.gender ? ' (' + c.gender + ')' : '')
-const globalKeys = () => keys.filter((k) => db.seen[k])
+const globalKeys = () => keys.filter((k) => db.seen[k] && !isPhrase(k))
 const review = (key, m) => db.reviews[key + '|' + m]
 function streak() {
   const days = new Set(db.log.map((x) => x.day))

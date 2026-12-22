@@ -16,6 +16,23 @@ Install Node.js 20+ with npm. Run `npm ci` once, then `npm run dev`. Visit http:
 | Presentation | `src/styles/app.css` |
 | Course text and browser tables | `data/*.txt`, `data/browser/` |
 | Python course generation | `tools/` |
+| Loading and caching | `src/load.js`, `build-site.cjs` |
+| Cultural context by lesson | `data/browser/culture-context.txt`, `src/content/culture.js` |
+| Vocabulary and phrase classification | `tools/classify.py`, `src/screens/decks.js` |
+| Activity explanations and verb tables | `src/content/lesson-help.js`, `data/browser/tense-steps.js` |
+| Lesson explanations | `data/browser/grammar/<level>.txt`, `src/content/guides.js` |
+| A meaning specific to one lesson | `data/browser/senses.txt`, `scripts/lessons.cjs` |
+| Idiom situations | `data/browser/scenarios.txt`, `src/screens/today.js` |
+
+For the following content tables, edit a single line and run `npm run build`. No Python regeneration is needed. Search by lesson ID followed by a pipe or by the French expression.
+
+- Cultural context uses `id|paragraph`. The first paragraph, example and source remain with the original note.
+- For B1 through C2, `grammar/reasoning.txt` adds a worked example for each unit using `source lesson ID|reasoning|French|English|analysis`.
+- Grammar rows contain `id|heading|explanation|French A|English A|French B|English B|tip`. Use **bold** with double asterisks in the explanation or tip. The build checks every path lesson against its CEFR file.
+- Vocabulary rows contain `id|French|preferred English/other accepted answer`. The same scheduling key works across contexts. Check both the deck and a writing question after changing a meaning.
+- Situation rows contain `expression|scene one|scene two|scene three`. Each scene cues the spoken example in the idiom collection. The learner can compare a differently worded answer with that model.
+
+The HTTP loader fetches compressed JSON and reads progress concurrently. The course filename changes with the data, so a UI-only release can reuse the cached course. Direct file launches and older browsers use the JavaScript copy.
 
 React Router owns navigation. Practice rounds keep the launcher's URL so a refresh returns to a stable page. Existing exercise templates still use shared JavaScript functions and inline handlers. Their load order is defined in [the build script](build-site.cjs). Add new screens in React. For a focused edit, start with the relevant row above and skip generated files, source archives and bundled icons.
 

@@ -1,0 +1,500 @@
+Avoir le cœur sur la main|She shares her last sandwich|She pays a stranger’s fare|She gives away her winter coat
+Donner sa langue au chat|The riddle defeats you|You cannot guess the surprise|You give up on the quiz clue
+Tomber dans les pommes|She sees blood and collapses|She faints in the heat|She passes out at the dentist
+Avoir un coup de foudre|You fall for a stranger on the train|One glance at your date is enough|You fall in love across a crowded room
+Poser un lapin|He never arrives at the café|He leaves you waiting outside the cinema|He skips your dinner date without calling
+Avoir la pêche|You wake up full of energy|You feel great after a swim|You are ready to dance all night
+Coûter les yeux de la tête|The bike costs three months’ wages|The bike costs more than a car|You see a shocking price on the bike
+Mettre la main à la pâte|You help knead the dough|You join the cleanup crew|You pitch in with the move
+Être dans la lune|You miss your stop daydreaming|You forget what the teacher asked|You stare into space at dinner
+Prendre son temps|You linger over breakfast|You stroll to the station|You browse without rushing
+Faire la grasse matinée|You sleep until noon on Sunday|You stay in bed on holiday|You switch off your alarm and sleep late
+Avoir du pain sur la planche|Your inbox has 300 messages|You have five essays due|You must pack an entire house
+Casser les pieds|A drill rattles outside|A car alarm keeps sounding|A tap drips all night
+Voir la vie en rose|Everything seems wonderful since meeting Léa|You see only good things ahead|Even the rain seems lovely today
+Jeter l’éponge|You abandon a hopeless repair|You quit a gruelling race|You give up on a stubborn puzzle
+Avoir la tête dans les nuages|You drift off during class|You walk past your own door|You daydream through a meeting
+Raconter des salades|He claims he owns the moon|He invents a ridiculous excuse|He tells another tall tale
+Faire d’une pierre deux coups|You exercise by cycling to work|You learn French while cooking from a French recipe|You visit family during a business trip
+Avoir le cafard|You feel low on a rainy Sunday|You miss home tonight|You feel down after the holidays
+Mettre les pieds dans le plat|You mention a surprise party too soon|You ask about an ex at dinner|You bring up a family feud by accident
+Prendre la mouche|He takes a joke personally|He bristles at gentle feedback|He gets offended by a nickname
+Appeler un chat un chat|You call a lie a lie|You name corruption openly|You bluntly call the plan a failure
+Faire la sourde oreille|She ignores repeated warnings|She pretends not to hear a request|She disregards every complaint
+Avoir le bras long|He gets an audience with the minister|He finds VIP tickets through contacts|He gets a friend into an exclusive club
+Être au courant|You already heard the news|You know about the delay|You have been briefed on the change
+Tourner autour du pot|He avoids saying what broke|He dodges a direct question|He hints instead of asking for money
+Chercher midi à quatorze heures|She invents a complicated reason for a typo|She reads hidden messages into a greeting|She overthinks a simple recipe
+Avoir les yeux plus gros que le ventre|You cannot finish your huge dessert|Your buffet plate is piled too high|You order three mains for yourself
+Ne pas être dans son assiette|You feel a bit ill before lunch|You wake up feeling off|You feel queasy at work
+Pleuvoir des cordes|A downpour floods the street|Rain lashes the windows|You are soaked in seconds
+Dormir sur ses deux oreilles|The baby monitor lets you sleep peacefully|The doors are securely locked tonight|Your exam results are good and you can rest
+Tenir sa langue|You keep the engagement secret|You say nothing about the gift|You protect a friend’s confidence
+Avoir un poil dans la main|He avoids every chore|He never lifts a finger at work|He leaves all the washing up to others
+Mettre de l’eau dans son vin|You soften your demands at work|You compromise over the rent|You moderate your criticism
+Se serrer la ceinture|You cut expenses after losing work|You economise to repay a loan|You stop eating out to save cash
+Passer une nuit blanche|You study until dawn|You spend the night awake with a baby|You lie awake all night worrying
+Coûter la peau des fesses|The trip costs a fortune in peak season|The safari blows your entire budget|The holiday costs a year’s savings
+Faire le pont|You take Friday off after a Thursday holiday|You take Monday off before a Tuesday holiday|You link a public holiday to the weekend
+Garder son sang-froid|You stay calm during a fire alarm|You keep your cool in a dispute|You stay composed when the brakes fail
+Avoir la main verte|Her orchids always bloom|She revives a dying cactus|She grows tomatoes on a tiny balcony
+Couper les cheveux en quatre|He argues over a comma|He quibbles about a tiny detail|He insists on pointless distinctions
+Changer d’avis|You reverse your vote|You decide against moving after all|You reconsider your dinner choice
+Prendre ses jambes à son cou|You flee a charging bull|You run from a swarm of bees|You bolt when the ghost appears
+Faire chou blanc|You search for keys in vain|You return from fishing empty-handed|You find no evidence after hours
+Marcher sur des œufs|You choose words carefully around an upset friend|You tread carefully during tense talks|You avoid upsetting a touchy boss
+Ça tombe bien|A lift arrives just as it rains|Your friend calls just when needed|A vacancy opens on your day off
+Ça tombe mal|The plumber arrives during a meeting|The car breaks before a trip|An invitation clashes with your exam
+Ça me dit|A picnic sounds appealing|You fancy a film tonight|The proposed hike interests you
+Ça ne me dit rien|The name rings no bells|The tune sounds unfamiliar|You do not recognise the address
+Ça me revient|You suddenly recall a name|The lyrics come back to you|You remember where you parked
+Ça me dépasse|The maths is beyond you|The wiring makes no sense|You cannot fathom their decision
+Ça m’est égal|Either seat suits you|You have no preference for a colour|Both dates are equally good
+Ça m’arrange|A later appointment suits you|The new timetable fits your plans|A neighbour offers a convenient lift
+Ça roule|A friend checks your plan is fine|You agree to meet at eight|You accept an informal deal
+Ça fait du bien|A hot shower relaxes you|A massage relieves your back|Fresh air clears your head
+Ça fait un bail|You meet an old classmate after years|A cousin calls after a decade|You return to a long-forgotten café
+Ça va de soi|Of course guests are welcome|Naturally you will keep the secret|Obviously safety comes first
+Ça ne fait rien|Someone apologises for a tiny spill|A friend forgets a pencil|A guest arrives two minutes late
+Ça ne presse pas|Someone offers to rush the report|A friend wants to repay you immediately|A colleague worries about a distant deadline
+Ça ne va pas la tête ?|Someone wants to swim in a storm|A driver suggests racing on ice|Your friend proposes jumping off a roof
+Ça vaut le coup|The long queue leads to a wonderful show|The hike ends in a stunning view|The pricey course pays off
+Ça ne vaut pas la peine|A tiny refund needs hours of paperwork|A detour saves only seconds|Repair costs exceed the value
+C’est parti !|The race starts now|Everyone is ready for the road trip|You begin a new group project
+C’est gagné !|You score the deciding goal|The last vote secures victory|Your team wins the final round
+C’est raté|The cake collapses|Your surprise is spoiled|The stunt goes wrong
+C’est fichu|The phone is beyond repair|The final train has left|The only copy has burned
+C’est dans la poche|You have an unbeatable lead|The client has practically agreed|The interviewer promises the job
+C’est du gâteau|The exam is incredibly easy|You solve a puzzle in seconds|Assembly takes one simple step
+C’est la vie|You shrug at a cancelled picnic|You accept a small disappointment|You resign yourself to a missed chance
+C’est la galère|Three buses are cancelled|Moving house is a nightmare|The paperwork is a real struggle
+C’est le pied|You relax on a perfect beach|You enjoy a glorious day skiing|You sink into a warm bath
+C’est le top|You rate a hotel the best|You love the new sound system|You rave about a great restaurant
+C’est l’occasion ou jamais|The rare scholarship closes today|A dream home is briefly available|Your idol is here for one minute
+C’est une autre histoire|Paying for the trip is a different matter|Doing it is harder than talking|The sequel is a separate issue
+C’est dommage|A concert is cancelled|A friend cannot join dinner|The museum is closed today
+C’est pas mal|You quite like a first draft|The soup is surprisingly decent|A beginner plays fairly well
+C’est bon à savoir|Someone explains a useful shortcut|You learn the museum is free|A local tells you the last train time
+C’est pour moi|You offer to pay for lunch|You cover the taxi fare|You treat friends to coffee
+C’est ton tour|Pass the dice to your friend|Your partner must wash up today|The next singer is your friend
+C’est comme ça|You accept an unchangeable rule|You shrug about the fixed timetable|You state a fact nobody can change
+C’est tout vu|Your choice is already made|You need no time to decide|The obvious decision needs no debate
+C’est tout à fait ça|Someone describes your feelings perfectly|A colleague sums up your idea exactly|A friend guesses your point precisely
+C’est le moment ou jamais|The last train is about to leave|The bidding ends in seconds|You must speak before the vote
+Pas de souci|A friend asks for a small favour|A customer asks to change seats|Someone asks to borrow a pen
+Pas de chance|Your friend draws the losing ticket|A puncture spoils the outing|Rain starts just as you arrive
+Pas question !|You refuse to lend your car|A child asks to play with fire|Someone suggests cheating
+Pas la peine|Someone offers unnecessary help|A friend offers to bring extra bread|The host offers to call a taxi you already booked
+Pas du tout|You strongly deny being tired|You reject the idea you are angry|Someone asks if you mind and you really don’t
+Pas si vite !|Someone rushes into signing|Your child races ahead|A speaker moves too quickly
+Pas à pas|Explain how to follow a recipe in stages|Describe tackling a repair one stage at a time|Guide a beginner through a process
+Petit à petit|Your vocabulary grows gradually|The snow melts little by little|A child slowly gains confidence
+Tout à coup|A light goes out without warning|A dog appears unexpectedly|Thunder breaks the silence
+Tout de suite|The boss needs the file now|A child must come immediately|A customer wants service at once
+Tout à l’heure|Refer to a call earlier today|Promise to return later today|Mention a meeting a short while ago
+Tout à fait|You agree completely with a proposal|You fully endorse a comment|You confirm a statement emphatically
+Tout de même|Insist on going despite the rain|Express surprise at an excessive price|You think an apology is due despite excuses
+Tout le temps|The neighbour practises constantly|Your phone rings incessantly|A colleague is always late
+Tout va bien|Reassure someone after a fall|Report that the journey is going smoothly|Tell family there is no problem
+C’est la poule aux œufs d’or|A hit song earns royalties for years|One product funds the entire firm|A rental house generates steady profits
+C’est la cerise sur le gâteau|A free upgrade tops off a great trip|Dessert crowns a perfect meal|A bonus comes with a promotion
+C’est la fin des haricots|The last hope disappears|The final sponsor quits|All escape routes close
+C’est une histoire à dormir debout|A ghost allegedly ate the homework|A dog supposedly drove home|Aliens allegedly stole the car
+C’est un jeu d’enfant|A child solves the task|The lock opens easily|The quiz is trivial
+C’est un vrai casse-tête|The seating plan defeats everyone|The wiring is baffling|Scheduling ten shifts is tricky
+C’est un coup de chance|The winning ticket was free|A stranger returns your cash|A cancellation gets you a seat
+C’est un coup dur|A friend loses a job|A storm ruins the harvest|Funding suddenly stops
+C’est un coup monté|Rivals plant false evidence|Someone stages a robbery|Two colleagues frame you
+C’est une question de vie ou de mort|A rescue helicopter is needed|A patient needs urgent surgery|Someone is drowning
+C’est le monde à l’envers|Students grade their teachers|Children set parental curfews|The boss serves the interns
+C’est le jour et la nuit|Compare the flat before and after renovation|Two siblings behave completely differently|The new engine transforms the car
+C’est le bouquet !|After every delay the flight is cancelled|Then the bill doubles too|To top it all the roof leaks
+C’est le comble !|A referee cheats|A punctuality coach arrives late|The locksmith locks himself out
+C’est la croix et la bannière|Getting a permit takes months|Finding childcare is an ordeal|Booking a doctor takes endless calls
+C’est la mer à boire|The entire archive needs translating|You must empty a warehouse alone|Thousands of forms need copying
+C’est la porte ouverte à tous les abus|Unchecked spending invites fraud|Removing oversight invites misconduct|Sharing passwords invites misuse
+C’est l’hôpital qui se moque de la charité|A gossip condemns rumours|A lazy boss criticises idleness|A noisy neighbour complains about noise
+C’est du pareil au même|Both routes take equally long|Two offers are identical|Either brand gives the same result
+C’est du chinois pour moi|Code looks incomprehensible|Legal jargon baffles you|You understand no algebra
+C’est du tout cuit|The opponent withdraws|The contract is practically signed|Victory seems guaranteed
+C’est du pain bénit|A scandal delights reporters|An error delights opponents|Free supplies rescue the workshop
+C’est du vent|A politician makes empty promises|An advert offers nothing real|Grand claims lack substance
+C’est de la poudre aux yeux|A shiny lobby hides filthy rooms|Fancy charts hide losses|Luxury packaging disguises junk
+C’est de l’histoire ancienne|An old rivalry is forgotten|A former dispute is settled|That breakup is long past
+C’est de l’eau sous les ponts|You forgive an old insult|Past disagreements no longer matter|You dismiss an ancient quarrel
+C’est une autre paire de manches|Now try doing it blindfolded|Repairing it is much harder|Financing the scheme is trickier
+C’est une aiguille dans une botte de foin|Find one grain on a beach|Locate a ring in a field|Find a stranger in Tokyo
+C’est une goutte d’eau dans l’océan|A euro against millions in debt|One tree replaces a forest|One meal for thousands
+C’est un cercle vicieux|Stress causes insomnia which increases stress|Debt creates more debt|Fear prevents confidence building
+C’est un mal pour un bien|Redundancy leads to better work|A delay prevents an accident|Rejection inspires a better plan
+C’est un secret de Polichinelle|Everyone knows the secret engagement|The surprise is common knowledge|The confidential merger is widely known
+C’est un coup d’épée dans l’eau|A petition changes nothing|A warning has no effect|An intervention achieves nothing
+C’est un coup de cœur|A painting instantly captivates you|You fall for a cottage|A song wins you over immediately
+C’est un peu fort de café|The culprit demands compensation|A thief requests an apology|A guest complains about free food
+C’est clair comme de l’eau de roche|The diagram explains everything|The answer is obvious|The instructions are perfectly clear
+C’est écrit noir sur blanc|The contract explicitly guarantees it|The rule appears in print|The promise is in writing
+C’est tiré par les cheveux|The plot relies on impossible coincidences|The excuse is far-fetched|The theory strains belief
+C’est cousu de fil blanc|You spot the twist immediately|The deception is painfully obvious|The fake alibi fools nobody
+C’est monnaie courante|Tipping is routine here|Such delays happen regularly|Flexible hours are standard
+C’est peine perdue|Arguing with him is futile|The dead plant cannot recover|Repeated appeals change nothing
+C’est mission impossible|Finish a novel by noon|Lift a truck alone|Meet two conflicting deadlines
+C’est une tempête dans un verre d’eau|A typo causes public outrage|A tiny spill sparks panic|An office mug starts a feud
+C’est loin d’être gagné|Victory is still uncertain|The project faces major obstacles|Approval is far from assured
+C’est à mourir de rire|The sketch leaves everyone laughing|The joke is hilarious|The blooper makes you howl
+C’est à prendre ou à laisser|A seller refuses negotiation|The final offer expires now|There is only one deal
+C’est sans queue ni tête|The story makes no sense|The plot is incoherent|The speech jumps randomly
+J’ai la dalle|You skipped lunch and want chips|You are starving after football|You urgently need a kebab
+J’ai une faim de loup|You could eat a feast|You hiked all day without food|You wake ravenous
+J’ai un petit creux|You fancy a small snack|A biscuit would fill the gap|You feel slightly hungry
+J’ai mangé comme quatre|You ate four helpings|You finished a family pizza alone|You cleared the entire buffet
+J’ai les dents qui rayent le parquet|You want the top job immediately|You aim to run the company|You admit ruthless ambition
+J’ai un chat dans la gorge|Your voice cracks on stage|You need to clear your throat|You croak during a call
+J’ai la gorge nouée|You struggle to speak at a farewell|Emotion chokes your wedding speech|Tears stop you speaking
+J’ai la tête qui tourne|You feel dizzy after spinning|You stand up too quickly|The room seems to spin
+J’ai la tête ailleurs|You cannot focus since the call|You daydream during lunch|Your thoughts wander at work
+J’ai un trou de mémoire|You blank on a password|You forget a line on stage|A familiar name escapes you
+J’ai la mémoire courte|You quickly forget favours|You forget yesterday’s promise|You forgot your own advice
+J’ai le mot sur le bout de la langue|A name almost comes back|You almost remember a title|You can nearly recall the term
+J’ai les mains liées|Rules prevent you helping|You lack authority to intervene|A contract prevents action
+J’ai du mal à suivre|The lecturer speaks too fast|The plot gets complicated|The explanation loses you
+J’ai du boulot par-dessus la tête|You have endless paperwork|Six projects demand attention|Work fills every evening
+J’ai besoin de souffler|You need a break after running|You need a pause between shifts|You need breathing space after exams
+J’ai la tête sous l’eau|You are drowning in deadlines|The backlog overwhelms you|You cannot cope with incoming orders
+J’ai les jambes en coton|Your knees wobble after a scare|Your legs feel weak after climbing|You can barely stand after racing
+J’ai des fourmis dans les jambes|Your legs tingle after sitting|Your feet go numb on a flight|You kneel until your legs tingle
+J’ai la chair de poule|Cold air raises bumps|A song gives you goosebumps|A ghost story makes your skin prickle
+J’ai froid dans le dos|A sinister message chills you|A creepy noise unnerves you|A disturbing discovery sends shivers
+J’ai le cœur qui bat la chamade|Your crush walks in|Your name is about to be called|Your heart pounds before a race
+J’ai le cœur gros|You leave family behind|You bid your dog farewell|You say goodbye to your childhood home
+J’ai le cœur sur les lèvres|Rough seas make you nauseous|A bad smell turns your stomach|A winding road makes you sick
+J’ai le moral à zéro|Another rejection crushes you|Your team loses again|You feel completely demoralised
+J’ai le blues|You feel melancholy on Monday|An old song makes you wistful|You miss the summer holidays
+J’ai la boule au ventre|An exam makes your stomach knot|You dread tomorrow’s interview|You await worrying results
+J’ai une peur bleue|A snake terrifies you|You are petrified of heights|Thunder scares you terribly
+J’ai le trac|You face a packed auditorium|The curtain rises on your debut|You are nervous before a recital
+J’ai la trouille|A dark alley scares you|A growl frightens you|You fear entering a haunted house
+J’ai eu chaud|You narrowly avoid a crash|You just escape a fine|You barely catch the plane
+J’ai du bol|You win a raffle|You find a free space immediately|You get upgraded unexpectedly
+J’ai la poisse|You miss every bus|Everything breaks today|Rain follows every holiday
+J’ai un coup de barre|You suddenly feel sleepy after lunch|Fatigue hits during a drive|Your energy crashes at four
+J’ai un coup de mou|Your motivation dips halfway|You feel sluggish today|Your energy briefly fades
+J’ai la forme|You feel fit after training|You feel healthy this morning|You are in great shape
+J’ai la patate|You bounce out of bed|You feel lively at rehearsal|You are bursting with energy
+J’ai du mal à y croire|The prize seems unbelievable|The news is hard to accept|The figures seem incredible
+J’ai un faible pour lui|You have a soft spot for Paul|You secretly favour your nephew|You are fond of your male neighbour
+J’ai le béguin pour elle|You fancy your female classmate|You have a crush on Léa|You blush whenever she smiles
+J’ai d’autres chats à fouetter|You have bigger priorities than gossip|You are too busy for petty rows|You have more important work
+J’ai du temps à tuer|Your flight is hours away|You have a long lunch break|Your appointment is delayed
+J’ai perdu le fil|You lost track mid-story|You missed a step in the argument|An interruption broke your concentration
+J’ai fait le tour de la question|You examined every option|You covered every angle|You exhausted the subject
+J’ai vendu la mèche|You revealed the surprise|You accidentally told the secret|You gave away the ending
+J’ai raté le coche|You missed the application window|You let a bargain slip away|You waited too long to invest
+J’ai eu le dernier mot|You ended the debate on your terms|Your reply settled the argument|Nobody answered your final retort
+J’ai trouvé chaussure à mon pied|You found the ideal partner|You met your perfect match|Your search for a soulmate succeeded
+J’ai mis le doigt dessus|You identified the fault|You pinpointed the cause|You finally named the problem
+J’ai fait un saut chez lui|You visited Paul briefly|You popped over to your brother’s|You stopped by his flat
+Je suis à plat|You are drained after work|You have no energy after flu|The heat exhausts you
+Je suis sur les rotules|A double shift wears you out|You are exhausted after moving|A marathon leaves you shattered
+Je suis à bout|You have reached your limit|You cannot tolerate another delay|Your patience is exhausted
+Je suis dans le pétrin|You lost the office keys|You broke a borrowed laptop|You face serious trouble
+Je suis dans les choux|You finish last in a race|You fall far behind in class|You trail everyone in the quiz
+Je suis dans le rouge|Your account is overdrawn|Rent pushes your balance negative|You owe the bank money
+Je suis à sec|Your wallet is empty|You spent your last euro|You have no cash left
+Je suis fauché|You cannot afford coffee|You are broke until payday|You cannot buy a ticket
+Je suis aux anges|Your dream comes true|You delight in a surprise visit|Your acceptance letter arrives
+Je suis sur un petit nuage|You float home after a date|You just got engaged|You feel blissful after winning
+Je suis tout ouïe|A friend offers juicy news|You invite someone to explain|You listen eagerly to a secret
+Je suis à côté de la plaque|You completely misunderstood the question|Your guess was wildly wrong|You missed the whole point
+Je suis de la partie|You join the expedition|You join the game|You join the celebration
+Je suis partant|You volunteer for a hike|You accept a spontaneous outing|You are keen to try kayaking
+Je suis de bonne humeur|You wake cheerful|You smile all morning|You feel happy at work
+Je suis mal à l’aise|An awkward silence bothers you|Personal questions make you uncomfortable|The atmosphere unsettles you
+Je suis tombé de haut|You discover a betrayal|Your hero disappoints you|An unexpected rejection shocks you
+Je suis tombé sur lui|You meet Marc by chance|You bump into your uncle|You encounter him unexpectedly
+Je suis passé à côté|You missed a crucial clue|You overlooked the point|You missed an opportunity
+Je suis au bout du rouleau|You cannot face another shift|Months of strain have exhausted you|You feel completely burnt out
+Je suis dans le brouillard|You feel mentally foggy|You wake up confused|Medication clouds your thinking
+Je suis sur la bonne voie|Your grades are improving|Your recovery is progressing|Your solution is getting closer
+Je suis dans le même bateau|You face the same delay|You also lost your job|You share a friend’s predicament
+Je suis à deux doigts de partir|You nearly walk out of dinner|You are moments from leaving|You almost abandon the meeting
+C’est le calme avant la tempête|The stadium is quiet before kickoff|The shop is empty before the sale|The newsroom awaits election results
+Je n’en peux plus|You cannot climb another step|The shouting is unbearable|You cannot take more work
+Je n’y suis pour rien|You deny causing the damage|You had nothing to do with the leak|You reject blame for the delay
+Je n’en reviens pas|You unexpectedly win first prize|Your quiet friend becomes famous|You cannot get over the surprise
+Je n’en crois pas mes yeux|You see snow in July|A huge ship appears inland|Your missing cat returns after years
+Je n’en crois pas mes oreilles|Someone announces an outrageous rule|You hear an astonishing confession|The radio announces your name
+Je n’ai pas fermé l’œil|Mosquitoes kept you awake all night|You lay awake until dawn|You got no sleep before surgery
+Je n’ai pas le cœur à rire|You hear a joke after bad news|You feel too sad for comedy|You cannot laugh after the loss
+Je n’ai pas une minute à moi|You juggle work and childcare|Every minute is booked|You have no time for yourself
+Je n’ai pas un sou|You cannot spare a penny|Your pockets are completely empty|You cannot pay even one cent
+Je n’y vois rien|Fog covers the road while you drive|The lights go out in the cellar|Your glasses steam up completely
+Je n’y comprends rien|The tax form baffles you|You cannot understand the lecture|The rules make no sense to you
+Je n’ai rien à perdre|You try a long-shot application|You risk a final appeal|Trying cannot make things worse
+Je n’ai pas le choix|You must accept the only offer|The bus is your only option|You are forced to comply
+Je n’ai pas dit mon dernier mot|You promise a comeback|You intend to challenge the verdict|You refuse to concede yet
+Je ne sais plus où donner de la tête|Everyone needs you at once|Three phones ring simultaneously|Requests pile up from every direction
+Je me débrouille|You manage with basic French|You cope alone abroad|You get by with few tools
+Je me régale|You savour a delicious tart|You love every bite of lunch|The soup tastes wonderful
+Je me fais du souci|Your child is late home|A friend is missing|You worry about a sick relative
+Je me fais des idées|You imagine someone dislikes you|You suspect you invented the problem|You read too much into a smile
+Je me creuse la tête|You think hard about a riddle|You struggle to remember a name|You rack your brains for ideas
+Je me suis fait avoir|You bought fake tickets|Someone tricked you into paying twice|You fell for a scam
+Je me suis trompé de chemin|You took the wrong trail|You turned down the wrong street|You followed the wrong route
+Je me suis mis dans de beaux draps|You promised two dinners at once|You lied and got caught|You landed yourself in trouble
+Je m’en fiche|You dismiss their opinion|You couldn’t care less who wins|You shrug off criticism
+Je m’en sors|You cope despite rising costs|You manage your new workload|You get through a difficult month
+Il a les pieds sur terre|He makes realistic plans|He sticks to a sensible budget|He stays practical about fame
+Il a la grosse tête|Success makes him arrogant|He boasts after one win|He thinks he is a genius now
+Il a la tête sur les épaules|He gives sensible advice|He makes mature decisions|He thinks clearly in emergencies
+Il a la tête dure|He refuses to change his mind|He ignores all advice|He stubbornly insists on his route
+Il a bon dos|Everyone blames him unfairly|They use him as an excuse|He is a convenient scapegoat
+Il a le dos large|He absorbs everyone’s criticism|He takes the blame for others|He shoulders accusations calmly
+Il a les yeux partout|He spots every classroom prank|He notices everything backstage|He watches all exits at once
+Il a le nez fin|He senses a scam early|He detects a hidden opportunity|He spots trouble before anyone
+Il a les dents longues|He wants the director’s office|He aims for rapid promotion|He is fiercely ambitious
+Il a la dent dure|He reviews books harshly|He savages a poor performance|His criticism is merciless
+Il a le sens de la répartie|He answers insults instantly|He has a witty comeback ready|He replies cleverly under pressure
+Il a la langue bien pendue|He chats without stopping|He always has plenty to say|He talks everyone’s ears off
+Il a un cœur d’or|He helps every neighbour|He cares for stray animals|He gives away his last meal
+Il a un cœur de pierre|He ignores desperate pleas|He shows no compassion|He mocks someone in distress
+Il a le cœur bien accroché|He watches surgery without flinching|He handles rough seas without nausea|He tolerates gruesome sights
+Il a les nerfs à vif|Tiny noises irritate him|He snaps after days of stress|His nerves are frayed
+Il a la main lourde|He adds far too much salt|He pours enormous drinks|He uses too much perfume
+Il a le pied marin|He stays steady on deck|He sails comfortably through waves|He never gets seasick
+C’est une épine dans le pied|An unresolved debt hinders plans|A permit delay blocks construction|A persistent fault causes trouble
+Il a du cran|He confronts a bully|He dares to speak out|He risks his job for justice
+Il a du flair|He picks tomorrow’s star|He senses a good investment|He detects a promising lead
+Il a du plomb dans la tête|He thinks before acting|He manages money wisely|He shows good judgement
+Il a plus d’un tour dans son sac|He has another clever solution|He surprises rivals with a new trick|He always has a backup plan
+Il a le vent en poupe|His career is booming|His campaign gains momentum|He wins contract after contract
+Il a mis les voiles|He left town abruptly|He packed up and left|He slipped away from the party
+Il a pris la poudre d’escampette|He fled when police arrived|He ran away from the farmer|He bolted after breaking a window
+Il a tourné les talons|He abruptly walked away|He turned and left in anger|He spun around and departed
+Il a cassé sa pipe|An old pirate died in the tale|A fictional outlaw finally died|An eccentric character died in a comedy
+Il a touché le fond|He reached his lowest point|He lost everything|His situation could hardly worsen
+Il a brûlé les étapes|He skipped essential training|He rushed through development|He advanced without learning basics
+Il a perdu la face|He was publicly humiliated|He lost credibility before peers|He endured a humiliating defeat
+Il a fait marche arrière|He reversed his decision|He withdrew his proposal|He backed down under pressure
+Il a joué le jeu|He cooperated with the organisers|He joined in willingly|He followed the agreed rules
+Il a vu rouge|He flew into a rage|An insult made him furious|He exploded with anger
+Il a eu carte blanche|He received complete creative freedom|He could hire anyone|He was given unrestricted authority
+Il a pris le large|He disappeared after the scandal|He sailed away from shore|He got away before questioning
+Il a fait mouche|His joke hit the mark|His comment struck home|His argument landed perfectly
+Il a tiré le gros lot|He won the jackpot|He landed the dream assignment|He got incredibly lucky
+Il a vendu la peau de l’ours avant de l’avoir tué|He spent an unconfirmed bonus|He celebrated before the final whistle|He promised profits before the deal
+Il a mordu à l’hameçon|He swallowed the bait|He took the fake offer|He fell for the trap
+Elle tire les ficelles|She controls things behind the scenes|She secretly directs the board|She manipulates the outcome unseen
+Elle mène la danse|She leads negotiations|She sets the pace at work|She directs the whole group
+Elle prend les devants|She acts before anyone asks|She anticipates an objection|She books before prices rise
+Elle met les bouchées doubles|She doubles her efforts|She works faster before the deadline|She steps up production
+Elle fait des pieds et des mains|She begs every office for help|She tries everything for tickets|She fights hard for a place
+Elle met les petits plats dans les grands|She prepares an elaborate feast|She spares no expense hosting|She goes all out for guests
+Elle fait bonne figure|She smiles despite disappointment|She hides her pain in public|She looks cheerful after losing
+Elle garde la tête froide|She stays calm during chaos|She thinks clearly under pressure|She handles a crisis coolly
+Elle garde les pieds sur terre|She stays grounded after fame|She remains realistic about costs|She avoids grand illusions
+Elle voit grand|She plans a worldwide launch|She dreams of a huge stadium|She aims for international success
+Elle voit tout en noir|She expects the worst|She sees only problems|She predicts disaster everywhere
+Elle broie du noir|She dwells on sad thoughts|She sits alone feeling gloomy|She broods over failure
+Elle ronge son frein|She waits impatiently on the bench|She longs to start racing|She chafes at the delay
+Elle prend son mal en patience|She waits patiently through repairs|She endures the long recovery|She accepts the delay calmly
+Elle met de côté|She saves part of each salary|She reserves money for travel|She puts cash aside monthly
+Elle joint les deux bouts|She barely covers expenses|She manages on a tiny pension|She earns just enough for bills
+Elle roule sur l’or|She owns three yachts|She can buy anything|She has money to spare
+Elle jette l’argent par les fenêtres|She wastes money on gadgets|She buys clothes she never wears|She spends recklessly
+Elle vit au jour le jour|She never plans ahead|She lives without long-term plans|She takes life one day at a time
+Elle vit au-dessus de ses moyens|Her rent exceeds her salary|She borrows for luxury trips|She spends more than she earns
+Elle donne le ton|Her speech sets the mood|Her opening establishes the style|Her example shapes the meeting
+Elle donne le change|She hides her worry convincingly|She pretends to be confident|She conceals her disappointment
+Elle donne un coup de main|She helps carry groceries|She assists with repairs|She pitches in at the stall
+Elle tend l’oreille|She strains to hear whispers|She listens for footsteps|She tries to catch a distant sound
+Elle ferme les yeux là-dessus|She overlooks a minor offence|She ignores a rule violation|She deliberately overlooks the mess
+Elle garde un œil sur nous|She watches us at the pool|She monitors our work|She keeps us in sight
+Elle fait la pluie et le beau temps|She controls every appointment|She decides everything at work|She rules the committee
+Elle se met en quatre|She goes out of her way for guests|She does everything to help|She works tirelessly for friends
+C’est la partie émergée de l’iceberg|One leak reveals wider corruption|One crack hints at structural damage|One complaint hides hundreds more
+Elle se coupe en quatre|She juggles everyone’s needs|She stretches herself to help family|She goes to extraordinary lengths
+Elle se met le doigt dans l’œil|She is completely mistaken|Her assumption is utterly wrong|She badly misjudges the situation
+Elle se fait un sang d’encre|She fears the worst for her son|She worries desperately about the storm|She is frantic over missing news
+Elle se fait toute petite|She tries to go unnoticed|She shrinks into a corner|She avoids attention after a mistake
+Elle se donne à fond|She gives everything in training|She puts her all into work|She commits fully to the race
+Elle se repose sur ses lauriers|She stops training after victory|She relies on past achievements|She grows complacent after success
+C’est un pas dans la bonne direction|A first reform helps|A small improvement encourages you|A new policy shows progress
+Elle se jette à l’eau|She finally dares to sing|She takes the plunge and applies|She launches her first venture
+Elle se noie dans un verre d’eau|She panics over one form|She struggles with a tiny task|She feels overwhelmed by a simple errand
+Elle se lève du pied gauche|She wakes up grumpy|She starts the day irritable|She scowls all through breakfast
+Elle se voile la face|She denies obvious trouble|She refuses to face the facts|She ignores clear warning signs
+Elle se débrouille comme un chef|She handles repairs brilliantly|She copes expertly abroad|She manages the event superbly
+Elle ne mâche pas ses mots|She criticises the plan frankly|She speaks bluntly to management|She delivers a direct verdict
+Elle ne fait pas de cadeaux|She grades strictly|She shows rivals no mercy|She gives opponents no easy points
+Elle ne perd pas le nord|She remembers her interests amid chaos|She spots a bargain during a crisis|She still thinks of her commission
+Elle ne tient pas en place|She fidgets through dinner|She keeps pacing|She cannot sit still
+Elle ne sait pas sur quel pied danser|She gets conflicting signals|She faces inconsistent instructions|She is unsure how to behave
+Elle ne fait pas les choses à moitié|She organises a lavish party|She renovates the entire house|She commits completely to a hobby
+Elle n’a pas froid aux yeux|She tackles a dangerous climb|She boldly challenges authority|She fears no opponent
+Elle n’a pas sa langue dans sa poche|She readily speaks her mind|She has an answer for everyone|She never holds back in debate
+Elle n’y va pas de main morte|She criticises with brutal force|She imposes a severe punishment|She attacks the problem aggressively
+Elle tourne la page|She moves on after divorce|She leaves old disappointments behind|She starts a new chapter
+Elle fait table rase du passé|She discards all old habits|She abandons the former system|She starts from a clean slate
+Elle prend la vie du bon côté|She sees positives in setbacks|She laughs about delays|She enjoys life despite difficulties
+Elle prend la clé des champs|She escapes into the countryside|She runs away to freedom|She breaks free of confinement
+Elle prend le taureau par les cornes|She tackles debt directly|She confronts a difficult colleague|She faces the problem head-on
+Elle tire son épingle du jeu|She succeeds despite fierce competition|She emerges well from chaos|She navigates a tricky situation skilfully
+Elle tire le diable par la queue|She struggles to pay rent|She lives in constant financial difficulty|She scrapes by on odd jobs
+Elle cherche la petite bête|She hunts for tiny faults|She nitpicks an excellent report|She looks for trivial objections
+Elle met la charrue avant les bœufs|She buys furniture before finding a flat|She prints invitations before booking|She advertises an unfinished product
+Elle remue ciel et terre|She searches everywhere for her dog|She mobilises everyone for a rescue|She tries everything to secure funding
+On croise les doigts|You hope for good results together|Your team awaits selection|Your family hopes for sunshine
+On touche du bois|Your car has run perfectly so far|Nobody has fallen ill yet|Your winning streak continues so far
+On s’en sort bien|Your group escapes with minor damage|You all avoid a penalty|Your team gets off lightly
+On y est presque|The summit is close|The group nearly finishes packing|You see the finish line
+On fait avec|You manage with old equipment|Your team accepts limited resources|You adapt to bad weather
+On remet ça ?|Suggest another round|Propose repeating a great evening|Ask to play again
+On se tient au courant|Promise updates on the move|Agree to share news of results|Promise mutual updates after talks
+On se donne un coup de fil|Arrange to phone this weekend|Suggest a call tomorrow|Agree to speak by phone later
+On se serre les coudes|Neighbours unite after flooding|Colleagues support one another|Families stick together in hardship
+On fait la queue|You wait in line at the bakery|Your group queues for tickets|You line up outside a club
+On tourne en rond|The debate repeats itself|Your group keeps getting nowhere|You revisit the same arguments
+C’est l’arbre qui cache la forêt|One typo distracts from systemic errors|A single scandal hides deeper issues|One symptom obscures the disease
+C’est le revers de la médaille|Fame costs privacy|Cheap rent means a long commute|Flexibility brings uncertainty
+On garde le contact|Agree to stay connected after graduation|Promise to stay in touch after moving|Keep communicating after a conference
+On verra bien|Nobody knows tomorrow’s outcome|You wait to see what happens|You reserve judgement until results arrive
+On ne sait jamais|Pack an umbrella just in case|Bring a spare key as a precaution|Save a number you might need
+On n’est pas sortis de l’auberge|More problems appear after repairs|The group faces endless delays|New obstacles block the exit
+On n’arrête pas le progrès|A robot folds laundry|A fridge orders groceries|A machine now makes pancakes
+On n’a rien sans rien|Training demands sacrifice|Success requires effort|Learning requires regular work
+On ne vit qu’une fois|Justify a spontaneous adventure|Encourage a dream trip|Celebrate a rare opportunity
+Ça fait froid dans le dos|A chilling account frightens everyone|The footage is terrifying|A sinister threat sends shivers
+Ça me prend la tête|The paperwork drives you mad|A puzzle gives you a headache|Endless arguments annoy you
+Ça me coupe l’appétit|A dirty kitchen puts you off food|Bad news spoils your lunch|A rotten smell ruins dinner
+Ça me fait une belle jambe|An apology cannot recover your money|A useless fact offers no comfort|A late promise helps you little
+Ça me fait chaud au cœur|A kind letter touches you|Friends visit unexpectedly|A child’s gesture moves you
+Ça me met l’eau à la bouche|Fresh bread smells delicious|You see a tempting menu|Someone describes a rich dessert
+Ça me sort par les yeux|You cannot stand another repeat|You are sick of this song|The same advert plays endlessly
+Ça me laisse de marbre|An emotional appeal leaves you cold|The artwork fails to move you|The speech makes no impression
+Ça m’a échappé|You blurted out a secret|An unintended remark slipped out|You accidentally revealed a name
+Ça m’a ouvert les yeux|Travel changed your perspective|A documentary revealed injustice|A conversation transformed your understanding
+Ça se tient|The explanation is plausible|The argument fits the evidence|The theory makes sense
+Ça se voit comme le nez au milieu de la figure|The lie is obvious|Everyone sees the attraction|The mistake is impossible to miss
+Ça ne tient pas debout|The alibi is impossible|The argument collapses under scrutiny|The explanation contradicts itself
+Ça ne casse pas trois pattes à un canard|The film is unremarkable|The meal is nothing special|The performance is average
+Ça ne mange pas de pain|Applying costs nothing|Trying a shortcut cannot hurt|Sending a thank-you is easy
+Ça ne court pas les rues|Experts like this are rare|Affordable flats are scarce|Such talent is hard to find
+Ça ne tient qu’à toi|The decision is yours alone|Only you can make it happen|Your friend controls the outcome
+Ça ne sent pas bon|A suspicious deal worries you|The boss calls an urgent meeting|An ominous silence follows
+Ça va sans dire|Obviously you will attend|Naturally everyone deserves respect|Of course you will help
+Ça va faire du bruit|The revelation will cause a stir|A controversial book is coming|The scandal will make headlines
+Laisse tomber !|Tell a friend to forget the idea|Abandon an unhelpful discussion|Tell someone to drop the subject
+Lâche-moi les baskets !|A sibling keeps pestering you|A friend will not leave you alone|Someone keeps nagging you
+Tiens bon !|Encourage a struggling runner|Support a friend through exams|Urge someone to hang on
+Prends soin de toi|Say goodbye to a sick friend|Wish a traveller well|End a caring letter
+Prends-le bien|Ask a friend to take feedback positively|Soften a personal suggestion|Ask someone to receive news graciously
+Fais comme chez toi|Welcome a guest into your flat|Invite a visitor to relax|Let a friend use your kitchen freely
+Fais attention !|Warn a cyclist about ice|A child approaches a hot pan|A friend nears a hole
+Fais de ton mieux|Encourage a nervous student|Reassure a first-time competitor|Tell a child effort matters
+Fais-moi signe|Ask for a signal when ready|Request a message on arrival|Ask someone to let you know
+C’est un coup de théâtre|The villain turns out to be the hero|A witness suddenly recants|A surprise resignation changes everything
+Ne t’en fais pas|Calm an anxious friend|Reassure someone after a mistake|Tell a sibling not to worry
+Ne te prends pas la tête|Tell a friend to stop overthinking dinner|Discourage fretting over a text|Suggest keeping a choice simple
+Ne mets pas tous tes œufs dans le même panier|Advise spreading investments|Suggest applying to several schools|Warn against relying on one client
+Ne joue pas avec le feu|Warn against provoking a rival|Discourage a risky prank|Warn a friend against tempting danger
+Ne fais pas la tête|A child sulks after losing|A friend pouts over dinner|Ask a sibling to stop sulking
+Ne baisse pas les bras|Urge someone to keep trying|Encourage a rejected applicant|Support a discouraged learner
+Ne perds pas le fil|Tell a storyteller to stay on track|Warn a student to follow the argument|Remind someone to follow the plot
+C’est la loi de la jungle|Powerful competitors crush weaker ones|Only the strongest survive here|A ruthless market has no rules
+N’en fais pas tout un plat|A friend overreacts to a stain|Someone dramatizes a minor error|A small delay causes a fuss
+N’en parlons plus|End a resolved argument|Close an uncomfortable subject|Accept an apology and move on
+Les carottes sont cuites|The last chance is gone|The team cannot possibly recover|A plan is doomed
+Les dés sont jetés|You sent the irreversible application|The decision is now beyond control|The vote has been cast
+Les murs ont des oreilles|Warn against gossip in a hallway|Someone may overhear secrets|A private discussion risks being heard
+Les bras m’en tombent|You are stunned by incompetence|A ridiculous request leaves you speechless|Someone’s laziness astounds you
+Les jeux sont faits|Betting has closed|The outcome is now settled|No more changes are possible
+Les grands esprits se rencontrent|You both suggest the same restaurant|Friends buy identical gifts|Two people have the same clever idea
+Les apparences sont trompeuses|A shabby shop sells excellent food|A friendly offer hides a trap|A quiet pupil excels on stage
+Les bons comptes font les bons amis|Settle shared holiday expenses precisely|Split rent fairly among friends|Repay a small loan between friends
+Les chiens aboient, la caravane passe|Criticism fails to stop the project|Protests do not halt progress|Ignore noisy critics and continue
+Les cordonniers sont les plus mal chaussés|A mechanic drives a broken car|A dentist neglects his teeth|A designer has a terrible website
+Le jeu en vaut la chandelle|The reward justifies long training|The view merits the difficult climb|The prize warrants the risk
+Le cœur n’y est pas|Someone works without enthusiasm|A singer performs halfheartedly|The team lacks motivation
+Le courant passe|Two strangers click immediately|New colleagues get on well|A date has instant chemistry
+Le torchon brûle|A couple argues constantly|Relations between partners sour|Two neighbours are feuding
+Le vent tourne|Public opinion begins to shift|Political fortunes change|The losing side gains support
+C’est fait dans les règles de l’art|A craftsman follows every standard|A restoration is expertly executed|The procedure follows best practice
+Le monde est petit|You meet a neighbour overseas|Two strangers share a cousin|You discover a mutual friend abroad
+Le temps presse|A deadline is minutes away|The last bus leaves soon|A rescue must happen quickly
+Le temps, c’est de l’argent|An idle machine costs money|A client pays by the hour|Delays eat into profits
+Le silence est d’or|Staying quiet avoids trouble|Discretion protects a secret|Silence is wiser than arguing
+La goutte d’eau qui fait déborder le vase|One more delay ends your patience|A final insult triggers a resignation|Another fee finally sparks protest
+La balle est dans ton camp|You have made your offer|Your friend must respond now|The next move belongs to your partner
+La nuit porte conseil|Suggest sleeping on a decision|Delay a choice until morning|Advise a night of reflection
+La fin justifie les moyens|Someone defends cheating for a noble goal|A leader excuses deception for victory|A spy justifies breaking rules
+La roue tourne|A champion starts losing|An underdog becomes the favourite|A poor family prospers
+La coupe est pleine|You have tolerated enough insults|One more demand is intolerable|You refuse to endure further delays
+La messe est dite|The verdict settles everything|The election is effectively over|The result is beyond doubt
+La montagne a accouché d’une souris|Months of hype yield a tiny change|A huge inquiry finds almost nothing|A grand announcement disappoints
+La parole est d’argent|Begin a proverb praising speech before silence|Recall the silver half of a saying|Contrast speaking with golden silence
+La vérité sort de la bouche des enfants|A child exposes a family secret|A pupil bluntly states the truth|A toddler voices what adults hide
+Il y a anguille sous roche|An offer seems suspiciously cheap|A witness hides something|A deal seems fishy
+Il y a de l’eau dans le gaz|Partners are no longer getting along|Tension grows at home|Colleagues start arguing
+C’est réglé comme du papier à musique|Everything follows a precise timetable|A ceremony runs perfectly|The routine never varies
+Il y a un hic|The offer has a catch|One detail blocks the plan|A snag emerges at signing
+Il y a de quoi rire|The situation is genuinely funny|A comic misunderstanding amuses everyone|The absurdity invites laughter
+Il y a belle lurette|You last visited decades ago|The shop closed ages ago|That fashion disappeared long ago
+Il n’y a pas un chat|The square is deserted|Nobody is at the station|The classroom is completely empty
+Il n’y a pas de fumée sans feu|Persistent rumours suggest some truth|Repeated allegations raise suspicion|Gossip may have a real source
+Il n’y a pas de quoi fouetter un chat|The mistake is trivial|Someone fusses over a broken cup|A minor spill merits no outrage
+Il n’y a pas le feu au lac|There is no need to hurry|Tell someone the deadline is distant|Calm a rushed colleague
+C’est à double tranchant|Publicity can help or hurt|New freedom brings risks|A powerful tool has drawbacks
+Il faut battre le fer tant qu’il est chaud|Act while enthusiasm lasts|Accept while the offer stands|Seize a moment of momentum
+Il faut de tout pour faire un monde|Accept different personalities|Acknowledge unusual tastes|Welcome people with different interests
+Il faut mettre les points sur les i|Clarify the rules firmly|Settle a misunderstanding explicitly|State expectations unambiguously
+Il faut tourner sept fois sa langue dans sa bouche|Think carefully before replying|Pause before a harsh comment|Choose words cautiously in debate
+Qui vivra verra|Only time will reveal the winner|Nobody can predict the future|Wait to see how events unfold
+Qui ne risque rien n’a rien|Encourage a risky application|Urge a friend to take a chance|Justify trying a bold venture
+Qui dort dîne|Joke about sleeping through dinner|A nap replaces supper in a saying|A hungry traveller goes to bed
+Qui se ressemble s’assemble|Musicians gravitate towards musicians|Two similar friends find each other|People with shared interests form groups
+Qui sème le vent récolte la tempête|Provocations trigger fierce retaliation|Rumours cause a much bigger scandal|Small acts of discord lead to chaos
+Qui aime bien châtie bien|A caring parent corrects a child|A demanding coach cares deeply|A mentor uses strict feedback affectionately
+Qui peut le plus peut le moins|A marathon runner can manage a mile|An expert handles a basic task|A chef can certainly boil rice
+Qui va à la chasse perd sa place|Your friend leaves and loses a seat|A sibling abandons the best chair|Someone takes your place during a break
+Qui vole un œuf vole un bœuf|Warn that petty theft may escalate|A small theft suggests larger dishonesty|Someone excuses stealing something cheap
+Qui trop embrasse mal étreint|Too many projects spoil them all|A learner attempts ten languages at once|A firm expands too broadly
+Mieux vaut tard que jamais|A birthday card arrives late|A delayed apology finally comes|Someone starts studying at eighty
+Mieux vaut prévenir que guérir|Recommend servicing brakes early|Encourage making a backup|Suggest checking a roof before winter
+Mieux vaut être seul que mal accompagné|Prefer solitude to toxic friends|Decline unpleasant company|Choose living alone over constant conflict
+Mieux vaut tenir que courir|Prefer secure work to uncertain prospects|Keep a sure prize over a gamble|Value something already secured
+Tout vient à point à qui sait attendre|Patience finally earns promotion|A long-awaited opportunity arrives|Years of practice bear fruit
+Tout est bien qui finit bien|A lost child is found safe|A chaotic wedding ends happily|A difficult trip ends well
+Tout ce qui brille n’est pas or|A glamorous job hides miserable hours|A luxury watch proves fake|A shiny investment disappoints
+Tous les chemins mènent à Rome|Different methods get the same result|Two routes reach the same town|Different strategies lead to success
+Toutes les bonnes choses ont une fin|A wonderful holiday ends|The final concert finishes|A great evening draws to a close
+Tant va la cruche à l’eau qu’à la fin elle se casse|Repeated risks finally cause an accident|Persistent cheating ends in discovery|Repeated misuse breaks a tool
+Une hirondelle ne fait pas le printemps|One sunny day proves little|One win cannot establish a trend|One improvement does not mean recovery
+Une fois n’est pas coutume|Make an exception for dessert|Allow a rare late bedtime|Break a rule just this once
+Un malheur n’arrive jamais seul|Your fridge breaks after your car|A cold follows a sprained ankle|Another bill follows bad news
+Un de perdu, dix de retrouvés|Comfort a newly single friend|Reassure someone after a breakup|Suggest plenty of other possible partners
+Un tiens vaut mieux que deux tu l’auras|Choose cash now over promised riches|Prefer one firm offer to two vague ones|Value certainty over future promises
+À bon chat, bon rat|Two equally cunning rivals compete|A clever trick meets an equally clever reply|A skilled player meets a match
+À cœur vaillant rien d’impossible|Courage overcomes a difficult climb|Encourage bravery before a challenge|Determination makes a dream possible
+À chacun son métier|Leave plumbing to plumbers|Trust a trained electrician|Respect each specialist’s expertise
+À chaque jour suffit sa peine|Leave tomorrow’s worries for tomorrow|Tackle only today’s problems|Avoid worrying about next week tonight
+À quelque chose malheur est bon|A setback unexpectedly helps|Losing a job creates an opportunity|A breakdown leads to friendship
+À l’impossible nul n’est tenu|Nobody can meet an impossible deadline|An impossible demand deserves refusal|Reassure someone facing unrealistic expectations
+À malin, malin et demi|A trickster meets someone smarter|A cheat is outwitted|Someone clever gets beaten at their own game
+À Rome, fais comme les Romains|Follow local dining customs|Adopt the greetings of your hosts|Respect local habits abroad
+Aux grands maux les grands remèdes|A serious crisis requires bold action|A major problem needs drastic steps|An emergency demands extraordinary measures
+Après la pluie, le beau temps|Comfort someone after a hard period|Promise better times after sadness|Offer hope after setbacks
+Aussitôt dit, aussitôt fait|A request is fulfilled instantly|A promise is immediately kept|Someone acts as soon as asked
+Chassez le naturel, il revient au galop|Old habits quickly return|A tidy resolution lasts one day|Someone’s true nature resurfaces
+Chat échaudé craint l’eau froide|A scam victim distrusts honest offers|A past bite causes fear of gentle dogs|A previous failure makes someone overly cautious
+Chacun voit midi à sa porte|Each side sees its own interests|Neighbours judge a plan differently|Everyone interprets events personally
+L’habit ne fait pas le moine|A plain outfit hides great wealth|A suit proves no expertise|Someone’s clothes mislead you
+L’union fait la force|Workers achieve more together|Neighbours unite to win a campaign|A team succeeds through solidarity
+L’appétit vient en mangeant|Trying a hobby makes you want more|One bite stimulates hunger|Starting to read increases curiosity
+L’occasion fait le larron|An unattended wallet tempts theft|An unlocked door invites mischief|Easy access encourages cheating
+Loin des yeux, loin du cœur|Distance weakens a romance|Friends drift apart after moving|Absence makes affection fade
+Nul n’est prophète en son pays|An artist is valued more abroad|A local inventor is ignored at home|A writer finds recognition overseas first
+Pierre qui roule n’amasse pas mousse|Constant moving prevents settling|Frequent job changes hinder savings|A restless traveller accumulates little
+Petit poisson deviendra grand|A young player shows promise|A tiny business will grow|A beginner has great potential
+Quand le chat n’est pas là, les souris dansent|Pupils misbehave when the teacher leaves|Staff relax while the boss is away|Children party when parents leave
+Rien ne sert de courir, il faut partir à point|An early steady start beats rushing|Consistent preparation beats cramming|A steady runner beats a late sprinter
+Tel père, tel fils|A son copies his father’s habits|A boy shares his father’s talent|A son repeats his dad’s joke

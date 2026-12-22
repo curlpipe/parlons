@@ -1,0 +1,64 @@
+37|présenter|to introduce
+37|monsieur|sir/Mr/gentleman
+37|madame|madam/Ms/Mrs/lady
+38|souris|computer mouse/mouse
+39|clair|clear
+39|poser|to ask/to put
+49|serviette|napkin
+49|carte|menu
+54|clair|light/pale
+56|service|serve
+56|terrain|pitch/field
+58|gare|train station/railway station/station
+59|entrée|entrance/entry
+60|simple|single/one-way/one way
+64|carte|card/bank card/payment card
+64|pièce|coin
+65|aussi|as/equally/also
+66|service|service/customer service
+70|chambre|room/hotel room
+72|calme|quiet/peaceful
+72|surface|floor area/area
+72|logement|accommodation/home/housing
+73|propriétaire|landlord/owner
+12|propriétaire|landlord/owner
+74|règle|ruler
+77|expérience|experience/work experience
+81|service|favour/favor/service
+299|singe|monkey/ape
+365|concours|competitive exam/entrance exam/competition
+365|expérience|experience
+369|expérience|experience/work experience
+373|maternité|motherhood/maternity
+382|taper|to type
+385|chaudron|cauldron
+389|service|customer service/service
+389|arrestation|arrest
+390|renoncer|to give up/to abandon
+394|prêter|to lend
+397|campagne|campaign/election campaign
+405|règle|rule/regulation
+405|peine|sentence/penalty/punishment
+413|construction|construction/building
+413|terrain|land/plot of land/plot
+413|logement|housing/accommodation/home
+417|expérience|experiment
+418|défoncer|to break down/to smash in
+446|patate|potato/spud
+969|temps|time
+970|carte|card
+974|service|service
+975|garantie|guarantee/safeguard
+976|durée|duration/length of time
+990|délai|time limit/period/deadline
+993|chambre|chamber/house
+993|député|member of parliament/MP/deputy
+994|règlement|regulation/rules
+994|arrêté|order/decree/administrative order
+1002|document|document/record/paper
+1005|hasard|chance/coincidence
+1008|construction|construction/sentence structure/structure
+1008|proposition|clause
+1012|délicat|delicate/subtle/sensitive
+1014|garantie|guarantee/security
+1014|délai|time limit/period/deadline

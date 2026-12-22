@@ -42,7 +42,31 @@ for (const card of Object.values(data.cards)) {
   if (!/^audio\/[a-f0-9]+\.mp3$/.test(card.audio)) throw Error('Unexpected audio path')
   copy(card.audio)
 }
-write('course.js', 'const course = ' + JSON.stringify(data))
+require('./scripts/lessons.cjs')(data, read)
+const scenarios = new Map(
+  read('data/browser/scenarios.txt')
+    .trim()
+    .split(/\r?\n/)
+    .map((line) => {
+      const [phrase, ...situations] = line.split('|')
+      return [phrase, situations]
+    }),
+)
+data.scenarios = data.idioms.map(([phrase]) => {
+  const prompts = scenarios.get(phrase)
+  if (prompts?.length !== 3 || new Set(prompts).size !== 3 || prompts.some((x) => !x.trim()))
+    throw Error('Check scenarios for ' + phrase)
+  return prompts
+})
+
+// The offline entry cannot fetch local JSON. HTTP uses compressed data with
+// an immutable URL that changes only when course content changes.
+const payload = JSON.stringify(data)
+const hash = require('node:crypto').createHash('sha256').update(payload).digest('hex').slice(0, 16)
+const courseFile = 'course-' + hash + '.bin'
+write(courseFile, require('node:zlib').gzipSync(payload))
+write('course.js', 'const course = ' + payload)
+copy('src/load.js', 'load.js')
 
 // Classic exercise scripts still share one scope with their inline answer handlers.
 // Keep this order explicit until the remaining exercises are converted to components.
@@ -62,6 +86,7 @@ const engine = [
   'screens/today',
   'screens/reference',
   'screens/exams',
+  'content/lesson-help',
   'content/guides',
   'practice/grammar-games',
   'storage/backup',
@@ -73,7 +98,15 @@ const engine = [
   'practice/questions',
   'screens/start',
 ]
-const tables = ['placement', 'expressions', 'grammar', 'culture', 'guides', 'lesson-guides']
+const tables = [
+  'placement',
+  'expressions',
+  'grammar',
+  'culture',
+  'guides',
+  'lesson-guides',
+  'tense-steps',
+]
 const authored = tables.map((name) => read('data/browser/' + name + '.js')).join('\n;\n')
 const civic = 'const civicLines=' + JSON.stringify(read('data/browser/civic.txt').trim())
 write(
@@ -84,7 +117,12 @@ write(
     '\n;' +
     engine.map((name) => '// ' + name + '\n' + read('src/' + name + '.js')).join('\n;\n'),
 )
-write('app.html', read('app.html').replaceAll('dist/', ''))
+write(
+  'app.html',
+  read('app.html')
+    .replaceAll('dist/', '')
+    .replace('data-course="course.js"', 'data-course="' + courseFile + '"'),
+)
 write(
   'index.html',
   read('index.html')

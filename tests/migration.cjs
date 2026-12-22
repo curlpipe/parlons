@@ -29,7 +29,7 @@ async function verify(url) {
     await p.waitForSelector('.guide')
     assert.equal(await p.evaluate(() => db.log.length), 1)
     await p.evaluate(async () => {
-      run([{ k: '0-merci', m: 0 }], 'Migration check', home)
+      run([{ k: 'lex-carte', m: 0 }], 'Migration check', home)
       grade(true)
       await Parlons.flushProgress()
     })
@@ -42,9 +42,9 @@ async function verify(url) {
     assert.equal(saved.log.length, 2)
     assert.deepEqual(saved.log[0], old.log[0])
     assert.equal(saved.history['0-bonjour|0'].total, 1)
-    assert.equal(saved.history['0-merci|0'].total, 1)
-    assert.equal(saved.seen['0-merci'], true)
-    assert.equal(saved.reviews['0-merci|0'].box, 1)
+    assert.equal(saved.history['lex-carte|0'].total, 1)
+    assert.equal(saved.seen['lex-carte'], true)
+    assert.equal(saved.reviews['lex-carte|0'].box, 1)
     assert.equal(saved.size, 10)
     await p.locator('nav a[href="/library"]').click()
     await p.getByText('Word library', { exact: true }).click()
@@ -58,7 +58,7 @@ async function verify(url) {
     assert.equal(await p.locator('.guide').count(), 0, 'Locked deep link opened')
     await p.goto(url + 'app.html#stats')
     await p.waitForURL(url + 'statistics')
-    p.on('dialog', (d) => d.accept())
+    p.once('dialog', (d) => d.accept())
     await p.locator('input[type=file]').setInputFiles(path.resolve('parlons-debug-unlocked.json'))
     await p.waitForSelector('.levelTabs')
     assert.deepEqual(
@@ -76,6 +76,58 @@ async function verify(url) {
     await p.getByLabel('Verb family').waitFor()
     await p.goto(url + 'library/expressions')
     await p.getByLabel('Expression level').waitFor()
+    await p.goto(url + 'lessons/64')
+    await p.locator('.guide .clinic').waitFor()
+    assert.equal(
+      await p
+        .locator('.clinic strong')
+        .first()
+        .evaluate((el) => getComputedStyle(el).display),
+      'inline',
+    )
+    await p.locator('.guide > summary').click()
+    await p.waitForFunction(()=>db.collapsedGuides?.includes(64))
+    await p.evaluate(()=>Parlons.flushProgress())
+    await p.reload()
+    await p.locator('.guide:not([open])').waitFor()
+    await p.getByRole('button', { name: 'Next lesson →' }).click()
+    await p.waitForURL(url + 'lessons/65')
+    await p.locator('.guide[open]').waitFor()
+    await p.getByRole('button', { name: '← Previous lesson' }).click()
+    await p.waitForURL(url + 'lessons/64')
+    await p.locator('.guide:not([open])').waitFor()
+    await p.getByRole('button', { name: 'Grammar', exact: true }).click()
+    await p.locator('.guide .clinic').waitFor()
+    await p.getByRole('button', { name: 'Next lesson →' }).click()
+    await p.waitForURL(url + 'lessons/65')
+    await p.getByRole('button', { name: '← Previous lesson' }).click()
+    await p.waitForURL(url + 'lessons/64')
+    await p.locator('.guide[open]').waitFor()
+    assert.deepEqual(await p.evaluate(() => [49, 64].map((i) => lessonCard('lex-carte', i).en[0])), [
+      'menu',
+      'card',
+    ])
+    await p.goto(url + 'statistics')
+    await p.locator('.backup summary').click()
+    const reset = p.getByRole('button', { name: 'Reset all progress' })
+    p.once('dialog', (d) => d.dismiss())
+    await reset.click()
+    assert.equal(await p.evaluate(() => db.placedAt), 1022)
+    p.once('dialog', (d) => d.accept())
+    await reset.click()
+    await p.waitForURL(url + 'learn*')
+    await p.waitForSelector('.levelTabs', { state: 'attached' })
+    await p.reload()
+    await p.waitForSelector('.levelTabs', { state: 'attached' })
+    assert.deepEqual(
+      await p.evaluate(() => [
+        db.done.length,
+        db.log.length,
+        available(1022),
+        localStorage.getItem('parlons'),
+      ]),
+      [0, 0, false, null],
+    )
     assert.deepEqual(errors, [])
     console.log('Migration, backup, history and deep links passed')
   } finally {

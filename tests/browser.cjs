@@ -63,16 +63,27 @@ const { chromium } = require('playwright'),
         civicQuestions.some((q) => !path.includes(q.lesson) || new Set(q.choices).size !== 3)
       )
         throw Error('civic bank')
-      for (const k of conversationalCards) {
+      if (new Set(path.map((i) => lessonCulture(i).context)).size !== path.length)
+        throw Error('cultural context coverage')
+      const inPacks = new Set(packCatalog.flatMap((p) => p.keys))
+      if (libraryKeys.some((k) => !inPacks.has(k)) || [...inPacks].some(isPhrase))
+        throw Error('unassigned vocabulary or mixed decks')
+      if (
+        !libraryKeys.some((k) => cards[k].fr === 'Côte d’Ivoire') ||
+        !libraryKeys.some((k) => cards[k].fr === 'pomme de terre')
+      )
+        throw Error('compound vocabulary')
+      if (packCatalog.some((p) => !p.title?.trim())) throw Error('unnamed deck')
+      for (const k of ['0-bonjour', '0-merci', '0-oui', '0-salut', '0-pardon']) {
         if (
           libraryKeys.includes(k) ||
-          !entries.some((e) => e.type === 'Phrases' && e.fr === cards[k].fr)
+          !expressionIndex().some((e) => e.type === 'Phrases' && e.fr === cards[k].fr)
         )
           throw Error('greeting classification ' + k)
       }
       if (
         libraryKeys.some((k) => /^(j[’']|l[’']|la |le |les )/i.test(cards[k].fr)) ||
-        !entries.some((e) => e.type === 'Phrases' && e.fr === 'j’ai')
+        !expressionIndex().some((e) => e.type === 'Phrases' && e.fr === 'j’ai')
       )
         throw Error('contracted phrase')
       db.log.push({ lesson: 425, day: day(), ok: true, ms: 1 })
@@ -88,7 +99,7 @@ const { chromium } = require('playwright'),
         (el) => el.textContent,
       )
       if (
-        packs.join('|') !== 'Greetings & introductions|Origins|Vocabulary deck' ||
+        packs.join('|') !== 'Meeting someone|Greetings & introductions|Origins|All vocabulary' ||
         $('.activityPanel .row b').textContent !== packs[0]
       )
         throw Error('pack sequence')
@@ -96,6 +107,12 @@ const { chromium } = require('playwright'),
       if (!document.querySelector('.entry')) throw Error('pack did not open')
       deckBack()
       wholeLesson(37)
+      const phrase = queue.find((q) => q.phrase && q.m === 0)
+      if (!phrase || phrase.k) throw Error('missing separate phrase activity')
+      const originalKeys = bankKeys(phrase.bank).sort((a, b) => a.localeCompare(b, 'en'))
+      if (cards[originalKeys[phrase.slot]].fr !== phrase.fr) throw Error('phrase slot moved')
+      credit(phrase, true)
+      if (marks(phrase.bank, 'core')[phrase.slot] !== '1') throw Error('phrase credit not saved')
       const linked = queue.find((q) => q.bank === 352 && q.activity === 'core')
       if (!linked || linked.owner !== 37) throw Error('lesson bank')
       credit(linked, true)
@@ -121,7 +138,9 @@ const { chromium } = require('playwright'),
         throw Error('defaults')
       if (
         libraryKeys.some((k) => cards[k].fr.includes('?')) ||
-        !entries.some((e) => e.type === 'Phrases' && e.fr.toLowerCase().includes('comment ça va'))
+        !expressionIndex().some(
+          (e) => e.type === 'Phrases' && e.fr.toLowerCase().includes('comment ça va'),
+        )
       )
         throw Error('phrases')
       if (
@@ -247,6 +266,8 @@ const { chromium } = require('playwright'),
         pos++
         showQuestion()
       }
+      if (queue.some((q) => q.k || !q.phrase) || globalKeys().some(isPhrase))
+        throw Error('phrase became a card')
       if (available(path[1]) || activityPassed(0, 'core')) throw Error('short round bypass')
       if (document.querySelectorAll('.quiz button').length !== 1) throw Error('result controls')
       for (const a of activities(0)) for (const q of a.items(Infinity)) credit(q, a.id !== 'write')
@@ -285,7 +306,7 @@ const { chromium } = require('playwright'),
     await click('Done')
     await click('Learn')
     await p.evaluate(() => lesson(0))
-    await click('Read and translate')
+    await click('Phrases · Read and translate')
     await p.fill('input', await p.evaluate(() => question().answers[0]))
     await click('Check answer')
     await click('Continue')
@@ -423,7 +444,7 @@ const { chromium } = require('playwright'),
     await click('Citizenship & elections')
     await p.locator('.branch:visible').getByText('Citizenship & elections', { exact: true }).click()
     await click('Study tools & session length')
-    await click('Vocabulary deck')
+    await click('All vocabulary')
     await click('Write it')
     await click('Exit')
     await p.getByText('Read it', { exact: true }).waitFor()
@@ -463,7 +484,7 @@ const { chromium } = require('playwright'),
     )
     assert.deepEqual(
       await p.evaluate(() => {
-        const k = '0-bonjour'
+        const k = 'lex-carte'
         db.reviews = {}
         run(
           [
@@ -473,7 +494,7 @@ const { chromium } = require('playwright'),
           'Test',
           home,
         )
-        submitAnswer('hello')
+        submitAnswer('menu')
         pos++
         showQuestion()
         submitAnswer('wrong')
@@ -614,6 +635,13 @@ const { chromium } = require('playwright'),
         seenVerbs = new Set(),
         examples = new Set()
       for (let j = 0; j < idioms.length; j++) {
+        const scenes = idiomItems(j).filter((q) => q.scenario)
+        if (
+          scenes.length !== 3 ||
+          new Set(scenes.map((q) => q.prompt)).size !== 3 ||
+          scenes.some((q) => q.choices || q.order || !q.answers[0])
+        )
+          throw Error('scenario coverage ' + j)
         const targets = levels.map((_, l) => idiomItems(j, l).at(-1).fr)
         if (new Set(targets).size !== 6) throw Error('idiom progression')
       }
@@ -631,7 +659,13 @@ const { chromium } = require('playwright'),
             bank.some((x) => !x.prompt.includes('___') || !x.answer || x.prompt.includes('undefined'))
           )
             throw Error('sentence coverage ' + i)
-          for (const k of studyKeys(i)) {
+          const themed = new Set(lessonPacks.get(i).flatMap((n) => packCatalog[n].keys))
+          if (
+            themed.size !== studyKeys(i).length ||
+            studyKeys(i).some((k) => !themed.has(k) || isPhrase(k))
+          )
+            throw Error('theme coverage ' + i)
+          for (const k of lessonKeys(i)) {
             if (cards[k]?.group === 'Verbs') seenVerbs.add(cards[k].fr)
             if (!cards[k] || !cards[k].en[0]) throw Error('Missing translation ' + k)
             taught.add(k)
@@ -797,7 +831,8 @@ const { chromium } = require('playwright'),
         )
           throw Error('review ' + l)
       }
-      if (entries.filter((x) => x.type === 'Sentences').length !== 7965) throw Error('missing sentences')
+      if (expressionIndex().filter((x) => x.type === 'Sentences').length !== 7965)
+        throw Error('missing sentences')
       for (const u of units) if (guideByUnit.get(u.source)?.length !== 7) throw Error('guide ' + u.id)
       db.done = []
       db.exams = {}
@@ -865,7 +900,7 @@ const { chromium } = require('playwright'),
         throw Error('idiom coverage')
       if (wordBand('lex-maillot') !== 0 || !deck(53).includes('lex-maillot'))
         throw Error('early vocabulary')
-      for (const e of entries)
+      for (const e of expressionIndex())
         if (!e.en?.trim() || e.en.includes('▁')) throw Error('missing gloss ' + e.fr)
       for (const q of grammarQuestions.flat())
         if (!q.choices.includes(q.answers[0]) || !q.english || q.fr.includes('___'))

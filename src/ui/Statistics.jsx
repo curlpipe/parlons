@@ -74,6 +74,9 @@ export function Statistics() {
         <label>
           Load a backup <input type="file" accept=".json" onChange={(e) => loadProgress(e.target)} />
         </label>
+        <button className="outline dangerReset" onClick={resetProgress}>
+          Reset all progress
+        </button>
         <p id="importStatus" role="status" />
       </details>
       <div className="modes">
