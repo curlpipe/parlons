@@ -184,12 +184,53 @@ async function test() {
               )
                 throw Error('Library order ' + order)
             }
+            {
+              const rect = (selector) => document.querySelector(selector).getBoundingClientRect()
+              const tag = rect('.libraryMeta .cefr'),
+                bars = rect('.libraryMeta .accuracyBars')
+              const lesson = rect('.libraryEntry .librarySource'),
+                action = rect('.libraryEntry .libraryAction')
+              if (
+                Math.abs(tag.y + tag.height / 2 - bars.y - bars.height / 2) > 1 ||
+                action.top < lesson.bottom + 7
+              )
+                throw Error('Mobile phrase layout')
+            }
             if (initial.some((x, i) => x !== items[i])) throw Error('Changed original indices')
           } finally {
             db.history = old
             setLibrarySort(kind, 'default')
           }
         }, kind)
+        await p.locator('#results > button:last-child').scrollIntoViewIfNeeded()
+        await p.waitForFunction(() => document.querySelectorAll('.libraryList .entry').length >= 100)
+        await p.evaluate((kind) => {
+          const keys = kind === 'words' ? selection() : expressionIndex().map((e) => e.key)
+          window.savedHistory = db.history
+          db.history = {
+            [cardId(keys[0], 0)]: { total: 5, wrong: 0 },
+            [cardId(keys[90], 0)]: { total: 5, wrong: 3 },
+            [cardId(keys[91], 0)]: { total: 5, wrong: 5 },
+            [cardId(keys[92], 0)]: { total: 5, wrong: 2 },
+          }
+          window.weakKeys = keys.slice(90, 92)
+        }, kind)
+        const filter = p.getByLabel('Filter ' + kind + ' by confidence')
+        await filter.selectOption('developing')
+        assert.equal(await p.locator('.libraryList .entry').count(), 1)
+        await filter.selectOption('high')
+        assert.equal(await p.locator('.libraryActions button').count(), 0)
+        await filter.selectOption('low')
+        assert.equal(await p.locator('.libraryList .entry').count(), 2)
+        await p.locator('.libraryActions button').click()
+        await p.evaluate(() => {
+          if (!queue.length || !queue.every((q) => window.weakKeys.includes(q.item.id)))
+            throw Error('Wrong practice pool')
+          back()
+          db.history = window.savedHistory
+        })
+        assert.equal(await filter.inputValue(), 'low')
+        await filter.selectOption('all')
         await control.selectOption('-french')
         await p.setViewportSize({ width: 1280, height: 820 })
       }
@@ -205,9 +246,65 @@ async function test() {
         await p.locator('#results .accuracyBars').first().waitFor()
       }
       if (url === 'library/expressions') await p.locator('.entry .accuracyBars').first().waitFor()
+      if (url === 'statistics') {
+        await p.evaluate(() => {
+          window.savedStatsDb = db
+          db = {
+            ...db,
+            log: [0, 8].map((age) => ({
+              day: day() - age,
+              ok: age === 0,
+              ms: 500,
+              area: 'Read it',
+              lesson: 0,
+            })),
+          }
+          stats()
+        })
+        const metrics = p.locator('.metricGrid b')
+        await p.waitForFunction(() => document.querySelector('.metricGrid b')?.textContent === '2')
+        assert.equal(await metrics.nth(1).textContent(), '50%')
+        await p.getByRole('button', { name: '7 days', exact: true }).click()
+        await p.waitForSelector('.columns button:nth-child(7):last-child')
+        assert.equal(await metrics.nth(1).textContent(), '100%')
+        await p.getByRole('button', { name: '90 days', exact: true }).click()
+        await p.waitForSelector('.columns button:nth-child(13):last-child')
+        await p.evaluate(() => {
+          db = window.savedStatsDb
+        })
+      }
       console.log(url)
     }
     await p.evaluate(() => {
+      const saved = db,
+        oldLevel = level
+      try {
+        for (let band = 0; band < 6; band++) {
+          db = { ...saved, done: [], placedAt: bands()[band][0] }
+          level = (band + 1) % 6
+          const a = dailyPicks(20555)
+          db = { ...db, seen: { [a.k]: true }, history: {} }
+          level = band
+          const b = dailyPicks(20555),
+            c = dailyPicks(20556)
+          if (
+            activeLevel() !== band ||
+            !a.k ||
+            a.id == null ||
+            wordBand(a.k) > band ||
+            course.idiomBands[a.id] > band ||
+            a.k !== b.k ||
+            a.id !== b.id ||
+            a.k === c.k ||
+            a.id === c.id
+          )
+            throw Error('daily picks ' + band)
+        }
+        if (dailyPicks().day !== Math.floor(Date.now() / 86400000)) throw Error('UTC rotation')
+      } finally {
+        db = saved
+        level = oldLevel
+      }
       beginTest()
       if (testItems.length !== 60) throw Error('placement')
       for (const i of path) {
@@ -235,7 +332,30 @@ async function test() {
       conjugate(-1)
     })
     await p.locator('#results details summary').first().click()
-    await p.waitForSelector('#results details button')
+    await p.locator('#results .verbTitle .link').first().click()
+    await p.waitForSelector('.conji')
+    assert(
+      await p.evaluate(
+        () =>
+          queue.length === 1 &&
+          question().m === 5 &&
+          question().form.key &&
+          question().rows.every((r) => r.tense === question().form.tense),
+      ),
+    )
+    await p.evaluate(() => back())
+    await p.getByLabel('Tense', { exact: true }).selectOption('imparfait')
+    await p.locator('.libraryActions button').click()
+    await p.waitForSelector('.conji')
+    assert(
+      await p.evaluate(
+        () =>
+          queue.length > 0 &&
+          queue.every(
+            (q) => q.m === 5 && q.form.tense === 'imparfait' && q.rows.every((r) => cards[r.key]),
+          ),
+      ),
+    )
     await p.goto(base + '/practice/settings')
     await p.locator('.preferences select').first().selectOption('10')
     await p.locator('.preferences input').first().uncheck()

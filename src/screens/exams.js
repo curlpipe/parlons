@@ -37,27 +37,11 @@ function startExam(l) {
     db.exams ??= {}
     db.exams[l] = Math.max(db.exams[l] || 0, score)
     level = activeLevel()
-    if (score < 16)
-      return 'You need 16 correct answers. Review your lesson results in Statistics.'
+    if (score < 16) return 'You need 16 correct answers. Review your lesson results in Statistics.'
     return (
       levels[l] +
       ' passed! ' +
       (levels[l + 1] ? levels[l + 1] + ' is open.' : 'You’ve passed the final C2 exam.')
     )
   })
-}
-function lessonResults() {
-  const summary = new Map()
-  for (const e of db.log) {
-    const raw = e.lesson ?? wordLesson.get(e.k),
-      i = modules[raw]?.alias ?? raw
-    if (i == null || !path.includes(i) || !available(i)) continue
-    const item = summary.get(i) || { i, right: 0, total: 0 }
-    item.right += Number(e.ok)
-    item.total++
-    summary.set(i, item)
-  }
-  return [...summary.values()]
-    .map((x) => ({ ...x, p: Math.round((100 * x.right) / x.total) }))
-    .sort((a, b) => a.p - b.p || b.total - a.total)
 }

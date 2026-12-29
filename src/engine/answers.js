@@ -13,10 +13,12 @@ const norm = (x) =>
 const englishParts = Object.fromEntries(
   `be was been
 bear bore borne
+begin began begun
 bite bit bitten
 break broke broken
 bring brought
 buy bought
+catch caught
 choose chose chosen
 come came come
 cost cost
@@ -51,6 +53,8 @@ make made
 meet met
 pay paid
 put put
+rise rose risen
+ring rang rung
 read read
 rebuild rebuilt
 redo redid redone
@@ -107,6 +111,8 @@ function englishForm(f) {
     'infinitif passé': 'to have + participle',
     'infinitif présent': 'to + verb',
     'participe présent': '-ing form',
+    'past participle': 'past participle',
+    'passé antérieur': 'past perfect',
   }[tense]
   const answers = cards[f.key].en.flatMap((gloss) =>
     (third ? ['he', 'she'] : [subjects[index] || '']).map((subject) => {
@@ -153,6 +159,8 @@ function englishForm(f) {
         'infinitif passé': 'to have ' + pp,
         'infinitif présent': 'to ' + v,
         'participe présent': ing,
+        'past participle': pp,
+        'passé antérieur': 'had ' + pp,
       }[tense]
       const reflexive = [
         'myself',
@@ -188,13 +196,33 @@ const decisions = new Map()
 // sentence (names, objects, numbers and negation) in the comparison.
 // Only move subjects when the learner actually used inversion. Without
 // the hyphen, "Paul vous appelle" contains an object, not an inverted subject.
-function questionOrder(x, raw) {
+function questionOrder(x, raw, allowFreeInversion = false) {
   const wh = /^(?:où|quand|comment|pourquoi|combien|à quelle heure|d'où|quels? \p{L}+|quelles? \p{L}+) /u
   const prefix = x.match(wh)?.[0] || ''
   let clause = x
     .slice(prefix.length)
     .replace(/^est ce que /, '')
     .replace(/^est ce qu'(?=il|elle|on)/, '')
+  if (allowFreeInversion && raw && /-(?:il|elle)\b/i.test(raw)) {
+    clause = clause.replace(
+      /^(le |la |l')(\p{L}+) est (il|elle) (.+)$/u,
+      (all, det, noun, pronoun, tail) => {
+        const gender = det === 'le ' ? 'm' : det === 'la ' ? 'f' : genderOf(noun)
+        return gender === (pronoun === 'il' ? 'm' : 'f') && raw.toLowerCase().includes('est-' + pronoun)
+          ? det + noun + ' est ' + tail
+          : all
+      },
+    )
+  }
+  if (
+    allowFreeInversion &&
+    raw &&
+    /(?:^| )(?:puis|dois|devrais|pourrais|vais|suis|ai|serais|aurais)-je\b/i.test(raw)
+  )
+    clause = clause.replace(
+      /^(puis|dois|devrais|pourrais|vais|suis|ai|serais|aurais) je( |$)/,
+      (_, v, end) => (({ puis: 'je peux', ai: "j'ai", aurais: "j'aurais" })[v] || 'je ' + v) + end,
+    )
   if (raw?.match(/-(?:t-)?(?:tu|vous|nous|ils?|elles?|on)\b/i)) {
     const inversion =
       /^((?:(?:ne|me|te|se|nous|vous|le|la|les|lui|leur|y|en) |(?:n|m|t|s|l)')*)(\p{L}+) (?:t )?(tu|vous|nous|ils?|elles?|on)( |$)/u
@@ -272,6 +300,7 @@ function equivalent(value, q) {
     .replace(/\s*'\s*/g, "'")
     .replace(/\s+/g, ' ')
   if (q.m === 1 || q.m === 6 || q.choices) return x
+  if (freeTranslation(q) && !q.context && translationKind(q) === 'sentence') x = frontedClause(x, q)
   if (q.m === 0 || (q.m === 4 && !q.reverse)) {
     if (freeTranslation(q) && !q.context) x = expandAuxiliaries(x)
     x = x
@@ -305,7 +334,8 @@ function equivalent(value, q) {
     if (!q.form && !q.target && (q.phrase || cards[q.k]?.type === 'noun')) x = regionalEnglish(x, q)
   }
   if (q.m === 2 && !q.form && q.phrase) {
-    if (q.fr?.includes('?')) x = questionOrder(x, value)
+    if (q.fr?.includes('?'))
+      x = questionOrder(x, value, freeTranslation(q) && !q.context && translationKind(q) === 'sentence')
     x = genderOpen(x, q)
   }
   if (!freeTranslation(q) || q.context) return x
@@ -366,6 +396,7 @@ function evaluateAnswer(q, value) {
       const expected = normalized[i]
       if (expected === x) return true
       if (!freeTranslation(q)) return false
+      if (alignedActions(expected, x, q)) return true
       return (q.m === 2 ? alternateSubject(expected, q) : presentAlternative(expected, q)) === x
     })
   let verdict = 'incorrect',

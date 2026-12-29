@@ -1,20 +1,25 @@
-function dailyPicks(date = day()) {
+// Daily content rolls over worldwide at midnight UTC. Activity and streaks
+// continue to use the learner's local calendar.
+const utcDay = () => Math.floor(Date.now() / 86400000)
+function dailyPicks(date = utcDay()) {
   const band = activeLevel()
-  function select(pool) {
-    const seed = Math.imul(date + 1, 2654435761) >>> 0
-    return pool[Math.floor((seed / 4294967296) * pool.length)]
+  function pickId(ids) {
+    // Stable numeric IDs keep the rotation independent of JSON row order.
+    ids.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
+    return ids.length ? ids[((date % ids.length) + ids.length) % ids.length] : undefined
   }
-  return {
-    day: date,
-    k: select(libraryKeys.filter((k) => wordBand(k) >= 0 && wordBand(k) <= band)),
-    id: select(course.idiomBands.flatMap((l, j) => (l >= 0 && l <= band ? [j] : []))),
-  }
+  const k = pickId(libraryKeys.filter((k) => wordBand(k) >= 0 && wordBand(k) <= band))
+  const key = pickId(
+    course.idiomKeys.filter((_, j) => course.idiomBands[j] >= 0 && course.idiomBands[j] <= band),
+  )
+  return { day: date, k, id: key == null ? undefined : course.idiomKeys.indexOf(key) }
 }
-let lastCalendarDay = day()
+let lastCalendarDay = day(),
+  lastPickDay = utcDay()
 function checkDate() {
-  const today = day()
-  if (lastCalendarDay !== today) {
-    lastCalendarDay = today
+  if (lastCalendarDay !== day() || lastPickDay !== utcDay()) {
+    lastCalendarDay = day()
+    lastPickDay = utcDay()
     if (renderer === home && !$('.session') && !$('.quiz')) home()
   }
 }

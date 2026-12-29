@@ -29,7 +29,6 @@ function expressionIndex() {
 let refGroup = 'All types',
   refBand = 'All levels',
   refQuery = '',
-  refPage = 0,
   refBack
 function browseExpressions(restore = false) {
   if (!restore) refBack = origin()
@@ -41,16 +40,12 @@ function browseExpressions(restore = false) {
         'Search French text, English meanings or lesson titles. Levels are suggested study bands.',
       ) +
       `<div class="filters libraryFilters">
- <select aria-label="Expression type" onchange="refGroup=this.value;filterEntries()">${options(['All types', 'Idioms', 'Expressions', 'Sentences'], refGroup)}</select>
- <select aria-label="Expression level" onchange="refBand=this.value;filterEntries()">${options(['All levels', ...levels], refBand)}</select>
- ${sortControl('expressions')}
- <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;filterEntries()"></div><section id="results"></section>`,
+ <select aria-label="Expression type" onchange="refGroup=this.value;refreshLibrary('expressions')">${options(['All types', 'Idioms', 'Expressions', 'Sentences'], refGroup)}</select>
+ <select aria-label="Expression level" onchange="refBand=this.value;refreshLibrary('expressions')">${options(['All levels', ...levels], refBand)}</select>
+ ${confidenceControl('expressions')} ${sortControl('expressions')}
+ <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;refreshLibrary('expressions')"></div><section id="results"></section>`,
   )
   $('.filters input').value = refQuery
-  renderEntries()
-}
-function filterEntries() {
-  refPage = 0
   renderEntries()
 }
 function renderEntries() {
@@ -60,26 +55,27 @@ function renderEntries() {
       (e) =>
         (refGroup === 'All types' || refGroup === e.type) &&
         (refBand === 'All levels' || levels[e.l] === refBand) &&
-        e.search.includes(term),
+        e.search.includes(term) &&
+        matchesConfidence(e.key, 'expressions'),
     ),
     'expressions',
   )
-  const pages = Math.ceil(filtered.length / 25)
-  $('#results').innerHTML = filtered.length
-    ? `<div class="between"><small aria-live="polite">${filtered.length} results · Page ${refPage + 1} of ${pages}</small>
- <div>${refPage ? button('Previous', 'refPage--;renderEntries()', 'link') : ''}
- ${refPage + 1 < pages ? button('Next', 'refPage++;renderEntries()', 'link') : ''}</div></div>
- <article>${filtered
-   .slice(refPage * 25, refPage * 25 + 25)
-   .map(
-     (e) => `<div class="entry">
- ${button(icon('Volume2', 17) + '<span class="sr">Listen</span>', 'speak(entries[' + e.index + '].fr)', 'sound')}
- <div class="grow"><small>${levelBadge(e.l)} · ${e.type}</small> ${accuracyBars(e.key)}<br><b lang="fr">${escapeText(e.fr)}</b>
- <p>${escapeText(e.en)}</p>${e.title ? '<small>' + escapeText(e.title) + '</small>' : ''}${e.example ? '<p>' + escapeText(e.example) + '</p>' : ''}${button('Practise', 'practiceExpression(' + e.index + ')', 'link')}
- </div></div>`,
-   )
-   .join('')}</article>`
-    : '<p>No matches. Try a different level or search term.</p>'
+  renderLibrary(
+    'expressions',
+    filtered,
+    (e) =>
+      libraryRow(
+        e.key,
+        button('Practise', 'practiceExpression(' + e.index + ')', 'link'),
+        e.type,
+        e.example,
+      ),
+    () =>
+      practiseCards(
+        filtered.map((e) => e.key),
+        'Expressions & sentences',
+      ),
+  )
 }
 
 function practiceExpression(index) {

@@ -24,7 +24,7 @@ export function Library() {
       />
       <Row
         title="Conjugation"
-        subtitle={Object.keys(verbs).length + ' verbs · Filter by family or tense'}
+        subtitle={verbCatalog.size + ' verbs · Explore forms and practise tables'}
         name="PenLine"
         tone={4}
         onClick={() => conjugate(-1)}

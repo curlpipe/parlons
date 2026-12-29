@@ -49,7 +49,7 @@ function showTable(q) {
     })
     .join('')
   view(`<div class="session"><div class="between">${button('Exit', 'back()', 'link')} <small>${pos + 1} / ${queue.length}</small></div>
- <article class="conji"><small>ConjiTable</small><h2>${escapeText(f.verb + ' · ' + f.tense)}</h2>
+ <article class="conji"><small>ConjiTable</small><h2>${escapeText(f.verb + ' · ' + tenseLabel(f.tense))}</h2>
  <p id="tableStep" aria-live="polite"></p>
  <div id="tableCue"></div><form onsubmit="checkTable();return false" autocomplete="off">
  <table><thead><tr><th>Who</th><th>French</th><th>English</th></tr></thead><tbody>${rows}</tbody></table>

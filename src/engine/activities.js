@@ -290,21 +290,23 @@ function wholeLesson(i) {
   practise(pending.length ? pending : all, modules[i].title)
 }
 function mixedDeck(i, kind) {
-  const byLesson = new Map()
-  for (const k of pool(i)) {
-    if (kind && cards[k].kind !== kind) continue
-    const owner = i <= -10000 ? packFor(i).i : i >= 0 ? i : cards[k].module
-    if (!byLesson.has(owner)) byLesson.set(owner, [])
-    byLesson.get(owner).push(cardItem(k))
-  }
-  practise(
-    [...byLesson].map(([i, items]) => ({
-      i,
-      items,
-      kind: 'word',
-      title: 'Vocabulary',
-      total: items.length,
-    })),
+  const owner = i <= -10000 ? packFor(i).i : i >= 0 ? i : undefined
+  practiseCards(
+    pool(i).filter((k) => !kind || cards[k].kind === kind),
     'Vocabulary',
+    owner,
   )
+}
+function practiseCards(keys, title, owner) {
+  const groups = new Map()
+  for (const k of keys) {
+    const i = owner ?? cards[k].module
+    const item = cardItem(k)
+    const id = i + '|' + item.kind
+    if (!groups.has(id)) groups.set(id, { i, kind: item.kind, title, items: [], total: 0 })
+    const group = groups.get(id)
+    group.items.push(item)
+    group.total++
+  }
+  practise([...groups.values()], title)
 }

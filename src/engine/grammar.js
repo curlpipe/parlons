@@ -104,7 +104,7 @@ function expandAuxiliaries(text) {
     .replace(/\b(there|who|what|where|that|how|when)'ll\b/g, '$1 will')
     .replace(/\b(would|should|could|might|must)'ve\b/g, '$1 have')
     .replace(
-      /\b(i|we|you|they|he|she|it)'d (?=((?:(?:already|never|just|barely|still|really|gladly|quite|first) )*)([a-z]+))/g,
+      /\b(i|we|you|they|he|she|it)'d (?=((?:(?:already|never|just|barely|hardly|often|still|really|gladly|quite|first) )*)([a-z]+))/g,
       (all, who, adverbs, word) => {
         const { participles, base } = morphologyIndex()
         if (
@@ -120,7 +120,7 @@ function expandAuxiliaries(text) {
       },
     )
     .replace(
-      /\b(he|she|it|who|what|where|how|when|there|that|here|everything|everyone|someone|something|nobody|nothing)'s (?=((?:already |just |never |recently )*)([a-z]+))/g,
+      /\b(he|she|it|who|what|where|how|when|there|that|here|everything|everyone|everybody|somebody|someone|something|nobody|nothing)'s (?=((?:already |just |never |recently )*)([a-z]+))/g,
       (all, who, adv, word) => {
         if (
           word === 'been' ||
@@ -249,6 +249,7 @@ function grammarKey(x, q) {
   const rules = q.m === 2 ? openingsFR : openingsEN
   for (const [guard, pattern, replacement] of rules)
     if (guard.test(source)) x = x.replace(pattern, replacement)
+  if (q.m === 2) x = genderOpen(timeAdjunct(x, true), q)
   if (q.m === 2) x = obligation(frenchClauses(x, q, source), q)
   else if (
     /^(?:je viens|tu viens|il vient|elle vient|ils viennent|elles viennent|nous venons|vous venez) (?:de |d')/.test(
@@ -276,7 +277,12 @@ function grammarKey(x, q) {
   if (q.m === 2 && /^à mon avis /.test(norm(q.fr || '')))
     x = x.replace(/^(?:selon moi|à mon avis|à mon sens) /, 'à mon avis ')
   if (q.m === 0) x = englishClauses(x, source)
-  return durationOrder(possessionAndRequests(x, q, source), q)
+  x = durationOrder(possessionAndRequests(x, q, source), q)
+  return senseKey(
+    q.m === 2 ? frenchSyntax(x, source) : englishSyntax(x, source),
+    source,
+    q.m === 2 ? 1 : 0,
+  )
 }
 
 // Productive lexical alternations are restricted by the source lemma.
@@ -605,7 +611,7 @@ function englishClauses(x, source) {
     x = x.replace(/^(?:would|do) you recommend /, 'do you recommend ')
   if (source.startsWith('je propose de '))
     x = x.replace(/^i suggest (?:we have|having) /, 'i suggest having ')
-  return completedEvent(x, source)
+  return completedEvent(englishVariants(x, source), source)
 }
 
 // One common French noun form may have several genders (livre, tour).
@@ -695,7 +701,7 @@ function frenchClauses(x, q, source) {
       .replace(/^telle est du moins la /, "c'est du moins la ")
       .replace(/^tel est du moins le /, "c'est du moins le ")
   x = personalPossessive(x, source)
-  return activeAsPassive(x)
+  return activeAsPassive(frenchVariants(x, source))
 }
 
 // Number variants are feedback only. A singular reference must not
@@ -732,4 +738,83 @@ function isNumberMismatch(a, b, fr) {
   )
     return pluralOf(a) === b || pluralOf(b) === a
   return false
+}
+
+// Only alternate double-object constructions licensed by the verb.
+// Requiring an intact noun phrase keeps the recipient attached to the
+// same action, without swapping arguments across clause boundaries.
+function objectOrder(text) {
+  return text.replace(
+    /\b(give|gives|gave|given|giving|send|sends|sent|sending|show|shows|showed|shown|showing|lend|lends|lent|lending|offer|offers|offered|offering|bring|brings|brought|bringing|hand|hands|handed|handing|pass|passes|passed|passing) (me|you|him|her|us|them) ((?:a|an|the|this|that|these|those|my|your|our|their) (?:[\p{L}]+ ){0,2}[\p{L}]+)$/u,
+    (all, verb, to, object) =>
+      /\b(?:and|but|or|because|who|that|if|for|to|in|from|with|on|at|of|when|by|he|she|they|yesterday|tomorrow|today|now)\b/.test(
+        object.slice(object.indexOf(' ') + 1),
+      )
+        ? all
+        : verb + ' ' + object + ' to ' + to,
+  )
+}
+function englishVariants(text, source) {
+  let x = objectOrder(text)
+  if (/^(?:ce|cette|ces|les|mes|tes|ses|nos|vos|leurs) /.test(source))
+    x = x.replace(
+      /^(this|that) pair of (shoes|socks|gloves|trousers|pants|boots|jeans|glasses|scissors) (is|was) /,
+      (_, det, noun, be) =>
+        (det === 'this' ? 'these' : 'those') + ' ' + noun + (be === 'is' ? ' are ' : ' were '),
+    )
+  if (/\b(?:gare|garer|garé) (?:ma|ta|sa|notre|votre) voiture\b/.test(source))
+    x = x.replace(
+      /\b(i|we|you|she|he) (park|parks|parked) (my|our|your|her|his) car(?= |$)/g,
+      (all, who, v, det) =>
+        ({ i: 'my', we: 'our', you: 'your', she: 'her', he: 'his' })[who] === det ? who + ' ' + v : all,
+    )
+  if (/\b(?:refaire|recommencer|recommencerais)\b/.test(source))
+    x = x.replace(/\bdo (it|that|this) all over again\b/g, 'do $1 again')
+  if (source.includes('mérite'))
+    x = x.replace(
+      /\bis worth (a|an|another) (?=closer look|second look|visit|mention|read)/,
+      'deserves $1 ',
+    )
+  if (source.includes('confiance'))
+    x = x.replace(/\b(trust|confidence) (.+?) (have|has|had) placed in /, '$1 $2 $3 put in ')
+  if (source.includes('il ne manque plus que'))
+    x = x.replace(/^all (?:that is|that's) missing is /, 'all we need now is ')
+  if (source.includes('avoir besoin') || source.includes('besoin de'))
+    x = x.replace(/^i am in need of /, 'i need ')
+  if (/^(?:je|nous|tu|vous|ils?|elles?) (?:ai|avons|as|avez|a|ont) envie de /.test(source))
+    x = x.replace(
+      /^(i|we|you|they) feel like (going|having|taking|eating|drinking|seeing|doing|playing|visiting|watching|reading|buying|leaving|staying|walking|writing)( |$)/,
+      (_, s, v, end) => {
+        const root = v.slice(0, -3)
+        return s + ' want to ' + root + (['hav', 'tak', 'leav', 'writ'].includes(root) ? 'e' : '') + end
+      },
+    )
+  return x
+}
+function frenchVariants(x, source) {
+  if (/\b(?:expression|phrase|wording)\b/.test(source))
+    x = x.replace(/^la formule (française|anglaise|italienne|allemande|espagnole) /, "l'expression $1 ")
+  if (/\b(?:wrote|written|sent) to each other\b/.test(source))
+    x = x.replace(/^((?:les|ces) lettres qu'(?:ils|elles) se sont) adressées /, '$1 écrites ')
+  if (/\bwhy\b/.test(source)) x = x.replace(/^pour quelle raison /, 'pourquoi ')
+  if (/(?:\b(?:am|is|are)|'(?:m|s|re)) [a-z]+ing\b/.test(source)) {
+    // French progressive and simple present with the same conjugated verb.
+    x = x.replace(
+      /^(je suis|tu es|il est|elle est|nous sommes|vous êtes|ils sont|elles sont) en train (de |d')(\p{L}+)( .*)?$/u,
+      (all, head, prep, verb, rest = '') => {
+        const person = head.split(' ')[0]
+        const index = frSubjects.indexOf(person.replace(/^elle/, 'il'))
+        const form = verbs[verb]?.present?.[index]
+        if (
+          !form ||
+          !/^\p{L}+$/u.test(form) ||
+          verb.startsWith('h') ||
+          /^[aeiouéèê]/.test(verb) !== (prep === "d'")
+        )
+          return all
+        return frenchSubject(person, form) + rest
+      },
+    )
+  }
+  return x
 }

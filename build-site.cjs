@@ -58,6 +58,7 @@ const engine = [
   'engine/verbs',
   'engine/translations',
   'engine/grammar',
+  'engine/alternatives',
   'engine/answers',
   'engine/practice',
   'engine/progress',
