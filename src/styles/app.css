@@ -739,6 +739,16 @@ audio {
   border: 1px solid #47465b;
   border-radius: 12px;
 }
+.libraryFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 196px), 1fr));
+}
+.libraryFilters > * {
+  width: 100%;
+}
+.libraryFilters input {
+  max-width: none;
+}
 #results .between {
   margin-bottom: 18px;
 }

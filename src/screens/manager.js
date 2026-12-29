@@ -36,14 +36,74 @@ function wordIndex() {
     ].map(lookupText),
   ))
 }
+// These are display preferences only. The course order, practice pool and
+// original expression indices stay unchanged when a library is sorted.
+const librarySorts = {
+  default: 'Default order',
+  french: 'French · A–Z',
+  '-french': 'French · Z–A',
+  level: 'Level · A1–C2',
+  '-level': 'Level · C2–A1',
+  lesson: 'Unit & lesson ↑',
+  '-lesson': 'Unit & lesson ↓',
+  confidence: 'Confidence ↑',
+  '-confidence': 'Confidence ↓',
+  new: 'Unpractised first',
+}
+const libraryOrder = { words: 'default', expressions: 'default' }
+const frenchOrder = new Intl.Collator('fr', { numeric: true, ignorePunctuation: true })
+const lessonOrder = new Map(path.map((id, i) => [id, i]))
+function sortControl(kind) {
+  const choices = Object.entries(librarySorts)
+    .map(
+      ([key, label]) =>
+        `<option value="${key}" ${libraryOrder[kind] === key ? 'selected' : ''}>${label}</option>`,
+    )
+    .join('')
+  return `<select aria-label="Sort ${kind}" onchange="setLibrarySort('${kind}',this.value)">${choices}</select>`
+}
+function setLibrarySort(kind, value) {
+  libraryOrder[kind] = value
+  if (kind === 'expressions') return filterEntries()
+  wordCount = 50
+  renderWords()
+}
+function sortedLibrary(items, kind) {
+  const order = libraryOrder[kind]
+  if (order === 'default') return items
+  const field = order.replace(/^-/, ''),
+    direction = order.startsWith('-') ? -1 : 1
+  // Evaluate each score once, never in the comparison loop.
+  const rows = items.map((item) => {
+    const key = kind === 'words' ? item : item.key
+    const c = cards[key]
+    let rank
+    if (field === 'lesson') rank = lessonOrder.get(c.module)
+    if (field === 'level') rank = levels.indexOf(c.level)
+    if (field === 'confidence' || field === 'new') {
+      const { right, total } = confidence(key)
+      rank = field === 'new' ? Number(total > 0) : total ? right / total : null
+    }
+    return { item, fr: c.fr, rank: rank == null || rank < 0 ? Infinity : rank * direction }
+  })
+  if (field === 'french') rows.sort((a, b) => direction * frenchOrder.compare(a.fr, b.fr))
+  else rows.sort((a, b) => a.rank - b.rank)
+  return rows.map((r) => r.item)
+}
+function lessonSource(i) {
+  if (i == null) return ''
+  const unit = unitOf(i)
+  return 'Unit ' + unit.number + ' · Lesson ' + (unit.core.indexOf(i) + 1) + ' · ' + modules[i].title
+}
 function library(restore = false) {
   if (!restore) libraryBack = origin()
   remember(() => library(true), '/library/words')
   view(
     previous('libraryBack()') +
       head('Word library', libraryKeys.length + ' entries · Search by French, English or context.') +
-      `<div class="filters"><select aria-label="Word group" onchange="libraryGroup=this.value;wordCount=50;renderWords()">${options(['All words', 'Nouns', 'Adjectives', 'Adverbs', 'Verbs', 'Other'], libraryGroup)}</select>
+      `<div class="filters libraryFilters"><select aria-label="Word group" onchange="libraryGroup=this.value;wordCount=50;renderWords()">${options(['All words', 'Nouns', 'Adjectives', 'Adverbs', 'Verbs', 'Other'], libraryGroup)}</select>
  <select aria-label="Word level" onchange="wordLevel=this.value;wordCount=50;renderWords()">${options(['All levels', ...levels], wordLevel)}</select>
+ ${sortControl('words')}
  <input type="search" aria-label="Find a word" placeholder="Search French or English" oninput="libraryQuery=this.value;wordCount=50;renderWords()"></div><section id="results"></section>`,
   )
   $('.filters input').value = libraryQuery
@@ -61,7 +121,7 @@ function selection() {
   })
 }
 const keyIndex = new Map(keys.map((k, i) => [k, i]))
-function accuracyBars(k) {
+function confidence(k) {
   let total = 0,
     wrong = 0
   for (const m of availableModes(cardItem(k))) {
@@ -71,22 +131,25 @@ function accuracyBars(k) {
       wrong += h.wrong
     }
   }
-  const right = total - wrong
+  return { right: total - wrong, total }
+}
+function accuracyBars(k) {
+  const { right, total } = confidence(k)
   const label = total
-    ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
-    : 'No attempts yet'
+    ? 'Confidence · ' + right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
+    : 'Confidence · No attempts yet'
   const count = total ? Math.ceil((5 * right) / total) : 0
   return `<span class="accuracyBars" role="img" title="${label}" aria-label="${label}">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= count ? 'filled' : ''}"></i>`).join('')}</span>`
 }
 function librarySource(i) {
   if (i == null) return ''
-  const title = 'Unit ' + unitOf(i).number + ' · ' + modules[i].title
+  const title = lessonSource(i)
   return '<small class="librarySource">' + escapeText(title) + '</small>'
 }
 let wordObserver
 function renderWords() {
   wordObserver?.disconnect()
-  const words = selection()
+  const words = sortedLibrary(selection(), 'words')
   const results = $('#results')
   results.innerHTML = words.length
     ? `<p aria-live="polite">${words.length} words</p>${modeButtons(-2)}<article></article><button class="link">Load more words</button>`

@@ -6,7 +6,6 @@
     "build": "node build-site.cjs",
     "test": "node build-site.cjs && node tests/course.cjs && node tests/answers.cjs && node tests/benchmark.cjs && node tests/rebuilt.cjs",
     "benchmark": "node tests/benchmark.cjs",
-    "test:legacy": "node scripts/test.cjs && node tests/migration.cjs",
     "start": "node scripts/serve.cjs",
     "dev": "node build-site.cjs && node scripts/serve.cjs",
     "format": "prettier --write src scripts tests build-site.cjs"

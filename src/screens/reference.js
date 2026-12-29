@@ -1,7 +1,7 @@
 const idiomBands = course.idiomBands
 const entries = []
 function addEntry(type, l, fr, en, extra = {}) {
-  if (extra.i != null) extra.title = 'Unit ' + unitOf(extra.i).number + ' · ' + modules[extra.i].title
+  if (extra.i != null) extra.title = lessonSource(extra.i)
   entries.push({
     type,
     l,
@@ -40,9 +40,10 @@ function browseExpressions(restore = false) {
         'Expressions & sentences',
         'Search French text, English meanings or lesson titles. Levels are suggested study bands.',
       ) +
-      `<div class="filters">
+      `<div class="filters libraryFilters">
  <select aria-label="Expression type" onchange="refGroup=this.value;filterEntries()">${options(['All types', 'Idioms', 'Expressions', 'Sentences'], refGroup)}</select>
  <select aria-label="Expression level" onchange="refBand=this.value;filterEntries()">${options(['All levels', ...levels], refBand)}</select>
+ ${sortControl('expressions')}
  <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;filterEntries()"></div><section id="results"></section>`,
   )
   $('.filters input').value = refQuery
@@ -54,11 +55,14 @@ function filterEntries() {
 }
 function renderEntries() {
   const term = lookupText(refQuery.trim())
-  const filtered = expressionIndex().filter(
-    (e) =>
-      (refGroup === 'All types' || refGroup === e.type) &&
-      (refBand === 'All levels' || levels[e.l] === refBand) &&
-      e.search.includes(term),
+  const filtered = sortedLibrary(
+    expressionIndex().filter(
+      (e) =>
+        (refGroup === 'All types' || refGroup === e.type) &&
+        (refBand === 'All levels' || levels[e.l] === refBand) &&
+        e.search.includes(term),
+    ),
+    'expressions',
   )
   const pages = Math.ceil(filtered.length / 25)
   $('#results').innerHTML = filtered.length

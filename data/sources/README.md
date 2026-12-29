@@ -1,6 +1,6 @@
 # Offline data credits
 
-The snapshots below are read as data by library.py. Run build.py to reproduce the filtered data. The corresponding datasets in course.json and course.js retain their respective licenses.
+These credits document the earlier course and its source snapshots. The archived generator and raw downloads are no longer required to build Parlons. The original files are available in Git at revision `90d1ff7`. The corresponding datasets retain their respective licenses.
 
 - [FreeDict French–English 0.4.1](https://github.com/freedict/fd-dictionaries/blob/master/fra-eng/fra-eng.tei), freedict.tei. Copyright 1999 Horst Eyermann, 2010 John Darrington, 2017 FreeDict project. [GPL 2 or later](GPL-2.txt). French headwords and English translations filtered by word type, with editorial corrections in meanings.txt.
 - [FrequencyWords French 2018](https://github.com/hermitdave/FrequencyWords/blob/master/content/2018/fr/fr_50k.txt), freq.txt. Hermit Dave, based on OpenSubtitles 2018. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Used to select and order common entries. The frequency-derived ordering is shared under the same license.
@@ -13,10 +13,8 @@ The snapshots below are read as data by library.py. Run build.py to reproduce th
 
 ## French example sentences
 
-[French detailed export](https://downloads.tatoeba.org/exports/per_language/fra/fra_sentences_detailed.tsv.bz2) from [Tatoeba](https://tatoeba.org/en/downloads), by the individual contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). The matching script normalizes typography and replaces selected words with gaps. Each attributed row in lesson-examples.json retains the source sentence ID and author in positions four and five. Open https://tatoeba.org/en/sentences/show/ followed by the numeric ID to see the original. The app also links to these credits beside the model answers.
+[French detailed export](https://downloads.tatoeba.org/exports/per_language/fra/fra_sentences_detailed.tsv.bz2) from [Tatoeba](https://tatoeba.org/en/downloads), by the individual contributors under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). The matching script normalizes typography and replaces selected words with gaps. Each attributed row in lesson-examples.json retains the source sentence ID and author in positions four and five. Open https://tatoeba.org/en/sentences/show/ followed by the numeric ID to see the original.
 
 ## English meanings
 
 English renderings for the lesson examples were generated offline using [Argos Translate fr_en 1.9](https://argos-net.com/v1/translate-fr_en-1_9.argosmodel), based on OPUS-MT by Jörg Tiedemann and Santhosh Thottingal, EAMT 2020. The model package credits the original OPUS model under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). These translations adapt the French examples credited above. They can contain errors. Editorial overrides live in english-edits.json and number prompts use course-specific templates.
-
-A normal build needs only the checked-in JSON. To regenerate missing translations, install CTranslate2, SentencePiece and PyYAML in a Python environment, extract the model package under .translate/translate-fr_en-1_9, and run translate_examples.py. It reads lesson-examples.json and uses course.json for conversation material.

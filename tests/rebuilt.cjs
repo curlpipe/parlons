@@ -134,6 +134,65 @@ async function test() {
     ]) {
       await p.goto(base + '/' + url)
       await p.waitForSelector(selector)
+      if (url === 'library/words' || url === 'library/expressions') {
+        const kind = url.split('/')[1]
+        const control = p.getByLabel('Sort ' + kind)
+        await p.setViewportSize({ width: 390, height: 844 })
+        await control.selectOption('french')
+        await p.evaluate((kind) => {
+          const isWord = kind === 'words'
+          const items = isWord ? selection() : expressionIndex()
+          const key = (x) => (isWord ? x : x.key)
+          const initial = items.slice(0, 3)
+          const first = () => document.querySelector('#results .entry .grow b').textContent
+          const expected = items
+            .map((x) => cards[key(x)].fr)
+            .sort(new Intl.Collator('fr', { numeric: true, ignorePunctuation: true }).compare)
+          if (!first().startsWith(expected[0])) throw Error('Alphabetical order')
+          if (document.documentElement.scrollWidth > innerWidth) throw Error('Library overflow')
+          const old = db.history
+          try {
+            const [a, b, c] = initial.map(key)
+            db.history = {
+              [cardId(a, 0)]: { total: 4, wrong: 4 },
+              [cardId(b, 0)]: { total: 3, wrong: 0 },
+              [cardId(b, 1)]: { total: 1, wrong: 1 },
+            }
+            for (const [order, k] of [
+              ['confidence', a],
+              ['-confidence', b],
+              ['new', c],
+            ]) {
+              setLibrarySort(kind, order)
+              if (!first().startsWith(cards[k].fr)) throw Error('Confidence ordering ' + order)
+              if (
+                order === '-confidence' &&
+                !document.querySelector('#results .accuracyBars').title.includes('75%')
+              )
+                throw Error('Confidence aggregation')
+            }
+            for (const order of ['lesson', '-lesson', 'level', '-level']) {
+              setLibrarySort(kind, order)
+              const values = sortedLibrary(items, kind)
+                .map((item) => cards[key(item)])
+                .map((c) => (order.endsWith('level') ? levels.indexOf(c.level) : path.indexOf(c.module)))
+                .filter((v) => v >= 0)
+              if (
+                values.some(
+                  (v, i) => i && (order.startsWith('-') ? v > values[i - 1] : v < values[i - 1]),
+                )
+              )
+                throw Error('Library order ' + order)
+            }
+            if (initial.some((x, i) => x !== items[i])) throw Error('Changed original indices')
+          } finally {
+            db.history = old
+            setLibrarySort(kind, 'default')
+          }
+        }, kind)
+        await control.selectOption('-french')
+        await p.setViewportSize({ width: 1280, height: 820 })
+      }
       if (url === 'library/words') {
         await p.locator('[aria-label="Word level"]').selectOption('A2')
         await p.locator('#results > button:last-child').scrollIntoViewIfNeeded()
