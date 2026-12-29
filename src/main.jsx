@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
 import { createBrowserRouter, createMemoryRouter, Link, RouterProvider } from 'react-router-dom'
 import { routes, oldAddress } from './routes'
+import { Settings } from './ui/Settings'
+import { CustomLesson } from './ui/CustomLesson'
 import { Learn } from './ui/Learn'
 import { Library } from './ui/Library'
 import { Lesson } from './ui/Lesson'
@@ -12,7 +14,20 @@ export { changed, readProgress, saveProgress, flushProgress, download } from './
 
 const file = location.protocol === 'file:'
 const welcome = file ? 'index.html' : '/'
-const tabs = ['/learn', '/library', '/statistics']
+const tabs = ['/learn', '/library', '/statistics', '/practice/settings']
+export function openCustom() {
+  stopSound()
+  page = 0
+  remember(openCustom, '/practice/custom')
+  display(<CustomLesson />)
+}
+export const showSettings = () => display(<Settings />)
+export function settings() {
+  stopSound()
+  page = 3
+  remember(settings, '/practice/settings')
+  showSettings()
+}
 let router
 let current = { version: 0 }
 const listeners = new Set()
@@ -24,6 +39,9 @@ function Shell() {
   const screen = useSyncExternalStore(subscribe, () => current)
   return (
     <>
+      <button className="skipContent" onClick={() => document.querySelector('main').focus()}>
+        Skip to content
+      </button>
       <aside>
         <div className="brand">
           <i />
@@ -47,9 +65,11 @@ function Shell() {
         </footer>
       </aside>
       {screen.html != null ? (
-        <main key={screen.version} dangerouslySetInnerHTML={{ __html: screen.html }} />
+        <main tabIndex={-1} key={screen.version} dangerouslySetInnerHTML={{ __html: screen.html }} />
       ) : (
-        <main key={screen.version}>{screen.component}</main>
+        <main tabIndex={-1} key={screen.version}>
+          {screen.component}
+        </main>
       )}
     </>
   )

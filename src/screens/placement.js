@@ -1,28 +1,4 @@
-const originalItems = placementBank.flatMap((bank, l) => [
-  ...bank.map(([prompt, ...choices], j) => ({
-    l,
-    prompt,
-    choices,
-    task: j < 2 ? 'Choose the meaning' : 'Grammar in context',
-  })),
-  ...production[l].map((row, j) => {
-    const [prompt, ...answers] = row.split('|')
-    return {
-      l,
-      prompt,
-      answers: j ? answers : [prompt],
-      listen: j === 0,
-      task: [
-        'Write what you hear',
-        'Translate into French',
-        'Conjugate the verb',
-        'Complete the sentence',
-        'Complete the sentence',
-      ][j],
-    }
-  }),
-])
-const legacyTotals = levels.map((_, l) => originalItems.filter((q) => q.l === l).length)
+const legacyTotals = levels.map(() => 10)
 const totals = levels.map(() => 10)
 let assessment,
   testItems = []
@@ -31,7 +7,7 @@ let assessment,
 function placementRound(l) {
   const lessons = bands()[l].filter((i) => !isDrill(i))
   const words = shuffle(libraryKeys.filter((k) => wordBand(k) === l))
-  const meaning = (k) => lessonCard(k, wordLesson.get(k)).en[0]
+  const meaning = (k) => cards[k].en[0]
   const vocab = words.slice(0, 2).map((k) => {
     const pool = words.filter((x) => cards[x].fr !== cards[k].fr && !cards[k].en.includes(meaning(x)))
     return {
@@ -46,54 +22,39 @@ function placementRound(l) {
       ],
     }
   })
-  const sentences = shuffle(
-    lessons.flatMap((i) => (modules[i].clinic ? [1, 3].map((n) => modules[i].clinic[n + 1]) : [])),
-  )
-  const listening = sentences
-    .filter((s) => s.length > 8 && !/\d/.test(s))
+  const examples = shuffle([...new Set(lessons.flatMap((i) => modules[i].phrases))]).map((k) => cards[k])
+  const listening = examples.slice(0, 2).map((c) => ({
+    m: 1,
+    phrase: true,
+    fr: c.fr,
+    listen: true,
+    prompt: c.fr,
+    answers: [c.fr],
+    task: 'Write what you hear',
+  }))
+  const grammar = examples.slice(2, 4).map((c) => ({
+    m: 2,
+    phrase: true,
+    fr: c.fr,
+    prompt: c.en[0],
+    answers: [c.fr],
+    task: 'Translate into French',
+  }))
+  const gaps = examples.slice(4, 6).map((c) => ({
+    m: 0,
+    phrase: true,
+    prompt: c.fr,
+    answers: c.en,
+    fr: c.fr,
+    task: 'Translate into English',
+  }))
+  const conjugations = shuffle(lessons.flatMap(verbTasks))
     .slice(0, 2)
-    .map((prompt) => ({ listen: true, prompt, answers: [prompt], task: 'Write what you hear' }))
-  const grammar = shuffle([
-    ...originalItems.filter((q) => q.l === l && q.task === 'Grammar in context'),
-    ...prepGroups
-      .filter((g) => pathLevel(g.lesson) === l)
-      .flatMap((g) =>
-        g.questions.map((q) => ({
-          task: 'Grammar in context · ' + q.english,
-          prompt: q.prompt,
-          fr: q.fr,
-          choices: [q.answers[0], ...q.choices.filter((x) => x !== q.answers[0])],
-        })),
-      ),
-  ]).slice(0, 2)
-  const tensePool = [
-    ['Présent', 'Futur proche'],
-    ['Passé composé', 'Imparfait', 'Futur simple'],
-    ['Conditionnel présent', 'Plus-que-parfait', 'Subjonctif présent'],
-    ['Futur antérieur', 'Conditionnel passé', 'Subjonctif passé'],
-    ['Subjonctif passé', 'Conditionnel passé'],
-    ['Subjonctif passé', 'Futur antérieur'],
-  ][l]
-  const verbPool = shuffle([...new Set(lessons.flatMap((i) => lessonVerbs(i)))])
-  const conjugations = shuffle(tensePool)
-    .slice(0, 2)
-    .map((tense) => {
-      const v =
-        verbPool.pop() ||
-        pick(['prendre', 'venir', 'faire', 'savoir', 'être', 'avoir', 'vouloir', 'aller'])
-      const q = pick(verbQuiz(lessons[0], tense, Infinity, [v]))
-      return { task: 'Conjugate · ' + q.hint, prompt: q.prompt, answers: q.answers, fr: q.fr }
-    })
-  const gaps = shuffle(lessons.flatMap(sentenceBank))
-    .filter((x) => x.english && !x.ref && x.answer.length > 1)
-    .slice(0, 2)
-    .map((q) => ({
-      task: 'Complete the sentence · ' + q.english,
-      prompt: q.prompt,
-      answers: [q.answer],
-    }))
+    .map((q) => ({ ...q, task: 'Write the French verb form' }))
   const block = [...vocab, ...grammar, ...listening, ...conjugations, ...gaps]
-  if (block.length !== 10) throw Error('Incomplete placement band ' + l)
+  for (const k of words.slice(2, 12))
+    if (block.length < 10)
+      block.push({ prompt: cards[k].fr, answers: cards[k].en, task: 'Translate into English' })
   return block.map((q) => ({ ...q, l }))
 }
 function recommendation(
@@ -126,7 +87,7 @@ function testHome() {
 }
 function beginTest() {
   testItems = levels.flatMap((_, l) => placementRound(l))
-  assessment = { index: 0, misses: [], scores: levels.map(() => 0) }
+  assessment = { index: 0, scores: levels.map(() => 0) }
   testQuestion()
 }
 function testQuestion() {
@@ -140,61 +101,34 @@ function testQuestion() {
     level = activeLevel()
     save()
     remember(testHome, '/placement')
-    view(
-      previous('go(page)') +
-        placementResult() +
-        (assessment.misses.length
-          ? button('Review mistakes (' + assessment.misses.length + ')', 'reviewPlacement()')
-          : '') +
-        button('Try again', 'beginTest()', 'outline'),
-    )
+    view(previous('go(page)') + placementResult())
     return
   }
   const input = q.choices
-    ? shuffle(
-        q.choices.map((label, i) => button(label, 'testAnswer(' + n + ',' + i + ')', 'outline')),
-      ).join('')
-    : `<form onsubmit="testTyped(${n});return false"><input id="answer" aria-label="Your answer" autocomplete="off" spellcheck="false" required><div class="accents">${[...'àâçéèêëîïôœùûü'].map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`).join('')}</div><button class="btn">Submit</button></form>`
+    ? shuffle(q.choices.map((_, i) => i))
+        .map((i, nth) => choiceButton(q.choices[i], nth, 'testAnswer(' + n + ',' + i + ')'))
+        .join('')
+    : `<form onsubmit="testTyped(${n});return false"><input id="answer" aria-label="Your answer" autocomplete="off" spellcheck="false" required>${accentKeys()}<button class="btn">Submit</button></form>`
   view(`<div class="session"><div class="between">${previous('testHome()')}<b>Level test · ${levels[q.l]}</b><small>${n + 1} / ${testItems.length}</small></div>${meter((n * 100) / testItems.length)}
- <article class="quiz dialogue"><strong>${q.task}</strong><h1>${q.listen ? button('Play audio', 'speak(testItems[assessment.index].prompt)', 'outline') : q.prompt}</h1><small id="audioNote"></small>
- ${input}<p>Unsure? Please don’t guess.</p>${button('Not sure', 'testAnswer(' + n + ',-1)', 'outline')}</article></div>`)
-  $('#answer')?.focus()
+ <article class="quiz dialogue"><strong>${escapeText(q.task)}</strong><h1>${q.listen ? button('Play audio', 'speak(testItems[assessment.index].prompt)', 'outline') : escapeText(q.prompt)}</h1><small id="audioNote"></small>
+ ${formCue(q)}${input}<p>Unsure? Please don’t guess.</p>${button('Not sure', 'testAnswer(' + n + ',-1)', 'outline')}</article></div>`)
+  $('#answer,.answerChoice')?.focus()
 }
 function testTyped(n) {
   const value = $('#answer').value.trim()
-  if (value) testAnswer(n, testItems[n].answers.some((a) => norm(a) === norm(value)) ? 0 : 1)
-}
-function placementAudio(q) {
-  if (q.fr) return q.fr
-  const answer = q.answers?.[0] || q.choices?.[0]
-  if (q.listen || q.task === 'Choose the meaning') return q.prompt
-  return q.prompt.includes('___') ? q.prompt.split(' (')[0].replace('___', answer) : answer
+  if (value) testAnswer(n, evaluateAnswer(testItems[n], value).ok ? 0 : 1)
 }
 function testAnswer(n, i) {
   if (n !== assessment.index) return
   if (i === 0) assessment.scores[testItems[n].l]++
-  else assessment.misses.push(testItems[n])
   assessment.index++
   testQuestion()
-}
-function reviewPlacement() {
-  const questions = assessment.misses.map((q) => ({
-    placement: true,
-    area: levels[q.l] + ' · Placement review',
-    hint: q.task,
-    prompt: q.listen ? '' : q.prompt,
-    m: q.listen ? 1 : undefined,
-    fr: placementAudio(q),
-    choices: q.choices ? shuffle(q.choices) : undefined,
-    answers: q.answers || [q.choices[0]],
-  }))
-  run(questions, 'Placement review', testHome)
 }
 function placementResult() {
   const totals = db.testLength === 60 ? levels.map(() => 10) : legacyTotals
   const i = recommendation(db.testScores),
     l = pathLevel(i)
-  return `<article><h3>Suggested starting point · ${levels[l]}</h3><h2>${modules[i].title}</h2>
+  return `<article><h3>Suggested starting point · ${levels[l]}</h3><h2>${escapeText(modules[i].title)}</h2>
  <p>75% advances you to the next band. Partial scores help choose a unit within the first band below 75%.</p>
  ${db.testScores.map((v, j) => `<div class="between"><b>${levels[j]}</b><small>${v} / ${totals[j]}</small></div>${meter((100 * v) / totals[j])}`).join('')}
  ${!available(i) ? '<p>Pass your current final exam before advancing.</p>' + button('Go to exam', 'examHome(' + pendingExam() + ')') : '<p>Lessons through this point are unlocked. Only completed lessons count toward progress.</p>' + button('Start here ' + icon('ArrowRight'), 'page=0;level=' + l + ';lesson(' + i + ')')}</article>`

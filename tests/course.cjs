@@ -1,0 +1,77 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const project = require('../scripts/course.cjs')
+const read = (f) => fs.readFileSync(f, 'utf8')
+const data = project(read)
+const load = (name) => JSON.parse(read(project.files[name]))
+const lessons = Object.values(load('courses')).flat()
+assert.equal(Object.keys(data.modules).length, lessons.length)
+const ids = data.units.flatMap((u) => u.core)
+for (const [j, l] of lessons.entries()) {
+  const m = data.modules[ids[j]]
+  assert.equal(m.notes, l.notes)
+  assert.equal(m.culture, l.culture)
+  assert.deepEqual(
+    m.phrases,
+    l.sentences.map((n) => 's' + n),
+  )
+  for (const [theme, deck] of Object.entries(l.vocabulary))
+    if (deck.length)
+      assert.deepEqual(
+        m.packs[theme],
+        deck.map((n) => 'v' + n),
+      )
+  for (const [t, group] of Object.entries(l.conjugations)) {
+    for (const [id, people] of Object.entries(group)) {
+      const a = m.assignments.find((a) => a.tense === t && a.key === 'v' + id)
+      assert.deepEqual(a.persons, people)
+    }
+  }
+}
+for (const [table, prefix] of [
+  ['vocabulary', 'v'],
+  ['sentences', 's'],
+]) {
+  for (const row of load(table)) {
+    const x = data.cards[prefix + row.id]
+    assert.equal(x.fr, row.french)
+    assert.equal(x.level, row.level)
+    assert.equal(x.context, row.context)
+    assert.deepEqual(x.en, prefix === 'v' ? row.english : [row.english])
+  }
+}
+assert.deepEqual(Object.values(data.verbs), load('conjugations'))
+// Deliberately sparse and out of order. No live files are touched.
+const sample = {
+  courses: {
+    A1: [
+      {
+        name: '1.1: Test',
+        vocabulary: { Words: [105, 0] },
+        sentences: [72],
+        conjugations: { présent: { 105: ['tu'] } },
+      },
+    ],
+  },
+  vocabulary: [
+    { id: 105, type: 'verb', french: 'lire', english: ['read'] },
+    { id: 0, type: 'noun', french: 'ami', english: ['friend'] },
+  ],
+  sentences: [{ id: 72, type: 'expression', french: 'Salut', english: 'Hi' }],
+  conjugations: [{ verb: 'lire', present: ['lis', 'lis'] }],
+}
+const build = () => project((f) => JSON.stringify(sample[require('node:path').basename(f, '.json')]))
+assert.equal(build().modules[0].assignments[0].verb, 'lire')
+sample.vocabulary.reverse()
+sample.vocabulary[0].english = ['pal']
+sample.sentences.push({ id: 309, type: 'idiom', french: 'Ça roule', english: 'All good' })
+sample.courses.A1[0].sentences.push(309)
+assert.equal(build().cards.v0.en[0], 'pal')
+assert.deepEqual(build().idiomKeys, ['s309'])
+sample.sentences.shift()
+sample.conjugations.pop()
+sample.vocabulary.shift()
+const reduced = build()
+assert.deepEqual(reduced.modules[0].keys, ['v105', 's309'])
+assert.deepEqual(reduced.modules[0].assignments, [])
+console.log('Course mapping and edit checks passed')

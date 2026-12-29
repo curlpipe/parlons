@@ -28,18 +28,18 @@ function deckRoute({ id }, url) {
     const parent = packFor(i)?.i
     if (parent == null || !available(parent)) return decks()
     renderer = () => lesson(parent)
-  } else if (i <= -100) {
-    if (!units.some((u) => u.id === -100 - i && u.core.some(available))) return home()
   } else if (!path.includes(i) || !available(i)) return home()
   else renderer = () => lesson(i)
   openDeck(i, kind)
 }
 
 export const routes = [
+  ['/practice/custom', 0, () => Parlons.openCustom()],
+  ['/practice/settings', 3, () => Parlons.settings()],
   ['/learn/:band?', 0, learn],
   ['/lessons/:id', 0, atLesson((i) => lesson(i))],
   ['/lessons/:id/verbs', 0, atLesson((i) => conjugate(i))],
-  ['/lessons/:id/grammar', 0, atLesson((i) => grammarMenu(i))],
+  ['/lessons/:id/grammar', 0, atLesson((i) => lesson(i))],
   ['/placement', 0, () => testHome()],
   [
     '/exams/:band',
@@ -50,7 +50,7 @@ export const routes = [
       else home()
     },
   ],
-  ['/practice/listening', 0, () => drills()],
+  ['/practice/listening', 0, () => lesson(currentLesson())],
   ['/idioms/:id', 0, ({ id }) => (idioms[Number(id)] ? idiom(Number(id)) : home())],
   ['/decks/:id', 0, deckRoute],
   ['/library', 1, () => decks()],

@@ -10,3 +10,13 @@ node_modules/
 brief.md
 openlanguagecourse.txt
 vocabulary-audit.md
+
+# Local configuration
+.env
+.env.*
+
+# Local course authoring workspace
+/content-rebuild/
+*.log
+.DS_Store
+Thumbs.db

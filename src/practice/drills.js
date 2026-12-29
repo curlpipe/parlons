@@ -63,7 +63,7 @@ function numberPrompt(n, m) {
     ][m],
   }
 }
-function numberRun(index, m) {
+function numberRun(index, m = pick([0, 1, 2, 3])) {
   const [, lo, hi] = ranges[index],
     used = new Set(),
     items = []
@@ -149,7 +149,7 @@ let rangeIndex = 2,
 function streamRun(type, m) {
   run(
     Array.from({ length: limit() }, () =>
-      type === 'phone' ? phonePrompt(m) : letterPrompt(streamLength),
+      type === 'phone' ? phonePrompt(m ?? pick([1, 3])) : letterPrompt(streamLength),
     ),
     type === 'phone' ? 'Phone numbers' : 'Letter dictation',
     drills,
@@ -165,12 +165,11 @@ function drills(restore = false) {
         'Listening & numbers',
         'Fresh examples each round. Use slow replay to hear each part clearly.',
       ) +
-      sessionControl() +
       `<article><h3>${icon('Hash')} Random numbers</h3><p>Choose a range, then read, listen, write or speak.</p>
  <div class="filters"><select aria-label="Number range" onchange="rangeIndex=+this.value">${ranges.map(([name], i) => '<option value="' + i + '" ' + (i === rangeIndex ? 'selected' : '') + '>' + name + '</option>').join('')}</select></div>
- <div class="modes">${modes.map((s, m) => button(icon(symbols[m]) + s, 'numberRun(rangeIndex,' + m + ')', 'outline')).join('')}</div></article>
+ ${button('Practise', 'numberRun(rangeIndex)')}</article>
  <article><h3>${icon('Headphones')} Phone numbers</h3><p>French phone numbers are often read in pairs. For 06 04, say zéro six, zéro quatre.</p>
- ${button('Listen & type', "streamRun('phone',1)")} ${button('Say a number', "streamRun('phone',3)", 'outline')}</article>
+ ${button('Practise phone numbers', "streamRun('phone')")}</article>
  <article><h3>${icon('MessagesSquare')} Email dictation</h3><p>Listen for arobase (@), point (.), tiret (-) and tiret bas (_).</p>
  ${button('Practise email addresses', "run(Array.from({length:limit()},emailPrompt),'Email dictation',drills)")}</article>
  <article><h3>${icon('Languages')} Letter dictation</h3><p>Listen to a sequence of French letter names.</p>

@@ -1,0 +1,570 @@
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const server = require('../scripts/serve.cjs')()
+async function test() {
+  const browser = await chromium.launch({ channel: 'chrome' })
+  try {
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+    const base = 'http://127.0.0.1:' + server.address().port
+    const p = await browser.newPage()
+    const errors = []
+    p.on('pageerror', (e) => {
+      errors.push(e.message)
+      console.error(e.stack)
+    })
+    p.on('response', (r) => {
+      if (r.status() >= 400) errors.push(r.url())
+    })
+    p.on('console', (m) => {
+      if (m.type() === 'error') console.error(m.text())
+    })
+    p.setDefaultTimeout(4000)
+    await p.goto(base + '/')
+    await p.waitForSelector('.answers button')
+    await p.locator('#nextSample').click()
+    await p.goto(base + '/learn')
+    await p.waitForSelector('.levelTabs')
+    assert.equal(await p.locator('#tourTitle').innerText(), 'Welcome to Parlons')
+    assert.equal(await p.locator('#tour .pointer').isVisible(), false)
+    await p.locator('#tour .advance').click()
+    await p.getByText('Next', { exact: true }).click()
+    await p.getByText('Next', { exact: true }).click()
+    await p.locator('.unit > .row').first().click()
+    await p.locator('.branch .row').first().click()
+    await p.waitForSelector('.guide')
+    const titles = []
+    while (await p.locator('#tour').count()) {
+      titles.push(await p.locator('#tourTitle').innerText())
+      await p.evaluate(() => {
+        const target = document.querySelector('.tourRegion')
+        if (!target) return
+        const b = target.getBoundingClientRect(),
+          spot = $('#tour .spot').getBoundingClientRect(),
+          card = $('#tour section').getBoundingClientRect()
+        if (
+          b.top < 0 ||
+          b.top < spot.top ||
+          b.bottom > spot.bottom + 1 ||
+          spot.bottom > card.top ||
+          card.bottom > innerHeight + 1
+        )
+          throw Error('tour clipping ' + $('#tourTitle').textContent)
+      })
+      if (titles.length > 30) throw Error('tour loop')
+      await p.locator('#tour .advance').click()
+    }
+    for (const title of [
+      'Francophonie',
+      'Expressions',
+      'Lesson notes',
+      'Conjugations',
+      'Idioms',
+      'Sentences',
+      'Global deck',
+      'Word of the day',
+      'Idiom of the day',
+      'Library · Vocabulary',
+      'Library · Sentences',
+      'Settings · Back up progress',
+    ])
+      assert(titles.includes(title), title)
+    await p.evaluate(() => Parlons.flushProgress())
+    await p.reload()
+    await p.waitForSelector('.levelTabs')
+    assert.equal(await p.locator('#tour').count(), 0)
+    await p.setViewportSize({ width: 390, height: 844 })
+    await p.getByText('Resume A1').click()
+    await p.waitForSelector('.guide')
+    console.log(await p.locator('h1').innerText())
+    await p.waitForSelector('.verbList section')
+    await p.locator('.lessonWords button').first().click()
+    await p.evaluate(() => {
+      if (question().m === 3) grade(true)
+      else submitAnswer(question().answers[0])
+    })
+    await p.evaluate(async () => {
+      await Parlons.flushProgress()
+      const saved = await Parlons.readProgress()
+      if (Object.keys(saved.seen).length < 1 || saved.log.length !== 1 || !saved.log[0].ok)
+        throw Error('progress')
+      checkedProgress(JSON.stringify(saved))
+    })
+    async function checkLayout(container) {
+      for (const width of [360, 1024, 1780]) {
+        await p.setViewportSize({ width, height: 820 })
+        await p.evaluate((selector) => {
+          const box = (s) => document.querySelector(s).getBoundingClientRect()
+          const panel = box(selector)
+          const near = (a, b) => Math.abs(a - b) < 2
+          for (const s of ['main h1', '.lessonActions', '.lessonActions .btn']) {
+            if (!near(box(s).left, panel.left))
+              throw Error('Column misaligned: ' + s + ' at ' + innerWidth)
+          }
+          if (document.documentElement.scrollWidth > innerWidth) throw Error('Overflow at ' + innerWidth)
+          if (selector === '.guide') {
+            const next = box('.lessonLinks button'),
+              start = box('.lessonActions .btn')
+            if (innerWidth > 1000 && (!near(start.top, next.top) || !near(start.height, next.height)))
+              throw Error('lesson actions')
+            if (!near(box('.cultureCard p').width, box('.cultureCard').width))
+              throw Error('Francophonie width')
+          }
+        }, container)
+      }
+    }
+    await p.goto(base + '/library/global')
+    await p.waitForSelector('.entry')
+    await checkLayout('.deckList')
+    await p.goto(base + '/lessons/0')
+    await p.waitForSelector('.guide')
+    await checkLayout('.guide')
+    await p.setViewportSize({ width: 390, height: 844 })
+    await p.waitForSelector('.guide section.expressions')
+    await p.waitForSelector('.guide .cultureCard .spokenExample')
+    await p.evaluate(() => {
+      if (document.documentElement.scrollWidth > innerWidth) throw Error('mobile overflow')
+    })
+    await p.setViewportSize({ width: 1280, height: 820 })
+    for (const [url, selector] of [
+      ['library/words', '.entry'],
+      ['library/expressions', '.entry'],
+      ['library/verbs', '#results details'],
+      ['statistics', 'h1'],
+      ['placement', 'h1'],
+    ]) {
+      await p.goto(base + '/' + url)
+      await p.waitForSelector(selector)
+      if (url === 'library/words') {
+        await p.locator('[aria-label="Word level"]').selectOption('A2')
+        await p.locator('#results > button:last-child').scrollIntoViewIfNeeded()
+        await p.waitForFunction(() => document.querySelectorAll('.entry').length >= 100)
+        assert(
+          await p.evaluate(
+            () => pool(-2).length > 100 && pool(-2).every((k) => cards[k].level === 'A2'),
+          ),
+        )
+        await p.locator('#results .accuracyBars').first().waitFor()
+      }
+      if (url === 'library/expressions') await p.locator('.entry .accuracyBars').first().waitFor()
+      console.log(url)
+    }
+    await p.evaluate(() => {
+      beginTest()
+      if (testItems.length !== 60) throw Error('placement')
+      for (const i of path) {
+        for (const a of activities(i)) {
+          if (!buildSession([a], null, 1).length) throw Error(i + ': ' + a.id)
+        }
+      }
+      for (const l of levels.keys()) if (examItems(l).length !== 20) throw Error('exam')
+    })
+    await p.evaluate(() => {
+      for (const i of path) {
+        db.done.push(i)
+        Parlons.showLesson(i)
+        if (!document.querySelector('.guide')) throw Error('missing ' + i)
+      }
+      for (let i = 0; i < 6; i++) {
+        level = i
+        Parlons.showHome()
+      }
+      for (let l = 0; l < 6; l++) {
+        if (placementRound(l).length !== 10) throw Error('placement band')
+      }
+      dailyRun()
+      idiom(0)
+      conjugate(-1)
+    })
+    await p.locator('#results details summary').first().click()
+    await p.waitForSelector('#results details button')
+    await p.goto(base + '/practice/settings')
+    await p.locator('.preferences select').first().selectOption('10')
+    await p.locator('.preferences input').first().uncheck()
+    await p.evaluate(() => Parlons.flushProgress())
+    await p.reload()
+    await p.waitForSelector('.preferences')
+    await p.evaluate(() => {
+      if (limit() !== 10 || accentKeys()) throw Error('settings persistence')
+      checkedProgress(JSON.stringify(db))
+      let requests = 0,
+        cancels = 0
+      const speech = window.speechSynthesis
+      Object.defineProperty(window, 'speechSynthesis', {
+        configurable: true,
+        value: {
+          speak(u) {
+            if (u.lang !== 'fr-FR') throw Error('language')
+            requests++
+          },
+          cancel() {
+            cancels++
+          },
+        },
+      })
+      speak('Bonjour')
+      if (requests !== 1 || cancels !== 0) throw Error('delayed speech dispatch')
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech })
+    })
+    await p.locator('.backup summary').click()
+    p.once('dialog', (d) => d.accept())
+    await p.locator('input[type=file]').setInputFiles('parlons-debug-unlocked.json')
+    await p.waitForURL(base + '/learn')
+    await p.waitForFunction(() => typeof db !== 'undefined' && db.placedAt === path.at(-1))
+    await p.evaluate(() => {
+      if (
+        !path.every(available) ||
+        !levels.every((_, i) => examReady(i)) ||
+        db.done.length !== 1 ||
+        db.log.length
+      )
+        throw Error('unlock')
+    })
+    await p.getByText('Skip tutorial').click()
+    await p.evaluate(() => Parlons.flushProgress())
+    await p.evaluate(async () => {
+      const saved = db
+      db = {
+        ...db,
+        history: {},
+        seen: {},
+        reviews: {},
+        mastery: {},
+        globalLimit: 5,
+        reviewBudget: { day: day(), used: [] },
+      }
+      const last = path.at(-1)
+      if (!dailyItems().every((q) => q.owner === last && !q.globalKey)) throw Error('empty fallback')
+      const groups = activities(0)
+      const example = (kind) => groups.find((a) => a.kind === kind).items[0]
+      const targets = [
+        ['word', 0],
+        ['sentence', 6],
+        ['idiom', 4],
+        ['expression', 3],
+        ['verb', 5],
+      ]
+      for (const [kind, m] of targets) {
+        const t = example(kind)
+        db.reviews[cardId(t.id, m)] = { due: Date.now() - 100, box: 0 }
+      }
+      const contextKey = libraryKeys.find((k) => cards[k].context && cards[k].kind === 'word')
+      run([makeQuestion(cards[contextKey].module, cardItem(contextKey), 1)], 'Test', home)
+      if (
+        !$('.formCue').textContent.includes('Context') ||
+        $('.quiz p').textContent.includes(cards[contextKey].context)
+      )
+        throw Error('Listening context')
+      run([makeQuestion(0, example('idiom'), 2)], 'Test', home)
+      if (!$('.quiz p').textContent.includes('French idiom')) throw Error('Missing idiom cue')
+      db.seen = {}
+      db.mastery = {}
+      const plan = dailyItems().filter((q) => q.globalKey)
+      if (
+        plan.length !== 5 ||
+        !targets.every(([kind, m]) => plan.some((q) => q.item.kind === kind && q.m === m))
+      )
+        throw Error('mixed review modes')
+      if (plan.find((q) => q.m === 5).rows.length !== 1) throw Error('unseen forms')
+      for (const entry of plan) expose(entry)
+      if (globalPlan().chosen.length || dailyItems().some((q) => q.owner !== last || q.globalKey))
+        throw Error('limit fallback')
+      checkedProgress(JSON.stringify(db))
+      const prior = db
+      db = { ...db, globalLimit: undefined, reviewBudget: undefined, dailySize: 50, reviews: {} }
+      for (const k of studyKeys(0).slice(0, 45))
+        db.reviews[cardId(k, 0)] = { due: Date.now() - 2000, box: 1 }
+      const mix = dailyItems()
+      if (
+        mix.length !== 50 ||
+        mix.filter((q) => q.globalKey).length !== 33 ||
+        mix.filter((q) => q.owner === last).length !== 17
+      )
+        throw Error('daily mix')
+      db = prior
+      db.reviewBudget.day--
+      if (globalPlan(true).chosen.length !== 5) throw Error('daily reset')
+      for (const r of Object.values(db.reviews)) r.due = Date.now() + reviewDay
+      if (dailyItems().some((q) => q.globalKey || q.owner !== last))
+        throw Error('future review fallback')
+      if (globalPlan().chosen.length !== 5) throw Error('manual deck')
+      db = saved
+      await Parlons.saveProgress(db, true)
+      run([makeQuestion(0, example('verb'), 2)], 'Verbs', home)
+      if (
+        document.querySelectorAll('.formCue dd').length !== 2 ||
+        $('.formCue').textContent.includes('Infinitive') ||
+        !document.querySelector('.quiz p').textContent.startsWith('Write the full French form')
+      )
+        throw Error('form cue')
+    })
+    await p.goto(base + '/practice/custom')
+    await p.waitForSelector('.builder')
+    assert.equal(await p.locator('.builder :checked').count(), 0)
+    const tables = p.locator('.options label').filter({ hasText: 'ConjiTable' })
+    await tables.click()
+    assert.equal(
+      await p.locator('.packPicker :checked').count(),
+      await p.evaluate(
+        () =>
+          path
+            .filter(available)
+            .flatMap(activities)
+            .filter((a) => a.kind === 'verb').length,
+      ),
+    )
+    await tables.click()
+    assert.equal(await p.locator('.packPicker :checked').count(), 0)
+    await p
+      .locator('.packPicker section')
+      .first()
+      .locator('label')
+      .filter({ hasText: 'Conjugations' })
+      .click()
+    await p.locator('.builder label').filter({ hasText: 'ConjiTable' }).click()
+    await p.locator('.builder .btn').last().click()
+    await p.waitForSelector('.conji')
+    await p.setViewportSize({ width: 360, height: 800 })
+    await p.evaluate(() => {
+      for (const th of document.querySelectorAll('.conji thead th')) {
+        const range = document.createRange()
+        range.selectNodeContents(th)
+        if (range.getClientRects().length !== 1 || th.scrollWidth > th.clientWidth)
+          throw Error('Table heading: ' + th.textContent)
+      }
+      if (document.documentElement.scrollWidth > innerWidth) throw Error('Table overflow')
+    })
+    for (const column of ['fr', 'en']) {
+      assert.equal(await p.locator('.conji input:enabled').count(), 4)
+      const values = await p.evaluate(
+        (col) => question().rows.map((f) => (col === 'fr' ? f.answer : englishForm(f).answers[0])),
+        column,
+      )
+      for (const [i, v] of values.entries()) {
+        assert.equal(await p.evaluate(() => document.activeElement.id), column + i)
+        await p.keyboard.insertText(column === 'en' && i === 0 ? 'wrong' : v)
+        await p.keyboard.press(i === 3 ? 'Enter' : 'Tab')
+      }
+      if (column === 'fr') assert.equal(await p.evaluate(() => db.log.length), 0)
+    }
+    await p.evaluate(() => {
+      if (db.log.length !== 4 || db.log[0].ok || db.log.slice(1).some((x) => !x.ok)) throw Error('table')
+      checkedProgress(JSON.stringify(db))
+      if (
+        !tableAnswers(
+          { person: 'il', verb: 'être', answers: ['est', 'il est'], fr: 'il est', tense: 'présent' },
+          true,
+        ).includes('elle est')
+      )
+        throw Error('elle')
+      if (
+        !tableAnswers(
+          {
+            person: 'ils',
+            verb: 'être',
+            answers: ['sont', 'ils sont'],
+            fr: 'ils sont',
+            tense: 'présent',
+          },
+          true,
+        ).includes('elles sont')
+      )
+        throw Error('elles')
+      if (!rules.verb.required.includes(3)) throw Error('Say it required')
+      if (
+        $('.conji input[type=checkbox]') ||
+        $('.conji th[scope=row]:nth-child(1)') == null ||
+        !$('.conji table').textContent.includes('il / elle / on')
+      )
+        throw Error('pronouns')
+      const groups = activities(0)
+      for (const m of [4, 6]) {
+        const items = buildSession(groups, [m], 1)
+        run(items, 'Check', home)
+        const q = question()
+        if (m === 4) {
+          if (q.choices.length !== 4) throw Error('choices')
+          submitAnswer(q.answers[0])
+        } else {
+          for (const word of q.fr.split(/\s+/))
+            tiles(q.tiles.findIndex((t, i) => t === word && !q.order.includes(i)))
+          submitTiles()
+        }
+        if (score !== 1) throw Error('mode ' + m)
+      }
+      const a = groups[0],
+        item = a.items[0],
+        q = makeQuestion(0, item, 0)
+      run([q], 'Check', home)
+      grade(false, false)
+      grade(true)
+      if (marksFor(0, item, 0)) throw Error('correction credit')
+      const before = db.log.length
+      run(
+        [{ fr: 'bonjour', answers: ['bonjour'], m: 1, area: 'Hear it', id: 'single-attempt' }],
+        'Check',
+        home,
+      )
+      $('#answer').value = 'bonjor'
+      submitAnswer('bonjor')
+      if (!$('#response ins') || $('#response ins').textContent !== 'u') throw Error('spelling feedback')
+      if (!$('#controls').hidden || !$('#next')) throw Error('Spelling retry offered')
+      submitAnswer('bonjour')
+      if (db.log.length !== before + 1 || db.log.at(-1).ok || score)
+        throw Error('Second submission counted')
+      credit(q, true)
+      credit(q, true)
+      if (passes(0, item, 0)) throw Error('minimum')
+      if (result(0, { ...a, items: [item], total: 1 }).ratio !== 0)
+        throw Error('Partial work counted as mastery')
+      credit(q, false)
+      if (!passes(0, item, 0)) throw Error('threshold')
+      for (let n = 0; n < 20; n++) credit(q, false)
+      if (marksFor(0, item, 0) !== '0'.repeat(20)) throw Error('rolling')
+      for (const [fr, en, answer, m, ok] of [
+        ["Moi, c'est Liam.", "Hi, I'm Liam.", 'I am Liam', 0, true],
+        ["Moi, c'est Liam.", "Hi, I'm Liam.", 'I am Louise', 0, false],
+        ['Ça va bien ?', 'Are you doing well?', 'Are you OK?', 0, true],
+        ['Où vas-tu ?', 'Where are you going?', 'Où est-ce que tu vas ?', 2, true],
+        ['Demain, je pars.', 'I leave tomorrow.', 'Tomorrow I leave', 0, true],
+        ['Demain, je pars.', 'I leave tomorrow.', 'Yesterday I leave', 0, false],
+        [
+          'Pouvez-vous répéter, s’il vous plaît ?',
+          'Can you repeat please?',
+          'Could you please repeat?',
+          0,
+          true,
+        ],
+        ['Ça va bien ?', 'Are you doing well?', 'Are you not OK?', 0, false],
+        ['Ça va bien ?', 'Are you doing well?', 'Comment ça va ?', 2, true],
+        ['Ça va bien ?', 'Are you doing well?', 'Comment ça va ?', 1, false],
+        ['Salut, ça va ?', 'Hi, how are you?', 'Ça va ?', 2, true],
+      ])
+        if (evaluateAnswer({ phrase: true, fr, m, answers: [m === 0 ? en : fr] }, answer).ok !== ok)
+          throw Error('translation: ' + answer)
+      const prompt = { phrase: true, m: 2, fr: 'Tu viens demain ?', answers: ['Tu viens demain ?'] }
+      for (const value of ['Viens-tu demain ?', 'Est-ce que tu viens demain ?'])
+        if (!evaluateAnswer(prompt, value).ok) throw Error('alternative')
+      if (
+        evaluateAnswer({ ...prompt, m: 1 }, 'Viens-tu demain ?').ok ||
+        evaluateAnswer(prompt, 'Tu ne viens pas demain ?').ok
+      )
+        throw Error('meaning')
+      const nouns = path
+        .flatMap(activities)
+        .find((a) => a.kind === 'word' && a.items.filter((t) => cards[t.k].gender).length >= 6)
+      const six = { ...nouns, items: nouns.items.filter((t) => cards[t.k].gender).slice(0, 6), total: 6 }
+      const mixed = buildSession([six], null, 30)
+      if (mixed.length !== 30 || new Set(mixed.map((q) => q.id)).size !== 30)
+        throw Error('mode capacity')
+      if (buildSession([six], [7], 30).length !== 6 || rules.word.required.includes(7))
+        throw Error('gender')
+      for (const reverse of [true, false]) {
+        const model = makeQuestion(nouns.i, six.items[0], 4)
+        run([{ ...model, reverse }], 'Choice', home)
+        const c = question()
+        if (
+          c.answers[0] !== (reverse ? c.fr : cards[c.k].en[0]) ||
+          c.choices.filter((v) => evaluateAnswer(c, v).ok).length !== 1
+        )
+          throw Error('choice direction ' + JSON.stringify(c))
+      }
+      for (const [v, a] of [
+        ["I'm travelling", 'I am traveling'],
+        ['colour', 'color'],
+        ['grey', 'gray'],
+      ]) {
+        if (!evaluateAnswer({ m: 0, answers: [a] }, v).ok) throw Error('English ' + v)
+      }
+      if (
+        evaluateAnswer({ ...prompt, target: 'inversion' }, 'Tu viens demain ?').verdict !==
+        'missed target'
+      )
+        throw Error('target')
+      if (evaluateAnswer({ ...prompt, target: 'inversion' }, 'Viens tu demain ?').ok)
+        throw Error('inversion punctuation')
+      if (evaluateAnswer({ m: 1, answers: ['où'] }, 'ou').ok) throw Error('accents')
+      const original = db
+      db = { done: [], mastery: {}, log: [], reviews: {}, history: {}, seen: {} }
+      const last = groups.find((g) => g.kind === 'word' && g.items.length >= 5).items.at(-1)
+      for (const g of groups)
+        for (const entry of g.items.filter((t) => t.id !== last.id))
+          for (const mode of rules[entry.kind].required) {
+            for (let attempt = 0; attempt < 3; attempt++)
+              credit({ owner: 0, item: entry, m: mode }, true)
+          }
+      if (finished(0)) throw Error('unseen vocabulary')
+      expose({ owner: 0, item: last })
+      if (!finished(0) || !available(path[1]) || available(path[2])) throw Error('unlock progression')
+      if (activityRatio(0) >= 1) throw Error('Unlock should not imply 100% mastery')
+      db = original
+      for (const i of path)
+        for (const f of verbTasks(i)) {
+          const en = englishForm(f)
+          if (!en.label || !en.answers[0] || en.answers[0].includes('undefined'))
+            throw Error('English cue ' + f.id)
+        }
+    })
+    for (const key of ['Space', 'Enter']) {
+      await p.evaluate(() => {
+        const verb = activities(0).find((a) => a.kind === 'verb').items[0]
+        const ask = (m) => makeQuestion(0, verb, m)
+        if (formCue(ask(3)) || formCue(ask(1)).includes('Tense') || formCue(ask(0)).includes('Pronoun'))
+          throw Error('Unexpected conjugation hints')
+        run([ask(3)], 'Say it', home)
+      })
+      await p.keyboard.press(key)
+      await p.waitForSelector('.speechRatings')
+      await p.keyboard.press(key)
+      assert.equal(await p.locator('.quiz h1').innerText(), '1 / 1')
+    }
+    await p.evaluate(() => {
+      const item = path.flatMap(activities).find((a) => a.kind === 'sentence').items[0]
+      run(
+        Array.from({ length: 5 }, () => makeQuestion(0, item, 0)),
+        'Score',
+        home,
+      )
+      for (let i = 0; i < 5; i++) {
+        submitAnswer(i === 4 ? 'wrong unrelated translation' : question().answers[0])
+        $('#next').click()
+      }
+      if ($('.quiz h1').textContent !== '4 / 5') throw Error('Dropped incorrect translation')
+    })
+    for (const key of [1, 2, 3, 4]) {
+      await p.evaluate((n) => {
+        const card = activities(0)[0].items[0]
+        run([makeQuestion(0, card, 4)], 'Keyboard', home)
+        const q = question()
+        window.expected = q.choices[n - 1] === q.answers[0]
+      }, key)
+      await p.keyboard.press(String(key))
+      await p.waitForSelector('#next')
+      assert(await p.evaluate(() => !!score === window.expected && document.activeElement.id === 'next'))
+    }
+    await p.goto(
+      require('node:url').pathToFileURL(require('node:path').resolve('dist/app.html')).href + '#first',
+    )
+    await p.getByText('Skip tutorial').click()
+    await p.waitForSelector('.guide')
+    await p.evaluate(() => {
+      const q = {
+        phrase: true,
+        m: 2,
+        fr: 'Je dois partir.',
+        prompt: 'I have to leave.',
+        answers: ['Je dois partir.'],
+      }
+      if (!evaluateAnswer(q, 'Il faut que je parte.').ok || evaluateAnswer(q, 'Il faut que je pars.').ok)
+        throw Error('Offline mood')
+      if (!course.language?.patterns.length) throw Error('Missing offline patterns')
+    })
+    assert.deepEqual(errors, [])
+  } finally {
+    await browser.close()
+    server.close()
+  }
+}
+test().catch((e) => {
+  console.error(e)
+  process.exitCode = 1
+})

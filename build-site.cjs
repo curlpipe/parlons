@@ -30,40 +30,20 @@ function bundle(entry, out, globalName) {
 
 bundle('src/main.jsx', 'application.js', 'Parlons')
 bundle('src/welcome/progress.js', 'welcome-progress.js')
-copy('src/welcome/samples.js', 'samples.js')
+
 copy('src/styles/app.css', 'style.css')
 for (const file of ['paris.svg', 'lucide-LICENSE.txt', 'welcome.html']) copy(file)
 for (const file of ['README.md', 'GPL-2.txt', 'LGPL-LR.txt', 'WordNet-LICENSE.txt'])
   copy('data/sources/' + file, 'sources/' + file)
 
-const data = JSON.parse(read('data/generated/course.json'))
-for (const card of Object.values(data.cards)) {
-  if (!card.audio) continue
-  if (!/^audio\/[a-f0-9]+\.mp3$/.test(card.audio)) throw Error('Unexpected audio path')
-  copy(card.audio)
-}
-require('./scripts/lessons.cjs')(data, read)
-require('./scripts/vocabulary.cjs')(data, read)
-const scenarios = new Map(
-  read('data/browser/scenarios.txt')
-    .trim()
-    .split(/\r?\n/)
-    .map((line) => {
-      const [phrase, ...situations] = line.split('|')
-      return [phrase, situations]
-    }),
+const data = require('./scripts/course.cjs')(read)
+write(
+  'samples.js',
+  'const samples=' +
+    JSON.stringify(require('./scripts/course.cjs').samples(data)) +
+    ';\n' +
+    read('src/welcome/samples.js'),
 )
-data.scenarios = data.idioms.map(([phrase]) => {
-  const prompts = scenarios.get(phrase)
-  if (prompts?.length !== 3 || new Set(prompts).size !== 3 || prompts.some((x) => !x.trim()))
-    throw Error('Check scenarios for ' + phrase)
-  return prompts
-})
-
-require('./scripts/idioms.cjs')(data, read)
-// The offline entry cannot fetch local JSON. HTTP uses compressed data with
-// an immutable URL that changes only when course content changes.
-data.imports = JSON.parse(read('data/browser/imports.json'))
 const payload = JSON.stringify(data)
 const hash = require('node:crypto').createHash('sha256').update(payload).digest('hex').slice(0, 16)
 const courseFile = 'course-' + hash + '.bin'
@@ -76,52 +56,32 @@ copy('src/load.js', 'load.js')
 const engine = [
   'content/icons',
   'engine/verbs',
+  'engine/translations',
+  'engine/grammar',
+  'engine/answers',
   'engine/practice',
   'engine/progress',
   'screens/path',
-  'content/pack-schema',
-  'content/imports',
   'screens/app',
   'screens/decks',
   'screens/manager',
-  'practice/drills',
   'screens/placement',
-  'content/culture',
-  'engine/sentences',
   'screens/today',
   'screens/reference',
   'screens/exams',
-  'content/lesson-help',
-  'content/guides',
-  'practice/grammar-games',
   'storage/backup',
-  'storage/vocabulary',
   'engine/activities',
-  'practice/prepositions',
-  '../data/browser/prepositions',
-  'practice/civic',
+  'engine/global',
+  'screens/tutorial',
   'practice/audio',
+  'practice/conjitable',
   'practice/questions',
   'screens/start',
 ]
-const tables = [
-  'placement',
-  'expressions',
-  'grammar',
-  'culture',
-  'guides',
-  'lesson-guides',
-  'tense-steps',
-]
-const authored = tables.map((name) => read('data/browser/' + name + '.js')).join('\n;\n')
-const civic = 'const civicLines=' + JSON.stringify(read('data/browser/civic.txt').trim())
 write(
   'exercises.js',
-  authored +
-    '\n;' +
-    civic +
-    '\n;' +
-    engine.map((name) => '// ' + name + '\n' + read('src/' + name + '.js')).join('\n;\n'),
+  'const {modules,cards,verbs,idioms}=course;\n' +
+    engine.map((name) => read('src/' + name + '.js')).join('\n;\n'),
 )
 write(
   'app.html',

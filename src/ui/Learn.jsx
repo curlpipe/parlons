@@ -55,7 +55,7 @@ function Unit({ unit: u, index }) {
     <section className="unit">
       <Row
         title={u.title}
-        subtitle={'Unit ' + (index + 1) + ' · ' + done + ' / ' + u.core.length + ' lessons'}
+        subtitle={done + ' / ' + u.core.length + ' lessons'}
         name={modules[u.id].icon}
         tone={index}
         onClick={toggle}
@@ -69,30 +69,23 @@ function Unit({ unit: u, index }) {
       <div className="branch" id={'unit-' + u.id} hidden={!open}>
         {open && (
           <>
-            {u.core.map((i, n) => (
-              <Row
-                key={i}
-                title={
-                  modules[i].title +
-                  (reviewLesson(pathLevel(i)) === i ? ' · Preposition Buster review' : '')
-                }
-                subtitle={'Lesson ' + (n + 1) + ' · ' + activityCount(i) + ' · ' + lessonStatus(i).desc}
-                name={modules[i].icon}
-                tone={n}
-                onClick={() => enterLesson(i)}
-                locked={!available(i)}
-                done={finished(i)}
-                ratio={activityRatio(i)}
-                current={i === currentLesson() && !finished(i)}
-              />
-            ))}
-            <Row
-              title="Unit deck"
-              subtitle={unitCards(u.id).length + ' unlocked cards · All skills'}
-              name="Layers"
-              tone={1}
-              onClick={() => openDeck(-100 - u.id)}
-            />
+            {u.core.map((i, n) => {
+              const ratio = activityRatio(i)
+              return (
+                <Row
+                  key={i}
+                  title={'Lesson ' + u.number + '.' + (n + 1) + ' · ' + modules[i].title}
+                  subtitle={Math.floor(100 * ratio) + '% mastered'}
+                  name={modules[i].icon}
+                  tone={n}
+                  onClick={() => enterLesson(i)}
+                  locked={!available(i)}
+                  done={finished(i)}
+                  ratio={ratio}
+                  current={i === currentLesson() && !finished(i)}
+                />
+              )
+            })}
           </>
         )}
       </div>
@@ -101,7 +94,7 @@ function Unit({ unit: u, index }) {
 }
 function DailyCard({ title, name, fr, en, gender, index, children }) {
   return (
-    <article className={'daily c' + (index + 1)}>
+    <article data-tour={index === 0 ? 'word' : 'idiom'} className={'daily c' + (index + 1)}>
       <h3>
         <Icon name={name} />
         {title}
@@ -121,57 +114,70 @@ function DailyCard({ title, name, fr, en, gender, index, children }) {
     </article>
   )
 }
-function Rail({ k, id }) {
+function Rail({ k, id, plan }) {
   const w = cards[k],
-    [fr, en] = idioms[id]
+    [fr, en] = idioms[id] || []
   return (
     <section className="rail">
-      <DailyCard
-        title="Word of the day"
-        name="BookMarked"
-        fr={w.fr}
-        en={w.en[0]}
-        index={0}
-        gender={w.gender}
-      >
-        <button className="link" onClick={() => run([{ k, m: 2 }], 'Word of the day', home)}>
-          Practice writing
-        </button>
-        {db.seen[k] ? (
-          <button className="link" onClick={decks}>
-            <Icon name="Check" size={17} />
-            In global deck
+      {w && (
+        <DailyCard
+          title="Word of the day"
+          name="BookMarked"
+          fr={w.fr}
+          en={w.en[0]}
+          index={0}
+          gender={w.gender}
+        >
+          <button className="link" onClick={() => run([{ k, m: 2 }], 'Word of the day', home)}>
+            Practice writing
           </button>
-        ) : (
-          <button
-            className="link"
-            onClick={() => {
-              collect(k)
-              save()
-              home()
-            }}
-          >
-            <Icon name="Plus" size={17} />
-            Add to deck
+          {db.seen[k] ? (
+            <button className="link" onClick={decks}>
+              <Icon name="Check" size={17} />
+              In global deck
+            </button>
+          ) : (
+            <button
+              className="link"
+              onClick={() => {
+                collect(k)
+                save()
+                home()
+              }}
+            >
+              <Icon name="Plus" size={17} />
+              Add to deck
+            </button>
+          )}
+        </DailyCard>
+      )}
+      {fr && (
+        <DailyCard title="Idiom of the day" name="MessagesSquare" fr={fr} en={en} index={1}>
+          <button className="link" onClick={() => idiom(id)}>
+            <Icon name="PenLine" size={16} />
+            Practise idiom
           </button>
-        )}
-      </DailyCard>
-      <DailyCard title="Idiom of the day" name="MessagesSquare" fr={fr} en={en} index={1}>
-        <button className="link" onClick={() => idiom(id)}>
-          <Icon name="PenLine" size={16} />
-          Practise in context
-        </button>
-      </DailyCard>
-      <article>
+        </DailyCard>
+      )}
+      <article data-tour="global">
         <h3>
           <Icon name="Layers" />
           Global deck
         </h3>
-        <p>
-          {globalKeys().length} cards · {due().length} reviews ready
-        </p>
-        <button className="link" onClick={() => openDeck(-1)}>
-          Review cards <Icon name="ArrowRight" size={16} />
+        <p>{globalSummary(plan)}</p>
+        <button className="link" onClick={startGlobal}>
+          Practise <Icon name="ArrowRight" size={16} />
+        </button>{' '}
+        <button className="link" onClick={globalDeck}>
+          View collection
+        </button>
+      </article>
+      <article>
+        <h3>
+          <Icon name="Target" /> Custom lesson
+        </h3>
+        <button className="link" onClick={() => Parlons.openCustom()}>
+          Choose decks and question types <Icon name="ArrowRight" size={16} />
         </button>
       </article>
     </section>
@@ -182,6 +188,7 @@ export function Learn({ picks }) {
   const { done, total } = levelProgress(level),
     exam = pendingExam(),
     label = levels[activeLevel()]
+  const plan = globalPlan(true)
   const best = db.exams?.[level]
   return (
     <>
@@ -202,7 +209,12 @@ export function Learn({ picks }) {
               <Icon name="Sparkles" size={16} /> DAILY PRACTICE
             </strong>
             <h2>{db.daily[day()] ? 'Encore une fois ?' : 'Let’s practice!'}</h2>
-            <div>Up to 200 questions · {label}</div>
+            <div>
+              Continue learning and review what you know
+              <div>
+                {dailyDuration(dailySize())} · Up to {dailySize()} questions
+              </div>
+            </div>
             <button className="dark" onClick={() => dailyRun()}>
               {db.daily[day()] ? 'Practice again' : 'Start practice'}
               <Icon name="ArrowRight" size={18} />
@@ -227,6 +239,7 @@ export function Learn({ picks }) {
           <LevelTabs />
           <Row
             name="GraduationCap"
+            data-tour="test"
             title="Level test"
             subtitle={
               db.testScores
@@ -239,9 +252,14 @@ export function Learn({ picks }) {
           <div className="between progress">
             <span>
               {
-                ['Beginner', 'Elementary', 'Intermediate', 'Upper intermediate', 'Advanced', 'Mastery'][
-                  level
-                ]
+                [
+                  'Beginner',
+                  'Elementary',
+                  'Intermediate',
+                  'Upper intermediate',
+                  'Advanced',
+                  'Proficient',
+                ][level]
               }
             </span>
             <small>
@@ -268,7 +286,7 @@ export function Learn({ picks }) {
             />
           </div>
         </section>
-        <Rail {...picks} />
+        <Rail {...picks} plan={plan} />
       </div>
     </>
   )

@@ -5,17 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Parlons · French practice</title>
 <script>
-if (location.protocol !== 'file:') {
- const base = document.createElement('base')
- base.href = '/'
- document.head.append(base)
-}
+const assets = location.protocol === 'file:' ? new URL('.', location.href) : new URL('/', location.href)
+const css = document.createElement('link')
+css.rel = 'stylesheet'
+css.href = new URL('dist/style.css', assets)
+document.head.append(css)
 </script>
-<link rel="stylesheet" href="dist/style.css">
 </head>
 <body>
 <div id="app"><main>Opening Parlons…</main></div>
-<link rel="preload" href="dist/exercises.js" as="script">
-<script src="dist/application.js"></script>
-<script src="dist/load.js" data-course="dist/course.js"></script>
+<script data-course="dist/course.js">
+const source = document.currentScript.dataset.course
+for (const name of ['dist/application.js','dist/load.js']) {
+ const script = document.createElement('script')
+ script.async = false
+ script.src = new URL(name, assets)
+ script.dataset.course = source
+ document.body.append(script)
+}
+</script>
 </body></html>

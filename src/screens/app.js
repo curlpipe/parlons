@@ -17,10 +17,19 @@ const icon = (name, size = 20) =>
     .join('')}</svg>`
 const button = (label, action, cls = 'btn') =>
   `<button class="${cls}" onclick="${action}">${label}</button>`
-const modes = ['Read it', 'Hear it', 'Write it', 'Say it'],
+const modes = [
+    'Read it',
+    'Hear it',
+    'Write it',
+    'Say it',
+    'Multichoice',
+    'ConjiTable',
+    'Unscramble',
+    'Masculine or feminine?',
+  ],
   symbols = ['BookOpen', 'Headphones', 'PenLine', 'Mic']
-const pages = ['Learn', 'Library', 'Statistics'],
-  pageIcons = ['House', 'Layers', 'ChartNoAxesColumn']
+const pages = ['Learn', 'Library', 'Statistics', 'Settings'],
+  pageIcons = ['House', 'Layers', 'ChartNoAxesColumn', 'Menu']
 const keys = Object.keys(cards).filter((k) => !cards[k].archived),
   deck = (i) => modules[i]?.keys ?? keys.filter((k) => cards[k].module === i)
 const day = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000)
@@ -43,22 +52,18 @@ function collect(k) {
   db.seen[k] = true
   Parlons.changed('seen', k)
 }
-let newLearner
 async function boot() {
   const previous = await initialProgress
   if (previous) Object.assign(db, previous)
-  newLearner =
-    !db.tutorial && !db.done.length && !db.log.length && !db.testScores && !Object.keys(db.seen).length
   migrate()
-  const packsChanged = upgradePackScores()
-  const upgraded = upgradeVocabulary() || packsChanged
-  if (db.placedAt != null) db.placedAt = modules[db.placedAt]?.alias ?? db.placedAt
+  db.done = db.done.filter((i) => path.includes(i))
+  if (!path.includes(db.placedAt)) delete db.placedAt
   level = activeLevel()
   // Even when both storage APIs are blocked, allow temporary practice and backup export.
   // Writes stay ordered without delaying the first paint. Storage reports errors.
-  Parlons.saveProgress(db, upgraded).catch(() => {})
+  Parlons.saveProgress(db).catch(() => {})
   Parlons.mount()
-  if (newLearner) tutorial()
+  if (db.tutorial !== 2) tutorial()
 }
 let page = 0,
   level = 0,
@@ -69,8 +74,7 @@ let page = 0,
   start,
   locked,
   finish,
-  sessionTitle,
-  retry
+  sessionTitle
 function view(html) {
   stopSound()
   Parlons.showMarkup(html)
@@ -78,7 +82,7 @@ function view(html) {
 }
 function go(i) {
   page = i
-  ;[home, decks, stats][i]()
+  ;[home, decks, stats, Parlons.settings][i]()
 }
 const nounLabel = (c) => withArticle(c) + (c.gender ? ' (' + c.gender + ')' : '')
 const globalKeys = () => keys.filter((k) => db.seen[k] && !isPhrase(k))

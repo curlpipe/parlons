@@ -4,7 +4,7 @@ function rankings(log, field) {
   const summary = new Map()
   for (const entry of log) {
     const key = entry[field]
-    if (!key) continue
+    if (!key || (field === 'k' && !cards[key])) continue
     const item = summary.get(key) || { key, right: 0, total: 0 }
     item.right += Number(entry.ok)
     item.total++
@@ -62,23 +62,6 @@ export function Statistics() {
     <>
       <h1>Statistics</h1>
       <p>Your progress on this device</p>
-      <details className="backup">
-        <summary>Move or back up progress</summary>
-        <p>
-          Save your lessons, scores and reviews to a file. Only load backups you trust. Importing
-          replaces progress in this browser.
-        </p>
-        <button className="btn" onClick={downloadProgress}>
-          Download progress
-        </button>
-        <label>
-          Load a backup <input type="file" accept=".json" onChange={(e) => loadProgress(e.target)} />
-        </label>
-        <button className="outline dangerReset" onClick={resetProgress}>
-          Reset all progress
-        </button>
-        <p id="importStatus" role="status" />
-      </details>
       <div className="modes">
         {totals.map(([value, label]) => (
           <article key={label}>

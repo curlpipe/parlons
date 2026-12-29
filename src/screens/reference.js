@@ -1,7 +1,7 @@
 const idiomBands = course.idiomBands
 const entries = []
 function addEntry(type, l, fr, en, extra = {}) {
-  if (extra.i != null) extra.title = unitOf(extra.i).title + ' · ' + modules[extra.i].title
+  if (extra.i != null) extra.title = 'Unit ' + unitOf(extra.i).number + ' · ' + modules[extra.i].title
   entries.push({
     type,
     l,
@@ -13,59 +13,16 @@ function addEntry(type, l, fr, en, extra = {}) {
   })
 }
 function expressionIndex() {
-  if (entries.length) return entries
-  const phraseOwners = new Map(),
-    idiomOwners = new Map()
-  for (const i of path) {
-    for (const id of modules[i].idiomIds || []) idiomOwners.set(id, i)
-    for (const k of phraseKeys(i)) {
-      const key = importKey(cards[k].fr)
-      if (!phraseOwners.has(key)) phraseOwners.set(key, i)
-    }
-  }
-  idioms.forEach(([fr, en], id) =>
-    addEntry('Idioms', idiomBands[id], fr, en, {
-      id,
-      i: idiomOwners.get(id),
-      example:
-        course.idiomExamples[id][0] !== fr ? course.idiomExamples[id].slice(0, 2).join(' · ') : '',
-    }),
-  )
-  for (const [type, rows] of [
-    ['Connectors', expressions],
-    ['Phrases', turns],
-  ]) {
-    for (const line of rows.split('\n')) {
-      const [band, fr, en] = line.split('|')
-      addEntry(type, levels.indexOf(band), fr, en, { i: phraseOwners.get(importKey(fr)) })
-    }
-  }
-  const knownTurns = new Set(entries.map((x) => lookupText(x.fr)))
-  for (const k of keys) {
-    const c = cards[k]
-    if (c.originalEn)
-      addEntry('Phrases', wordBand(k), c.originalFr, c.originalEn.join(' · '), { i: wordLesson.get(k) })
-    if (c.kind !== 'phrase' || knownTurns.has(lookupText(c.fr))) continue
-    addEntry('Phrases', wordBand(k), c.fr, c.en.join(' · '), { i: wordLesson.get(k) })
-    knownTurns.add(lookupText(c.fr))
-  }
-  for (const u of units)
-    for (const i of [...u.core, ...u.extra]) {
-      for (const q of sourcesFor(i).flatMap(sentenceBank)) {
-        addEntry('Sentences', u.level - 1, q.prompt.replace('___', q.answer), q.english, {
-          ...q,
-          i,
-          title: modules[i].title,
-        })
-      }
-    }
-  const existing = new Set(entries.map((x) => lookupText(x.fr)))
-  for (const i of path)
-    for (const [fr, en] of [...lessonExamples(i), ...(modules[i].importSentences || [])]) {
-      const key = lookupText(fr)
-      if (existing.has(key)) continue
-      existing.add(key)
-      addEntry('Sentences', pathLevel(i), fr, en, { i, title: modules[i].title })
+  if (!entries.length)
+    for (const k of keys.filter(isPhrase)) {
+      const c = cards[k]
+      addEntry(
+        { sentence: 'Sentences', expression: 'Expressions', idiom: 'Idioms' }[c.type],
+        levels.indexOf(c.level),
+        c.fr,
+        c.en[0],
+        { i: c.module, example: c.explanation, key: k },
+      )
     }
   return entries
 }
@@ -84,7 +41,7 @@ function browseExpressions(restore = false) {
         'Search French text, English meanings or lesson titles. Levels are suggested study bands.',
       ) +
       `<div class="filters">
- <select aria-label="Expression type" onchange="refGroup=this.value;filterEntries()">${options(['All types', 'Idioms', 'Phrases', 'Connectors', 'Sentences'], refGroup)}</select>
+ <select aria-label="Expression type" onchange="refGroup=this.value;filterEntries()">${options(['All types', 'Idioms', 'Expressions', 'Sentences'], refGroup)}</select>
  <select aria-label="Expression level" onchange="refBand=this.value;filterEntries()">${options(['All levels', ...levels], refBand)}</select>
  <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;filterEntries()"></div><section id="results"></section>`,
   )
@@ -113,14 +70,15 @@ function renderEntries() {
    .map(
      (e) => `<div class="entry">
  ${button(icon('Volume2', 17) + '<span class="sr">Listen</span>', 'speak(entries[' + e.index + '].fr)', 'sound')}
- <div class="grow"><small>${levelBadge(e.l)} · ${e.type}</small><br><b lang="fr">${e.fr}</b>
- <p>${escapeText(e.en)}</p>${e.title ? '<small>' + e.title + '</small>' : ''}${e.example ? '<p>' + e.example + '</p>' : ''}${e.id != null ? button('Practise in context', 'practiceExpression(' + e.id + ')', 'link') : ''}
- ${attribution(e)}</div></div>`,
+ <div class="grow"><small>${levelBadge(e.l)} · ${e.type}</small> ${accuracyBars(e.key)}<br><b lang="fr">${escapeText(e.fr)}</b>
+ <p>${escapeText(e.en)}</p>${e.title ? '<small>' + escapeText(e.title) + '</small>' : ''}${e.example ? '<p>' + escapeText(e.example) + '</p>' : ''}${button('Practise', 'practiceExpression(' + e.index + ')', 'link')}
+ </div></div>`,
    )
    .join('')}</article>`
     : '<p>No matches. Try a different level or search term.</p>'
 }
 
-function practiceExpression(id) {
-  run(idiomItems(id), 'Idiom practice', home)
+function practiceExpression(index) {
+  const key = entries[index].key
+  practicePhrase(key, entries[index].type)
 }

@@ -9,8 +9,8 @@ function checkedProgress(text) {
   const record = (x) => x && typeof x === 'object' && !Array.isArray(x)
   const integer = (x) => Number.isSafeInteger(x) && x >= 0
   const bag = (value, check) => record(value) && Object.values(value).every(check)
-  const lesson = (i) => integer(i) && !!modules[i]
-  const card = (k) => typeof k === 'string' && Object.hasOwn(cards, k)
+  const lesson = integer
+  const card = (k) => typeof k === 'string' && /^v\d+$/.test(k)
   const scores = (s) => Array.isArray(s) && s.length === 6 && s.every(integer)
   if (
     !record(data) ||
@@ -47,8 +47,12 @@ function checkedProgress(text) {
     )
   )
     throw Error()
-  if (data.size != null && ![5, 10, 15, 20, 30, 50].includes(data.size)) throw Error()
-  if (data.placedAt != null && !path.includes(data.placedAt)) throw Error()
+  for (const key of ['accents', 'readBack'])
+    if (data[key] != null && typeof data[key] !== 'boolean') throw Error()
+  if (data.dailySize != null && !dailySizes.includes(data.dailySize)) throw Error()
+  if (data.globalLimit != null && !sessionSizes.includes(data.globalLimit)) throw Error()
+  if (data.size != null && !sessionSizes.includes(data.size)) throw Error()
+  if (data.placedAt != null && !path.includes(data.placedAt)) delete data.placedAt
   if (data.testLength != null && data.testLength !== 60) throw Error()
   if (data.testScores && !scores(data.testScores)) throw Error()
   if (
@@ -62,7 +66,9 @@ function checkedProgress(text) {
     data.reviewBudget &&
     (!integer(data.reviewBudget.day) ||
       !Array.isArray(data.reviewBudget.used) ||
-      !data.reviewBudget.used.every(card))
+      !data.reviewBudget.used.every(
+        (id) => card(id) || (typeof id === 'string' && /^(?:[vs]\d+|conj:[^|]+)\|[0-7]$/.test(id)),
+      ))
   )
     throw Error()
   for (const key of ['best', 'exams']) if (data[key] && !bag(data[key], integer)) throw Error()
@@ -74,7 +80,7 @@ function checkedProgress(text) {
   if (data.picks && (!integer(data.picks.day) || !integer(data.picks.id) || !card(data.picks.k)))
     delete data.picks
   return Object.fromEntries(
-    'seen reviews log done daily history size best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
+    'seen reviews log done daily history size dailySize globalLimit accents readBack best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
       .split(' ')
       .filter((k) => Object.hasOwn(data, k))
       .map((k) => [k, data[k]]),
@@ -126,9 +132,7 @@ async function resetProgress(event) {
     return
   }
   try {
-    localStorage.removeItem('parlons')
-    for (const key of Object.keys(localStorage))
-      if (key.startsWith('parlons-picks-')) localStorage.removeItem(key)
+    localStorage.removeItem('parlons-course-v2')
   } catch {
     /* IndexedDB remains authoritative when local storage is restricted. */
   }

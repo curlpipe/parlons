@@ -1,0 +1,17 @@
+.translate/
+__pycache__/
+.vercel/
+dist/
+
+node_modules/
+.tools/
+.test-output/
+
+brief.md
+openlanguagecourse.txt
+vocabulary-audit.md
+
+# Local Gemini configuration
+.env
+.env.*
+/content-rebuild/

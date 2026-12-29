@@ -16,10 +16,8 @@ function origin() {
     window.scrollTo(0, y)
   }
 }
-const limit = () => db.size || 50
-function sessionControl() {
-  return `<label class="sessionSize">Cards per session <select aria-label="Cards per session" onchange="db.size=Number(this.value);save();renderer()">${[5, 10, 15, 20, 30, 50].map((n) => '<option ' + (n === limit() ? 'selected' : '') + '>' + n + '</option>').join('')}</select></label>`
-}
+const sessionSizes = [5, 10, 15, 20, 30, 50]
+const limit = () => db.size || 30
 const cardId = (k, m) => k + '|' + m
 function weight(id) {
   const h = db.history[id]
@@ -53,16 +51,6 @@ function migrate() {
     if (e.k && m >= 0) track(cardId(e.k, m), e.ok, e.day * 86400000)
   }
 }
-function numberLinks() {
-  return row(
-    'Listening & numbers',
-    'Phone numbers, letter streams and random ranges',
-    'Headphones',
-    1,
-    'drills()',
-  )
-}
-
 const reviewDay = 86400000
 function scheduleReview(k, m, ok, now) {
   const id = cardId(k, m),
@@ -79,19 +67,16 @@ function scheduleReview(k, m, ok, now) {
       due = date + reviewDay * (box ? 0.8 : 0.12)
   Parlons.changed('reviews', id)
   db.reviews[id] = { box, due }
-  if (db.reviewBudget?.day !== day()) db.reviewBudget = { day: day(), used: [] }
-  if (!db.reviewBudget.used.includes(k) && queue[pos].reviewing) db.reviewBudget.used.push(k)
 }
 function due(scope) {
-  const budget = db.reviewBudget?.day === day() ? db.reviewBudget.used : []
-  const max = Math.min(limit(), 15 - budget.length)
+  const max = limit()
   if (max <= 0) return []
   const now = Date.now(),
     items = []
   for (const k of globalKeys()) {
-    if (budget.includes(k) || (scope && !scope.has(k))) continue
-    const candidates = modes
-      .map((_, m) => ({ k, m, d: review(k, m)?.due, reviewing: true }))
+    if (scope && !scope.has(k)) continue
+    const candidates = availableModes(cardItem(k))
+      .map((m) => ({ k, m, d: review(k, m)?.due, reviewing: true }))
       .filter((x) => x.d <= now)
     if (candidates.length) items.push(candidates.sort((a, b) => a.d - b.d)[0])
   }

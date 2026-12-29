@@ -49,26 +49,3 @@ export function Row({ title, subtitle, name, tone, onClick, locked, done, curren
     </button>
   )
 }
-// Only trusted, locally authored exercise templates cross this boundary.
-export function ExerciseContent({ html, className }) {
-  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
-}
-export function SessionSize() {
-  return (
-    <label className="sessionSize">
-      Cards per session{' '}
-      <select
-        aria-label="Cards per session"
-        defaultValue={limit()}
-        onChange={(event) => {
-          db.size = Number(event.target.value)
-          save()
-        }}
-      >
-        {[5, 10, 15, 20, 30, 50].map((size) => (
-          <option key={size}>{size}</option>
-        ))}
-      </select>
-    </label>
-  )
-}

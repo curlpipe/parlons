@@ -41,41 +41,9 @@ function levelProgress(l) {
   const items = units.filter((u) => u.level === l + 1).flatMap((u) => u.core)
   return { total: items.length, done: items.filter(finished).length, locked: !items.some(available) }
 }
-function practised(k) {
-  return modes.some((_, m) => db.history[cardId(k, m)] || review(k, m)) || db.history['gender:' + k]
-}
-function lessonStatus(i) {
-  const best = db.best?.[i] || 0
-  const covered = studyKeys(i).filter(practised).length
-  const count = studyKeys(i).length
-  const words = count ? covered + ' / ' + count + ' practised' : lessonLabel(i)
-  return {
-    desc: words + (best ? ' · Best ' + best + '%' : ''),
-    ratio: finished(i) ? 1 : best ? best / 100 : count ? covered / count : 0,
-  }
-}
-const bankKeys = (i) => [
-  ...new Set([
-    ...deck(i),
-    ...Object.values(modules[i].packs || {}).flat(),
-    ...(modules[i].additions || []),
-    ...Object.values(modules[i].themes || {}).flat(),
-  ]),
-]
-const sourcesFor = (i) => [
-  i,
-  ...(modules[i].banks || []),
-  ...(modules[i].dialogue != null ? [modules[i].dialogue] : []),
-]
-const lessonKeys = (i) => [
-  ...new Set([...sourcesFor(i).flatMap(bankKeys), ...(modules[i].importKeys || [])]),
-]
-const studyKeys = (i) => lessonKeys(i).filter((k) => !isPhrase(k))
-const phraseKeys = (i) => lessonKeys(i).filter(isPhrase)
-function unitCards(id) {
-  const u = unitOf(id)
-  return [...new Set([...u.core, ...u.extra].filter(available).flatMap(studyKeys))]
-}
+const studyKeys = (i) => modules[i].keys.filter((k) => !isPhrase(k))
+const phraseKeys = (i) => modules[i].phrases
+const lessonKeys = (i) => modules[i].keys
 function saveBest(i, value) {
   db.best ??= {}
   db.best[i] = Math.max(db.best[i] || 0, value)

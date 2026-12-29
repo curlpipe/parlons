@@ -1,12 +1,22 @@
+let frenchVoice = null
+function loadFrenchVoice() {
+  const voices = window.speechSynthesis?.getVoices().filter((v) => /^fr[-_]FR$/i.test(v.lang)) || []
+  frenchVoice = voices.find((v) => v.localService) || voices[0] || null
+}
+loadFrenchVoice()
+window.speechSynthesis?.addEventListener('voiceschanged', loadFrenchVoice)
+function cancelSpeech() {
+  const synth = window.speechSynthesis
+  if (synth?.speaking || synth?.pending) synth.cancel()
+}
+let playback = 0
 let recorder,
   clip,
-  player,
   epoch = 0
 function stopSound() {
   playback++
   epoch++
-  window.speechSynthesis?.cancel()
-  player?.pause()
+  cancelSpeech()
   $('#listen audio')?.pause()
   if (recorder) {
     recorder.onstop = null
@@ -19,12 +29,11 @@ function stopSound() {
     clip = null
   }
 }
-function speak(fr, after) {
+function speak(fr, after, slow = false) {
   const token = ++playback
   const done = () => {
     if (token === playback) after?.()
   }
-  const file = cards[keys.find((k) => cards[k].fr === fr)]?.audio
   const error = () => {
     if ($('#audioNote'))
       $('#audioNote').textContent = 'Audio unavailable. Install a French voice or reveal the answer.'
@@ -39,8 +48,8 @@ function speak(fr, after) {
     }
     const u = new SpeechSynthesisUtterance(fr)
     u.lang = 'fr-FR'
-    u.voice = speechSynthesis.getVoices().find((v) => v.lang === 'fr-FR') || null
-    u.rate = 0.85
+    u.voice = frenchVoice
+    u.rate = slow ? 0.6 : 0.85
     u.onend = done
     u.onerror = (e) => {
       if (token === playback && !['canceled', 'interrupted'].includes(e.error)) {
@@ -50,13 +59,8 @@ function speak(fr, after) {
     }
     speechSynthesis.speak(u)
   }
-  player?.pause()
-  window.speechSynthesis?.cancel()
-  if (file) {
-    player = new Audio(file)
-    player.onended = done
-    player.play().catch(synth)
-  } else synth()
+  cancelSpeech()
+  synth()
 }
 async function record() {
   const btn = $('#record')
@@ -114,17 +118,20 @@ function compare() {
   $('#compare').innerHTML =
     button(icon('Volume2') + (audio ? 'Replay both' : 'Model audio'), 'compare()', 'outline') +
     '<p>How close was your pronunciation?</p><div class="speechRatings">' +
-    button('Try again', 'grade(false)', 'outline') +
+    button('Missed it', 'grade(false)', 'outline') +
     button('Got it', 'grade(true)') +
     '</div>'
-  if (audio) {
-    audio.pause()
-    audio.currentTime = 0
+  if (!audio) return model()
+  cancelSpeech()
+  const token = ++playback
+  audio.pause()
+  audio.currentTime = 0
+  audio.onended = () => {
+    if (token === playback && audio.isConnected) model()
   }
-  model(false, () => {
-    if (!audio?.isConnected) return
-    audio.play().catch(() => {
-      if (audio.isConnected) $('#audioNote').textContent = 'Press play on your recording to hear it.'
-    })
+  audio.play().catch(() => {
+    if (token !== playback || !audio.isConnected) return
+    $('#audioNote').textContent = 'Press play on your recording to hear it.'
+    model()
   })
 }

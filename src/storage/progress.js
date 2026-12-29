@@ -2,7 +2,7 @@ import Dexie from 'dexie'
 
 // The JSON backup remains the portable format. On disk, growing collections
 // are keyed independently so answering a question never rewrites years of logs.
-const disk = new Dexie('parlons')
+const disk = new Dexie('parlons-course-v2')
 disk.version(1).stores({
   profile: '',
   log: '++',
@@ -93,7 +93,7 @@ export async function readProgress() {
   }
   if (!snapshot) {
     try {
-      snapshot = JSON.parse(localStorage.getItem('parlons') || 'null')
+      snapshot = JSON.parse(localStorage.getItem('parlons-course-v2') || 'null')
     } catch {
       report('Could not read local progress. Check your browser permissions.')
     }
@@ -107,7 +107,7 @@ export async function readProgress() {
 
 async function write(snapshot, replace, updates, entries, resetLog) {
   if (localOnly) {
-    localStorage.setItem('parlons', JSON.stringify(snapshot))
+    localStorage.setItem('parlons-course-v2', JSON.stringify(snapshot))
     return
   }
   await disk.transaction('rw', disk.tables, async () => {
