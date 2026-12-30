@@ -40,10 +40,12 @@ function ActivityGroup({ title, className, rows, id }) {
       const available = element.getBoundingClientRect().width
       const gap = parseFloat(getComputedStyle(element).columnGap)
       element.classList.add('measureActivities')
-      const widths = [...element.querySelectorAll('.row')].map((card) => card.getBoundingClientRect().width)
+      const widths = [...element.querySelectorAll('.row')].map(
+        (card) => card.getBoundingClientRect().width,
+      )
       element.classList.remove('measureActivities')
       const next = activityColumns(widths, available, gap)
-      setColumns((current) => current.join() === next.join() ? current : next)
+      setColumns((current) => (current.join() === next.join() ? current : next))
     }
     layout()
     const observer = new ResizeObserver(layout)
@@ -255,16 +257,6 @@ function Reading({ m }) {
 export function Lesson({ id }) {
   const m = modules[id],
     unit = unitOf(id)
-  const has = (type) => m.phrases.some((k) => cards[k].type === type)
-  const links = [
-    ['Lesson activities', 'activityPanel'],
-    m.culture && ['Francophonie', 'cultureCard'],
-    ['Grammar', 'grammarNotes'],
-    has('expression') && ['Expressions', 'expressions'],
-    m.assignments.length > 0 && ['Verbs', 'verbList'],
-    has('idiom') && ['Idioms', 'lessonIdioms'],
-    db.showLessonSentences && has('sentence') && ['Sentences', 'lessonSentences'],
-  ].filter(Boolean)
   return (
     <>
       <button className="link" onClick={() => returnToPath(id)}>
@@ -273,28 +265,13 @@ export function Lesson({ id }) {
       </button>
       <h1>{m.title}</h1>
       <p>
-        {levels[unit.level - 1]} · Unit {unit.number} · Lesson {unit.core.indexOf(id) + 1} of{' '}
-        {unit.core.length}
+        {levels[unit.level - 1]} · Lesson {lessonNumber(id)}
       </p>
       <div className="lessonActions">
         <button className="btn" onClick={() => wholeLesson(id)}>
           <Icon name="Play" size={17} />
           Start session
         </button>{' '}
-        <select
-          aria-label="Jump to lesson section"
-          value=""
-          onChange={(e) => jumpToLessonSection(e.target.value)}
-        >
-          <option disabled value="">
-            Jump to…
-          </option>
-          {links.map(([label, target]) => (
-            <option key={target} value={target}>
-              {label}
-            </option>
-          ))}
-        </select>
         <div className="lessonLinks" role="group" aria-label="Adjacent lessons">
           {[-1, 1].map((step) => {
             const next = path[path.indexOf(id) + step]

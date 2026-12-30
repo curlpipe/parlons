@@ -1,121 +1,604 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Icon } from './shared'
 
-export function CustomLesson() {
-  const [manual, setManual] = useState(null)
-  const unlocked = useMemo(() => path.filter(available), [])
-  const catalog = useMemo(
-    () =>
-      new Map(
-        unlocked
-          .flatMap(activities)
-          .map((group) => [group, new Set(group.items.flatMap(availableModes))]),
-      ),
-    [unlocked],
-  )
-  const [types, setTypes] = useState([])
-  const [search, filter] = useState('')
-  const change = (list, v, set) => set(list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
-  const scope = manual ?? [...catalog.keys()]
-  const supported = new Set(scope.flatMap((group) => [...catalog.get(group)]))
-  const selected = types.length
-    ? scope.filter((group) => types.some((t) => catalog.get(group).has(t)))
-    : (manual ?? [])
-  const groups = manual ?? selected
-  function setGroups(list) {
-    setManual(list.length ? list : null)
-    if (!list.length) setTypes([])
+const contentKinds = {
+  word: ['Vocabulary packs', 'Layers'],
+  verb: ['Conjugations', 'Languages'],
+  idiom: ['Idioms', 'Quote'],
+  sentence: ['Sentences', 'MessagesSquare'],
+  expression: ['Expressions', 'MessageCircle'],
+}
+const descriptions = [
+  'Translate written French into English.',
+  'Listen and type what you hear.',
+  'Translate an English prompt into French.',
+  'Say the French aloud and compare with the model.',
+  'Pick the correct translation.',
+  'Fill in French and English verb forms by subject.',
+  'Put the French words in order.',
+  'Identify a noun’s gender.',
+]
+const customPath = '/practice/custom'
+export function newBuilder(search = '') {
+  const model = {
+    address: customPath + search,
+    step: 0,
+    source: 'tables',
+    locked: false,
+    selected: new Set(),
+    size: limit(),
+    kinds: [],
+    types: modes.map((_, i) => i),
+    search: '',
+    expanded: new Map(),
+    verb: 'all',
+    tense: 'All tenses',
   }
-  const checked = new Set(groups)
+  const params = new URLSearchParams(search)
+  model.kinds = Object.keys(contentKinds).filter((kind) =>
+    params.get('areas')?.split(',').includes(kind),
+  )
+  if (!model.kinds.length) return model
+  model.step = 3
+  model.source = params.get('by') === 'lessons' ? 'lessons' : 'tables'
+  model.locked = params.get('locked') === '1'
+  const size = Number(params.get('size'))
+  if (sessionSizes.includes(size)) model.size = size
+  if (params.has('types')) {
+    const types = params.get('types').split(',')
+    model.types = model.types.filter((type) => types.includes(String(type)))
+  }
+  const verb = params.get('verb')
+  if (verb === 'all' || (verb && [...getVerbCatalog().values()].some((entry) => entry.key === verb)))
+    model.verb = verb
+  const tense = params.get('tense')
+  if (tenseNames.includes(tense)) model.tense = tense
+  const validLessons = new Set(path)
+  for (const value of (params.get('content') || '').split(',')) {
+    const [id, mask] = value.split('.')
+    if (!/^\d+$/.test(id) || !validLessons.has(Number(id)) || !/^[a-f0-9]{1,16}$/.test(mask)) continue
+    const bits = BigInt('0x' + mask)
+    activities(Number(id)).forEach((group, index) => {
+      if (bits & (1n << BigInt(index))) model.selected.add(group)
+    })
+  }
+  return model
+}
+function customAddress(model) {
+  const params = new URLSearchParams({
+    areas: model.kinds.join(','),
+    types: model.types.join(','),
+    size: model.size,
+  })
+  if (model.locked) params.set('locked', '1')
+  if (model.source === 'lessons') params.set('by', 'lessons')
+  if (model.verb) params.set('verb', model.verb)
+  if (model.tense !== 'All tenses') params.set('tense', model.tense)
+  const selected = path.flatMap((id) => {
+    const bits = activities(id).reduce(
+      (mask, group, index) => (model.selected.has(group) ? mask | (1n << BigInt(index)) : mask),
+      0n,
+    )
+    return bits ? [id + '.' + bits.toString(16)] : []
+  })
+  if (selected.length) params.set('content', selected.join(','))
+  return customPath + '?' + params
+}
+function ShareCustom({ model }) {
+  const [copied, setCopied] = useState(false)
+  const [fallback, setFallback] = useState('')
+  async function copyLink() {
+    const url = Parlons.shareUrl(customAddress(model))
+    try {
+      await navigator.clipboard.writeText(url)
+      setFallback('')
+      setCopied(true)
+    } catch {
+      setFallback(url)
+      setCopied(false)
+    }
+  }
   return (
     <>
-      <h1>Custom lesson</h1>
-      <article className="builder">
-        <h3>Question types</h3>
-        <p>
-          Choose a type first to include all compatible unlocked content, or choose decks for guided
-          practice.
-        </p>
-        <div className="options">
-          {modes.map((m, n) => (
-            <label key={m}>
-              <input
-                type="checkbox"
-                disabled={!supported.has(n) && !types.includes(n)}
-                checked={types.includes(n)}
-                onChange={() => change(types, n, setTypes)}
-              />
-              {m}
-            </label>
-          ))}
-        </div>
-
-        <h2>Choose lesson content</h2>
+      <button className="outline" onClick={copyLink}>
+        {copied ? 'Link copied' : 'Copy link'}
+      </button>
+      <span className="sr" role="status">
+        {copied ? 'Custom lesson link copied.' : ''}
+      </span>
+      {fallback && (
         <input
-          type="search"
-          aria-label="Find unlocked decks"
-          placeholder="Search lessons or decks"
-          value={search}
-          onChange={(e) => filter(e.target.value)}
+          aria-label="Custom lesson link"
+          readOnly
+          value={fallback}
+          onFocus={(event) => event.target.select()}
         />
-        <div className="builderActions">
-          {' '}
-          <button
-            className="btn"
-            disabled={!selected.length}
-            onClick={() => practise(selected, 'Custom lesson', types.length ? types : null)}
-          >
-            Start · {selected.length} selected
-          </button>
-          <button className="link" onClick={() => setGroups([])}>
-            Clear selection
-          </button>
-        </div>
-        <div className="packPicker">
-          {unlocked.map((i) => {
-            const name =
-              levels[pathLevel(i)] +
-              ' · ' +
-              unitOf(i).number +
-              '.' +
-              (unitOf(i).core.indexOf(i) + 1) +
-              ' · ' +
-              modules[i].title
-            const list = activities(i).filter((a) =>
-              (name + ' ' + a.title).toLowerCase().includes(search.trim().toLowerCase()),
-            )
-            const allSelected = list.every((a) => checked.has(a))
-            return list.length ? (
-              <section key={i}>
-                <b>{name}</b>{' '}
-                <button
-                  className="link"
-                  onClick={() =>
-                    setGroups(
-                      allSelected
-                        ? groups.filter((a) => !list.includes(a))
-                        : [...new Set([...groups, ...list])],
-                    )
-                  }
-                >
-                  {allSelected ? 'Deselect all' : 'Select all'}
-                </button>
-                <div>
-                  {list.map((a) => (
-                    <label key={a.kind + a.title}>
-                      <input
-                        type="checkbox"
-                        checked={checked.has(a)}
-                        onChange={() => change(groups, a, setGroups)}
-                      />
-                      {a.title}
-                    </label>
+      )}
+    </>
+  )
+}
+function Check({ title, detail, icon, checked, mixed = false, change, name }) {
+  const input = useRef(null)
+  useLayoutEffect(() => {
+    input.current.indeterminate = mixed
+  }, [mixed])
+  return (
+    <label className="builderCheck">
+      <input ref={input} type="checkbox" aria-label={name} checked={checked} onChange={change} />
+      {icon && <Icon name={icon} size={16} />}
+      <span>
+        {title}
+        {detail && <small>{detail}</small>}
+      </span>
+    </label>
+  )
+}
+function Branch({ node, expanded, toggle, searching, checked, select, children }) {
+  const count = node.groups.filter(checked).length
+  const open = searching || expanded.get(node.id) === true
+  return (
+    <li className="contentBranch">
+      <div className="branchLine">
+        <button
+          className="link treeToggle"
+          aria-label={(open ? 'Collapse ' : 'Expand ') + node.title}
+          aria-expanded={open}
+          onClick={() => toggle(node.id, open)}
+          disabled={searching}
+        >
+          <Icon name="ChevronRight" size={16} />
+        </button>
+        <Check
+          title={node.title}
+          checked={count === node.groups.length}
+          mixed={count > 0 && count < node.groups.length}
+          change={() => select(node.groups, count !== node.groups.length)}
+        />
+        <small>
+          {count}/{node.groups.length}
+        </small>
+      </div>
+      {open && children}
+    </li>
+  )
+}
+function buildTree(locked, kinds) {
+  const allowed = locked ? new Set(path) : new Set(path.filter(available))
+  return levels.flatMap((level, index) => {
+    const children = units
+      .filter((unit) => unit.level === index + 1)
+      .flatMap((unit) => {
+        const lessons = unit.core
+          .filter((id) => allowed.has(id))
+          .map((id) => ({
+            id: 'lesson-' + id,
+            title: lessonSource(id),
+            groups: activities(id).filter((group) => kinds.includes(group.kind)),
+            locked: !available(id),
+          }))
+          .filter((lesson) => lesson.groups.length)
+        return lessons.length
+          ? [
+              {
+                id: 'unit-' + unit.id,
+                title: unit.title,
+                children: lessons,
+                groups: lessons.flatMap((lesson) => lesson.groups),
+              },
+            ]
+          : []
+      })
+    return children.length
+      ? [
+          {
+            id: level,
+            title: level,
+            children,
+            groups: children.flatMap((unit) => unit.groups),
+          },
+        ]
+      : []
+  })
+}
+function matchingTree(nodes, query, context = '') {
+  if (!query) return nodes
+  return nodes.flatMap((node) => {
+    const text = context + ' ' + node.title
+    if (lookupText(text).includes(query)) return [node]
+    if (node.children) {
+      const children = matchingTree(node.children, query, text)
+      return children.length ? [{ ...node, children }] : []
+    }
+    const visible = node.groups.filter((group) => lookupText(text + ' ' + group.title).includes(query))
+    return visible.length ? [{ ...node, visible }] : []
+  })
+}
+function ContentTree({ tree, ...props }) {
+  return (
+    <ul className="packPicker contentTree">
+      {tree.map((level) => (
+        <Branch key={level.id} node={level} {...props}>
+          <ul>
+            {level.children.map((unit) => (
+              <Branch key={unit.id} node={unit} {...props}>
+                <ul>
+                  {unit.children.map((lesson) => (
+                    <Branch key={lesson.id} node={lesson} {...props}>
+                      <div className="lessonChoices">
+                        {lesson.locked && (
+                          <small>
+                            <Icon name="Lock" size={13} /> Locked in the course
+                          </small>
+                        )}
+                        {[true, false].map((vocab) => {
+                          const groups = (lesson.visible ?? lesson.groups).filter(
+                            (group) => (group.kind === 'word') === vocab,
+                          )
+                          return groups.length ? (
+                            <section key={String(vocab)}>
+                              <h3>{vocab ? 'Vocabulary packs' : 'Other activities'}</h3>
+                              <div className="activityChoices">
+                                {groups.map((group) => (
+                                  <Check
+                                    key={group.kind + group.title}
+                                    title={group.title}
+                                    icon={contentKinds[group.kind][1]}
+                                    checked={props.checked(group)}
+                                    change={() => props.select([group], !props.checked(group))}
+                                  />
+                                ))}
+                              </div>
+                            </section>
+                          ) : null
+                        })}
+                      </div>
+                    </Branch>
                   ))}
+                </ul>
+              </Branch>
+            ))}
+          </ul>
+        </Branch>
+      ))}
+    </ul>
+  )
+}
+const steps = ['Practice areas', 'Lesson content', 'Question types', 'Review session']
+function TableContent({ model, update, verbs }) {
+  const unavailable =
+    model.verb !== 'all' && !verbs.some((entry) => entry.key === model.verb)
+      ? cards[model.verb]?.fr
+      : null
+  return (
+    <div className="builderActions tableContent">
+      <label>
+        Verb
+        <select
+          aria-label="Verb"
+          value={model.verb}
+          onChange={(event) => update({ verb: event.target.value })}
+        >
+          <option value="all">All available verbs</option>
+          {unavailable && (
+            <option value={model.verb} disabled>
+              {unavailable} (locked)
+            </option>
+          )}
+          {verbs.map(({ key, verb }) => (
+            <option key={key} value={key}>
+              {verb}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Tense
+        <select
+          aria-label="Tense"
+          value={model.tense}
+          onChange={(event) => update({ tense: event.target.value })}
+        >
+          {['All tenses', ...tenseNames].map((tense) => (
+            <option key={tense} value={tense}>
+              {tenseLabel(tense)}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  )
+}
+export function CustomLesson({ model }) {
+  const [, render] = useState(0)
+  const heading = useRef(null)
+  const moveFocus = useRef(false)
+  const { step, kinds, locked, source } = model
+  function update(change) {
+    Object.assign(model, change)
+    render((version) => version + 1)
+  }
+  useLayoutEffect(() => {
+    if (moveFocus.current) heading.current?.focus()
+    moveFocus.current = false
+  }, [step])
+  function goTo(next) {
+    moveFocus.current = true
+    update({ step: next })
+  }
+  const onlyVerbs = kinds.length === 1 && kinds[0] === 'verb'
+  const useTables = onlyVerbs && source === 'tables'
+  const [verbLoad, setVerbLoad] = useState('')
+  const [retry, setRetry] = useState(0)
+  const formsReady = coursePartReady('verbs')
+  useEffect(() => {
+    if (!useTables || step === 0 || formsReady) return
+    let active = true
+    setVerbLoad('loading')
+    loadCoursePart('verbs').then(
+      () => {
+        if (active) setVerbLoad('ready')
+      },
+      () => {
+        if (active) setVerbLoad('error')
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [useTables, step, formsReady, retry])
+  const tree = useMemo(() => buildTree(locked, kinds), [locked, kinds])
+  const groups = useMemo(() => tree.flatMap((node) => node.groups), [tree])
+  const groupModes = useMemo(
+    () => new Map(groups.map((group) => [group, new Set(group.items.flatMap(availableModes))])),
+    [groups],
+  )
+  const verbs = useMemo(() => {
+    if (!onlyVerbs || !useTables) return []
+    const unlocked = new Set(
+      path.filter(available).flatMap((id) => modules[id].keys.map((key) => cards[key].fr)),
+    )
+    return [...getVerbCatalog().values()]
+      .filter((entry) => locked || unlocked.has(entry.verb))
+      .sort((a, b) => frenchOrder.compare(a.verb, b.verb))
+  }, [onlyVerbs, useTables, locked])
+  const verb = verbs.find((entry) => entry.key === model.verb)
+  const references = useMemo(() => {
+    if (!useTables || !formsReady || (!verb && model.verb !== 'all')) return []
+    const tenses = model.tense === 'All tenses' ? tenseNames : [model.tense]
+    return (verb ? [verb] : verbs).flatMap(({ key, verb }) =>
+      tenses.flatMap((tense) => {
+        const items = conjugationItems([{ key, verb, tense }])
+        return items.length
+          ? [{ kind: 'verb', title: verb + ' · ' + tenseLabel(tense), items, total: items.length }]
+          : []
+      }),
+    )
+  }, [useTables, formsReady, verb, verbs, model.tense, model.verb])
+  const checked = (group) => model.selected.has(group)
+  const selected = useTables ? [] : groups.filter(checked)
+  const supported = new Set(selected.flatMap((group) => [...groupModes.get(group)]))
+  if (references.length) for (const type of availableModes(references[0].items[0])) supported.add(type)
+  const types = model.types.filter((type) => supported.has(type))
+  const playable = selected.filter((group) => types.some((type) => groupModes.get(group).has(type)))
+  const selectedReferences = types.length ? references : []
+  const needsLocked =
+    !locked &&
+    (useTables
+      ? model.verb !== 'all' && !verb
+      : [...model.selected].some((group) => kinds.includes(group.kind) && !available(group.i)))
+  const ready = !needsLocked && (playable.length > 0 || selectedReferences.length > 0)
+  const query = lookupText(model.search.trim())
+  const visible = step === 1 && !useTables ? matchingTree(tree, query) : []
+  function select(list, include) {
+    const selected = new Set(model.selected)
+    for (const group of list) {
+      if (include) selected.add(group)
+      else selected.delete(group)
+    }
+    update({ selected })
+  }
+  function toggle(id, open) {
+    update({ expanded: new Map(model.expanded).set(id, !open) })
+  }
+  const toggleValue = (list, value) =>
+    list.includes(value) ? list.filter((item) => item !== value) : [...list, value]
+  return (
+    <div className="builder">
+      <h1>Custom lesson</h1>
+      <ol className="wizardSteps" aria-label="Custom lesson steps">
+        {steps.map((title, index) => (
+          <li key={title} aria-current={step === index ? 'step' : undefined}>
+            {index + 1}. {title}
+          </li>
+        ))}
+      </ol>
+      <article className="builderPanel">
+        <h2 tabIndex={-1} ref={heading}>
+          {steps[step]}
+        </h2>
+        {useTables && step > 0 && !formsReady && (
+          <p role="status">
+            {verbLoad === 'error' ? (
+              <>
+                Conjugation tables could not load.{' '}
+                <button className="link" onClick={() => setRetry(retry + 1)}>
+                  Try again
+                </button>
+              </>
+            ) : (
+              'Loading conjugation tables…'
+            )}
+          </p>
+        )}
+        {step === 0 && (
+          <div className="activityChoices" role="group" aria-label="Practice areas">
+            {Object.entries(contentKinds).map(([kind, [label, icon]]) => (
+              <Check
+                key={kind}
+                title={kind === 'word' ? 'Vocabulary' : label}
+                icon={icon}
+                checked={kinds.includes(kind)}
+                change={() => update({ kinds: toggleValue(kinds, kind) })}
+              />
+            ))}
+          </div>
+        )}
+        {step === 1 && (
+          <>
+            <div className="builderActions">
+              {onlyVerbs && (
+                <label className="tableContent">
+                  Choose conjugations by
+                  <select value={source} onChange={(event) => update({ source: event.target.value })}>
+                    <option value="lessons">Course lessons</option>
+                    <option value="tables">Verb and tense</option>
+                  </select>
+                </label>
+              )}
+              <Check
+                title="Include locked lessons"
+                checked={locked}
+                change={() => update({ locked: !locked })}
+              />
+            </div>
+            {useTables ? (
+              <TableContent model={model} update={update} verbs={verbs} />
+            ) : (
+              <>
+                <div className="builderActions">
+                  <input
+                    type="search"
+                    aria-label="Find lesson content"
+                    placeholder="Search levels, lessons or activities"
+                    value={model.search}
+                    onChange={(event) => update({ search: event.target.value })}
+                  />
+                  <button className="link" onClick={() => select(groups, true)}>
+                    Select all
+                  </button>
+                  <button className="link" onClick={() => select(groups, false)}>
+                    Clear selection
+                  </button>
                 </div>
-              </section>
-            ) : null
-          })}
+                {visible.length ? (
+                  <ContentTree
+                    tree={visible}
+                    expanded={model.expanded}
+                    toggle={toggle}
+                    searching={!!query}
+                    checked={checked}
+                    select={select}
+                  />
+                ) : (
+                  <p>
+                    {query
+                      ? 'No lesson content matches your search.'
+                      : 'No available lessons contain these practice areas.'}
+                  </p>
+                )}
+              </>
+            )}
+          </>
+        )}
+        {step === 2 && (
+          <>
+            {supported.size > 1 && (
+              <div className="builderActions typeShortcuts">
+                <button className="link" onClick={() => update({ types: modes.map((_, i) => i) })}>
+                  All question types
+                </button>
+                <button className="link" onClick={() => update({ types: [] })}>
+                  Clear question types
+                </button>
+              </div>
+            )}
+            <div className="options">
+              {modes.map(
+                (mode, i) =>
+                  supported.has(i) && (
+                    <Check
+                      key={mode}
+                      title={mode}
+                      detail={descriptions[i]}
+                      checked={types.includes(i)}
+                      change={() => update({ types: toggleValue(model.types, i) })}
+                    />
+                  ),
+              )}
+            </div>
+          </>
+        )}
+        {step === 3 && (
+          <>
+            {ready && (
+              <>
+                <p>
+                  {useTables
+                    ? (verb?.verb ?? 'All available verbs') + ' · ' + tenseLabel(model.tense)
+                    : playable.length +
+                      (playable.length === 1 ? ' lesson activity' : ' lesson activities')}
+                </p>
+                <p>{types.map((type) => modes[type]).join(' · ')}</p>
+              </>
+            )}
+            {needsLocked && (
+              <Check
+                title="Include locked content from this selection"
+                checked={locked}
+                change={() => update({ locked: true })}
+              />
+            )}
+            {!ready && !needsLocked && (!useTables || formsReady) && (
+              <p>Go back to choose content and question types for this session.</p>
+            )}
+            <label className="tableContent sessionLength">
+              Session length
+              <select
+                aria-label="Session length"
+                value={model.size}
+                onChange={(event) => update({ size: Number(event.target.value) })}
+              >
+                {sessionSizes.map((size) => (
+                  <option key={size} value={size}>
+                    {size} questions
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
+        <div className="builderActions builderFinish">
+          {step > 0 && (
+            <button className="outline" onClick={() => goTo(step - 1)}>
+              Back
+            </button>
+          )}
+          {step < 3 ? (
+            <button
+              className="btn"
+              disabled={
+                step === 0
+                  ? !kinds.length
+                  : step === 1
+                    ? !selected.length && !references.length
+                    : !types.length
+              }
+              onClick={() => goTo(step + 1)}
+            >
+              Continue
+            </button>
+          ) : (
+            <button
+              className="btn"
+              disabled={!ready}
+              onClick={() => practiseCustom(playable, types, selectedReferences, model.size)}
+            >
+              Start custom lesson
+            </button>
+          )}
+          {step === 3 && ready && <ShareCustom model={model} />}
         </div>
       </article>
-    </>
+    </div>
   )
 }

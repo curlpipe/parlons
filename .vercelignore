@@ -8,6 +8,7 @@
 !/scripts/
 /scripts/*
 !/scripts/course.cjs
+!/scripts/course-parts.cjs
 !/scripts/answer-files.cjs
 !/scripts/answer-patterns.cjs
 /content-rebuild/

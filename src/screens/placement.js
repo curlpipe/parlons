@@ -80,6 +80,7 @@ function testHome() {
   Parlons.showPlacement()
 }
 function beginTest() {
+  if (!practiceContentReady()) return withPracticeContent(beginTest)
   testItems = levels.flatMap((_, l) => placementRound(l))
   assessment = { index: 0, scores: levels.map(() => 0) }
   testQuestion()

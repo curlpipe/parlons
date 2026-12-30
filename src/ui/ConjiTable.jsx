@@ -6,8 +6,7 @@ const columns = [
   ['en', 'English', 'Translate each form, including the subject where applicable.'],
 ]
 function pronoun(row) {
-  if (['pleuvoir', 'falloir'].includes(row.verb)) return row.person
-  return { il: 'il / elle / on', ils: 'ils / elles' }[row.person] || row.person || '—'
+  return row.person ? subjectLabel(row.person, row.verb) : '—'
 }
 function CellFeedback({ result }) {
   if (!result) return null
@@ -29,30 +28,39 @@ export function ConjiTable({ q }) {
   const [lastFrench, setLastFrench] = useState(0)
   const [message, setMessage] = useState('')
   const container = useRef(null)
+  const columnStarted = useRef(start)
   const [id, label, hint] = columns[stage] || []
   useLayoutEffect(() => {
     container.current.querySelector(id ? '#' + id + '0' : '#feedback button')?.focus()
   }, [id])
   function check(form, reveal = false) {
     if (locked || !id) return
+    const now = Date.now()
+    const ms = (now - columnStarted.current) / q.rows.length
     const next = q.rows.map((row, index) => {
       const result = { ...results[index] }
       for (const [column] of columns.slice(stage, reveal ? columns.length : stage + 1)) {
-        result[column] = gradeTableCell(
-          row,
-          column,
-          form.elements[column + index].value,
-          result.fr?.subject,
-          reveal,
-        )
+        result[column] = {
+          ...gradeTableCell(
+            row,
+            column,
+            form.elements[column + index].value,
+            result.fr?.subject,
+            reveal,
+          ),
+          ms,
+        }
       }
       return result
     })
     setResults(next)
     if (reveal || stage === 1) {
-      setMessage(finishTable(q, next, reveal))
+      setMessage(finishTable(q, next))
       setStage(2)
-    } else setStage(1)
+    } else {
+      columnStarted.current = now
+      setStage(1)
+    }
   }
   return (
     <div className="session" ref={container}>

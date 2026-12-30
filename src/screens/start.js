@@ -12,6 +12,7 @@ function stats() {
 }
 boot().catch((error) => {
   console.error(error)
-  $('main').textContent =
-    'Unable to open Parlons. Reload to try again. Your saved progress has not been reset.'
+  const message = 'Unable to open Parlons. Your saved progress is still in this browser.'
+  if ($('#openingStatus')) openingFailure(message)
+  else $('main').textContent = message
 })

@@ -2,6 +2,7 @@
 let libraryGroup = 'All words',
   wordLevel = 'All levels',
   libraryQuery = ''
+const wordGroups = ['All words', 'Nouns', 'Adjectives', 'Adverbs', 'Verbs', 'Other']
 const normalizeSearch = (s) =>
   s
     .normalize('NFD')
@@ -12,7 +13,6 @@ const matches = (query, ...values) =>
   values.some((v) => normalizeSearch(v).includes(normalizeSearch(query.trim())))
 const vocabularyKeys = keys.filter((k) => cards[k].kind === 'word')
 const libraryKeys = vocabularyKeys
-const wordLesson = new Map(libraryKeys.map((k) => [k, cards[k].module]))
 const wordBand = (k) => levels.indexOf(cards[k].level)
 const wordGroup = (c) => c.group
 const lookupText = (s) =>
@@ -26,8 +26,8 @@ function wordIndex() {
       cards[k].fr,
       cards[k].context || '',
       ...cards[k].en,
-      modules[wordLesson.get(k)]?.title || '',
-      unitOf(wordLesson.get(k))?.title || '',
+      modules[cards[k].module]?.title || '',
+      unitOf(cards[k].module)?.title || '',
     ].map(lookupText),
   ))
 }
@@ -42,7 +42,6 @@ const librarySorts = {
   '-level': 'Level · C2–A1',
   confidence: 'Confidence ↑',
   '-confidence': 'Confidence ↓',
-  new: 'Unpractised first',
 }
 const libraryOrder = { words: 'lesson', expressions: 'lesson', verbs: 'lesson' }
 const frenchOrder = new Intl.Collator('fr', { numeric: true, ignorePunctuation: true })
@@ -54,6 +53,72 @@ const confidenceFilter = { words: 'all', expressions: 'all' }
 // A card can be assigned more than once. Filter by the actual lesson lists,
 // independent of the first occurrence used for the library's source label.
 const courseFilters = { words: {}, expressions: {} }
+function libraryAddress(kind) {
+  const words = kind === 'words'
+  const isVerb = kind === 'verbs'
+  const params = new URLSearchParams()
+  const fields = isVerb
+    ? [
+        ['q', verbSearch, ''],
+        ['tense', tense, 'All tenses'],
+        ['level', verbLevel, 'All levels'],
+        ['ending', verbFamily, 'All endings'],
+        ['sort', libraryOrder.verbs, 'lesson'],
+      ]
+    : [
+        ['q', words ? libraryQuery : refQuery, ''],
+        ['type', words ? libraryGroup : refGroup, words ? 'All words' : 'All types'],
+        ['level', words ? wordLevel : refBand, 'All levels'],
+        ['confidence', confidenceFilter[kind], 'all'],
+        ['sort', libraryOrder[kind], 'lesson'],
+        ...Object.entries(courseFilters[kind]),
+      ]
+  for (const [key, value, fallback] of fields) {
+    if (value && value !== fallback) params.set(key, value)
+  }
+  const path = isVerb && verbLesson >= 0 ? '/lessons/' + verbLesson + '/verbs' : '/library/' + kind
+  return path + (params.size ? '?' + params : '')
+}
+function readLibraryAddress(kind, search) {
+  const params = new URLSearchParams(search)
+  const choice = (key, choices, fallback) =>
+    choices.includes(params.get(key)) ? params.get(key) : fallback
+  const selectedLevel = choice('level', levels, 'All levels')
+  const query = params.get('q') || ''
+  loaded[kind] = 50
+  if (kind === 'verbs') {
+    verbSearch = query
+    tense = choice('tense', tenseNames, 'All tenses')
+    verbLevel = selectedLevel
+    verbFamily = params.get('ending') === '-oir' ? '-ir' : choice('ending', verbEndings, 'All endings')
+    libraryOrder.verbs = choice(
+      'sort',
+      Object.keys(librarySorts).filter((key) => !key.endsWith('confidence')),
+      'lesson',
+    )
+    return
+  }
+  if (kind === 'words') {
+    libraryGroup = choice('type', wordGroups, 'All words')
+    wordLevel = selectedLevel
+    libraryQuery = query
+  } else {
+    refGroup = choice('type', expressionGroups, 'All types')
+    refBand = selectedLevel
+    refQuery = query
+  }
+  confidenceFilter[kind] = choice('confidence', Object.keys(confidenceLabels), 'all')
+  libraryOrder[kind] = choice('sort', Object.keys(librarySorts), 'lesson')
+  const state = (courseFilters[kind] = {})
+  for (const index of [0, 1, 2]) {
+    const [key, , options] = scopeControls(kind)[index]
+    state[key] = choice(
+      key,
+      options.map(([id]) => String(id)),
+      '',
+    )
+  }
+}
 function scopeLessons(kind) {
   const { unit, lesson } = courseFilters[kind]
   const level = kind === 'words' ? wordLevel : refBand
@@ -125,6 +190,10 @@ function scopedCards(kind) {
   return selected
 }
 const confidenceLabels = { unknown: 'Unknown', weak: 'Weak', known: 'Known', strong: 'Strong' }
+function confidenceLevel(right, total) {
+  const accuracy = right / total
+  return !total ? 'unknown' : accuracy <= 0.4 ? 'weak' : accuracy <= 0.6 ? 'known' : 'strong'
+}
 function matchesConfidence(k, kind) {
   const filter = confidenceFilter[kind]
   if (filter === 'all') return true
@@ -132,6 +201,7 @@ function matchesConfidence(k, kind) {
 }
 function refreshLibrary(kind) {
   loaded[kind] = 50
+  Parlons.visit(libraryAddress(kind), true)
   Parlons.updateLibrary(kind)
 }
 function setLibrarySort(kind, value) {
@@ -149,9 +219,9 @@ function sortedLibrary(items, kind) {
     let rank
     if (field === 'lesson') rank = lessonOrder.get(c.module) ?? bandEnd.get(c.level)
     if (field === 'level') rank = levels.indexOf(c.level)
-    if (field === 'confidence' || field === 'new') {
+    if (field === 'confidence') {
       const { right, total } = confidence(key)
-      rank = field === 'new' ? Number(total > 0) : total ? right / total : null
+      rank = total ? right / total : null
     }
     return { item, fr: c.fr, rank: rank == null || rank < 0 ? Infinity : rank * direction }
   })
@@ -161,12 +231,12 @@ function sortedLibrary(items, kind) {
 }
 function lessonSource(i) {
   if (i == null) return ''
-  const unit = unitOf(i)
-  return 'Unit ' + unit.number + ' · Lesson ' + (unit.core.indexOf(i) + 1) + ' · ' + modules[i].title
+  return 'Lesson ' + lessonNumber(i) + ' · ' + modules[i].title
 }
-function library(restore = false) {
+function library(restore = false, search) {
   if (!restore) libraryBack = origin()
-  remember(() => library(true), '/library/words')
+  if (search !== undefined) readLibraryAddress('words', search)
+  remember(() => library(true), libraryAddress('words'))
   stopSound()
   Parlons.showCatalog('words')
 }
@@ -195,9 +265,7 @@ function confidence(k) {
     }
   }
   const right = total - wrong
-  const accuracy = right / total
-  const level = !total ? 'unknown' : accuracy <= 0.4 ? 'weak' : accuracy <= 0.6 ? 'known' : 'strong'
-  return { right, total, level }
+  return { right, total, level: confidenceLevel(right, total) }
 }
 let conjugationBack,
   verbSearch = '',
@@ -205,15 +273,25 @@ let conjugationBack,
   verbLevel = 'All levels',
   verbFamily = 'All endings',
   verbLesson = -1
-const verbCatalog = new Map()
-for (const key of libraryKeys) {
-  const { type, fr, en } = cards[key]
-  if (type !== 'verb' || !verbs[fr]) continue
-  if (!verbCatalog.has(fr)) verbCatalog.set(fr, { key, verb: fr, meanings: new Set() })
-  for (const gloss of en) verbCatalog.get(fr).meanings.add(gloss)
+const verbEndings = ['All endings', '-er', '-ir', '-re']
+let verbCatalog
+function getVerbCatalog() {
+  if (verbCatalog) return verbCatalog
+  verbCatalog = new Map()
+  const names = course.verbNames ? new Set(course.verbNames) : null
+  for (const key of libraryKeys) {
+    const { type, fr, en } = cards[key]
+    if (type !== 'verb' || (names ? !names.has(fr) : !verbs[fr])) continue
+    if (!verbCatalog.has(fr)) verbCatalog.set(fr, { key, verb: fr, meanings: new Set() })
+    for (const gloss of en) verbCatalog.get(fr).meanings.add(gloss)
+  }
+  return verbCatalog
 }
 const tenseLabel = (t) => (t === 'past participle' ? 'participe passé' : t)
-function conjugate(i, restore = false) {
+function conjugate(i, restore = false, search) {
+  if (!coursePartReady('verbs')) {
+    return withCoursePart('verbs', () => conjugate(i, restore, search))
+  }
   if (!restore) {
     conjugationBack = origin()
     verbSearch = ''
@@ -222,8 +300,9 @@ function conjugate(i, restore = false) {
     verbFamily = 'All endings'
     loaded.verbs = 50
   }
+  if (search !== undefined) readLibraryAddress('verbs', search)
   verbLesson = i
-  remember(() => conjugate(i, true), i < 0 ? '/library/verbs' : '/lessons/' + i + '/verbs')
+  remember(() => conjugate(i, true), libraryAddress('verbs'))
   stopSound()
   Parlons.showCatalog('verbs')
 }
@@ -238,24 +317,12 @@ function verbRows(i, { verb, key }) {
       verbs[verb][a.tense === 'présent' ? 'present' : a.tense],
   )
 }
-function practiseTables(i, assignments) {
-  const questions = []
-  for (const a of shuffle(assignments)) {
-    const rows = conjugated(a)
-    if (!rows.length) continue
-    const form = rows[0]
-    questions.push(makeQuestion(i < 0 ? undefined : i, { kind: 'verb', id: form.id, form, rows }, 5))
-    if (questions.length >= limit()) break
-  }
-  if (questions.length) run(questions, 'ConjiTable', origin())
-}
 function verbSelection() {
   const i = verbLesson
-  return [...verbCatalog.values()].filter(
+  return [...getVerbCatalog().values()].filter(
     (v) =>
       (verbLevel === 'All levels' || cards[v.key].level === verbLevel) &&
-      (verbFamily === 'All endings' ||
-        (v.verb.endsWith(verbFamily.slice(1)) && !(verbFamily === '-ir' && v.verb.endsWith('oir')))) &&
+      (verbFamily === 'All endings' || v.verb.endsWith(verbFamily.slice(1))) &&
       matches(verbSearch, v.verb, ...v.meanings) &&
       verbRows(i, v).length,
   )

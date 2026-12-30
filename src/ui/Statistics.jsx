@@ -1,9 +1,22 @@
-import { useState, useMemo } from 'react'
-import { Meter } from './shared'
+import { useState, useMemo, useRef } from 'react'
+import { AccuracyBars, Meter } from './shared'
 
 const pct = (a, b) => (b ? Math.round((100 * a) / b) + '%' : '—')
-const calendar = (d) =>
-  new Date(d * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
+const calendar = (d, year = false) =>
+  new Date(d * 86400000).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: year ? 'numeric' : undefined,
+    timeZone: 'UTC',
+  })
+const windows = [
+  [7, '7 days'],
+  [30, '30 days'],
+  [90, '90 days'],
+  [182, '6 months'],
+  [365, '1 year'],
+  [null, 'All time'],
+]
 const minutes = (ms) =>
   ms < 60000
     ? Math.round(ms / 1000) + 's'
@@ -19,8 +32,10 @@ function tally(map, id, ok) {
 function report(span, today) {
   const days = new Map(),
     skills = new Map(),
-    lessons = new Map()
-  const first = today - span + 1
+    lessons = new Map(),
+    lessonHistory = new Map(),
+    lessonAreas = new Map()
+  let first = span == null ? today : today - span + 1
   let n = 0,
     right = 0,
     ms = 0,
@@ -28,7 +43,16 @@ function report(span, today) {
     previousRight = 0
   for (const e of db.log) {
     if (e.day > today) continue
+    if (span == null) first = Math.min(first, e.day)
     tally(days, e.day, e.ok)
+    const id = e.lesson ?? cards[e.k]?.module
+    if (modules[id]) {
+      tally(lessonHistory, id, e.ok)
+      const kind =
+        e.kind ??
+        (e.k ? cardItem(e.k).kind : ['Conjugation', 'ConjiTable'].includes(e.area) ? 'verb' : undefined)
+      if (kind) tally(lessonAreas, id + '|' + kind, e.ok)
+    }
     if (e.day < first) {
       if (e.day >= first - span) {
         previous++
@@ -40,24 +64,29 @@ function report(span, today) {
     right += Number(e.ok)
     ms += e.ms
     tally(skills, e.area, e.ok)
-    const id = e.lesson ?? cards[e.k]?.module
     if (modules[id]) tally(lessons, id, e.ok)
   }
-  const width = span === 90 ? 7 : 1
-  const periods = []
-  for (let end = today; end >= first; end -= width) {
+  const duration = today - first + 1
+  const width = duration <= 30 ? 1 : duration <= 182 ? 7 : 30 * Math.ceil(duration / 1080)
+  const periods = Array.from({ length: Math.ceil(duration / width) }, (_, index) => {
+    const end = today - index * width
     const start = Math.max(first, end - width + 1)
-    const group = {
-      label: start === end ? calendar(end) : calendar(start) + ' – ' + calendar(end),
+    return {
+      label:
+        start === end
+          ? calendar(end)
+          : calendar(start, duration > 365) + ' – ' + calendar(end, duration > 365),
       n: 0,
       right: 0,
     }
-    for (let d = start; d <= end; d++) {
-      group.n += days.get(d)?.n || 0
-      group.right += days.get(d)?.right || 0
-    }
-    periods.unshift(group)
+  })
+  for (const [d, { n, right }] of days) {
+    if (d < first) continue
+    const group = periods[Math.floor((today - d) / width)]
+    group.n += n
+    group.right += right
   }
+  periods.reverse()
   const active = [...days.keys()].sort((a, b) => a - b)
   let best = 0,
     run = 0,
@@ -74,16 +103,351 @@ function report(span, today) {
     previous,
     previousRight,
     periods,
+    duration,
+    periodWidth: width,
     days,
     best,
     active: active.filter((d) => d >= first).length,
-    skills: [...skills.values()].sort((a, b) => b.n - a.n),
+    skills: [...skills.values()].sort((a, b) => a.right / a.n - b.right / b.n || b.n - a.n),
+    lessonHistory,
+    lessonAreas,
+    lessonsPractised: lessons.size,
     lessons: [...lessons.values()]
       .filter((x) => x.n >= 3 && available(x.id))
       .sort((a, b) => a.right / a.n - b.right / b.n || b.n - a.n),
   }
 }
-function Activity({ periods }) {
+const lessonAreaLabels = {
+  word: 'Vocabulary',
+  verb: 'Conjugation',
+  idiom: 'Idioms',
+  expression: 'Expressions',
+  sentence: 'Sentences',
+}
+function areaConfidence(id, kind, areas) {
+  const recorded = areas.get(id + '|' + kind)
+  if (recorded) return recorded
+  // Older logs may lack an area. The lesson's saved marks still identify the content.
+  const keys = new Set(
+    activities(id)
+      .filter((group) => group.kind === kind)
+      .flatMap((group) =>
+        group.items.flatMap((item) => availableModes(item).map((mode) => cardId(item.id, mode))),
+      ),
+  )
+  let n = 0,
+    right = 0
+  for (const key of keys) {
+    const marks = db.mastery?.[id]?.[key] || ''
+    n += marks.length
+    right += marks.replaceAll('0', '').length
+  }
+  return { n, right }
+}
+function LessonConfidence({ history, areas }) {
+  const [lessonId, select] = useState(currentLesson)
+  const detail = useRef(null)
+  const { n = 0, right = 0 } = history.get(lessonId) || {}
+  return (
+    <article className="lessonConfidence">
+      <h2>Lesson confidence</h2>
+      <div className="lessonConfidenceGrid">
+        {levels.map((level, index) => (
+          <div className="confidenceBand" key={level}>
+            <b>{level}</b>
+            <div className="confidenceUnits">
+              {units
+                .filter((unit) => unit.level === index + 1)
+                .map((unit) => (
+                  <div className="lessonSquares" key={unit.id} role="group" aria-label={unit.title}>
+                    {unit.core.map((id) => {
+                      const { right = 0, n = 0 } = history.get(id) || {}
+                      const confidence = confidenceLevel(right, n)
+                      const label = lessonSource(id) + ' · ' + confidenceLabels[confidence]
+                      return (
+                        <button
+                          key={id}
+                          data-confidence={confidence}
+                          aria-label={label}
+                          title={label}
+                          aria-pressed={lessonId === id}
+                          onClick={() => {
+                            select(id)
+                            detail.current.scrollIntoView({ block: 'nearest' })
+                          }}
+                        >
+                          {lessonNumber(id)}
+                        </button>
+                      )
+                    })}
+                  </div>
+                ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="lessonConfidenceLegend">
+        {Object.entries(confidenceLabels).map(([key, label]) => (
+          <span key={key}>
+            <i data-confidence={key} />
+            {label}
+          </span>
+        ))}
+      </div>
+      <div ref={detail} className="lessonConfidenceDetail">
+        <div className="between">
+          <div aria-live="polite">
+            <b>{lessonSource(lessonId)}</b>
+            <small>
+              {confidenceLabels[confidenceLevel(right, n)]} ·{' '}
+              {n ? right + '/' + n + ' correct' : 'No attempts'}
+            </small>
+          </div>
+          {available(lessonId) && (
+            <button className="link" onClick={() => lesson(lessonId)}>
+              Open lesson
+            </button>
+          )}
+        </div>
+        <dl className="confidenceAreas" aria-label="Confidence by lesson area" aria-live="polite">
+          {Object.entries(lessonAreaLabels).map(([kind, label]) => {
+            const { n, right } = areaConfidence(lessonId, kind, areas)
+            const offered = activities(lessonId).some((group) => group.kind === kind)
+            return (
+              <div key={kind}>
+                <dt>{label}</dt>
+                <dd>
+                  {offered || n ? (
+                    <>
+                      <AccuracyBars right={right} total={n} />
+                      <small>
+                        {confidenceLabels[confidenceLevel(right, n)]}
+                        {n ? ' · ' + pct(right, n) : ''}
+                      </small>
+                    </>
+                  ) : (
+                    <small>Not in this lesson</small>
+                  )}
+                </dd>
+              </div>
+            )
+          })}
+        </dl>
+      </div>
+    </article>
+  )
+}
+function ConjugationConfidence() {
+  const [strong, setStrong] = useState(false)
+  const [tense, setTense] = useState('all')
+  const [person, setPerson] = useState('all')
+  const forms = useMemo(() => [...conjugationOverview().forms.values()], [])
+  const tenses = [...new Set(forms.map((form) => form.tense))].sort(frenchOrder.compare)
+  const pronouns = [...persons, ''].filter((subject) => forms.some((form) => form.person === subject))
+  const direction = strong ? -1 : 1
+  const rows = forms
+    .filter(
+      (form) =>
+        (tense === 'all' || tense === form.tense) && (person === 'all' || person === form.person),
+    )
+    .sort((a, b) => direction * (a.right / a.total - b.right / b.total) || b.total - a.total)
+  return (
+    <article className="conjugationStats">
+      <h2>Conjugation confidence</h2>
+      {!!forms.length && (
+        <div className="conjugationFilters">
+          <select
+            aria-label="Conjugation confidence tense"
+            value={tense}
+            onChange={(event) => setTense(event.target.value)}
+          >
+            <option value="all">All tenses</option>
+            {tenses.map((value) => (
+              <option key={value} value={value}>
+                {tenseLabel(value)}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Conjugation confidence pronoun"
+            value={person}
+            onChange={(event) => setPerson(event.target.value)}
+          >
+            <option value="all">All pronouns</option>
+            {pronouns.map((value) => (
+              <option key={value} value={value}>
+                {subjectLabel(value)}
+              </option>
+            ))}
+          </select>
+          <button className="link" onClick={() => setStrong(!strong)}>
+            Show {strong ? 'weakest' : 'strongest'}
+          </button>
+        </div>
+      )}
+      {rows.length ? (
+        <ol>
+          {rows.slice(0, 8).map((row) => {
+            const { verb, tense, person, right, total } = row
+            const form = conjugated({ verb, tense, persons: [person] })[0]
+            return (
+              <li key={formConfidenceKey(row)}>
+                <div className="conjugationConfidenceRow">
+                  <div>
+                    <small lang="fr">{tenseLabel(tense)}</small>
+                    <div lang="fr">
+                      {person && subjectLabel(person, verb) + ' + '}
+                      {verb} = <b>{form?.answer ?? '—'}</b>
+                    </div>
+                  </div>
+                  <AccuracyBars right={right} total={total} />
+                  <small>
+                    {right}/{total}
+                  </small>
+                  <small>{pct(right, total)}</small>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      ) : (
+        <p>
+          {forms.length
+            ? 'No attempts match these filters.'
+            : 'Practise conjugations to see confidence by verb, tense and pronoun.'}
+        </p>
+      )}
+    </article>
+  )
+}
+function lessonPace(today) {
+  const completed = new Set(db.done)
+  const dated = [...completed]
+    .map((id) => db.completedOn?.[id])
+    .filter((date) => Number.isInteger(date) && date <= today)
+  function average(dates) {
+    if (dates.length < 3) return null
+    const elapsed = Math.max(...dates) - Math.min(...dates)
+    return elapsed >= 7 ? elapsed / (dates.length - 1) : null
+  }
+  const measured = average(dated)
+  if (measured != null)
+    return { days: measured, source: 'your recorded lesson completions', sample: dated.length }
+
+  // Older progress has no completion dates. First practice dates approximate
+  // the pace of moving through lessons without counting later review.
+  const firstPractice = new Map()
+  for (const event of db.log) {
+    const id = event.lesson ?? cards[event.k]?.module
+    if (!completed.has(id) || event.day > today) continue
+    firstPractice.set(id, Math.min(firstPractice.get(id) ?? event.day, event.day))
+  }
+  const inferred = average([...firstPractice.values()])
+  if (inferred != null)
+    return {
+      days: inferred,
+      source: 'the first practice dates of your completed lessons',
+      sample: firstPractice.size,
+    }
+  return { days: 150 / dailySize() }
+}
+function formatDuration(days) {
+  const unit = (n, name) => n + ' ' + name + (n === 1 ? '' : 's')
+  if (days < 30) return unit(days, 'day')
+  const months = Math.round(days / (365.25 / 12))
+  if (months < 12) return unit(months, 'month')
+  const years = Math.floor(months / 12)
+  const remainder = months % 12
+  return unit(years, 'year') + (remainder ? ' ' + unit(remainder, 'month') : '')
+}
+function lessonFraction(id) {
+  let required = 0,
+    credited = 0
+  for (const activity of activities(id)) {
+    const { coverage } = rules[activity.kind]
+    const target = Math.ceil((activity.total * coverage) / 100)
+    const { right, seen } = result(id, activity)
+    const exposure = activity.kind === 'word' ? seen / activity.total : 1
+    required += target
+    credited += target * Math.min(1, right / target, exposure)
+  }
+  return required ? credited / required : 0
+}
+function CourseEstimate({ today }) {
+  const placement = path.indexOf(db.placedAt)
+  const at = currentLesson()
+  const unit = unitOf(at)
+  const band = pathLevel(at)
+  const remainingPath = new Set(path.slice(Math.max(0, placement)).filter((id) => !finished(id)))
+  const pendingExams = new Set(
+    bands().flatMap((lessons, index) =>
+      path.indexOf(lessons.at(-1)) >= placement && !examPassed(index) ? [index] : [],
+    ),
+  )
+  const progress = remainingPath.has(at) ? lessonFraction(at) : 0
+  const pace = useMemo(() => lessonPace(today), [today])
+  const paceText = pace.days.toLocaleString(undefined, { maximumFractionDigits: 1 })
+  const rows = [
+    ['lesson', 'Lesson ' + lessonNumber(at), [at], 0],
+    ['unit', 'Unit ' + unit.number, unit.core, 0],
+    ['level', levels[band] + ' level', bands()[band], Number(pendingExams.has(band))],
+    ['course', 'Entire course', path, pendingExams.size],
+  ].map(([id, title, scope, exams]) => {
+    const remaining = scope.filter((lesson) => remainingPath.has(lesson)).length
+    const fraction = scope.includes(at) ? progress : 0
+    const days = Math.ceil((remaining ? Math.max(1, (remaining - fraction) * pace.days) : 0) + exams)
+    return { id, title, remaining, exams, days }
+  })
+  const course = rows.at(-1)
+  return (
+    <article className="courseEstimate">
+      <h2>Estimated time to finish</h2>
+      <dl className="finishEstimates">
+        {rows.map(({ id, title, remaining, exams, days }) => (
+          <div key={id} data-scope={id}>
+            <dt>{title}</dt>
+            <dd>
+              <strong>{days ? 'About ' + formatDuration(days) : 'Complete'}</strong>
+              {!!(remaining || exams) && (
+                <small>
+                  {remaining > 0 && remaining + (remaining === 1 ? ' lesson' : ' lessons')}
+                  {remaining > 0 && exams > 0 && ' · '}
+                  {exams > 0 && exams + (exams === 1 ? ' exam' : ' exams')}
+                </small>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {course.days ? (
+        <small>
+          {course.remaining > 0 &&
+            (pace.sample
+              ? 'At your pace of ' +
+                paceText +
+                ' days per lesson, based on ' +
+                pace.source +
+                ' (' +
+                pace.sample +
+                ' lessons).'
+              : 'Planning estimate of ' +
+                paceText +
+                ' days per lesson at ' +
+                dailySize() +
+                ' questions per day.')}
+          {course.exams > 0 && ' Allows one day per remaining exam.'}
+        </small>
+      ) : (
+        <p>
+          {placement > 0 && path.some((id) => !finished(id))
+            ? 'Your course path from placement is complete.'
+            : 'All lessons and final exams are complete.'}
+        </p>
+      )}
+    </article>
+  )
+}
+function Activity({ periods, width }) {
   const [index, select] = useState(periods.length - 1)
   const [rate, toggle] = useState(false)
   const peak = Math.max(1, ...periods.map((p) => p.n))
@@ -137,7 +501,7 @@ function Activity({ periods }) {
       <div className="plotKey">
         <span>Correct</span>
         <span>Missed</span>
-        <small>{periods.length === 13 ? 'Weekly' : 'Daily'}</small>
+        <small>{width === 1 ? 'Daily' : width === 7 ? 'Weekly' : width + '-day periods'}</small>
       </div>
     </article>
   )
@@ -251,6 +615,7 @@ export function Statistics() {
   const [span, setSpan] = useState(30)
   const today = day()
   const r = useMemo(() => report(span, today), [span, today])
+  const periodLabel = windows.find(([value]) => value === span)[1]
   const change =
     r.previous && r.n ? Math.round(100 * (r.right / r.n - r.previousRight / r.previous)) : null
   const metrics = [
@@ -260,18 +625,19 @@ export function Statistics() {
       pct(r.right, r.n),
       change == null
         ? 'No previous comparison'
-        : (change > 0 ? '+' : '') + change + ' pts vs previous ' + span + ' days',
+        : (change > 0 ? '+' : '') + change + ' pts vs previous ' + periodLabel,
     ],
     [
       'Active days',
-      r.active + ' / ' + span,
+      span == null ? r.active.toLocaleString() : r.active + ' / ' + r.duration,
       Math.round(r.n / (r.active || 1)) + ' answers per active day',
     ],
     [
-      'Answer time',
+      'Time spent answering',
       minutes(r.ms),
       r.n ? (r.ms / r.n / 1000).toFixed(1) + 's per answer' : 'No timed answers',
     ],
+    ['Lessons practised', r.lessonsPractised, span == null ? 'All time' : 'In the last ' + periodLabel],
   ]
   const progress = levels.map((l, i) => ({ l, ...levelProgress(i) }))
   return (
@@ -279,9 +645,9 @@ export function Statistics() {
       <div className="between">
         <h1>Statistics</h1>
         <div className="periodPicker">
-          {[7, 30, 90].map((n) => (
-            <button key={n} aria-pressed={span === n} onClick={() => setSpan(n)}>
-              {n} days
+          {windows.map(([value, label]) => (
+            <button key={label} aria-pressed={span === value} onClick={() => setSpan(value)}>
+              {label}
             </button>
           ))}
         </div>
@@ -295,8 +661,9 @@ export function Statistics() {
           </article>
         ))}
       </div>
+      <CourseEstimate today={today} />
       <div className="statGrid">
-        <Activity periods={r.periods} key={span} />
+        <Activity periods={r.periods} width={r.periodWidth} key={periodLabel} />
         <BySkill skills={r.skills} />
       </div>
       <article className="lessonStats">
@@ -309,7 +676,8 @@ export function Statistics() {
           )}
         </div>
         <small>
-          {strong ? 'Highest' : 'Lowest'} accuracy over the last {span} days · at least three attempts
+          {strong ? 'Highest' : 'Lowest'} accuracy{' '}
+          {span == null ? 'of all time' : 'over the last ' + periodLabel} · at least three attempts
         </small>
         {(strong ? [...r.lessons].reverse() : r.lessons).slice(0, 4).map(({ id, right, n }) => (
           <button key={id} onClick={() => lesson(id)}>
@@ -322,10 +690,12 @@ export function Statistics() {
         {!r.lessons.length && <p>Practise a lesson to see your results here.</p>}
       </article>
       <h2>All-time progress</h2>
+      <LessonConfidence history={r.lessonHistory} areas={r.lessonAreas} />
       <div className="statGrid">
         <Habit days={r.days} today={today} best={r.best} />
         <Confidence />
       </div>
+      <ConjugationConfidence />
       <article>
         <h2>Course progress</h2>
         <small>

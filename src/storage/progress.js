@@ -40,16 +40,25 @@ function report(message) {
   notice.textContent = message
 }
 
-async function readDisk() {
+async function readDisk(onStage) {
   return disk.transaction('r', disk.tables, async () => {
     const snapshot = await disk.profile.get('current')
     if (!snapshot) return null
-    snapshot.log = await disk.log.toArray()
+    onStage?.('Reading practice history…')
+    // Older stores contain individual answers. Imports pack consecutive answers
+    // together so restoring a long history needs far fewer IndexedDB records.
+    snapshot.log = (await disk.log.toArray()).flat()
+    onStage?.('Restoring lesson progress and reviews…')
     for (const name of maps) {
       const table = disk.table(name)
-      const keys = await table.toCollection().primaryKeys()
-      const values = await table.bulkGet(keys)
-      snapshot[name] = Object.fromEntries(keys.map((key, i) => [key, values[i]]))
+      // Both queries use primary-key order within the same read transaction.
+      const [keys, values] = await Promise.all([table.toCollection().primaryKeys(), table.toArray()])
+      const map = Object.create(null)
+      for (let i = 0; i < keys.length; i++) if (Array.isArray(keys[i])) Object.assign(map, values[i])
+      for (let i = 0; i < keys.length; i++) if (typeof keys[i] === 'string') map[keys[i]] = values[i]
+      // Older imports wrote mastery as string keys and later saves used numbers.
+      for (let i = 0; i < keys.length; i++) if (typeof keys[i] === 'number') map[keys[i]] = values[i]
+      snapshot[name] = map
     }
     return snapshot
   })
@@ -82,10 +91,10 @@ export async function hasProgress() {
   )
 }
 
-export async function readProgress() {
+export async function readProgress(onStage) {
   let snapshot
   try {
-    snapshot = await readDisk()
+    snapshot = await readDisk(onStage)
   } catch (error) {
     console.warn('IndexedDB unavailable', error)
     localOnly = true
@@ -105,7 +114,7 @@ export async function readProgress() {
   return snapshot
 }
 
-async function write(snapshot, replace, updates, entries, resetLog) {
+async function write(snapshot, replace, updates, entries, resetLog, onLogProgress) {
   if (localOnly) {
     localStorage.setItem('parlons-course-v2', JSON.stringify(snapshot))
     return
@@ -113,10 +122,32 @@ async function write(snapshot, replace, updates, entries, resetLog) {
   await disk.transaction('rw', disk.tables, async () => {
     await disk.profile.put(metadata(snapshot), 'current')
     if (resetLog) await disk.log.clear()
-    if (entries.length) await disk.log.bulkAdd(entries)
+    if (replace) {
+      for (let offset = 0; offset < entries.length; offset += 16384) {
+        const end = Math.min(offset + 16384, entries.length)
+        const blocks = []
+        for (let start = offset; start < end; start += 512) {
+          blocks.push(entries.slice(start, Math.min(start + 512, end)))
+        }
+        await disk.log.bulkAdd(blocks)
+        onLogProgress?.(end, entries.length)
+      }
+    } else if (entries.length) {
+      await disk.log.bulkAdd(entries)
+    }
     for (const name of maps) {
       const table = disk.table(name)
-      if (replace) await table.clear()
+      if (replace) {
+        await table.clear()
+        // Array keys are reserved for imported blocks; per-item updates use
+        // string or numeric keys and override the imported baseline on read.
+        const values = Object.entries(snapshot[name] || {})
+        for (let offset = 0; offset < values.length; offset += 4096) {
+          const block = Object.fromEntries(values.slice(offset, offset + 4096))
+          await table.put(block, [offset])
+        }
+        continue
+      }
       const records = updates[name]
       if (records.length)
         await table.bulkPut(
@@ -129,7 +160,7 @@ async function write(snapshot, replace, updates, entries, resetLog) {
 
 // One queue orders normal saves and imports. Capture changed values now, before
 // another answer can mutate them. A failed save forces a complete retry.
-export function saveProgress(snapshot, replace = false) {
+export function saveProgress(snapshot, replace = false, onLogProgress) {
   if (needsRecovery) {
     replace = true
     needsRecovery = false
@@ -142,14 +173,13 @@ export function saveProgress(snapshot, replace = false) {
     updates[name] = Array.from(dirty[name], (key) => [key, structuredClone(snapshot[name]?.[key])])
     dirty[name].clear()
   }
-  const entries = snapshot.log.slice(resetLog ? 0 : savedLength)
+  const entries = replace ? [] : snapshot.log.slice(resetLog ? 0 : savedLength)
   const meta = metadata(snapshot)
   logRef = sourceLog
   savedLength = logRef.length
   const commit = async () => {
     if (replace || needsRecovery) {
-      for (const name of maps) updates[name] = Object.entries(snapshot[name] || {})
-      await write(snapshot, true, updates, snapshot.log, true)
+      await write(snapshot, true, updates, snapshot.log, true, onLogProgress)
     } else await write(localOnly ? snapshot : meta, false, updates, entries, resetLog)
     needsRecovery = false
   }

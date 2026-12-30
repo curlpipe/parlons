@@ -32,9 +32,14 @@ let refGroup = 'All types',
   refBand = 'All levels',
   refQuery = '',
   refBack
-function browseExpressions(restore = false) {
+const expressionGroups = ['All types', 'Idioms', 'Expressions', 'Sentences']
+function browseExpressions(restore = false, search) {
+  if (!coursePartReady('phrases')) {
+    return withCoursePart('phrases', () => browseExpressions(restore, search))
+  }
   if (!restore) refBack = origin()
-  remember(() => browseExpressions(true), '/library/expressions')
+  if (search !== undefined) readLibraryAddress('expressions', search)
+  remember(() => browseExpressions(true), libraryAddress('expressions'))
   stopSound()
   Parlons.showCatalog('expressions')
 }
@@ -49,9 +54,4 @@ function expressionSelection() {
       e.search.includes(term) &&
       matchesConfidence(e.key, 'expressions'),
   )
-}
-
-function practiceExpression(index) {
-  const key = entries[index].key
-  practicePhrase(key, entries[index].type)
 }

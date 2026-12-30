@@ -420,9 +420,14 @@ for (const pair of [
   agreement.set(f, m)
 }
 // Derive the regular feminine participle only for an attested être form.
-for (const row of Object.values(verbs)) {
-  const m = row['passé composé']?.[0]?.match(/^suis ([\p{L}]+[éiíu])$/u)?.[1]
-  if (m) agreement.set(m + 'e', m)
+let participleAgreementLoaded = false
+function addParticipleAgreement() {
+  if (participleAgreementLoaded) return
+  participleAgreementLoaded = true
+  for (const row of Object.values(verbs)) {
+    const m = row['passé composé']?.[0]?.match(/^suis ([\p{L}]+[éiíu])$/u)?.[1]
+    if (m) agreement.set(m + 'e', m)
+  }
 }
 function genderOpen(x, q) {
   if (
@@ -434,6 +439,7 @@ function genderOpen(x, q) {
     )
   )
     return x
+  addParticipleAgreement()
   return x.replace(
     /^((?:je suis|tu es) (?:(?:vraiment|très|tellement|assez|déjà|un peu|sincèrement) )?)(\p{L}+)(?=$| (?:de |d'|à |en |pour |que |qu'|ce |hier|ici|chez |au |aux |dans |par |mais ))/u,
     (_, head, word) => head + (agreement.get(word) || word),

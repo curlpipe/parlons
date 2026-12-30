@@ -78,6 +78,7 @@ async function test() {
     console.log(await p.locator('h1').innerText())
     await p.waitForSelector('.verbList section')
     await p.locator('.lessonWords button').first().click()
+    await p.waitForSelector('.session')
     await p.evaluate(() => {
       if (question().m === 3) grade(true)
       else submitAnswer(question().answers[0])
@@ -96,7 +97,9 @@ async function test() {
           const box = (s) => document.querySelector(s).getBoundingClientRect()
           const panel = box(selector)
           const near = (a, b) => Math.abs(a - b) < 2
-          for (const s of ['main h1', '.lessonActions', '.lessonActions .btn']) {
+          const aligned =
+            selector === '.guide' ? ['main h1', '.lessonActions', '.lessonActions .btn'] : ['main h1']
+          for (const s of aligned) {
             if (!near(box(s).left, panel.left))
               throw Error('Column misaligned: ' + s + ' at ' + innerWidth)
           }
@@ -153,7 +156,7 @@ async function test() {
       ),
     )
     await p.setViewportSize({ width: 1366, height: 900 })
-    assert(await p.locator('.lessonActions select').isHidden())
+    assert.equal(await p.locator('.lessonActions select').count(), 0)
     assert(
       await p.evaluate(() => {
         const rows = document.querySelectorAll('.lessonWords .row')
@@ -161,7 +164,7 @@ async function test() {
       }),
     )
     await p.setViewportSize({ width: 390, height: 844 })
-    assert(await p.locator('.lessonActions select').isVisible())
+    assert.equal(await p.locator('.lessonActions select').count(), 0)
     await p.evaluate(() => {
       for (const section of document.querySelectorAll('.activityPanel section')) {
         const edges = section.getBoundingClientRect()
@@ -214,14 +217,15 @@ async function test() {
         const matches = await p.evaluate((kind) => [...scopedCards(kind)], kind)
         assert(matches.length > 0)
         assert.equal(await p.locator('.libraryList .entry').count(), matches.length)
-        await p.locator('.libraryActions button').click()
-        assert(
-          await p.evaluate(
-            (keys) => queue.length > 0 && queue.every((q) => keys.includes(q.item.id)),
-            matches,
-          ),
-        )
-        await p.evaluate(() => back())
+        assert.equal(await p.locator('.libraryActions button').count(), 0)
+        const search = p.locator('.libraryFilters input[type=search]')
+        await search.fill('bonjour')
+        await p.waitForURL((url) => url.searchParams.get('q') === 'bonjour')
+        const sharedLibrary = p.url()
+        await p.goto(sharedLibrary)
+        assert.equal(await search.inputValue(), 'bonjour')
+        assert.equal(await scope('vocabulary pack').inputValue(), 'Greetings & Farewells 1')
+        await search.clear()
         await p.getByText('Clear course filters', { exact: true }).click()
         await control.selectOption('french')
         await p.evaluate((kind) => {
@@ -237,7 +241,7 @@ async function test() {
           if (document.documentElement.scrollWidth > innerWidth) throw Error('Library overflow')
           const old = db.history
           try {
-            const [a, b, c] = initial.map(key)
+            const [a, b] = initial.map(key)
             db.history = {
               [cardId(a, 0)]: { total: 4, wrong: 4 },
               [cardId(b, 0)]: { total: 3, wrong: 0 },
@@ -246,7 +250,6 @@ async function test() {
             for (const [order, k] of [
               ['confidence', a],
               ['-confidence', b],
-              ['new', c],
             ]) {
               setLibrarySort(kind, order)
               if (!first().startsWith(cards[k].fr)) throw Error('Confidence ordering ' + order)
@@ -274,10 +277,10 @@ async function test() {
               const tag = rect('.libraryMeta .cefr'),
                 bars = rect('.libraryMeta .accuracyBars')
               const lesson = rect('.libraryEntry .librarySource'),
-                action = rect('.libraryEntry .libraryAction')
+                action = document.querySelector('.libraryEntry .libraryAction')?.getBoundingClientRect()
               if (
                 Math.abs(tag.y + tag.height / 2 - bars.y - bars.height / 2) > 1 ||
-                action.top < lesson.bottom + 7
+                (action && action.top < lesson.bottom + 7)
               )
                 throw Error('Mobile phrase layout')
             }
@@ -298,7 +301,6 @@ async function test() {
             [cardId(keys[91], 0)]: { total: 5, wrong: 5 },
             [cardId(keys[92], 0)]: { total: 5, wrong: 2 },
           }
-          window.weakKeys = keys.slice(90, 92)
         }, kind)
         const filter = p.getByLabel('Filter ' + kind + ' by confidence')
         await filter.selectOption({ label: 'Known' })
@@ -312,11 +314,7 @@ async function test() {
         assert.equal(await unknown.locator('i').count(), 3)
         await filter.selectOption({ label: 'Weak' })
         assert.equal(await p.locator('.libraryList .entry').count(), 2)
-        await p.locator('.libraryActions button').click()
         await p.evaluate(() => {
-          if (!queue.length || !queue.every((q) => window.weakKeys.includes(q.item.id)))
-            throw Error('Wrong practice pool')
-          back()
           db.history = window.savedHistory
         })
         assert.equal(await filter.inputValue(), 'weak')
@@ -365,7 +363,9 @@ async function test() {
       }
       console.log(url)
     }
-    await p.evaluate(() => {
+    await p.evaluate(async () => {
+      if (coursePartReady('verbs')) throw Error('Placement opening loaded the full verb tables')
+      await loadCoursePart('verbs')
       const saved = db,
         oldLevel = level
       try {
@@ -410,7 +410,8 @@ async function test() {
       }
       for (const l of levels.keys()) if (examItems(l).length !== 20) throw Error('exam')
     })
-    await p.evaluate(() => {
+    await p.evaluate(async () => {
+      await Promise.all(units.map((unit) => loadCoursePart('unit-' + unit.id)))
       for (const i of path) {
         db.done.push(i)
         Parlons.showLesson(i)
@@ -428,31 +429,83 @@ async function test() {
       conjugate(-1)
     })
     await p.locator('#results details summary').first().click()
-    await p.locator('#results .verbTitle .link').first().click()
-    await p.waitForSelector('.conji')
+    await p.locator('#results .verbConfidenceForm .accuracyBars').first().waitFor()
+    assert.equal(await p.getByRole('button', { name: /Practise/ }).count(), 0)
+    const ending = p.getByLabel('Verb ending')
+    assert.equal(await ending.locator('option[value="-oir"]').count(), 0)
+    await ending.selectOption('-ir')
+    assert(await p.evaluate(() => verbSelection().some(({ verb }) => verb.endsWith('oir'))))
+    await p.getByLabel('Tense', { exact: true }).selectOption('imparfait')
+    await p.getByLabel('Verb level').selectOption('A1')
+    await p.getByLabel('Sort verbs').selectOption('-french')
+    await p.getByRole('searchbox', { name: 'Find a verb' }).fill('voir')
+    await p.waitForURL((url) => url.searchParams.get('q') === 'voir')
+    await p.goto(p.url())
+    assert.equal(await p.getByRole('searchbox', { name: 'Find a verb' }).inputValue(), 'voir')
+    assert.equal(await p.getByLabel('Tense', { exact: true }).inputValue(), 'imparfait')
+    assert.equal(await p.getByLabel('Verb level').inputValue(), 'A1')
+    assert.equal(await p.getByLabel('Sort verbs').inputValue(), '-french')
+    assert.equal(await ending.inputValue(), '-ir')
+    await p.goto(base + '/practice/custom')
+    assert(await p.getByRole('button', { name: 'Continue' }).isDisabled())
+    await p.getByRole('checkbox', { name: 'Conjugations', exact: true }).check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    assert.equal(await p.getByLabel('Choose conjugations by').inputValue(), 'tables')
+    assert.equal(await p.getByLabel('Verb', { exact: true }).inputValue(), 'all')
+    assert.equal(await p.getByLabel('Verb', { exact: true }).locator('option[value=""]').count(), 0)
+    await p.getByLabel('Verb', { exact: true }).selectOption({ label: 'être' })
+    await p.getByLabel('Tense', { exact: true }).selectOption('imparfait')
+    await p.getByRole('button', { name: 'Continue' }).click()
+    assert.equal(await p.locator('.options input').count(), 6)
+    await p.getByRole('button', { name: 'Clear question types' }).click()
+    await p
+      .locator('.options')
+      .getByRole('checkbox', { name: /Write it/ })
+      .check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    const sessionLength = p.getByLabel('Session length')
+    assert.equal(Number(await sessionLength.inputValue()), await p.evaluate(() => limit()))
+    await sessionLength.selectOption('5')
+    await p.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    await p.getByRole('button', { name: 'Copy link' }).click()
+    await p.getByRole('button', { name: 'Link copied' }).waitFor()
+    const verbShare = await p.evaluate(() => navigator.clipboard.readText())
+    await p.goto(verbShare)
+    await p.getByRole('heading', { name: 'Review session' }).waitFor()
+    assert(await p.getByText('être · imparfait', { exact: true }).isVisible())
+    assert.equal(await p.getByLabel('Session length').inputValue(), '5')
+    assert(await p.getByText('Write it', { exact: true }).isVisible())
+    await p.getByRole('button', { name: 'Start custom lesson' }).click()
+    await p.waitForSelector('#answer')
     assert(
       await p.evaluate(
         () =>
-          queue.length === 1 &&
-          question().m === 5 &&
-          question().form.key &&
-          question().rows.every((r) => r.tense === question().form.tense),
+          queue.length === 5 &&
+          queue.every((q) => q.m === 2 && q.form.verb === 'être' && q.form.tense === 'imparfait'),
       ),
     )
     await p.evaluate(() => back())
-    await p.getByLabel('Tense', { exact: true }).selectOption('imparfait')
-    await p.locator('.libraryActions button').click()
+    await p.getByRole('button', { name: 'Back', exact: true }).click()
+    await p.getByRole('button', { name: 'Clear question types' }).click()
+    await p
+      .locator('.options')
+      .getByRole('checkbox', { name: /ConjiTable/ })
+      .check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByRole('button', { name: 'Start custom lesson' }).click()
     await p.waitForSelector('.conji')
     assert(
       await p.evaluate(
         () =>
-          queue.length > 0 &&
-          queue.every(
-            (q) => q.m === 5 && q.form.tense === 'imparfait' && q.rows.every((r) => cards[r.key]),
-          ),
+          queue.length === 1 && question().form.verb === 'être' && question().form.tense === 'imparfait',
       ),
     )
     await p.goto(base + '/practice/settings')
+    await p.getByLabel('Daily practice', { exact: true }).waitFor()
+    assert.equal(
+      await p.getByLabel('Daily practice', { exact: true }).locator('option[value="180"]').count(),
+      1,
+    )
     await p.locator('.preferences select').first().selectOption('10')
     await p.getByLabel('Show French accent keys when typing').uncheck()
     const showExamples = p.getByLabel('Show example sentences in lessons')
@@ -488,9 +541,28 @@ async function test() {
     await p.waitForSelector('.lessonSentences .spokenExample')
     await p.goto(base + '/practice/settings')
     await p.locator('.backup summary').click()
+    await p.evaluate(() => {
+      window.importedWithoutReload = true
+    })
     p.once('dialog', (d) => d.accept())
-    await p.locator('input[type=file]').setInputFiles('parlons-debug-unlocked.json')
-    await p.waitForURL(base + '/learn')
+    const finalLesson = await p.evaluate(() => path.at(-1))
+    await p.locator('input[type=file]').setInputFiles({
+      name: 'progress.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          done: [finalLesson],
+          placedAt: finalLesson,
+          seen: {},
+          daily: {},
+          reviews: {},
+          log: [],
+          tutorial: true,
+        }),
+      ),
+    })
+    await p.waitForURL(base + '/learn/c2')
+    assert(await p.evaluate(() => window.importedWithoutReload))
     await p.waitForFunction(() => typeof db !== 'undefined' && db.placedAt === path.at(-1))
     await p.evaluate(() => {
       if (
@@ -502,8 +574,10 @@ async function test() {
         throw Error('unlock')
     })
     await p.getByText('Skip tutorial').click()
+    await p.getByText('Backup loaded', { exact: false }).waitFor()
     await p.evaluate(() => Parlons.flushProgress())
     await p.evaluate(async () => {
+      await loadCoursePart('verbs')
       const saved = db
       db = {
         ...db,
@@ -581,29 +655,75 @@ async function test() {
     })
     await p.goto(base + '/practice/custom')
     await p.waitForSelector('.builder')
-    assert.equal(await p.locator('.builder :checked').count(), 0)
-    const tables = p.locator('.options label').filter({ hasText: 'ConjiTable' })
-    await tables.click()
+    for (const width of [360, 1280]) {
+      await p.setViewportSize({ width, height: 820 })
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.equal(
+        await p
+          .locator('.activityChoices label')
+          .first()
+          .evaluate((label) => getComputedStyle(label).textAlign),
+        'left',
+      )
+    }
+    assert.equal(await p.locator('.activityChoices input:checked').count(), 0)
+    for (const area of ['Vocabulary', 'Conjugations', 'Idioms', 'Sentences', 'Expressions'])
+      await p.getByRole('checkbox', { name: area, exact: true }).check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    const locked = p.getByRole('checkbox', { name: 'Include locked lessons' })
+    assert.equal(await locked.isChecked(), false)
+    assert.equal(await p.locator('.packPicker input:checked').count(), 0)
+    assert.equal(await p.locator('.packPicker [aria-expanded="true"]').count(), 0)
+    assert(await p.getByRole('button', { name: 'Continue' }).isDisabled())
+    await locked.check()
+    assert.equal(await p.locator('.packPicker > li').count(), 6)
+    await locked.uncheck()
+    const search = p.getByRole('searchbox', { name: 'Find lesson content' })
+    await search.fill('Lesson 1.1')
+    const lessonCheckbox = p.getByRole('checkbox', { name: /Lesson 1\.1 ·/ })
+    await lessonCheckbox.check()
+    await lessonCheckbox.uncheck()
+    assert.equal(await p.locator('.lessonChoices input:checked').count(), 0)
+    await lessonCheckbox.check()
+    const firstLesson = p
+      .locator('.packPicker .contentBranch')
+      .filter({ has: p.getByRole('checkbox', { name: 'Conjugations', exact: true }) })
+    assert((await firstLesson.count()) > 0)
+    await search.clear()
+    await p.getByRole('button', { name: 'Back', exact: true }).click()
+    const conjugations = p.getByRole('checkbox', { name: 'Conjugations', exact: true })
+    await conjugations.uncheck()
+    await p.getByRole('button', { name: 'Continue' }).click()
     assert.equal(
-      await p.locator('.packPicker :checked').count(),
-      await p.evaluate(
-        () =>
-          path
-            .filter(available)
-            .flatMap(activities)
-            .filter((a) => a.kind === 'verb').length,
-      ),
+      await p.locator('.lessonChoices').getByRole('checkbox', { name: 'Conjugations' }).count(),
+      0,
     )
-    await tables.click()
-    assert.equal(await p.locator('.packPicker :checked').count(), 0)
+    await p.getByRole('button', { name: 'Continue' }).click()
+    assert.equal(
+      await p
+        .locator('.options')
+        .getByRole('checkbox', { name: /ConjiTable/ })
+        .count(),
+      0,
+    )
+    await p.getByRole('button', { name: 'Back', exact: true }).click()
+    await p.getByRole('button', { name: 'Back', exact: true }).click()
+    await conjugations.check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByRole('button', { name: 'Clear question types' }).click()
     await p
-      .locator('.packPicker section')
-      .first()
-      .locator('label')
-      .filter({ hasText: 'Conjugations' })
-      .click()
-    await p.locator('.builder label').filter({ hasText: 'ConjiTable' }).click()
-    await p.locator('.builder .btn').last().click()
+      .locator('.options')
+      .getByRole('checkbox', { name: /ConjiTable/ })
+      .check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByRole('button', { name: 'Copy link' }).click()
+    await p.getByRole('button', { name: 'Link copied' }).waitFor()
+    const courseShare = await p.evaluate(() => navigator.clipboard.readText())
+    await p.goto(courseShare)
+    await p.getByRole('heading', { name: 'Review session' }).waitFor()
+    assert(await p.getByText('ConjiTable', { exact: true }).isVisible())
+    await p.getByRole('button', { name: 'Start custom lesson' }).click()
     await p.waitForSelector('.conji')
     await p.setViewportSize({ width: 360, height: 800 })
     await p.evaluate(() => {
@@ -615,8 +735,9 @@ async function test() {
       }
       if (document.documentElement.scrollWidth > innerWidth) throw Error('Table overflow')
     })
+    const formCount = await p.evaluate(() => question().rows.length)
     for (const column of ['fr', 'en']) {
-      assert.equal(await p.locator('.conji input:enabled').count(), 4)
+      assert.equal(await p.locator('.conji input:enabled').count(), formCount)
       const values = await p.evaluate(
         (col) => question().rows.map((f) => (col === 'fr' ? f.answer : englishForm(f).answers[0])),
         column,
@@ -624,12 +745,17 @@ async function test() {
       for (const [i, v] of values.entries()) {
         assert.equal(await p.evaluate(() => document.activeElement.id), column + i)
         await p.keyboard.insertText(column === 'en' && i === 0 ? 'wrong' : v)
-        await p.keyboard.press(i === 3 ? 'Enter' : 'Tab')
+        await p.keyboard.press(i === formCount - 1 ? 'Enter' : 'Tab')
       }
       if (column === 'fr') assert.equal(await p.evaluate(() => db.log.length), 0)
     }
     await p.evaluate(async () => {
-      if (db.log.length !== 4 || db.log[0].ok || db.log.slice(1).some((x) => !x.ok)) throw Error('table')
+      const total = question().rows.length * 2
+      if (db.log.length !== total || score !== total - 1 || db.log.filter((x) => !x.ok).length !== 1)
+        throw Error('table points')
+      const first = question().rows[0]
+      if (!db.history[cardId(first.id, '5:fr')] || db.history[cardId(first.id, '5:en')].wrong !== 1)
+        throw Error('table subject confidence')
       checkedProgress(JSON.stringify(db))
       if (
         !tableAnswers(
@@ -924,6 +1050,122 @@ async function test() {
       await p.waitForSelector('#next')
       assert(await p.evaluate(() => !!score === window.expected && document.activeElement.id === 'next'))
     }
+    await p.goto(base + '/statistics')
+    await p.waitForSelector('.lessonConfidence')
+    await p.evaluate(() => {
+      const old = db
+      const make = (lesson, area, values) =>
+        values.map((ok) => ({ lesson, area, ok, day: day(), ms: 1000 }))
+      const form = verbTasks(0)[0]
+      db = {
+        ...old,
+        done: [],
+        exams: {},
+        dailySize: 50,
+        placedAt: undefined,
+        log: [
+          ...make(path[0], 'Read it', [false, false]),
+          ...make(path[1], 'Hear it', [true, false]),
+          ...make(path[2], 'Write it', [true, true]),
+        ],
+        history: { [cardId(form.id, '5:fr')]: { total: 1, wrong: 0, last: Date.now() } },
+      }
+      window.restoreStats = () => {
+        db = old
+      }
+      Parlons.showStatistics()
+    })
+    assert.equal(await p.locator('.confidenceBand').count(), 6)
+    assert.equal(await p.locator('.lessonSquares button').count(), await p.evaluate(() => path.length))
+    await p.locator('.lessonSquares button').first().click()
+    assert.equal(await p.locator('.confidenceAreas dt').count(), 5)
+    assert.equal(await p.locator('.finishEstimates [data-scope]').count(), 4)
+    const estimate = p.locator('.finishEstimates [data-scope="course"] strong')
+    assert.equal(await estimate.textContent(), 'About 1 year 2 months')
+    const slow = await estimate.textContent()
+    await p.evaluate(() => {
+      db.dailySize = 120
+      Parlons.showStatistics()
+    })
+    assert.notEqual(await estimate.textContent(), slow)
+    await p.evaluate(() => {
+      db.done = path.slice(0, 40)
+      db.completedOn = Object.fromEntries(db.done.map((id, i) => [id, day() - (39 - i) * 3]))
+      Parlons.showStatistics()
+    })
+    assert.equal(await estimate.textContent(), 'About 10 months')
+    assert.match(
+      await p.locator('.courseEstimate > small').textContent(),
+      /your recorded lesson completions/,
+    )
+    await p.evaluate(() => {
+      db.placedAt = path.at(-1)
+      db.log.push({ day: day() - 400, area: 'Read it', ok: true, ms: 1000 })
+      Parlons.showStatistics()
+    })
+    assert.equal(
+      await p.locator('.finishEstimates [data-scope="course"] small').textContent(),
+      '1 lesson · 1 exam',
+    )
+    assert.equal(
+      await p.locator('.finishEstimates [data-scope="lesson"] small').textContent(),
+      '1 lesson',
+    )
+    for (const label of ['6 months', '1 year']) {
+      await p.getByRole('button', { name: label, exact: true }).click()
+      assert.equal(await p.locator('.metricGrid article').first().locator('b').textContent(), '6')
+    }
+    await p.getByRole('button', { name: 'All time', exact: true }).click()
+    assert.equal(await p.locator('.metricGrid article').first().locator('b').textContent(), '7')
+
+    assert.deepEqual(
+      await p
+        .locator('.lessonSquares button')
+        .evaluateAll((buttons) => buttons.slice(0, 4).map((button) => button.dataset.confidence)),
+      ['weak', 'known', 'strong', 'unknown'],
+    )
+    assert.deepEqual(await p.locator('.skillBar span').allTextContents(), [
+      'Read it',
+      'Hear it',
+      'Write it',
+    ])
+    assert.equal(
+      await p.locator('.conjugationStats li .accuracyBars').getAttribute('data-confidence'),
+      'strong',
+    )
+    await p.setViewportSize({ width: 360, height: 820 })
+    assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    await p.evaluate(() => window.restoreStats())
+    await p.goto(base + '/learn')
+    const builderLink = p.getByRole('button', { name: 'Choose decks and question types' })
+    assert.equal(await builderLink.evaluate((link) => getComputedStyle(link).textAlign), 'left')
+    const stored = await p.evaluate(async () => {
+      const record = { day: day(), lesson: 0, area: 'Read it', ok: true, ms: 4321 }
+      const key = cardId(studyKeys(0)[0], 0)
+      const snapshot = {
+        ...db,
+        log: [record],
+        history: { [key]: { total: 1, wrong: 0, last: Date.now() } },
+      }
+      await Parlons.saveProgress(snapshot, true)
+      snapshot.log.push({ ...record, ms: 4322 })
+      snapshot.history[key].total++
+      Parlons.changed('history', key)
+      await Parlons.saveProgress(snapshot)
+      return key
+    })
+    await p.reload()
+    await p.waitForSelector('.hero')
+    assert.deepEqual(
+      await p.evaluate(
+        (key) => ({
+          times: db.log.map((entry) => entry.ms),
+          total: db.history[key].total,
+        }),
+        stored,
+      ),
+      { times: [4321, 4322], total: 2 },
+    )
     await p.goto(
       require('node:url').pathToFileURL(require('node:path').resolve('dist/app.html')).href + '#first',
     )

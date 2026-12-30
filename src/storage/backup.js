@@ -27,6 +27,7 @@ function checkedProgress(text) {
         typeof e.ok === 'boolean' &&
         Number.isFinite(e.ms) &&
         typeof e.area === 'string' &&
+        (e.kind == null || Object.hasOwn(rules, e.kind)) &&
         (e.k == null || card(e.k)) &&
         (e.lesson == null || lesson(e.lesson)),
     )
@@ -72,6 +73,7 @@ function checkedProgress(text) {
   )
     throw Error()
   for (const key of ['best', 'exams']) if (data[key] && !bag(data[key], integer)) throw Error()
+  if (data.completedOn && !bag(data.completedOn, integer)) throw Error()
   if (
     data.collapsedGuides != null &&
     (!Array.isArray(data.collapsedGuides) || !data.collapsedGuides.every((i) => path.includes(i)))
@@ -80,7 +82,7 @@ function checkedProgress(text) {
   if (data.picks && (!integer(data.picks.day) || !integer(data.picks.id) || !card(data.picks.k)))
     delete data.picks
   return Object.fromEntries(
-    'seen reviews log done daily history size dailySize globalLimit accents readBack showLessonSentences best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
+    'seen reviews log done completedOn daily history size dailySize globalLimit accents readBack showLessonSentences best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
       .split(' ')
       .filter((k) => Object.hasOwn(data, k))
       .map((k) => [k, data[k]]),
@@ -91,11 +93,14 @@ async function loadProgress(input) {
   if (!file) return
   const status = $('#importStatus')
   input.value = ''
+  input.disabled = true
+  status.textContent = 'Reading backup…'
   let next
   try {
     next = checkedProgress(await file.text())
   } catch {
     status.textContent = 'This file isn’t a valid Parlons backup. Your progress is unchanged.'
+    input.disabled = false
     return
   }
   if (
@@ -106,15 +111,25 @@ async function loadProgress(input) {
         next.log.length +
         ' answers? Download your current progress first if you want to keep it.',
     )
-  )
-    return
-  try {
-    await Parlons.saveProgress(next, true)
-  } catch {
-    status.textContent = 'Your browser could not store this backup. Your progress is unchanged.'
+  ) {
+    status.textContent = 'Import cancelled. Your progress is unchanged.'
+    input.disabled = false
     return
   }
-  location.replace(location.protocol === 'file:' ? 'app.html' : '/learn')
+  status.textContent = 'Saving ' + next.log.length.toLocaleString() + ' answers…'
+  try {
+    await Parlons.saveProgress(next, true, (written, total) => {
+      status.textContent =
+        written < total
+          ? 'Saving answers… ' + Math.floor((100 * written) / total) + '%'
+          : 'Finishing import…'
+    })
+  } catch {
+    status.textContent = 'Your browser could not store this backup. Your progress is unchanged.'
+    input.disabled = false
+    return
+  }
+  openImportedProgress(next)
 }
 
 async function resetProgress(event) {

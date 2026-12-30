@@ -24,7 +24,8 @@ function shuffle(a) {
   }
   return a
 }
-let db = { seen: {}, reviews: {}, log: [], done: [], daily: {} }
+const emptyProgress = () => ({ seen: {}, reviews: {}, log: [], done: [], daily: {} })
+let db = emptyProgress()
 function save() {
   return Parlons.saveProgress(db)
 }
@@ -34,17 +35,30 @@ function collect(k) {
   db.seen[k] = true
   Parlons.changed('seen', k)
 }
-async function boot() {
-  const previous = await initialProgress
-  if (previous) Object.assign(db, previous)
+function restoreProgress(previous) {
+  db = Object.assign(emptyProgress(), previous)
   migrate()
   db.done = db.done.filter((i) => path.includes(i))
   if (!path.includes(db.placedAt)) delete db.placedAt
   level = activeLevel()
+}
+async function boot() {
+  const previous = await initialProgress
+  openingProgress('Opening your learning path…')
+  restoreProgress(previous)
   // Even when both storage APIs are blocked, allow temporary practice and backup export.
   // Writes stay ordered without delaying the first paint. Storage reports errors.
   Parlons.saveProgress(db).catch(() => {})
   Parlons.mount()
+  if (db.tutorial !== 2) tutorial()
+}
+function openImportedProgress(previous) {
+  restoreProgress(previous)
+  save().catch(() => {})
+  expandedUnits.clear()
+  page = 0
+  Parlons.announceProgressImport(db.done.length, db.log.length)
+  home()
   if (db.tutorial !== 2) tutorial()
 }
 let page = 0,

@@ -1,7 +1,9 @@
 const persons = ['je', 'tu', 'il', 'nous', 'vous', 'ils']
-const tenseNames = [...new Set(Object.values(verbs).flatMap((row) => Object.keys(row)))]
-  .filter((k) => k !== 'verb')
-  .map((t) => (t === 'present' ? 'présent' : t))
+const tenseNames =
+  (typeof course !== 'undefined' && course.tenseNames) ||
+  [...new Set(Object.values(verbs).flatMap((row) => Object.keys(row)))]
+    .filter((k) => k !== 'verb')
+    .map((t) => (t === 'present' ? 'présent' : t))
 function conjugated({ key, verb, tense, persons: assigned }) {
   const forms = verbs[verb]?.[tense === 'présent' ? 'present' : tense]
   if (!forms) return []
@@ -32,3 +34,26 @@ function conjugated({ key, verb, tense, persons: assigned }) {
   })
 }
 const verbTasks = (i) => modules[i].assignments.flatMap(conjugated)
+const subjectLabel = (person, verb) =>
+  (['pleuvoir', 'falloir'].includes(verb)
+    ? person
+    : { il: 'il / elle / on', ils: 'ils / elles' }[person] || person) || 'No subject'
+const formConfidenceKey = ({ verb, tense, person }) => [verb, tense, person].join('|')
+function conjugationOverview() {
+  const forms = new Map(),
+    verbs = new Map()
+  function add(map, key, row, history) {
+    if (!map.has(key)) map.set(key, { ...row, total: 0, right: 0 })
+    const entry = map.get(key)
+    entry.total += history.total
+    entry.right += history.total - history.wrong
+  }
+  for (const [id, history] of Object.entries(db.history)) {
+    if (!id.startsWith('conj:') || !history.total) continue
+    const [, card, tense, person] = id.split('|')[0].split(':')
+    const row = { verb: cards[card]?.fr || card, tense, person }
+    add(forms, formConfidenceKey(row), row, history)
+    add(verbs, row.verb, { verb: row.verb }, history)
+  }
+  return { forms, verbs }
+}

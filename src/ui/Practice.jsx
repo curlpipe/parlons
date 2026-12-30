@@ -240,7 +240,10 @@ export function Results({ message }) {
         <Icon name="Trophy" />
       </span>
       <h1>
-        {score} / {pos}
+        {score} /{' '}
+        {queue
+          .slice(0, pos)
+          .reduce((points, item) => points + (item.rows ? item.rows.length * 2 : 1), 0)}
       </h1>
       <p>{message}</p>
       {nextSession && (

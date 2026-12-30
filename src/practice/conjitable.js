@@ -48,29 +48,35 @@ function gradeTableCell(row, column, value, subject, reveal) {
     subject: french ? norm(value).match(/^(?:qu'|que )?(il|elle|on) /)?.[1] : subject,
   }
 }
-function finishTable(q, results, reveal) {
+function finishTable(q, results) {
   locked = true
-  let correct = 0
+  let points = 0,
+    answered = 0
   const now = Date.now()
   q.rows.forEach((row, i) => {
-    const ok = !reveal && results[i].fr.ok && results[i].en.ok
-    if (ok) correct++
-    if (!reveal) {
+    const { fr, en } = results[i]
+    if (!fr.reveal && !en.reveal) {
+      const ok = fr.ok && en.ok
       credit({ ...q, item: { id: row.id } }, ok)
-      track(cardId(row.id, 5), ok, now)
       scheduleReview(row.id, 5, ok, now)
-      db.log.push({
-        day: day(),
-        lesson: q.owner,
-        area: q.area,
-        ok,
-        ms: Math.round((now - start) / q.rows.length),
-      })
+    }
+    for (const [column, { ok, reveal, ms }] of Object.entries(results[i])) {
+      if (reveal) continue
+      answered++
+      points += Number(ok)
+      track(cardId(row.id, '5:' + column), ok, now)
+      db.log.push({ day: day(), lesson: q.lesson ?? q.sourceLesson, area: q.area, kind: 'verb', ok, ms })
     }
   })
-  if (correct === q.rows.length) score++
+  score += points
   save()
-  return reveal
-    ? 'Table revealed. No score recorded.'
-    : correct + ' / ' + q.rows.length + ' rows correct'
+  if (!answered) return 'Table revealed. No score recorded.'
+  const total = q.rows.length * 2
+  return (
+    points +
+    ' / ' +
+    total +
+    ' answers correct' +
+    (answered < total ? ' · ' + (total - answered) + ' revealed' : '')
+  )
 }

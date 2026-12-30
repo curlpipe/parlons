@@ -55,6 +55,7 @@ function dailyItems(dueOnly = true) {
   return mixed
 }
 function dailyRun(dueOnly = true) {
+  if (!practiceContentReady()) return withPracticeContent(() => dailyRun(dueOnly))
   const items = dailyItems(dueOnly)
   if (!items.length) return lesson(currentLesson())
   run(items, 'Daily practice', origin(), () => {

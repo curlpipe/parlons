@@ -149,6 +149,8 @@ const tourSteps = [
 ]
 function tutorial() {
   if ($('#tour')) return
+  const part = 'unit-' + modules[path[0]].unit
+  if (!coursePartReady(part)) return withCoursePart(part, tutorial)
   const first = path[0],
     unit = unitOf(first),
     wasOpen = expandedUnits.has(unit.id)

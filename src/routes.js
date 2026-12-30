@@ -7,17 +7,17 @@ function learn({ band }) {
   home()
 }
 function atLesson(open) {
-  return ({ id }) => {
+  return ({ id }, location) => {
     const i = Number(id)
     if (!path.includes(i) || !available(i)) return home()
     renderer = () => lesson(i)
-    open(i)
+    open(i, location)
   }
 }
 function atLibrary(open) {
-  return () => {
+  return (_, location) => {
     renderer = decks
-    open()
+    open(location)
   }
 }
 function deckRoute({ id }, url) {
@@ -34,11 +34,11 @@ function deckRoute({ id }, url) {
 }
 
 export const routes = [
-  ['/practice/custom', 0, () => Parlons.openCustom()],
+  ['/practice/custom', 0, (_, location) => Parlons.openCustom(undefined, location.search)],
   ['/practice/settings', 3, () => Parlons.settings()],
   ['/learn/:band?', 0, learn],
   ['/lessons/:id', 0, atLesson((i) => lesson(i))],
-  ['/lessons/:id/verbs', 0, atLesson((i) => conjugate(i))],
+  ['/lessons/:id/verbs', 0, atLesson((i, { search }) => conjugate(i, false, search))],
   ['/lessons/:id/grammar', 0, atLesson((i) => lesson(i))],
   ['/placement', 0, () => testHome()],
   [
@@ -55,13 +55,14 @@ export const routes = [
   ['/decks/:id', 0, deckRoute],
   ['/library', 1, () => decks()],
   ['/library/global', 1, atLibrary(() => openDeck(-1))],
-  ['/library/words', 1, atLibrary(() => library())],
-  ['/library/expressions', 1, atLibrary(() => browseExpressions())],
-  ['/library/verbs', 1, atLibrary(() => conjugate(-1))],
+  ['/library/words', 1, atLibrary(({ search }) => library(false, search))],
+  ['/library/expressions', 1, atLibrary(({ search }) => browseExpressions(false, search))],
+  ['/library/verbs', 1, atLibrary(({ search }) => conjugate(-1, false, search))],
   ['/statistics', 2, () => stats()],
   ['*', 0, () => learn({})],
 ]
 export function oldAddress() {
+  if (location.hash.startsWith('#/')) return location.hash.slice(1)
   return (
     {
       '#first': '/lessons/0',

@@ -27,6 +27,12 @@ const rules = {
   expression: { required: [0, 1, 3], coverage: 80, accuracy: 70 },
 }
 const plans = new Map()
+function conjugationItems(assignments) {
+  return assignments.flatMap((assignment) => {
+    const rows = conjugated(assignment)
+    return rows.map((form) => ({ id: form.id, kind: 'verb', form, rows }))
+  })
+}
 function cardItem(k) {
   return { id: k, k, kind: isPhrase(k) ? cards[k].type : 'word' }
 }
@@ -38,11 +44,7 @@ function activities(i) {
     if (items.length) list.push({ i, title, kind, items, total: items.length })
   }
   for (const [title, keys] of Object.entries(m.packs)) add(title, 'word', keys.map(cardItem))
-  const forms = m.assignments.flatMap((a) => {
-    const rows = conjugated(a)
-    return rows.map((form) => ({ id: form.id, kind: 'verb', form, rows }))
-  })
-  add('Conjugations', 'verb', forms)
+  add('Conjugations', 'verb', conjugationItems(m.assignments))
   for (const [kind, title] of [
     ['idiom', 'Idioms'],
     ['sentence', 'Sentences'],
@@ -121,6 +123,7 @@ function credit(q, ok) {
 function checkCompletion(i) {
   if (modules[i] && available(i) && !finished(i) && activities(i).every((a) => result(i, a).passed)) {
     db.done.push(i)
+    ;(db.completedOn ??= {})[i] = day()
     saveBest(i, Math.floor(Math.min(...activities(i).map((a) => (100 * result(i, a).right) / a.total))))
     level = activeLevel()
   }
@@ -129,12 +132,14 @@ function availableModes(item) {
   if (item.kind === 'word' && cards[item.k].gender) return [0, 1, 2, 3, 4, 7]
   if (item.kind === 'idiom') return [0, 1, 2, 3, 4]
   if (item.kind === 'verb') return [0, 1, 2, 3, 4, 5]
-  return isPhrase(item.k) && cards[item.k].fr.trim().includes(' ') ? [0, 1, 2, 3, 4, 6] : [0, 1, 2, 3, 4]
+  const card = cards[item.k]
+  return isPhrase(item.k) && (card.tiles ?? card.fr.trim().includes(' ')) ? [0, 1, 2, 3, 4, 6] : [0, 1, 2, 3, 4]
 }
 function makeQuestion(i, item, m) {
   const base = { owner: i, lesson: i, item, m, id: cardId(item.id, m) }
   if (m === 4) base.reverse = Math.random() < 0.5
   if (i == null || !available(i)) {
+    base.sourceLesson = i
     delete base.owner
     delete base.lesson
   }
@@ -251,8 +256,9 @@ function buildSession(groups, selected = null, size = limit(), excluded = []) {
   }
   return output
 }
-function practise(groups, title, selected) {
-  const items = buildSession(groups, selected)
+function practise(groups, title, selected, size = limit()) {
+  if (!practiceContentReady()) return withPracticeContent(() => practise(groups, title, selected, size))
+  const items = buildSession(groups, selected, size)
   if (!items.length) return
   const restore = origin()
   function begin(next) {
@@ -264,7 +270,14 @@ function practise(groups, title, selected) {
         const pending = groups.filter((a) => !result(a.i, a).passed)
         if (!pending.length) return 'All selected sections complete.'
         if (!selected)
-          nextSession = () => begin(buildSession(pending.filter((a) => !result(a.i, a).passed)))
+          nextSession = () =>
+            begin(
+              buildSession(
+                pending.filter((a) => !result(a.i, a).passed),
+                null,
+                size,
+              ),
+            )
         return (
           'Progress saved. ' +
           pending.length +
@@ -277,7 +290,14 @@ function practise(groups, title, selected) {
   }
   begin(items)
 }
+function practiseCustom(groups, types, references, size) {
+  if (!practiceContentReady()) return withPracticeContent(() => practiseCustom(groups, types, references, size))
+  if (!references.length) return practise(groups, 'Custom lesson', types, size)
+  const questions = buildSession(references, types, size)
+  if (questions.length) run(questions, 'Custom lesson', origin())
+}
 function practicePhrase(key, title) {
+  if (!practiceContentReady()) return withPracticeContent(() => practicePhrase(key, title))
   const item = cardItem(key),
     i = cards[key].module
   const items = buildSession([{ i, items: [item], kind: item.kind, title, total: 1 }])

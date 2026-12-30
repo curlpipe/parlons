@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom'
 import { createBrowserRouter, createMemoryRouter, Link, RouterProvider } from 'react-router-dom'
 import { routes, oldAddress } from './routes'
 import { Settings } from './ui/Settings'
-import { CustomLesson } from './ui/CustomLesson'
+import { CustomLesson, newBuilder } from './ui/CustomLesson'
 import { Learn } from './ui/Learn'
 import { Library } from './ui/Library'
 import { Lesson } from './ui/Lesson'
@@ -20,11 +20,12 @@ export { changed, readProgress, saveProgress, flushProgress, download } from './
 const file = location.protocol === 'file:'
 const welcome = file ? 'index.html' : '/'
 const tabs = ['/learn', '/library', '/statistics', '/practice/settings']
-export function openCustom() {
+export function openCustom(model, search = '') {
+  model ??= newBuilder(search)
   stopSound()
   page = 0
-  remember(openCustom, '/practice/custom')
-  display(<CustomLesson />)
+  remember(() => openCustom(model), model.address)
+  display(<CustomLesson model={model} />)
 }
 export const showSettings = () => display(<Settings />)
 export function settings() {
@@ -40,8 +41,16 @@ function subscribe(fn) {
   listeners.add(fn)
   return () => listeners.delete(fn)
 }
+export function announceProgressImport(lessons, answers) {
+  current = { ...current, notice: { lessons, answers } }
+}
+function dismissImportNotice() {
+  current = { ...current, notice: null }
+  listeners.forEach((fn) => fn())
+}
 function Shell() {
   const screen = useSyncExternalStore(subscribe, () => current)
+  const { notice } = screen
   return (
     <>
       <button className="skipContent" onClick={() => document.querySelector('main').focus()}>
@@ -70,6 +79,20 @@ function Shell() {
         </footer>
       </aside>
       <main tabIndex={-1} key={screen.version}>
+        {notice && (
+          <div className="between importNotice">
+            <span role="status">
+              Backup loaded · {notice.lessons.toLocaleString()} completed lessons ·{' '}
+              {notice.answers.toLocaleString()} answers
+            </span>
+            <Link to="/statistics" onClick={dismissImportNotice}>
+              View statistics
+            </Link>
+            <button className="link" aria-label="Dismiss import message" onClick={dismissImportNotice}>
+              <Icon name="X" />
+            </button>
+          </div>
+        )}
         {screen.component}
       </main>
     </>
@@ -78,14 +101,19 @@ function Shell() {
 
 // Exercise controllers focus inputs and play audio once the screen is committed.
 function display(component) {
-  current = { component, tab: page, version: current.version + 1 }
+  current = { ...current, component, tab: page, version: current.version + 1 }
   flushSync(() => listeners.forEach((fn) => fn()))
   window.scrollTo(0, 0)
 }
 export const showHome = () => display(<Learn picks={dailyPicks()} />)
 export const showLibrary = () => display(<Library />)
-export const showStatistics = () => display(<Statistics />)
-export const showLesson = (id) => display(<Lesson id={id} />)
+export function showStatistics() {
+  const show = () => display(<Statistics />)
+  if (Object.keys(db.history).some((id) => id.startsWith('conj:'))) return withCoursePart('verbs', show)
+  show()
+}
+export const showLesson = (id) =>
+  withCoursePart('unit-' + modules[id].unit, () => display(<Lesson id={id} />))
 export const showCatalog = (kind) => display(<Catalog kind={kind} />)
 export const updateLibrary = (kind) => flushSync(() => refreshCatalog(kind))
 export const showDeck = (id, kind, items) => display(<Deck id={id} kind={kind} items={items} />)
@@ -97,12 +125,16 @@ export const showPlacementQuestion = (q, index, choices) =>
 export const showConjiTable = (q) => display(<ConjiTable q={q} />)
 
 let dispatching = false
-export function visit(url) {
+export function shareUrl(url) {
+  return file ? new URL('#' + url, location.href).href : new URL(url, location.href).href
+}
+export function visit(url, replace = false) {
   const loc = router.state.location
   if (loc.pathname + loc.search === url) return
   // Screen functions already render their destination. Only external navigation
   // (links, direct visits, history traversal) needs the router to dispatch it.
-  router.navigate(url, { replace: dispatching, state: { rendered: true } })
+  if (file && replace) history.replaceState(null, '', shareUrl(url))
+  router.navigate(url, { replace: dispatching || replace, state: { rendered: true } })
 }
 function dispatch(state) {
   const match = state.matches.at(-1)

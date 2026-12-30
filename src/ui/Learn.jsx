@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Icon, Meter, Row } from './shared'
 
 function LevelTabs() {
@@ -74,7 +74,7 @@ function Unit({ unit: u, index }) {
               return (
                 <Row
                   key={i}
-                  title={'Lesson ' + u.number + '.' + (n + 1) + ' · ' + modules[i].title}
+                  title={'Lesson ' + lessonNumber(i) + ' · ' + modules[i].title}
                   subtitle={Math.floor(100 * ratio) + '% mastered'}
                   name={modules[i].icon}
                   tone={n}
@@ -114,7 +114,20 @@ function DailyCard({ title, name, fr, en, gender, index, children }) {
     </article>
   )
 }
-function Rail({ k, id, plan }) {
+function GlobalDeckSummary() {
+  const [summary, setSummary] = useState('')
+  useEffect(() => {
+    const calculate = () => setSummary(globalSummary())
+    if (window.requestIdleCallback) {
+      const task = requestIdleCallback(calculate, { timeout: 1000 })
+      return () => cancelIdleCallback(task)
+    }
+    const task = setTimeout(calculate, 50)
+    return () => clearTimeout(task)
+  }, [])
+  return <p>{summary || 'Checking your reviews…'}</p>
+}
+function Rail({ k, id }) {
   const w = cards[k],
     [fr, en] = idioms[id] || []
   return (
@@ -164,7 +177,7 @@ function Rail({ k, id, plan }) {
           <Icon name="Layers" />
           Global deck
         </h3>
-        <p>{globalSummary(plan)}</p>
+        <GlobalDeckSummary />
         <button className="link" onClick={startGlobal}>
           Practise <Icon name="ArrowRight" size={16} />
         </button>{' '}
@@ -176,8 +189,8 @@ function Rail({ k, id, plan }) {
         <h3>
           <Icon name="Target" /> Custom lesson
         </h3>
-        <button className="link" onClick={() => Parlons.openCustom()}>
-          Choose decks and question types <Icon name="ArrowRight" size={16} />
+        <button className="link customLessonLink" onClick={() => Parlons.openCustom()}>
+          <span>Choose decks and question types</span> <Icon name="ArrowRight" size={16} />
         </button>
       </article>
     </section>
@@ -188,7 +201,6 @@ export function Learn({ picks }) {
   const { done, total } = levelProgress(level),
     exam = pendingExam(),
     label = levels[activeLevel()]
-  const plan = globalPlan(true)
   const best = db.exams?.[level]
   return (
     <>
@@ -286,7 +298,7 @@ export function Learn({ picks }) {
             />
           </div>
         </section>
-        <Rail {...picks} plan={plan} />
+        <Rail {...picks} />
       </div>
     </>
   )

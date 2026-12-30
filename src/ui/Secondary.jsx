@@ -84,15 +84,7 @@ export function GlobalDeck({ plan }) {
       </p>
       {entries.length ? (
         <>
-          {remaining ? (
-            <div className="lessonActions">
-              <button className="btn" onClick={() => startGlobal()}>
-                Practise
-              </button>
-            </div>
-          ) : (
-            <p>Daily limit reached. More reviews tomorrow.</p>
-          )}
+          {!remaining && <p>Daily limit reached. More reviews tomorrow.</p>}
           {Object.entries(globalLabels).flatMap(([kind, label]) => {
             const items = entries.map(({ item }) => item).filter((item) => item.kind === kind)
             return items.length ? (

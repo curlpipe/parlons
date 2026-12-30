@@ -25,6 +25,21 @@ export function Meter({ ratio }) {
     </div>
   )
 }
+export function AccuracyBars({ right = 0, total = 0, subject }) {
+  const level = confidenceLevel(right, total)
+  const detail = total
+    ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
+    : 'No attempts yet'
+  const label =
+    (subject ? subject + ' · ' : '') + 'Confidence · ' + confidenceLabels[level] + ' · ' + detail
+  return (
+    <span className="accuracyBars" data-confidence={level} role="img" title={label} aria-label={label}>
+      <i />
+      <i />
+      <i />
+    </span>
+  )
+}
 export function Back({ onClick }) {
   return (
     <button className="link" onClick={onClick}>

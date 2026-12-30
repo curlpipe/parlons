@@ -20,6 +20,7 @@ function examItems(l) {
 }
 function startExam(l) {
   if (!examReady(l)) return
+  if (!practiceContentReady()) return withPracticeContent(() => startExam(l))
   run(examItems(l), levels[l] + ' final exam', home, () => {
     db.exams ??= {}
     db.exams[l] = Math.max(db.exams[l] || 0, score)

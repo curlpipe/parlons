@@ -5,7 +5,6 @@ export function Library() {
     <>
       <h1>Library</h1>
       <p>Your collection and the French reference libraries.</p>
-      <Row title="Global deck" subtitle={globalSummary()} name="Layers" tone={0} onClick={startGlobal} />
       <Row
         data-tour="words"
         title="Word library"
@@ -24,10 +23,17 @@ export function Library() {
       />
       <Row
         title="Conjugation"
-        subtitle={verbCatalog.size + ' verbs · Explore forms and practise tables'}
+        subtitle={getVerbCatalog().size + ' verbs · Explore forms and confidence'}
         name="PenLine"
         tone={4}
         onClick={() => conjugate(-1)}
+      />
+      <Row
+        title="Custom lesson"
+        subtitle="Choose what to practise and build a session"
+        name="Target"
+        tone={0}
+        onClick={() => Parlons.openCustom()}
       />
     </>
   )

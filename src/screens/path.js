@@ -1,6 +1,10 @@
 const units = course.units
 const path = units.flatMap((u) => u.core)
 const unitOf = (i) => units.find((u) => u.id === modules[i]?.unit)
+const lessonNumber = (i) => {
+  const unit = unitOf(i)
+  return unit.number + '.' + (unit.core.indexOf(i) + 1)
+}
 const pathLevel = (i) => unitOf(i).level - 1
 const finished = (i) => db.done.includes(i) || !modules[i]?.keys.length
 const nextLesson = (u) =>
@@ -22,13 +26,6 @@ function lesson(i, restore = false) {
   remember(() => lesson(i, true), '/lessons/' + i)
   stopSound()
   Parlons.showLesson(i)
-}
-function jumpToLessonSection(target) {
-  const section = $('.' + target)
-  if (section.matches('details')) section.open = true
-  section.tabIndex = -1
-  section.focus({ preventScroll: true })
-  section.scrollIntoView({ block: 'start' })
 }
 function returnToPath(i) {
   if (learnBack) {

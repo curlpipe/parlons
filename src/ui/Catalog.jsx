@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
-import { Back, Icon, Sound } from './shared'
+import { AccuracyBars, Back, Icon, Sound } from './shared'
 
 const revisions = { words: 0, expressions: 0, verbs: 0 }
 const listeners = new Set()
@@ -78,7 +78,7 @@ function Filters({ kind }) {
           <Select
             label="Word group"
             value={libraryGroup}
-            choices={['All words', 'Nouns', 'Adjectives', 'Adverbs', 'Verbs', 'Other']}
+            choices={wordGroups}
             change={refresh((value) => {
               libraryGroup = value
             })}
@@ -96,7 +96,7 @@ function Filters({ kind }) {
           <Select
             label="Expression type"
             value={refGroup}
-            choices={['All types', 'Idioms', 'Expressions', 'Sentences']}
+            choices={expressionGroups}
             change={refresh((value) => {
               refGroup = value
             })}
@@ -112,7 +112,7 @@ function Filters({ kind }) {
           <Select
             label="Verb ending"
             value={verbFamily}
-            choices={['All endings', '-er', '-ir', '-re', '-oir']}
+            choices={verbEndings}
             change={refresh((value) => {
               verbFamily = value
             })}
@@ -131,7 +131,7 @@ function Filters({ kind }) {
           label={'Sort ' + kind}
           value={libraryOrder[kind]}
           choices={Object.entries(librarySorts).filter(
-            ([key]) => !isVerb || !['new', 'confidence', '-confidence'].includes(key),
+            ([key]) => !isVerb || !['confidence', '-confidence'].includes(key),
           )}
           change={(value) => setLibrarySort(kind, value)}
         />
@@ -162,20 +162,6 @@ function Filters({ kind }) {
 function LevelBadge({ card }) {
   return levels.includes(card.level) && <span className="cefr">{card.level}</span>
 }
-function AccuracyBars({ id }) {
-  const { right, total, level } = confidence(id)
-  const detail = total
-    ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
-    : 'No attempts yet'
-  const label = 'Confidence · ' + confidenceLabels[level] + ' · ' + detail
-  return (
-    <span className="accuracyBars" data-confidence={level} role="img" title={label} aria-label={label}>
-      <i />
-      <i />
-      <i />
-    </span>
-  )
-}
 function CardEntry({ id, expression }) {
   const card = cards[id]
   return (
@@ -190,37 +176,35 @@ function CardEntry({ id, expression }) {
           <span className="libraryMeta">
             <LevelBadge card={card} />
             {expression && <small>{expression.type}</small>}
-            <AccuracyBars id={id} />
+            <AccuracyBars {...confidence(id)} />
           </span>
         </div>
         <p>{card.en.join(' · ')}</p>
         {expression?.example && <p>{expression.example}</p>}
         {card.module != null && <small className="librarySource">{lessonSource(card.module)}</small>}
       </div>
-      <div className="libraryAction">
-        {expression ? (
-          <button className="link" onClick={() => practiceExpression(expression.index)}>
-            Practise
-          </button>
-        ) : db.seen[id] ? (
-          <Icon name="CircleCheck" />
-        ) : (
-          <button
-            className="link"
-            onClick={() => {
-              collect(id)
-              save()
-              refreshCatalog('words')
-            }}
-          >
-            <Icon name="Plus" size={16} /> Add
-          </button>
-        )}
-      </div>
+      {!expression && (
+        <div className="libraryAction">
+          {db.seen[id] ? (
+            <Icon name="CircleCheck" />
+          ) : (
+            <button
+              className="link"
+              onClick={() => {
+                collect(id)
+                save()
+                refreshCatalog('words')
+              }}
+            >
+              <Icon name="Plus" size={16} /> Add
+            </button>
+          )}
+        </div>
+      )}
     </div>
   )
 }
-function VerbEntry({ entry, rows }) {
+function VerbEntry({ entry, rows, confidence }) {
   const [opened, setOpened] = useState(false)
   return (
     <details
@@ -235,6 +219,7 @@ function VerbEntry({ entry, rows }) {
           <span className="wordHeading">
             <b lang="fr">{entry.verb}</b>
             <LevelBadge card={cards[entry.key]} />
+            <AccuracyBars {...confidence.verbs.get(entry.verb)} />
           </span>
           <span>{[...entry.meanings].join(' · ')}</span>
         </span>
@@ -246,16 +231,22 @@ function VerbEntry({ entry, rows }) {
             <section key={row.tense}>
               <div className="verbTitle">
                 <h3>{tenseLabel(row.tense)}</h3>
-                <button className="link" onClick={() => practiseTables(verbLesson, [row])}>
-                  Practise
-                </button>
               </div>
               <div className="verbForms">
                 {forms.map((form) => (
-                  <button key={form.id} className="outline" lang="fr" onClick={() => speak(form.fr)}>
-                    <Icon name="Volume2" size={16} />
-                    {form.fr}
-                  </button>
+                  <div className="verbConfidenceForm" key={form.id}>
+                    <button className="outline" lang="fr" onClick={() => speak(form.fr)}>
+                      <Icon name="Volume2" size={16} />
+                      {form.fr}
+                    </button>
+                    <span className="verbFormConfidence">
+                      {form.tense === 'impératif' && <small lang="fr">{form.person}</small>}
+                      <AccuracyBars
+                        {...confidence.forms.get(formConfidenceKey(form))}
+                        subject={subjectLabel(form.person, form.verb)}
+                      />
+                    </span>
+                  </div>
                 ))}
               </div>
             </section>
@@ -281,12 +272,13 @@ const descriptions = {
     'Conjugation',
     () =>
       verbLesson < 0
-        ? 'Choose a tense or open a verb to practise a single table.'
+        ? 'Choose a tense or open a verb to explore its forms and confidence.'
         : modules[verbLesson].title,
     () => conjugationBack(),
   ],
 }
 function Results({ kind, items }) {
+  const confidence = useMemo(() => (kind === 'verbs' ? conjugationOverview() : null), [kind])
   const trigger = useRef(null)
   const [count, setCount] = useState(loaded[kind])
   const more = () => {
@@ -307,19 +299,6 @@ function Results({ kind, items }) {
   }, [count])
   if (!items.length) return <p role="status">No matches. Try changing the filters or search.</p>
   const noun = kind === 'words' ? 'word' : kind === 'verbs' ? 'verb' : 'result'
-  function startPractice() {
-    if (kind === 'words') mixedDeck(-2)
-    else if (kind === 'verbs')
-      practiseTables(
-        verbLesson,
-        items.flatMap((item) => verbRows(verbLesson, item)),
-      )
-    else
-      practiseCards(
-        items.map((item) => item.key),
-        descriptions.expressions[0],
-      )
-  }
   return (
     <>
       <div className="libraryActions">
@@ -327,9 +306,6 @@ function Results({ kind, items }) {
           {items.length} {noun}
           {items.length === 1 ? '' : 's'}
         </span>
-        <button className="btn" onClick={startPractice}>
-          {kind === 'verbs' ? 'Practise tables' : 'Practise results'}
-        </button>
       </div>
       <article className="libraryList">
         {items
@@ -338,7 +314,12 @@ function Results({ kind, items }) {
             kind === 'words' ? (
               <CardEntry key={item} id={item} />
             ) : kind === 'verbs' ? (
-              <VerbEntry key={item.key} entry={item} rows={verbRows(verbLesson, item)} />
+              <VerbEntry
+                key={item.key}
+                entry={item}
+                rows={verbRows(verbLesson, item)}
+                confidence={confidence}
+              />
             ) : (
               <CardEntry key={item.key} id={item.key} expression={item} />
             ),

@@ -1,5 +1,8 @@
 let nextSession, activeLesson
 function run(items, title, returnTo, complete, lessonId, restore) {
+  if (!practiceContentReady()) {
+    return withPracticeContent(() => run(items, title, returnTo, complete, lessonId, restore))
+  }
   nextSession = undefined
   activeLesson = lessonId
   queue =
@@ -30,9 +33,9 @@ function question() {
   if (q.m === 4 && !q.choices) {
     const lessonId = q.owner ?? q.sourceLesson
     const pool = q.form
-      ? activities(lessonId)
+      ? ((modules[lessonId] ? activities(lessonId) : [])
           .find((a) => a.kind === 'verb')
-          .items.map((t) => ({ fr: t.form.fr, en: englishForm(t.form).answers }))
+          ?.items.map((t) => ({ fr: t.form.fr, en: englishForm(t.form).answers })) ?? [])
       : q.phrase
         ? (modules[lessonId]?.phrases || []).map((k) => cards[k])
         : []
@@ -247,14 +250,20 @@ function recordAttempt(q, ok) {
   credit(q, ok)
   if (k) collect(k)
 
-  track(q.k ? cardId(q.k, q.m) : q.id, ok, now)
+  const form = q.form || (q.verb && q.tense ? q : null)
+  track(form ? cardId(form.id, q.m) : q.k ? cardId(q.k, q.m) : q.id, ok, now)
   const reviewed = q.item?.id || q.k || q.numberKey
   if (reviewed && (q.item || !isPhrase(reviewed))) scheduleReview(reviewed, q.m, ok, now)
   db.log.push({
     day: day(),
     k,
-    lesson: q.lesson ?? activeLesson ?? wordLesson.get(k),
+    lesson:
+      q.lesson ??
+      q.sourceLesson ??
+      activeLesson ??
+      (cards[k]?.kind === 'word' ? cards[k].module : undefined),
     area: q.area,
+    kind: q.item?.kind || (form ? 'verb' : (cards[q.phraseKey]?.type ?? (k ? 'word' : undefined))),
     ok,
     ms: now - start,
   })
