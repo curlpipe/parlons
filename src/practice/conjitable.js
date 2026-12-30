@@ -96,9 +96,13 @@ function checkTable(reveal = false) {
       const decision = !reveal && evaluateAnswer({ id: r.id, m: fr ? 5 : 0, answers }, el.value)
       const ok = decision?.ok || false
       q.results[i][id] = ok
-      const text = ok ? '✓' : (reveal ? '' : '✗ ') + (fr ? r.fr : answers[0])
-      if (decision?.spelling) {
-        el.insertAdjacentHTML('afterend', spellingDiff(el.value, decision.spelling))
+      const text = ok
+        ? decision.verdict === 'valid alternative'
+          ? '✓ Accepted · Course answer · ' + (fr ? r.fr : answers[0])
+          : '✓'
+        : (reveal ? '' : '✗ ') + (fr ? r.fr : answers[0])
+      if (!reveal && !ok && el.value.trim()) {
+        el.insertAdjacentHTML('afterend', spellingDiff(el.value, fr ? r.fr : answers[0]))
         return
       }
       el.insertAdjacentHTML(

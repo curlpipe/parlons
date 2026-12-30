@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Icon, Row } from './shared'
 const lessonIcons = {
   word: 'Layers',
@@ -6,37 +7,85 @@ const lessonIcons = {
   sentence: 'MessagesSquare',
   expression: 'MessageCircle',
 }
+function activityOrder(rows) {
+  if (rows.length < 3 || rows.length % 2 === 0) return rows
+  // Give the widest title the extra space when the cards wrap into pairs.
+  const widest = rows.reduce((longest, row) =>
+    row.title.length >= longest.title.length ? row : longest,
+  )
+  return [...rows.filter((row) => row !== widest), widest]
+}
+function activityColumns(widths, available, gap) {
+  const layouts = [{ cost: 0, columns: [] }]
+  for (let end = 1; end <= widths.length; end++) {
+    let best = { cost: Infinity }
+    for (let count = 1; count <= Math.min(4, end); count++) {
+      const start = end - count
+      const width = (available - gap * (count - 1)) / count
+      if (count > 1 && widths.slice(start, end).some((needed) => needed > width + 0.5)) continue
+      const previous = layouts[start]
+      const cost = previous.cost + 1 + (count === 1 ? 0.75 : 0) + count ** 2 / 100
+      if (cost < best.cost) best = { cost, columns: [...previous.columns, ...Array(count).fill(count)] }
+    }
+    layouts.push(best)
+  }
+  return layouts.at(-1).columns
+}
+function ActivityGroup({ title, className, rows, id }) {
+  const section = useRef(null)
+  const [columns, setColumns] = useState([])
+  useLayoutEffect(() => {
+    const element = section.current
+    function layout() {
+      const available = element.getBoundingClientRect().width
+      const gap = parseFloat(getComputedStyle(element).columnGap)
+      element.classList.add('measureActivities')
+      const widths = [...element.querySelectorAll('.row')].map((card) => card.getBoundingClientRect().width)
+      element.classList.remove('measureActivities')
+      const next = activityColumns(widths, available, gap)
+      setColumns((current) => current.join() === next.join() ? current : next)
+    }
+    layout()
+    const observer = new ResizeObserver(layout)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [id, rows.length])
+  return (
+    <section className={className} ref={section}>
+      <h3>{title}</h3>
+      {activityOrder(rows).map((a, n) => (
+        <Row
+          key={a.title}
+          style={{ gridColumn: 'span ' + 12 / (columns[n] || 1) }}
+          data-tour={a.kind}
+          title={a.title}
+          subtitle={
+            a.total +
+            (a.kind === 'verb' ? ' form' : ' item') +
+            (a.total === 1 ? '' : 's') +
+            ' · ' +
+            Math.floor(result(id, a).ratio * 100) +
+            '% mastered'
+          }
+          name={lessonIcons[a.kind]}
+          tone={a.kind === 'word' ? n : Object.keys(lessonIcons).indexOf(a.kind)}
+          onClick={() => practise([a], a.title)}
+        />
+      ))}
+    </section>
+  )
+}
 function Activities({ id }) {
   const groups = activities(id)
   return (
     <article className="activityPanel">
-      {['word', 'verb', 'idiom', 'sentence'].map((kind) => {
-        const rows = groups.filter(
-          (a) => a.kind === kind || (kind === 'sentence' && a.kind === 'expression'),
-        )
-        return rows.length ? (
-          <section className={kind === 'word' ? 'lessonWords' : 'lessonPart'} key={kind}>
-            {kind === 'word' && <h2>Vocabulary packs</h2>}
-            {rows.map((a, n) => (
-              <Row
-                key={a.title}
-                data-tour={a.kind}
-                title={a.title}
-                subtitle={
-                  a.total +
-                  (a.kind === 'verb' ? ' forms' : ' items') +
-                  ' · ' +
-                  Math.floor(result(id, a).ratio * 100) +
-                  '% mastered'
-                }
-                name={lessonIcons[a.kind]}
-                tone={kind === 'word' ? n : Object.keys(lessonIcons).indexOf(a.kind)}
-                onClick={() => practise([a], a.title)}
-              />
-            ))}
-          </section>
-        ) : null
-      })}
+      <h2>Lesson activities</h2>
+      {[
+        ['Vocabulary packs', 'lessonWords', groups.filter((a) => a.kind === 'word')],
+        ['Other activities', 'lessonPart', groups.filter((a) => a.kind !== 'word')],
+      ].map(([title, className, rows]) =>
+        rows.length ? <ActivityGroup key={title} {...{ title, className, rows, id }} /> : null,
+      )}
     </article>
   )
 }
@@ -108,11 +157,32 @@ function Examples({ m, type, label, section }) {
     )
   )
 }
+// Each diagram contrasts two readings. Keep the text in HTML for reflow,
+// screen readers and the same pronunciation controls as the lesson.
+function Contrast({ diagram }) {
+  if (!diagram) return null
+  return (
+    <figure className="contrast">
+      <figcaption>{diagram.title}</figcaption>
+      <svg aria-hidden="true" viewBox="0 0 400 34" preserveAspectRatio="none">
+        <path d="M200 0 V5 Q200 16 186 16 H113 Q100 16 100 30" stroke="#ab98ff" />
+        <path d="M200 0 V5 Q200 16 214 16 H287 Q300 16 300 30" stroke="#60d9c6" />
+        <path d="M96 26L100 32L104 26M296 26L300 32L304 26" stroke="currentColor" />
+      </svg>
+      <div>
+        {diagram.examples.map(([label, fr, en]) => (
+          <div key={label}>
+            <b>{label}</b>
+            <AudioText text={fr} />
+            <small>{en}</small>
+          </div>
+        ))}
+      </div>
+    </figure>
+  )
+}
 function Reading({ m }) {
-  const themes = Object.keys(m.packs)
-    .filter((t) => t !== 'Verbs')
-    .map((t) => t.replace(/ \d+$/, ''))
-  const intro = cards[m.phrases.find((k) => cards[k].type === 'sentence')]
+  const [lead, ...body] = (m.notes || '').split(/\n\n+/)
   return (
     <>
       <article className="guide">
@@ -133,16 +203,9 @@ function Reading({ m }) {
           <h2>
             <Icon name="PenLine" /> Lesson notes
           </h2>
-          {themes.length > 0 && <p>{themes.join(' · ')}</p>}
-          {intro && (
-            <div className="example">
-              <div>
-                <AudioText text={intro.fr} />
-                <small>{intro.en[0]}</small>
-              </div>
-            </div>
-          )}
-          <Notes text={m.notes} />
+          <Notes text={lead} />
+          <Contrast diagram={m.diagram} />
+          {body.length > 0 && <Notes text={body.join('\n\n')} />}
         </section>
         <Examples m={m} type="expression" section="expressions" label="Expressions" />
         {!!m.assignments.length && (
@@ -156,17 +219,35 @@ function Reading({ m }) {
                   {a.verb} · {a.tense}
                 </h3>
                 <small>{cards[a.key].en.join(' · ')}</small>
-                <p>
-                  {conjugated(a).map((q) => (
-                    <AudioText key={q.id} text={q.fr} />
-                  ))}
-                </p>
+                <table aria-label={a.verb + ' · ' + a.tense}>
+                  <tbody>
+                    {conjugated(a).map((q) => (
+                      <tr key={q.id}>
+                        <th scope="row" lang="fr">
+                          {q.fr.slice(0, -q.answer.length).trim() || q.person || 'Form'}
+                        </th>
+                        <td>
+                          <button
+                            className="link spokenExample"
+                            lang="fr"
+                            aria-label={'Listen to ' + q.fr}
+                            onClick={() => speak(q.fr)}
+                          >
+                            {q.answer} <Icon name="Volume2" size={15} />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </section>
             ))}
           </section>
         )}
         <Examples m={m} type="idiom" section="lessonIdioms" label="Idioms" />
-        <Examples m={m} type="sentence" section="lessonSentences" label="Sentences" />
+        {db.showLessonSentences && (
+          <Examples m={m} type="sentence" section="lessonSentences" label="Sentences" />
+        )}
       </article>
     </>
   )
@@ -176,13 +257,13 @@ export function Lesson({ id }) {
     unit = unitOf(id)
   const has = (type) => m.phrases.some((k) => cards[k].type === type)
   const links = [
-    ['Practice', 'activityPanel'],
+    ['Lesson activities', 'activityPanel'],
     m.culture && ['Francophonie', 'cultureCard'],
     ['Grammar', 'grammarNotes'],
     has('expression') && ['Expressions', 'expressions'],
     m.assignments.length > 0 && ['Verbs', 'verbList'],
     has('idiom') && ['Idioms', 'lessonIdioms'],
-    has('sentence') && ['Sentences', 'lessonSentences'],
+    db.showLessonSentences && has('sentence') && ['Sentences', 'lessonSentences'],
   ].filter(Boolean)
   return (
     <>
@@ -236,8 +317,8 @@ export function Lesson({ id }) {
           })}
         </div>
       </div>
-      <Reading m={m} />
       <Activities id={id} />
+      <Reading m={m} />
     </>
   )
 }

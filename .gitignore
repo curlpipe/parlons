@@ -20,3 +20,6 @@ vocabulary-audit.md
 *.log
 .DS_Store
 Thumbs.db
+
+# Personal development checklist
+/.todo.md

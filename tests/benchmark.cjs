@@ -407,9 +407,11 @@ function report(name, { pairs, FR, FA }) {
   const rate = (n) => n + ' (' + ((100 * n) / pairs).toFixed(2) + '%)'
   console.log(name.padEnd(15), pairs, 'pairs | valid rejected', rate(FR), '| wrong accepted', rate(FA))
 }
-for (const section of [byGroup, byLevel])
-  for (const name of Object.keys(section).sort()) report(name, section[name])
-report('Overall', overall)
+module.exports = { total: overall.pairs, missed: overall.FR, wrong: overall.FA }
+if (require.main === module)
+  for (const section of [byGroup, byLevel])
+    for (const name of Object.keys(section).sort()) report(name, section[name])
+if (require.main === module) report('Overall', overall)
 // Generated morphology checks measure agreement, not conversation quality.
 // The natural examples are a small development set, not an accuracy estimate.
 if (

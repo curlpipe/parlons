@@ -37,20 +37,23 @@ function wordIndex() {
 // These are display preferences only. The course order, practice pool and
 // original expression indices stay unchanged when a library is sorted.
 const librarySorts = {
-  default: 'Default order',
+  lesson: 'Unit & lesson ↑',
+  '-lesson': 'Unit & lesson ↓',
   french: 'French · A–Z',
   '-french': 'French · Z–A',
   level: 'Level · A1–C2',
   '-level': 'Level · C2–A1',
-  lesson: 'Unit & lesson ↑',
-  '-lesson': 'Unit & lesson ↓',
   confidence: 'Confidence ↑',
   '-confidence': 'Confidence ↓',
   new: 'Unpractised first',
 }
-const libraryOrder = { words: 'default', expressions: 'default', verbs: 'french' }
+const libraryOrder = { words: 'lesson', expressions: 'lesson', verbs: 'lesson' }
 const frenchOrder = new Intl.Collator('fr', { numeric: true, ignorePunctuation: true })
 const lessonOrder = new Map(path.map((id, i) => [id, i]))
+// Place entries without a lesson after the final lesson of their study band.
+const bandEnd = new Map(
+  units.map((u) => [levels[u.level - 1], lessonOrder.get(u.core.at(-1)) + 0.5]),
+)
 function sortControl(kind) {
   const choices = Object.entries(librarySorts)
     .filter(([key]) => kind !== 'verbs' || !['new', 'confidence', '-confidence'].includes(key))
@@ -63,15 +66,110 @@ function sortControl(kind) {
 }
 const loaded = { words: 50, expressions: 50, verbs: 50 }
 const confidenceFilter = { words: 'all', expressions: 'all' }
-function confidenceControl(kind) {
-  const choices = {
-    all: 'All confidence levels',
-    low: 'Low · 0–2 bars',
-    developing: '3 bars',
-    high: '4 bars',
-    full: '5 bars',
-    new: 'Unpractised',
+// A card can be assigned more than once. Filter by the actual lesson lists,
+// independent of the first occurrence used for the library's source label.
+const courseFilters = { words: {}, expressions: {} }
+function scopeLessons(kind) {
+  const { unit, lesson } = courseFilters[kind]
+  const level = kind === 'words' ? wordLevel : refBand
+  return units
+    .filter(
+      (u) =>
+        (level === 'All levels' || levels[u.level - 1] === level) && (!unit || String(u.id) === unit),
+    )
+    .flatMap((u) => u.core.filter((i) => !lesson || String(i) === lesson))
+}
+function scopeControls(kind) {
+  const state = courseFilters[kind]
+  const level = kind === 'words' ? wordLevel : refBand
+  const pool = units.filter((u) => level === 'All levels' || levels[u.level - 1] === level)
+  const select = (key, label, items) =>
+    `<select aria-label="Filter ${kind} by ${label}" onchange="setCourseFilter('${kind}','${key}',this.value)"><option value="">All ${label}s</option>${items.map(([id, text]) => `<option value="${escapeText(String(id)).replaceAll('"', '&quot;')}" ${String(id) === state[key] ? 'selected' : ''}>${escapeText(text)}</option>`).join('')}</select>`
+  const lessons = pool.filter((u) => !state.unit || String(u.id) === state.unit).flatMap((u) => u.core)
+  const packs = [...new Set(scopeLessons(kind).flatMap((i) => Object.keys(modules[i].packs)))].sort(
+    frenchOrder.compare,
+  )
+  return (
+    select(
+      'unit',
+      'unit',
+      pool.map((u) => [u.id, levels[u.level - 1] + ' · ' + u.title]),
+    ) +
+    select(
+      'lesson',
+      'lesson',
+      lessons.map((i) => [i, lessonSource(i)]),
+    ) +
+    select(
+      'pack',
+      'vocabulary pack',
+      packs.map((name) => [name, name]),
+    ) +
+    `<button class="link" onclick="setCourseFilter('${kind}')">Clear course filters</button>` +
+    (kind === 'expressions' && state.pack
+      ? '<small>Matches pack words and assigned verb forms in French examples from the same lesson.</small>'
+      : '')
+  )
+}
+function advancedFilters(kind) {
+  const active = Object.values(courseFilters[kind]).some(Boolean)
+  return `<details class="courseFilters" ${active ? 'open' : ''}><summary>Course filters</summary><div>${scopeControls(kind)}</div></details>`
+}
+function setCourseFilter(kind, key, value) {
+  const state = courseFilters[kind]
+  if (!key || key === 'unit') state.lesson = ''
+  if (!key || key !== 'pack') state.pack = ''
+  if (!key) state.unit = ''
+  else state[key] = value
+  const details = $('.courseFilters')
+  details.querySelector('div').innerHTML = scopeControls(kind)
+  if (key)
+    details
+      .querySelector('select[aria-label$="' + (key === 'pack' ? 'vocabulary pack' : key) + '"]')
+      .focus()
+  refreshLibrary(kind)
+}
+const phraseTokens = (s) =>
+  ' ' +
+  s
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\d]+/gu, ' ')
+    .trim() +
+  ' '
+function scopedCards(kind) {
+  const { unit, lesson, pack } = courseFilters[kind]
+  if (!unit && !lesson && !pack) return null
+  const selected = new Set()
+  for (const i of scopeLessons(kind)) {
+    const m = modules[i]
+    if (pack && !Object.hasOwn(m.packs, pack)) continue
+    const members = pack ? m.packs[pack] : Object.values(m.packs).flat()
+    if (kind === 'words') {
+      for (const k of members) selected.add(k)
+      continue
+    }
+    if (!pack) {
+      for (const k of m.phrases) selected.add(k)
+      continue
+    }
+    const terms = new Set(members.map((k) => phraseTokens(cards[k].fr)))
+    for (const a of m.assignments)
+      if (members.includes(a.key)) for (const f of conjugated(a)) terms.add(phraseTokens(f.answer))
+    for (const k of m.phrases) {
+      const text = phraseTokens(cards[k].fr)
+      for (const term of terms)
+        if (text.includes(term)) {
+          selected.add(k)
+          break
+        }
+    }
   }
+  return selected
+}
+const confidenceLabels = { unknown: 'Unknown', weak: 'Weak', known: 'Known', strong: 'Strong' }
+function confidenceControl(kind) {
+  const choices = { all: 'All confidence levels', ...confidenceLabels }
   return `<select aria-label="Filter ${kind} by confidence" onchange="confidenceFilter['${kind}']=this.value;refreshLibrary('${kind}')">${Object.entries(
     choices,
   )
@@ -84,10 +182,7 @@ function confidenceControl(kind) {
 function matchesConfidence(k, kind) {
   const filter = confidenceFilter[kind]
   if (filter === 'all') return true
-  const { total, bars } = confidence(k)
-  if (!total) return filter === 'new'
-  if (filter === 'low') return bars <= 2
-  return bars === { developing: 3, high: 4, full: 5 }[filter]
+  return confidence(k).level === filter
 }
 function refreshLibrary(kind) {
   loaded[kind] = 50
@@ -101,7 +196,6 @@ function setLibrarySort(kind, value) {
 }
 function sortedLibrary(items, kind) {
   const order = libraryOrder[kind]
-  if (order === 'default') return items
   const field = order.replace(/^-/, ''),
     direction = order.startsWith('-') ? -1 : 1
   // Evaluate each score once, never in the comparison loop.
@@ -109,7 +203,7 @@ function sortedLibrary(items, kind) {
     const key = kind === 'words' ? item : item.key
     const c = cards[key]
     let rank
-    if (field === 'lesson') rank = lessonOrder.get(c.module)
+    if (field === 'lesson') rank = lessonOrder.get(c.module) ?? bandEnd.get(c.level)
     if (field === 'level') rank = levels.indexOf(c.level)
     if (field === 'confidence' || field === 'new') {
       const { right, total } = confidence(key)
@@ -133,18 +227,20 @@ function library(restore = false) {
     previous('libraryBack()') +
       head('Word library', libraryKeys.length + ' entries · Search by French, English or context.') +
       `<div class="filters libraryFilters"><select aria-label="Word group" onchange="libraryGroup=this.value;refreshLibrary('words')">${options(['All words', 'Nouns', 'Adjectives', 'Adverbs', 'Verbs', 'Other'], libraryGroup)}</select>
- <select aria-label="Word level" onchange="wordLevel=this.value;refreshLibrary('words')">${options(['All levels', ...levels], wordLevel)}</select>
+ <select aria-label="Word level" onchange="wordLevel=this.value;setCourseFilter('words')">${options(['All levels', ...levels], wordLevel)}</select>
  ${confidenceControl('words')} ${sortControl('words')}
- <input type="search" aria-label="Find a word" placeholder="Search French or English" oninput="libraryQuery=this.value;refreshLibrary('words')"></div><section id="results"></section>`,
+ <input type="search" aria-label="Find a word" placeholder="Search French or English" oninput="libraryQuery=this.value;refreshLibrary('words')"></div>${advancedFilters('words')}<section id="results"></section>`,
   )
   $('.filters input').value = libraryQuery
   renderWords()
 }
 function selection() {
+  const scope = scopedCards('words')
   const term = lookupText(libraryQuery.trim())
   return libraryKeys.filter((k, index) => {
     const c = cards[k]
     return (
+      (!scope || scope.has(k)) &&
       (libraryGroup === 'All words' || wordGroup(c) === libraryGroup) &&
       (wordLevel === 'All levels' || levels[wordBand(k)] === wordLevel) &&
       (!term || wordIndex()[index].some((x) => x.includes(term))) &&
@@ -164,14 +260,17 @@ function confidence(k) {
     }
   }
   const right = total - wrong
-  return { right, total, bars: total ? Math.ceil((5 * right) / total) : 0 }
+  const accuracy = right / total
+  const level = !total ? 'unknown' : accuracy <= 0.4 ? 'weak' : accuracy <= 0.6 ? 'known' : 'strong'
+  return { right, total, level }
 }
 function accuracyBars(k) {
-  const { right, total, bars } = confidence(k)
-  const label = total
-    ? 'Confidence · ' + right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
-    : 'Confidence · No attempts yet'
-  return `<span class="accuracyBars" role="img" title="${label}" aria-label="${label}">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= bars ? 'filled' : ''}"></i>`).join('')}</span>`
+  const { right, total, level } = confidence(k)
+  const detail = total
+    ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
+    : 'No attempts yet'
+  const label = 'Confidence · ' + confidenceLabels[level] + ' · ' + detail
+  return `<span class="accuracyBars" data-confidence="${level}" role="img" title="${label}" aria-label="${label}"><i></i><i></i><i></i></span>`
 }
 function librarySource(i) {
   if (i == null) return ''

@@ -41,6 +41,7 @@ grow grew grown
 hang hung
 have had
 hurt hurt
+hide hid hidden
 keep kept
 know knew known
 lead led
@@ -62,8 +63,10 @@ reread reread
 run ran run
 say said
 see saw seen
+seek sought
 sell sold
 send sent
+show showed shown
 sleep slept
 sow sowed sown
 speak spoke spoken
@@ -300,7 +303,8 @@ function equivalent(value, q) {
     .replace(/\s*'\s*/g, "'")
     .replace(/\s+/g, ' ')
   if (q.m === 1 || q.m === 6 || q.choices) return x
-  if (freeTranslation(q) && !q.context && translationKind(q) === 'sentence') x = frontedClause(x, q)
+  if (freeTranslation(q) && !q.context && translationKind(q) === 'sentence')
+    x = frontedClause(questionSpan(value, q), q)
   if (q.m === 0 || (q.m === 4 && !q.reverse)) {
     if (freeTranslation(q) && !q.context) x = expandAuxiliaries(x)
     x = x
@@ -327,15 +331,18 @@ function equivalent(value, q) {
       .replace(/\b(col|fav|flav|hon|lab)our/g, '$1or')
       .replace(/\bcentre\b/g, 'center')
       .replace(/\btravell(ed|ing)\b/g, 'travel$1')
-      .replace(/\b(organ|real|apolog|summar)is(e|ed|ing)\b/g, '$1iz$2')
+      .replace(
+        /\b(organ|real|apolog|summar|critic|pedestrian|emphas|recogn|special|minim|maxim|modern|author|priorit)is(e|ed|ing)\b/g,
+        '$1iz$2',
+      )
     if (cards[q.k]?.gender) x = x.replace(/^(the|an|a) /, '')
     if (cards[q.k]?.type === 'verb') x = x.replace(/^to /, '')
     if (cards[q.k]?.type === 'verb') x = senseEnglish(x, q)
     if (!q.form && !q.target && (q.phrase || cards[q.k]?.type === 'noun')) x = regionalEnglish(x, q)
   }
   if (q.m === 2 && !q.form && q.phrase) {
-    if (q.fr?.includes('?'))
-      x = questionOrder(x, value, freeTranslation(q) && !q.context && translationKind(q) === 'sentence')
+    if (q.fr?.includes('?') && !(freeTranslation(q) && !q.context && translationKind(q) === 'sentence'))
+      x = questionOrder(x, value)
     x = genderOpen(x, q)
   }
   if (!freeTranslation(q) || q.context) return x
@@ -374,7 +381,7 @@ function evaluateAnswer(q, value) {
     q.m,
     q.reverse,
     q.form?.answer,
-    value.includes('-') ? value.toLowerCase() : null,
+    /[?,—-]/.test(value) ? value.toLowerCase() : null,
     q.prompt,
     q.fr,
     q.hint,
@@ -390,7 +397,7 @@ function evaluateAnswer(q, value) {
   if (decisions.has(key)) return decisions.get(key)
   const x = equivalent(value, q)
   const normalized = refs.map((a) => equivalent(a, q))
-  const match =
+  let match =
     x &&
     refs.find((a, i) => {
       const expected = normalized[i]
@@ -399,6 +406,33 @@ function evaluateAnswer(q, value) {
       if (alignedActions(expected, x, q)) return true
       return (q.m === 2 ? alternateSubject(expected, q) : presentAlternative(expected, q)) === x
     })
+  // A separate pass keeps colloquial forms from masking a stricter grammar match.
+  if (!match && x && q.phrase && !q.context && freeTranslation(q) && translationKind(q) === 'sentence') {
+    const conversationalQuestion = { ...q, everyday: true }
+    const alt = equivalent(value, conversationalQuestion)
+    if (alt)
+      match = refs.find((a) => {
+        const ref = equivalent(a, conversationalQuestion)
+        return (
+          ref === alt || alignedActions(ref, alt, q) || (q.m === 2 && alternateSubject(ref, q) === alt)
+        )
+      })
+  }
+  if (!match && x && freeTranslation(q) && !q.context && translationKind(q) === 'sentence') {
+    const candidate = comparisonForm(value, q)
+    match = refs.find((a) => {
+      const reference = comparisonForm(a, q)
+      return (
+        !!reference &&
+        (reference === candidate ||
+          lexicalMatch(q, reference, candidate) ||
+          alignedActions(reference, candidate, q) ||
+          parallelSpans(q, reference, candidate) ||
+          parallelSpans(q, norm(a), norm(value)) ||
+          phrasingMatch(q, a, value))
+      )
+    })
+  }
   let verdict = 'incorrect',
     reason = ''
   if (match) {
@@ -406,7 +440,13 @@ function evaluateAnswer(q, value) {
     if (
       q.phrase &&
       [0, 2].includes(q.m) &&
-      ((!match.includes('?') && value.includes('?')) ||
+      ((!match.includes('?') &&
+        value.includes('?') &&
+        !(
+          q.m === 0 &&
+          /^(je voudrais|j'aimerais|je souhaiterais) /.test(norm(q.fr || '')) &&
+          /^(can|could|may) i (get|have) /.test(norm(value))
+        )) ||
         (match.includes('?') && /[.!]$/.test(value.trim()) && !value.includes('?')))
     )
       verdict = 'incorrect'

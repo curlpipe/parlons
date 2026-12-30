@@ -184,7 +184,7 @@ function presentAlternative(expected, q) {
     .match(/^(je|tu|il|elle|nous|vous|ils|elles) (\p{L}+)(?: |$)/u)
   if (
     !fr ||
-    /\b(?:every|each|always|often|usually|sometimes|never|rarely|now|currently|today|tomorrow|tonight|next|since|still|already|daily|weekly|normally|at the moment|these days|this (?:week|morning|afternoon|evening|year))\b/.test(
+    /\b(?:on (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)s|every|each|always|often|usually|sometimes|never|rarely|now|currently|today|tomorrow|tonight|next|since|still|already|daily|weekly|normally|at the moment|these days|this (?:week|morning|afternoon|evening|year))\b/.test(
       expected,
     )
   )
@@ -217,7 +217,7 @@ function presentAlternative(expected, q) {
       if (expected.startsWith(progressive + ' ')) return plain + expected.slice(progressive.length)
       // For the reverse direction require evidence of progressive usage in
       // the course, so stative verbs don't automatically gain an -ing form.
-      if (expected.startsWith(plain + ' ') && progressiveEvidence(ing[i]))
+      if (expected.startsWith(plain + ' ') && (gloss === 'work' || progressiveEvidence(ing[i])))
         return progressive + expected.slice(plain.length)
     }
   }
@@ -243,6 +243,9 @@ function progressiveEvidence(verb) {
 // singular, plural and article variants once, never a global thesaurus.
 // An English "lift" can become "elevator" only with French ascenseur.
 const regionalNouns = [
+  ['devis', 'estimate', 'quote'],
+  ['colocation', 'flat', 'apartment'],
+  ['prospectus', 'brochure', 'leaflet'],
   ['appartement', 'flat', 'apartment'],
   ['ascenseur', 'lift', 'elevator'],
   ['magasin', 'shop', 'store'],

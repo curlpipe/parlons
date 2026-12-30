@@ -64,9 +64,9 @@ const tourSteps = [
   ],
   [
     'lesson',
-    '.lessonSentences',
+    '[data-tour=sentence]',
     'Sentences',
-    'See the words and grammar working together. Cover the translation and see how much you understand.',
+    'Practise vocabulary in context here. To read the full list first, turn on “Show example sentences in lessons” in Settings.',
   ],
   [
     'lesson',

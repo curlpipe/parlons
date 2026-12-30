@@ -50,6 +50,7 @@ function morphologyIndex() {
       'futur simple',
       'conditionnel présent',
       'subjonctif présent',
+      'passé simple',
     ]) {
       const forms = row[tense]
       if (Array.isArray(forms)) forms.forEach((word, i) => add(fr, word, verb, tense, i))
@@ -67,19 +68,7 @@ function morphologyIndex() {
       const [past, pp = past] = englishParts[word] || [regularPast(word)]
       participles.add(pp)
       add(en, word, word, 'present')
-      add(
-        en,
-        word === 'be'
-          ? 'is'
-          : word === 'have'
-            ? 'has'
-            : /[^aeiou]y$/.test(word)
-              ? word.slice(0, -1) + 'ies'
-              : word + (/(ss|sh|ch|x|o|z|s)$/.test(word) ? 'es' : 's'),
-        word,
-        'present',
-        2,
-      )
+      add(en, thirdPerson(word), word, 'present', 2)
       add(en, past, word, 'past')
       add(en, pp, word, 'participle')
     }
@@ -89,10 +78,17 @@ function morphologyIndex() {
   morphology = { translations, fr, en, participles, base }
   return morphology
 }
+function thirdPerson(word) {
+  if (word === 'be') return 'is'
+  if (word === 'have') return 'has'
+  return /[^aeiou]y$/.test(word)
+    ? word.slice(0, -1) + 'ies'
+    : word + (/(ss|sh|ch|x|o|z|s)$/.test(word) ? 'es' : 's')
+}
 function regularPast(word) {
   if (/[^aeiou]y$/.test(word)) return word.slice(0, -1) + 'ied'
   const stem =
-    /^(admit|commit|infer|log|occur|omit|plan|prefer|refer|regret|submit|travel|stop|drop|shop|skip|trap|fit)$/.test(
+    /^(admit|permit|commit|infer|log|occur|omit|plan|prefer|refer|regret|submit|travel|step|stop|drop|shop|skip|trap|fit)$/.test(
       word,
     )
       ? word + word.at(-1)
@@ -104,7 +100,7 @@ function expandAuxiliaries(text) {
     .replace(/\b(there|who|what|where|that|how|when)'ll\b/g, '$1 will')
     .replace(/\b(would|should|could|might|must)'ve\b/g, '$1 have')
     .replace(
-      /\b(i|we|you|they|he|she|it)'d (?=((?:(?:already|never|just|barely|hardly|often|still|really|gladly|quite|first) )*)([a-z]+))/g,
+      /\b(i|we|you|they|he|she|it)'d (?=((?:(?:already|never|just|barely|hardly|often|simply|still|really|gladly|quite|first) )*)([a-z]+))/g,
       (all, who, adverbs, word) => {
         const { participles, base } = morphologyIndex()
         if (
@@ -126,7 +122,11 @@ function expandAuxiliaries(text) {
           word === 'been' ||
           word === 'got' ||
           word === 'gone' ||
-          (adv && morphologyIndex().participles.has(word))
+          (adv &&
+            (morphologyIndex().participles.has(word) ||
+              verbAlternatives()[0]
+                .get(word)
+                ?.some((v) => v.slot === 3)))
         )
           return who + ' has '
         return who + ' is '
@@ -152,9 +152,11 @@ function obligation(text, q) {
     /[,;?!]/.test(q.fr)
   )
     return text
-  const m = text.match(/^(je|tu|il|elle|on|nous|vous|ils|elles) (\p{L}+) (\p{L}+)( .*)?$/u)
+  const m = text.match(
+    /^(je|tu|il|elle|on|nous|vous|ils|elles) (\p{L}+) ((?:nous |vous |lui |leur |me |te )?)(\p{L}+)( .*)?$/u,
+  )
   if (!m) return text
-  const [, who, modal, lemma, rest = ''] = m
+  const [, who, modal, object, lemma, rest = ''] = m
   const index = frSubjects.indexOf(who.replace(/^elle/, 'il').replace(/^on$/, 'il'))
   const forms = advice ? verbs.devoir?.['conditionnel présent'] : obligationForms
   if (forms?.[index] !== modal || !Object.hasOwn(verbs, lemma)) return text
@@ -163,7 +165,7 @@ function obligation(text, q) {
   return (
     (advice ? 'il faudrait ' : 'il faut ') +
     (/^(il|elle|on)/.test(who) ? "qu'" : 'que ') +
-    frenchSubject(who, form) +
+    frenchSubject(who, object + form) +
     rest
   )
 }
@@ -242,13 +244,19 @@ const openingsFR = [
   [/^(?:we would like|we'd like) /, /^nous (?:aimerions|voudrions) /, 'nous voudrions '],
 ]
 function grammarKey(x, q) {
+  x = referenceSubject(x, q)
   if (translationKind(q) === 'idiom') return x
   x = coursePattern(x, q)
   if (translationKind(q) !== 'sentence') return x
   const source = norm((q.m === 2 ? q.prompt : q.fr) || '')
+  if (q.everyday) x = q.m === 2 ? everydayFrenchForms(x, source, q) : everydayEnglishForms(x, source, q)
   const rules = q.m === 2 ? openingsFR : openingsEN
   for (const [guard, pattern, replacement] of rules)
     if (guard.test(source)) x = x.replace(pattern, replacement)
+  if (q.everyday) x = everydayQuantity(clockReading(x, q.m === 2), q.m === 2)
+  x = measurements(x, q.m === 2)
+  x = q.m === 2 ? frenchPredicates(x, source, q) : englishPredicates(x, source)
+  if (q.m === 2 && q.fr?.includes('?')) x = questionFrames(x, source)
   if (q.m === 2) x = genderOpen(timeAdjunct(x, true), q)
   if (q.m === 2) x = obligation(frenchClauses(x, q, source), q)
   else if (
@@ -278,46 +286,47 @@ function grammarKey(x, q) {
     x = x.replace(/^(?:selon moi|à mon avis|à mon sens) /, 'à mon avis ')
   if (q.m === 0) x = englishClauses(x, source)
   x = durationOrder(possessionAndRequests(x, q, source), q)
-  return senseKey(
+  x = q.m === 2 ? frenchConstructions(x, source, q) : englishConstructions(x, source)
+  if (q.everyday) x = senseKey(x, source, q.m === 2 ? 1 : 0, true)
+  const comparable = senseKey(
     q.m === 2 ? frenchSyntax(x, source) : englishSyntax(x, source),
     source,
     q.m === 2 ? 1 : 0,
   )
+  if (!q.everyday) return comparable
+  const sequence = everydayOrder(comparable, q.m === 2)
+  return q.m === 2
+    ? spokenOrder(conversationalFrench(sequence, source, q), source, q)
+    : everydayRequests(conversationalEnglish(sequence, source, q), source, q)
 }
 
 // Productive lexical alternations are restricted by the source lemma.
 // Keep inflections in separate columns so a synonym never changes tense.
-const verbSenses = [
-  ['acheter', 'buy buys buying bought bought', 'purchase purchases purchasing purchased purchased'],
-  ['réserver', 'book books booking booked booked', 'reserve reserves reserving reserved reserved'],
-  ['commencer', 'start starts starting started started', 'begin begins beginning began begun'],
-  ['choisir', 'choose chooses choosing chose chosen', 'select selects selecting selected selected'],
-  ['réparer', 'repair repairs repairing repaired repaired', 'fix fixes fixing fixed fixed'],
-  [
-    'fabriquer',
-    'manufacture manufactures manufacturing manufactured manufactured',
-    'make makes making made made',
-  ],
-  [
-    'permettre',
-    'allow allows allowing allowed allowed',
-    'permit permits permitting permitted permitted',
-  ],
-  ['habiter', 'live lives living lived lived', 'reside resides residing resided resided'],
-  ['vérifier', 'verify verifies verifying verified verified', 'check checks checking checked checked'],
-]
-const lexicalForms = new Map()
-for (const [lemma, ...columns] of verbSenses) {
-  const forms = columns.map((col) => col.split(' ').map((t) => t.replaceAll('_', ' ')))
-  // Where past and participle are identical on one side, disambiguate by
-  // the preceding auxiliary at match time.
-  lexicalForms.set(lemma, forms)
+// These pairs also support isolated verb cards, where no sentence
+// context is available. Generate their inflections with the grammar index.
+const verbSenses = new Map([
+  ['acheter', ['buy', 'purchase']],
+  ['réserver', ['book', 'reserve']],
+  ['commencer', ['start', 'begin']],
+  ['choisir', ['choose', 'select']],
+  ['réparer', ['repair', 'fix']],
+  ['fabriquer', ['manufacture', 'make']],
+  ['permettre', ['allow', 'permit']],
+  ['habiter', ['live', 'reside']],
+  ['vérifier', ['verify', 'check']],
+])
+function lexicalFamily(lemma) {
+  return verbSenses.get(lemma)?.map((word) => {
+    const [past, participle = past] = englishParts[word] || [regularPast(word)]
+    const stem = /^(begin|permit)$/.test(word) ? word + word.at(-1) : word.replace(/e$/, '')
+    return [word, thirdPerson(word), stem + 'ing', past, participle]
+  })
 }
 function senseEnglish(x, q) {
   if (q.form || q.target || q.choices || q.context || q.m !== 0) return x
   const card = cards[q.k]
   if (card?.type === 'verb') {
-    const family = lexicalForms.get(card.fr)
+    const family = lexicalFamily(card.fr)
     if (family?.some((row) => card.en.includes(row[0])) && family.some((row) => row[0] === x))
       return family[0][0]
   }
@@ -330,7 +339,7 @@ function senseEnglish(x, q) {
   const modal =
     ['vouloir', 'devoir', 'pouvoir', 'aller', 'aimer'].some((v) =>
       ['present', 'conditionnel présent'].some((t) => verbs[v]?.[t]?.[index] === start[2]),
-    ) && lexicalForms.has(start[3])
+    ) && verbSenses.has(start[3])
   const lemma = perfect || modal ? start[3] : start[2]
   if (!lemma) return x
 
@@ -345,7 +354,7 @@ function senseEnglish(x, q) {
             : t.index === index && t.tense !== 'subjonctif présent',
         )
   if (!readings?.length || new Set(readings.map((t) => t.lemma)).size !== 1) return x
-  const forms = lexicalForms.get(readings[0].lemma)
+  const forms = lexicalFamily(readings[0].lemma)
   if (!forms) return x
   const head = x.match(
     /^(?:i|you|he|she|it|we|they) (?:(?:would like to|want to|wants to|have to|has to|must|can|could|am going to|are going to|is going to|will|would|have|has|had|am|is|are|was|were|did not|do not|does not) )?/,
@@ -445,6 +454,7 @@ function clause(text, fr) {
         : /^(no|not|never|nobody|nothing|neither|cannot|without)$/
       ).test(w),
     )
+    .map((w) => (w === 'cannot' ? 'not' : w))
     .join(' ')
   const quantities = value.match(/−?\d+(?:[.,]\d+)?/g)?.join('|') || ''
   const time = words
@@ -565,12 +575,32 @@ function completedEvent(x, source) {
     .replace(/^j'/, 'je ')
     .match(/^(je|tu|il|elle|on|nous|vous|ils|elles) (ai|as|a|avons|avez|ont) (\p{L}+)(?: |$)/u)
   if (
-    !start ||
     /\b(?:hier|depuis|quand|avant|après|puis|alors|enfin|ensuite|déjà|dernier|dernière|matin|soir|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche|pendant|fois)\b|\d/.test(
       source,
     )
   )
     return x
+  if (!start) {
+    // A completed passive question or a reflexive injury, without a date.
+    if (/^(?:qu'est ce qui|qui|quoi) a été /.test(source))
+      return x.replace(/^(what|who) has been (\w+)$/, '$1 was $2')
+    if (
+      !/^(?:je me suis|tu t'es|il s'est|elle s'est|nous nous sommes|vous vous êtes|ils se sont|elles se sont) /.test(
+        source,
+      )
+    )
+      return x
+    return x.replace(
+      /^(i|you|we|they|he|she) (have|has) (\w+) ((?:my|your|our|their|his|her) \w+)$/,
+      (all, who, aux, pp, object) => {
+        if ((aux === 'has') !== /^(he|she)$/.test(who)) return all
+        const past =
+          Object.values(englishParts).find((forms) => forms.at(-1) === pp)?.[0] ||
+          (pp.endsWith('ed') ? pp : null)
+        return past ? who + ' ' + past + ' ' + object : all
+      },
+    )
+  }
   const match = x.match(
     /^(i|we|they|you|he|she) (has |have )?([a-z]+)( (?:the|a|an|my|our|your|her|his|this|their|these|that) [a-z]+(?: [a-z]+)?)$/,
   )
@@ -744,6 +774,8 @@ function isNumberMismatch(a, b, fr) {
 // Requiring an intact noun phrase keeps the recipient attached to the
 // same action, without swapping arguments across clause boundaries.
 function objectOrder(text) {
+  if (text.endsWith(' please') && !text.endsWith(' please please'))
+    return objectOrder(text.slice(0, -7)) + ' please'
   return text.replace(
     /\b(give|gives|gave|given|giving|send|sends|sent|sending|show|shows|showed|shown|showing|lend|lends|lent|lending|offer|offers|offered|offering|bring|brings|brought|bringing|hand|hands|handed|handing|pass|passes|passed|passing) (me|you|him|her|us|them) ((?:a|an|the|this|that|these|those|my|your|our|their) (?:[\p{L}]+ ){0,2}[\p{L}]+)$/u,
     (all, verb, to, object) =>

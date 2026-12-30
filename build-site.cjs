@@ -28,6 +28,8 @@ function bundle(entry, out, globalName) {
   })
 }
 
+for (const file of ['WordNet.txt', 'CeCILL-C.html', 'README.md', 'senses.json'])
+  copy('data/lexicon/' + file)
 bundle('src/main.jsx', 'application.js', 'Parlons')
 bundle('src/welcome/progress.js', 'welcome-progress.js')
 
@@ -55,11 +57,7 @@ copy('src/load.js', 'load.js')
 // Keep this order explicit until the remaining exercises are converted to components.
 const engine = [
   'content/icons',
-  'engine/verbs',
-  'engine/translations',
-  'engine/grammar',
-  'engine/alternatives',
-  'engine/answers',
+  ...require('./scripts/answer-files.cjs').map((name) => 'engine/' + name),
   'engine/practice',
   'engine/progress',
   'screens/path',
@@ -82,6 +80,9 @@ const engine = [
 write(
   'exercises.js',
   'const {modules,cards,verbs,idioms}=course;\n' +
+    'const lexicalEdges=' +
+    JSON.stringify(JSON.parse(read('data/lexicon/senses.json'))) +
+    ';\n' +
     engine.map((name) => read('src/' + name + '.js')).join('\n;\n'),
 )
 write(

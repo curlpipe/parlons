@@ -30,7 +30,7 @@ module.exports = function buildCourse(read) {
       const { french: fr, english, type, gender, plural, context, explanation, level } = row
       cards[key] = {
         fr,
-        en: word ? english : [english],
+        en: word ? english : [english, ...(row.acceptedEnglish || [])],
         type,
         gender,
         plural,
@@ -62,7 +62,7 @@ module.exports = function buildCourse(read) {
           id,
           number,
           level: band + 1,
-          title: 'Unit ' + number + ' · ' + title,
+          title: 'Unit ' + number + ' · ' + (row.unitTitle || title),
           core: [],
           extra: [],
         }
@@ -114,6 +114,7 @@ module.exports = function buildCourse(read) {
         keys,
         phrases,
         notes: row.notes,
+        diagram: row.diagram,
         culture: row.culture,
         assignments,
         verbs: [...new Set(assignments.map((x) => x.verb))],

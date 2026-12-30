@@ -8,7 +8,9 @@ function addEntry(type, l, fr, en, extra = {}) {
     fr,
     en,
     index: entries.length,
-    search: lookupText([fr, en, extra.example || '', extra.title || ''].join('|')),
+    search: lookupText(
+      [fr, ...(cards[extra.key]?.en || [en]), extra.example || '', extra.title || ''].join('|'),
+    ),
     ...extra,
   })
 }
@@ -41,18 +43,20 @@ function browseExpressions(restore = false) {
       ) +
       `<div class="filters libraryFilters">
  <select aria-label="Expression type" onchange="refGroup=this.value;refreshLibrary('expressions')">${options(['All types', 'Idioms', 'Expressions', 'Sentences'], refGroup)}</select>
- <select aria-label="Expression level" onchange="refBand=this.value;refreshLibrary('expressions')">${options(['All levels', ...levels], refBand)}</select>
+ <select aria-label="Expression level" onchange="refBand=this.value;setCourseFilter('expressions')">${options(['All levels', ...levels], refBand)}</select>
  ${confidenceControl('expressions')} ${sortControl('expressions')}
- <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;refreshLibrary('expressions')"></div><section id="results"></section>`,
+ <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;refreshLibrary('expressions')"></div>${advancedFilters('expressions')}<section id="results"></section>`,
   )
   $('.filters input').value = refQuery
   renderEntries()
 }
 function renderEntries() {
+  const scope = scopedCards('expressions')
   const term = lookupText(refQuery.trim())
   const filtered = sortedLibrary(
     expressionIndex().filter(
       (e) =>
+        (!scope || scope.has(e.key)) &&
         (refGroup === 'All types' || refGroup === e.type) &&
         (refBand === 'All levels' || levels[e.l] === refBand) &&
         e.search.includes(term) &&

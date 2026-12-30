@@ -212,11 +212,11 @@ function Confidence() {
     const tried = new Set(Object.keys(db.history).map((k) => k.split('|')[0]))
     for (const k of tried) {
       if (!cards[k]) continue
-      const { bars, total } = confidence(k)
-      if (!total) continue
+      const { level } = confidence(k)
+      if (level === 'unknown') continue
       const row = rows[isPhrase(k) ? 'expressions' : 'words']
-      if (bars <= 2) row[0].push(k)
-      else row[bars === 3 ? 1 : 2]++
+      if (level === 'weak') row[0].push(k)
+      else row[level === 'known' ? 1 : 2]++
     }
     return rows
   }, [])
@@ -233,7 +233,8 @@ function Confidence() {
             ))}
           </div>
           <small>
-            {low.length} low · {mid} at 3 bars · {high} at 4–5 bars
+            {confidenceLabels.weak} ({low.length}) · {confidenceLabels.known} ({mid}) ·{' '}
+            {confidenceLabels.strong} ({high})
           </small>
           {low.length > 0 && (
             <button className="link" onClick={() => practiseCards(low, 'Low confidence')}>

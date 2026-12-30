@@ -422,4 +422,526 @@ for (const [fr, en, m, good, bad] of [
   check(question, bad, false)
   if (good !== question.answers[0]) check({ ...question, m: 1 }, good, false)
 }
+// Independent transfer and minimal-pair checks for compositional rules.
+for (const [fr, en, m, valid, wrong] of [
+  ['Où est-ce que tu vas ?', 'Where are you going?', 2, 'Où vas-tu ?', 'Où va-t-il ?'],
+  [
+    'Excusez-moi, que voulez-vous acheter ?',
+    'Excuse me, what do you want to buy?',
+    2,
+    "Excusez-moi, qu'est-ce que vous voulez acheter ?",
+    "Excusez-moi, qu'est-ce que vous voulez vendre ?",
+  ],
+  [
+    'Cette robe est-elle chère ?',
+    'Is this dress expensive?',
+    2,
+    'Cette robe est chère ?',
+    'Cette robe est-il chère ?',
+  ],
+  [
+    'Ces enfants parlent français ?',
+    'Do these children speak French?',
+    2,
+    'Ces enfants parlent-ils français ?',
+    'Ces enfants parlent-elles français ?',
+  ],
+  [
+    'Il est deux heures moins dix.',
+    "It's ten to two.",
+    2,
+    'Il est une heure cinquante.',
+    'Il est deux heures dix.',
+  ],
+  ['Il est dix heures moins cinq.', "It's five to ten.", 0, "It's 9:55.", "It's 10:05."],
+  [
+    'La taxe est de trois virgule cinq pour cent.',
+    'The tax is 3.5%.',
+    2,
+    'La taxe est de 3,5 %.',
+    'La taxe est de 35 %.',
+  ],
+  [
+    'Il y a cent élèves.',
+    'There are a hundred students.',
+    0,
+    'There are 100 students.',
+    'There are 10 students.',
+  ],
+  [
+    'Il faut que tu te prépares.',
+    'You have to get ready.',
+    2,
+    'Tu dois te préparer.',
+    'Tu dois me préparer.',
+  ],
+  [
+    'Je devrais me lever tôt.',
+    'I should get up early.',
+    2,
+    'Il faudrait que je me lève tôt.',
+    'Il faudrait que je me levais tôt.',
+  ],
+  [
+    'Le chef prépare les repas.',
+    'The chef prepares the meals.',
+    2,
+    'Les repas sont préparés par le chef.',
+    'Les repas sont préparé par le chef.',
+  ],
+  [
+    'La fille adore le garçon.',
+    'The girl loves the boy.',
+    2,
+    'Le garçon est adoré par la fille.',
+    'La fille est adorée par le garçon.',
+  ],
+  [
+    'Le chat poursuit le chien.',
+    'The cat chases the dog.',
+    2,
+    'Le chien est poursuivi par le chat.',
+    'Le chat est poursuivi par le chien.',
+  ],
+  [
+    'La maison est vendue par la banque.',
+    'The bank sells the house.',
+    0,
+    'The house is sold by the bank.',
+    'The bank is sold by the house.',
+  ],
+  [
+    'Elle commence et termine le travail.',
+    'She starts and finishes the work.',
+    0,
+    'She begins and completes the work.',
+    'She began and completes the work.',
+  ],
+  [
+    'Je vous conseille ce livre.',
+    'I recommend this book to you.',
+    2,
+    'Je vous recommande ce livre.',
+    'Je vous recommandez ce livre.',
+  ],
+  ['Il parle avec moi.', 'He speaks to me.', 2, 'Il parle avec moi.', 'Il parles avec moi.'],
+  [
+    'Elle a annulé sa visite.',
+    'She cancelled her visit.',
+    0,
+    'She canceled her visit.',
+    'She cancels her visit.',
+  ],
+  [
+    'Ils sont arrivés hier soir.',
+    'They arrived last night.',
+    2,
+    'Hier soir, ils sont arrivés.',
+    'Hier soir, elles sont arrivée.',
+  ],
+  [
+    'Si tu acceptes, je signerai.',
+    'If you agree, I will sign.',
+    0,
+    'I will sign if you agree.',
+    'You will sign if I agree.',
+  ],
+  [
+    'Nous avons perdu le contrat.',
+    'We have lost the contract.',
+    2,
+    'On a perdu le contrat.',
+    'On avons perdu le contrat.',
+  ],
+  ['Tu as vu le film ?', 'Have you seen the movie?', 2, "T'as vu le film ?", "T'avais vu le film ?"],
+  ['Elle est née ici.', 'She was born here.', 2, 'Elle naquit ici.', 'Elle est né ici.'],
+  [
+    'Il veut réserver un appartement.',
+    'He wants to book a flat.',
+    0,
+    'He wants to reserve an apartment.',
+    'He wants to reserve a apartment.',
+  ],
+  [
+    'Elles se sont vues hier.',
+    'They saw each other yesterday.',
+    2,
+    'Hier, elles se sont vues.',
+    'Hier, elles se sont vus.',
+  ],
+  [
+    'Ayant accepté la demande, il a signé.',
+    'Having accepted the request, he signed.',
+    0,
+    'After accepting the request, he signed.',
+    'Before accepting the request, he signed.',
+  ],
+  [
+    'Quelque difficile que ce soit, il faut essayer.',
+    'However hard it may be, we must try.',
+    0,
+    'No matter how hard it is, we have to try.',
+    'No matter how hard it was, we have to try.',
+  ],
+  [
+    'Le résultat est surprenant.',
+    'The result is surprising.',
+    2,
+    'Le résultat est étonnant.',
+    'Le résultat est étonnante.',
+  ],
+  [
+    'Les nouvelles sont inquiétantes.',
+    'The news is worrying.',
+    2,
+    'Les nouvelles sont préoccupantes.',
+    'Les nouvelles sont préoccupante.',
+  ],
+  [
+    'Le rapport cache les erreurs.',
+    'The report hides the errors.',
+    0,
+    'The report hides the mistakes.',
+    'The report hides the mistake.',
+  ],
+  [
+    'Nous pouvons nous rencontrer ici.',
+    'We can meet here.',
+    2,
+    'On peut se rencontrer ici.',
+    'On peuvent se rencontrer ici.',
+  ],
+  [
+    'Je vous ai demandé de partir.',
+    'I asked you to leave.',
+    2,
+    'Je vous ai demandé de partir.',
+    "Vous m'avez demandé de partir.",
+  ],
+]) {
+  const q = phrase(fr, en, m)
+  check(q, valid)
+  check(q, wrong, false)
+  if (valid !== q.answers[0]) check({ ...q, m: 1 }, valid, false)
+}
+
+// Check all presentative cards, including contractions and changes of person or time.
+const presentative = /^(?:this is|that is|it is|it's|that's) /i
+for (const [id, c] of Object.entries(data.cards)) {
+  if (c.kind !== 'phrase' || !/^c'est /i.test(c.fr) || !presentative.test(c.en[0])) continue
+  const q = { ...phrase(c.fr, c.en[0], 0, c.type), phraseKey: id, answers: c.en }
+  for (const head of ['This is', 'It is', "It's", 'That is', "That's"])
+    check(q, c.en[0].replace(presentative, head + ' '))
+  for (const head of ['He is', 'They are', 'It was'])
+    check(q, c.en[0].replace(presentative, head + ' '), false)
+}
+check(phrase("C'est impossible.", "It's impossible."), 'This is possible.', false)
+check(phrase("C'est mon vélo.", 'This is my bike.'), 'It is my bike.')
+check(phrase("C'est mon vélo.", 'This is my bike.'), 'It is your bike.', false)
+check(phrase('Il est tard.', "It's late."), 'This is late.', false)
+check(phrase('Cette maison-ci est blanche.', 'This house is white.'), 'That house is white.', false)
+check(phrase('Je vis seul.', 'I live alone.', 2), 'Je habite seul.', false)
+// Transfer probes outside the four course samples.
+for (const [fr, en, m, good, bad] of [
+  ['Nous jouons au tennis.', 'We play tennis.', 2, 'On joue au tennis.', 'On jouons au tennis.'],
+  ['Nous allons au parc.', 'We go to the park.', 2, 'On va au parc.', 'On allait au parc.'],
+  [
+    'Je voudrais une soupe.',
+    "I'd like some soup.",
+    2,
+    'Je souhaiterais une soupe.',
+    'Je souhaite une soupe.',
+  ],
+  ['Il répare le vélo.', 'He repairs the bike.', 0, 'He fixes the bicycle.', 'He fixed the bicycle.'],
+  ['Elle garde la clé.', 'She keeps the key.', 2, 'Elle conserve la clé.', 'Elle conservait la clé.'],
+  [
+    'Il vit dans le nord de la France.',
+    'He lives in the north of France.',
+    0,
+    'He lives in northern France.',
+    'He lives in southern France.',
+  ],
+  [
+    'Elle part le 12 mars.',
+    'She leaves on March 12th.',
+    0,
+    'She leaves on March 12.',
+    'She leaves on March 13.',
+  ],
+  [
+    'Je crains que Paul ne soit malade.',
+    "I'm afraid Paul is sick.",
+    2,
+    'Je crains que Paul soit malade.',
+    'Je crains que Paul ne soit pas malade.',
+  ],
+]) {
+  const q = phrase(fr, en, m)
+  check(q, good)
+  check(q, bad, false)
+}
+// Everyday forms must transfer to new complements without losing
+// quantities, tense, agreement or the distinction between speech and dictation.
+for (const [fr, en, m, good, bad] of [
+  [
+    'Vous avez une chambre pour mardi ?',
+    'Do you have a room for Tuesday?',
+    2,
+    'Auriez-vous une chambre pour mardi ?',
+    'Auriez-vous une chambre pour lundi ?',
+  ],
+  [
+    'Je vais acheter un dictionnaire.',
+    "I'm going to buy a dictionary.",
+    0,
+    "I'm planning to buy a dictionary.",
+    'I was planning to buy a dictionary.',
+  ],
+  ['Je vais visiter Lyon.', "I'm going to visit Lyon.", 2, 'Je visiterai Lyon.', 'Je visiterais Lyon.'],
+  [
+    "Je n'aime pas les bananes.",
+    "I don't like bananas.",
+    0,
+    "I'm not keen on bananas.",
+    "I'm keen on bananas.",
+  ],
+  [
+    "Je n'aime pas les bananes.",
+    "I don't like bananas.",
+    2,
+    "J'aime pas les bananes.",
+    "J'aime les bananes.",
+  ],
+  [
+    'Il est neuf heures et quart.',
+    "It's quarter past nine.",
+    0,
+    "It's nine fifteen.",
+    "It's fifteen to nine.",
+  ],
+  ['Il est neuf heures et quart.', "It's quarter past nine.", 2, 'Il est 9 h 15.', 'Il est 9 h 45.'],
+  [
+    'Nous avons un portable.',
+    'We have a mobile phone.',
+    0,
+    'We have a cell phone.',
+    'We had a cell phone.',
+  ],
+  [
+    'Où est la station de métro ?',
+    "Where's the metro station?",
+    0,
+    'Where is the subway station?',
+    'Where is the bus station?',
+  ],
+  ['Tu prends du café ?', 'Do you have coffee?', 2, 'Vous prenez du café ?', 'Vous prenons du café ?'],
+]) {
+  const q = phrase(fr, en, m)
+  check(q, good)
+  check(q, bad, false)
+}
+check(phrase("Je n'aime pas les bananes.", "I don't like bananas.", 1), "J'aime pas les bananes.", false)
+const owners = data.cards.s3320
+const rental = { ...phrase(owners.fr, owners.en[0]), phraseKey: 's3320', answers: owners.en }
+check(rental, 'We are the landlords.')
+check(rental, 'We are the tenants.', false)
+check(rental, 'They are the landlords.', false)
+check(rental, 'We are not the landlords.', false)
+check(
+  phrase('Nous sommes les propriétaires de ce vélo.', "We're the owners of this bike."),
+  'We are the landlords of this bike.',
+  false,
+)
+// Generalisation checks use different objects and speakers from the benchmarks.
+for (const [fr, en, m, yes, no] of [
+  [
+    'Elle vient d’acheter un manteau.',
+    'She has just bought a coat.',
+    0,
+    "She's just purchased a coat.",
+    "She's just sold a coat.",
+  ],
+  [
+    'Pourriez-vous ouvrir la fenêtre ?',
+    'Could you open the window?',
+    0,
+    'Would you mind opening the window?',
+    'Would you mind closing the window?',
+  ],
+  [
+    'Tu veux visiter le château ?',
+    'Do you want to visit the castle?',
+    0,
+    'Do you feel like visiting the castle?',
+    'Do you feel like visiting the church?',
+  ],
+  [
+    'Le train est en retard.',
+    'The train is late.',
+    2,
+    'Le train, il est en retard.',
+    'Le train, elle est en retard.',
+  ],
+  [
+    'Elle ne parle pas italien.',
+    'She does not speak Italian.',
+    2,
+    'Elle parle pas italien.',
+    'Elle parle italien.',
+  ],
+  [
+    'Tu veux du lait ? — Non, merci.',
+    'Would you like some milk? — No, thanks.',
+    0,
+    'Would you like some milk? — Nope, thank you.',
+    'Would you like some milk? — Yes, thanks.',
+  ],
+  [
+    'Vous cherchez la gare ?',
+    'Are you looking for the station?',
+    2,
+    'Est-ce que tu cherches la gare ?',
+    'Est-ce que tu cherchais la gare ?',
+  ],
+]) {
+  const q = phrase(fr, en, m)
+  check(q, yes)
+  check(q, no, false)
+  check({ ...q, m: 1, answers: [fr] }, yes, false)
+}
+// A cue for an English paraphrase isn't a family of French synonyms.
+check(phrase('Nous partons lundi soir.', 'We leave Monday night.', 2), 'Nous partons jeudi soir.', false)
+check(phrase('La route est dangereuse.', 'The road is dangerous.', 2), 'La route est dangereux.', false)
+// Answer Lab reports. Pair each accepted expression with a meaning change.
+for (const [fr, en, yes, no] of [
+  [
+    'Nous allons voir un film samedi.',
+    "We're going to see a film on Saturday.",
+    "We're gonna see a film on Saturday",
+    "We're gonna see a film on Sunday",
+  ],
+  ['Désolé, je ne peux pas.', "Sorry, I can't.", 'Sorry, I am not able to', 'Sorry, I am able to'],
+  ['Je peux les essayer ?', 'Can I try them on?', 'Can I try them', 'Can I try it?'],
+  [
+    'Il reste des œufs ? — Oui, il en reste deux.',
+    'Are there any eggs left? — Yes, there are two left.',
+    'Are there any eggs left over? yes there are two left',
+    'Are there any eggs left over? yes there are three left',
+  ],
+  [
+    'Il peut venir ce soir.',
+    'He can come tonight.',
+    'He is able to come tonight.',
+    'He was able to come tonight.',
+  ],
+  [
+    'Je vais faire du pain.',
+    'I am going to make bread.',
+    "I'm gonna make bread.",
+    "I'm gonna buy bread.",
+  ],
+]) {
+  const q = phrase(fr, en)
+  check(q, yes)
+  check(q, no, false)
+  check({ ...q, m: 1, answers: [fr] }, yes, false)
+}
+const search = phrase('Je cherche une chambre.', "I'm looking for a room.", 2)
+check(search, "Je suis à la recherche d'une chambre.")
+check(search, 'Je suis à la recherche de de la chambre.', false)
+check(
+  phrase('Je cherche de la farine.', "I'm looking for flour.", 2),
+  'Je suis à la recherche de de la farine.',
+  false,
+)
+// Perturb a single feature of the reference without changing the source.
+const contrasts = [
+  [
+    ['tomorrow', 'yesterday'],
+    ['today', 'tomorrow'],
+    ['two', 'three'],
+    ['before', 'after'],
+    ['morning', 'evening'],
+    ['never', 'always'],
+    ['he', 'she'],
+    ['we', 'they'],
+    ['my', 'your'],
+    ['is', 'was'],
+    ['are', 'were'],
+    ['would', 'will'],
+    ['could', 'must'],
+    ['not ', ''],
+  ],
+  [
+    ['demain', 'hier'],
+    ['deux', 'trois'],
+    ['une heure', 'deux heures'],
+    ['lundi', 'samedi'],
+    ['matin', 'soir'],
+    ['il', 'elle'],
+    ['nous', 'vous'],
+    ['toujours', 'jamais'],
+    ['mon', 'ton'],
+    ['ma', 'ta'],
+  ],
+]
+for (const [, id] of require('./lessons.json')) {
+  const card = data.cards[id]
+  for (const m of [0, 2]) {
+    const q = { ...phrase(card.fr, card.en[0], m), phraseKey: id }
+    for (const [a, b] of contrasts[m / 2]) {
+      const changed = q.answers[0].replace(new RegExp('\\b' + a + '\\b', 'i'), b)
+      if (changed === q.answers[0]) continue
+      check(q, changed, false)
+      break
+    }
+  }
+}
+// Formerly labelled valid by the paraphrase generator.
+for (const [id, m, value] of [
+  ['s304', 2, 'Je suis à la recherche de du tofu.'],
+  ['s3731', 2, 'Je suis à la recherche de de la coriandre fraîche.'],
+  ['s3416', 0, "Are you planning to Susie's party?"],
+  ['s3416', 0, "Do you plan to Susie's party?"],
+  ['s1477', 2, "Ce dont j'ai besoin, c'est d'un peu de temps à mon avis."],
+  ['s1477', 2, "Ce dont j'ai besoin, c'est d'un peu de temps selon moi."],
+  ['s1477', 2, "Ce dont j'ai besoin, c'est d'un peu de temps à mon sens."],
+  ['s2251', 2, "Je dirais que c'est un peu serré à mon avis."],
+  ['s2251', 2, "Je dirais que c'est un peu serré selon moi."],
+]) {
+  const c = data.cards[id]
+  check({ ...phrase(c.fr, c.en[0], m), phraseKey: id }, value, false)
+}
+// Reviewed learner reports with contrastive examples.
+for (const [id, yes, no] of [
+  ['s406', 'What is it that he said?', 'What is it that she said?'],
+  ['s407', 'Did it please you?', 'Did you please it?'],
+  ['s455', 'What a scare', 'What a shame!'],
+  ['s429', 'We were living in the countryside', 'We are living in the countryside'],
+  [
+    's449',
+    'The day we left, it was lovely weather. The day before, it was still snowing',
+    'The day we left, it was lovely weather. The day before, it had stopped snowing',
+  ],
+  ['s2259', "I wouldn't say no to seconds", "I wouldn't say no to a first helping"],
+]) {
+  const c = data.cards[id],
+    q = { ...phrase(c.fr, c.en[0]), phraseKey: id }
+  check(q, yes)
+  check(q, no, false)
+}
+// Article agreement still applies to synonyms.
+for (const [id, value] of [
+  ['s3208', 'Is there an subway station near here?'],
+  ['s3208', 'Is there an metro station near here?'],
+  ['s2096', 'In theory, you can have an mistake corrected.'],
+  ['s3021', "I don't care if he's in the hot seat. I want him to have an chance to respond."],
+  [
+    's2514',
+    "I don't want to pay a extra charge. — Without an explicit clause, that surcharge cannot be demanded.",
+  ],
+]) {
+  const c = data.cards[id]
+  check({ ...phrase(c.fr, c.en[0]), phraseKey: id }, value, false)
+}
 console.log(checked + ' answer checks passed')

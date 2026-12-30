@@ -8,6 +8,7 @@
 !/scripts/
 /scripts/*
 !/scripts/course.cjs
+!/scripts/answer-files.cjs
 !/scripts/answer-patterns.cjs
 /content-rebuild/
 !/vercel.json
@@ -22,26 +23,11 @@
 !/data/course/*.json
 !/data/sources/
 /data/sources/*
-!/data/course/
-/data/course/*
-!/data/course/*.json
 !/data/sources/README.md
-!/data/course/
-/data/course/*
-!/data/course/*.json
 !/data/sources/GPL-2.txt
-!/data/course/
-/data/course/*
-!/data/course/*.json
 !/data/sources/LGPL-LR.txt
-!/data/course/
-/data/course/*
-!/data/course/*.json
 !/data/sources/WordNet-LICENSE.txt
-!brief.md
-!vocabulary-audit.md
-!openlanguagecourse.txt
 
-# Local Gemini configuration
-.env
-.env.*
+# Runtime dictionary and attribution for the offline grader
+!/data/lexicon/
+!/data/lexicon/**

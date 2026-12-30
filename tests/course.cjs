@@ -10,6 +10,11 @@ const ids = data.units.flatMap((u) => u.core)
 for (const [j, l] of lessons.entries()) {
   const m = data.modules[ids[j]]
   assert.equal(m.notes, l.notes)
+  assert(!m.notes.startsWith('- '))
+  assert.deepEqual(m.diagram, l.diagram)
+  assert.equal(m.diagram.examples.length, 2)
+  for (const parts of m.diagram.examples) assert(parts.length === 3 && parts.every((x) => x.trim()))
+  if (data.units.some((u) => u.id === ids[j])) assert(l.unitTitle && l.unitTitle !== m.title)
   assert.equal(m.culture, l.culture)
   assert.deepEqual(
     m.phrases,
@@ -37,7 +42,7 @@ for (const [table, prefix] of [
     assert.equal(x.fr, row.french)
     assert.equal(x.level, row.level)
     assert.equal(x.context, row.context)
-    assert.deepEqual(x.en, prefix === 'v' ? row.english : [row.english])
+    assert.deepEqual(x.en, prefix === 'v' ? row.english : [row.english, ...(row.acceptedEnglish || [])])
   }
 }
 assert.deepEqual(Object.values(data.verbs), load('conjugations'))

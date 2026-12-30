@@ -47,7 +47,7 @@ function checkedProgress(text) {
     )
   )
     throw Error()
-  for (const key of ['accents', 'readBack'])
+  for (const key of ['accents', 'readBack', 'showLessonSentences'])
     if (data[key] != null && typeof data[key] !== 'boolean') throw Error()
   if (data.dailySize != null && !dailySizes.includes(data.dailySize)) throw Error()
   if (data.globalLimit != null && !sessionSizes.includes(data.globalLimit)) throw Error()
@@ -80,7 +80,7 @@ function checkedProgress(text) {
   if (data.picks && (!integer(data.picks.day) || !integer(data.picks.id) || !card(data.picks.k)))
     delete data.picks
   return Object.fromEntries(
-    'seen reviews log done daily history size dailySize globalLimit accents readBack best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
+    'seen reviews log done daily history size dailySize globalLimit accents readBack showLessonSentences best exams activities mastery tutorial placement placedAt testScores testLength packFilterVersion vocabularyVersion reviewBudget picks collapsedGuides'
       .split(' ')
       .filter((k) => Object.hasOwn(data, k))
       .map((k) => [k, data[k]]),

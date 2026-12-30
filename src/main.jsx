@@ -1,3 +1,4 @@
+import { Practice, Results } from './ui/Practice'
 import { useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
@@ -127,3 +128,6 @@ export function mount() {
   })
   dispatch(router.state)
 }
+
+export const showPractice = (q, result) => display(<Practice q={q} result={result} />)
+export const showResults = (message) => display(<Results message={message} />)

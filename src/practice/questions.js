@@ -85,7 +85,7 @@ function question() {
   if (q.m === 6) {
     q.tiles = shuffle(q.fr.trim().split(/\s+/))
     if (q.tiles.join(' ') === q.fr.trim()) q.tiles.push(q.tiles.shift())
-    q.order = []
+
     q.hint = 'Build the French sentence. Tap a chosen word to put it back.'
   }
   if (q.m === 1 && cards[q.k]?.kind === 'word') {
@@ -145,30 +145,7 @@ function question() {
   raw.prepared = q
   return q
 }
-function tiles(index, remove) {
-  const q = question()
-  if (index != null) {
-    if (remove) q.order.splice(q.order.indexOf(index), 1)
-    else q.order.push(index)
-  }
-  const tile = (n, chosen) =>
-    button(
-      escapeText(q.tiles[n]),
-      'tiles(' + n + ',' + chosen + ')',
-      chosen ? 'outline' : 'outline unusedTile',
-    )
-  $('#tiles').innerHTML =
-    '<div>' +
-    q.order.map((n) => tile(n, true)).join(' ') +
-    '</div><hr>' +
-    q.tiles.map((_, n) => (q.order.includes(n) ? '' : tile(n, false))).join(' ') +
-    (q.order.length === q.tiles.length ? '<p>' + button('Check answer', 'submitTiles()') + '</p>' : '')
-  if (index != null) $('#tiles .unusedTile, #tiles .btn')?.focus()
-}
-function submitTiles() {
-  const q = question()
-  submitAnswer(q.order.map((i) => q.tiles[i]).join(' '))
-}
+
 function baseQuestion() {
   const q = queue[pos]
   if (!q.k) return q
@@ -212,13 +189,16 @@ function choiceButton(label, index, action) {
   return button('<kbd>' + (index + 1) + '</kbd>' + escapeText(label), action, 'outline answerChoice')
 }
 function formCue(q) {
+  return cueList(questionCues(q))
+}
+function questionCues(q) {
   const f = q.form || (q.verb && q.tense ? q : null)
   if (f) {
     const person = ['Pronoun', f.person]
-    if (q.m === 2) return cueList([person, ['Tense / mood', f.tense]])
-    if (q.m === 1) return cueList([person, ['English form', q.meaning || englishForm(f).answers[0]]])
-    if (q.m === 0) return cueList([['English form', englishForm(f).label]])
-    return ''
+    if (q.m === 2) return [person, ['Tense / mood', f.tense]]
+    if (q.m === 1) return [person, ['English form', q.meaning || englishForm(f).answers[0]]]
+    if (q.m === 0) return [['English form', englishForm(f).label]]
+    return []
   }
   const cues = [
     ['Context', q.m === 1 && cards[q.k]?.context],
@@ -226,7 +206,7 @@ function formCue(q) {
     ['Meaning', q.clue],
     ['Meaning', q.m === 7 ? q.hint : null],
   ]
-  return cueList(cues)
+  return cues
 }
 function cueList(cues) {
   if (!cues.some(([, v]) => v)) return ''
@@ -243,9 +223,8 @@ function showQuestion() {
   if (pos === queue.length) {
     const message = finish?.() || 'Practice complete!'
     save()
-    view(
-      `<article class="quiz">${badge('Trophy', 2)}<h1>${score} / ${pos}</h1><p>${message}</p>${nextSession ? button('Continue practice', 'nextSession()') : ''} ${button('Done', queue[0]?.exam != null ? 'go(0)' : 'back()')}</article>`,
-    )
+    stopSound()
+    Parlons.showResults(message)
     $('.quiz button')?.focus()
     return
   }
@@ -253,32 +232,19 @@ function showQuestion() {
   const q = question()
   expose(q)
   if (q.rows) return showTable(q)
-  const target = queue.length
-  const input =
-    q.m === 6
-      ? '<div id="tiles"></div>'
-      : q.m === 3
-        ? `<button class="btn" id="record" onclick="record()">${icon('Mic')}Record</button><div id="listen"></div><div id="compare">${button('Compare pronunciation', 'compare()', 'link')}</div>`
-        : q.choices
-          ? q.choices
-              .map((c, i) => choiceButton(c, i, 'submitAnswer(question().choices[' + i + '])'))
-              .join(' ')
-          : `<form onsubmit="submitAnswer($('#answer').value);return false"><input id="answer" aria-label="Your answer" placeholder="Your answer" autocomplete="off" spellcheck="false" required>
- ${q.m === 2 || q.m === undefined || (q.m === 1 && (q.english || q.phrase || q.form || (q.k && cards[q.k].kind === 'word'))) ? accentKeys() : ''}
- <button class="btn">Check answer</button></form>`
-  view(`<div class="session"><div class="between">${button(icon('X') + '<span class="sr">Exit</span>', 'back()', 'link')}<b>${escapeText(q.round || sessionTitle)}</b><small>${pos + 1}/${target}</small></div>${meter((pos * 100) / target)}
- <article class="quiz ${q.scene ? 'dialogue' : ''}"><strong>${icon(symbols[q.m] || 'PenLine')}${q.area}</strong><p>${escapeText(q.m === 7 ? 'Choose the noun’s gender' : q.hint || '')}</p><h1 lang="fr">${q.m === 1 ? button(icon('Volume2', 32) + 'Replay', 'model()', 'outline') : escapeText(q.prompt)}</h1>${q.m === 1 ? button('Slower replay', 'model(true)', 'link') : q.scene ? button(icon('Volume2') + 'Listen', 'model()', 'link') : ''}<small id="audioNote"></small>
- ${formCue(q)}<div id="controls">${input}<div>${button('Reveal answer', 'grade(false,false)', 'link')}</div></div><div id="feedback" aria-live="polite"></div></article></div>`)
-  if (q.m === 6) tiles()
-  $('#answer, #controls .answerChoice, #record, #tiles button')?.focus()
+  stopSound()
+  Parlons.showPractice(q)
+
+  $('#answer, #controls .answerChoice, #record, #tiles .unusedTile')?.focus()
   start = Date.now()
   if (q.m === 1 && !manualAudio(q)) model()
 }
+const accentLetters = 'àâçéèêëîïôœùûü'
 function accentKeys() {
   return db.accents === false
     ? ''
     : '<div class="accents">' +
-        [...'àâçéèêëîïôœùûü']
+        [...accentLetters]
           .map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`)
           .join('') +
         '</div>'
@@ -299,7 +265,7 @@ function submitAnswer(value) {
   if (q.format === 'digits') return grade(value.replace(/[ , ]/g, '') === q.answers[0])
   if (cards[q.k]?.kind === 'number' && [0, 1].includes(q.m)) value = value.replace(/[ , ]/g, '')
   const d = evaluateAnswer(q, value)
-  grade(d.ok, true, d.feedback, d.spelling)
+  grade(d.ok, true, d.feedback, d.spelling, d.verdict)
 }
 function recordAttempt(q, ok) {
   const k = q.k || q.numberKey || q.source,
@@ -321,59 +287,114 @@ function recordAttempt(q, ok) {
   save()
 }
 // Highlight only the changed span. Text always passes through escapeText.
-function spellingDiff(value, model) {
-  const a = [...value.trim().normalize('NFC')],
-    b = [...model.trim().normalize('NFC')]
-  let start = 0,
-    end = 0
-  while (start < a.length && a[start] === b[start]) start++
-  while (end < Math.min(a.length, b.length) - start && a.at(-end - 1) === b.at(-end - 1)) end++
-  function line(chars, tag) {
-    const to = chars.length - end
-    return (
-      escapeText(chars.slice(0, start).join('')) +
-      '<' +
-      tag +
-      '>' +
-      escapeText(chars.slice(start, to).join('') || '·') +
-      '</' +
-      tag +
-      '>' +
-      escapeText(chars.slice(to).join(''))
-    )
+// Align separate edits, with bounded memory for long pasted answers.
+function comparisonLines(value, model) {
+  const a = Array.from(model.trim().normalize('NFC')),
+    b = Array.from(value.trim().normalize('NFC'))
+  const width = b.length + 1
+  const common = [new Set(), new Set()]
+  if ((a.length + 1) * width <= 250000) {
+    const lengths = new Uint16Array((a.length + 1) * width)
+    for (let i = a.length - 1; i >= 0; i--)
+      for (let j = b.length - 1; j >= 0; j--) {
+        const k = i * width + j
+        lengths[k] =
+          a[i] === b[j] ? 1 + lengths[k + width + 1] : Math.max(lengths[k + 1], lengths[k + width])
+      }
+    for (let i = 0, j = 0; i < a.length && j < b.length;) {
+      const k = i * width + j
+      if (a[i] === b[j]) {
+        common[0].add(i++)
+        common[1].add(j++)
+      } else if (lengths[k + width] >= lengths[k + 1]) i++
+      else j++
+    }
   }
-  return '<span class="spelling">' + line(a, 'del') + ' → ' + line(b, 'ins') + '</span>'
+  function line(chars, keep, tag, label) {
+    const parts = []
+    chars.forEach((c, i) => {
+      const changed = !keep.has(i)
+      if (parts.at(-1)?.changed !== changed) parts.push({ changed, text: '' })
+      parts.at(-1).text += c
+    })
+    return { parts, label, tag }
+  }
+  return [line(a, common[0], 'ins', 'Course answer'), line(b, common[1], 'del', 'Your answer')]
 }
-function grade(ok, attempted = true, feedback = '', spelling) {
+function spellingDiff(value, model) {
+  return (
+    '<span class="spelling">' +
+    comparisonLines(value, model)
+      .map(
+        ({ parts, label, tag }) =>
+          '<span><small>' +
+          label +
+          '</small>' +
+          parts
+            .map(({ text, changed }) =>
+              changed ? '<' + tag + '>' + escapeText(text) + '</' + tag + '>' : escapeText(text),
+            )
+            .join('') +
+          '</span>',
+      )
+      .join('') +
+    '</span>'
+  )
+}
+function grade(ok, attempted = true, feedback = '', spelling, verdict) {
   if (locked) return
   locked = true
   const q = question()
-  if (ok) score++
   const k = q.k || q.numberKey || q.source
-  if (attempted) recordAttempt(q, ok)
-  if (q.m === 3 && attempted) {
+  const answer = $('#answer')?.value
+  const review = !!(
+    attempted &&
+    !ok &&
+    answer?.trim() &&
+    freeTranslation(q) &&
+    !manualAudio(q) &&
+    !q.format &&
+    !q.context &&
+    !q.scene &&
+    translationKind(q) === 'sentence'
+  )
+  function commit(correct) {
+    if (correct) score++
+    if (attempted) recordAttempt(q, correct)
+  }
+  if (!review) commit(ok)
+  let advanced = false
+  function advance(accepted) {
+    if (advanced) return
+    advanced = true
+    if (review) commit(accepted)
     pos++
     showQuestion()
-    return
   }
+  if (q.m === 3 && attempted) return advance(false)
   stopSound()
-  const answer = $('#answer')?.value
-  const displayed = escapeText(cards[k]?.gender ? nounLabel(cards[k]) : q.fr || '')
-  $('#controls').hidden = true
-  $('#feedback').innerHTML =
-    `<h2 class="verdict ${ok ? 'good' : 'bad'}">${feedback || (ok ? 'Correct!' : 'Keep practicing')}</h2><small id="response"></small><p>${q.fr && !q.scene && q.fr !== q.answers[0] && !q.english ? displayed + ' · ' : ''}${q.fr === q.answers[0] || (q.english && !q.scene) ? displayed : escapeText(q.answers[0])} ${q.m === 1 && (q.phrase || (q.k && cards[q.k].kind === 'word')) ? ' · ' + escapeText(q.phrase ? q.meaning : cards[q.k].en[0]) : ''} ${q.fr ? button(icon('Volume2') + '<span class="sr">Listen</span>', 'model()', 'sound') : ''}</p><p id="english" hidden></p>${q.explain ? '<p>' + q.explain + '</p>' : ''}<button id="next"  class="btn" onclick="pos++;showQuestion()">Continue ${icon('ArrowRight')}</button>`
+  const displayed = cards[k]?.gender ? nounLabel(cards[k]) : q.fr || ''
   const meaning =
-    (q.form ? q.meaning : '') || q.english || (q.k && [2, 3].includes(q.m) ? cards[q.k].en[0] : '')
-  if (meaning) {
-    $('#english').textContent = meaning
-    $('#english').hidden = false
-  }
-  if (answer && spelling) {
-    $('#response').innerHTML = spellingDiff(answer, spelling)
-    const modelLine = $('#response + p')
-    const listen = modelLine.querySelector('button')
-    modelLine.replaceChildren(...(listen ? [listen] : []))
-  } else if (answer && !ok) $('#response').textContent = 'Your answer · ' + answer
+    (q.form ? q.meaning : '') ||
+    q.english ||
+    (q.k && [2, 3].includes(q.m) ? cards[q.k].en[0] : '') ||
+    (q.m === 1 && (q.phrase ? q.meaning : cards[q.k]?.kind === 'word' ? cards[q.k].en[0] : ''))
+  const showDiff = !!(
+    answer &&
+    (spelling ||
+      (!ok && attempted && (q.phrase || q.k || q.form) && !q.choices && !q.format) ||
+      (ok && verdict === 'valid alternative'))
+  )
+  Parlons.showPractice(q, {
+    ok,
+    feedback: ok && showDiff ? '' : feedback,
+    answer,
+    showDiff,
+    meaning,
+    displayed,
+    review,
+    advance,
+  })
   $('#next').focus()
   if (db.readBack === false || q.m === 1 || manualAudio(q)) return
   if (q.fr) model()

@@ -118,7 +118,62 @@ async function test() {
     await p.goto(base + '/lessons/0')
     await p.waitForSelector('.guide')
     await checkLayout('.guide')
+    assert.equal(await p.locator('.lessonSentences').count(), 0)
+    await p.waitForSelector('.grammarNotes .contrast svg')
+    await p.waitForSelector('.verbList table tr')
+    assert.equal(await p.locator('.activityPanel h2').textContent(), 'Lesson activities')
+    assert.equal(await p.locator('.lessonPart h3').textContent(), 'Other activities')
+    assert.equal(await p.locator('.lessonWords [data-tour]:not([data-tour="word"])').count(), 0)
+    assert.equal(
+      await p.locator('.verbList th').first().evaluate((th) => getComputedStyle(th).textAlign),
+      'right',
+    )
+    assert(
+      await p.locator('.verbList tr').first().evaluate((row) => {
+        const baseline = (element) => {
+          const marker = document.createElement('span')
+          marker.style.display = 'inline-block'
+          element.prepend(marker)
+          const { top } = marker.getBoundingClientRect()
+          marker.remove()
+          return top
+        }
+        return Math.abs(baseline(row.querySelector('th')) - baseline(row.querySelector('button'))) < 1
+      }),
+    )
+    assert(
+      await p.evaluate(
+        () => $('.activityPanel').getBoundingClientRect().top < $('.guide').getBoundingClientRect().top,
+      ),
+    )
+    await p.setViewportSize({ width: 1366, height: 900 })
+    assert(await p.locator('.lessonActions select').isHidden())
+    assert(
+      await p.evaluate(() => {
+        const rows = document.querySelectorAll('.lessonWords .row')
+        return rows[0].offsetTop === rows[1].offsetTop
+      }),
+    )
     await p.setViewportSize({ width: 390, height: 844 })
+    assert(await p.locator('.lessonActions select').isVisible())
+    await p.evaluate(() => {
+      for (const section of document.querySelectorAll('.activityPanel section')) {
+        const edges = section.getBoundingClientRect()
+        const rows = new Map()
+        for (const card of section.querySelectorAll('.row')) {
+          const rect = card.getBoundingClientRect()
+          const row = rows.get(rect.top) || []
+          row.push(rect)
+          rows.set(rect.top, row)
+        }
+        for (const row of rows.values()) {
+          if (Math.abs(edges.right - row.at(-1).right) > 1)
+            throw Error('Lesson activity row leaves unused space')
+          if (row.some((rect) => Math.abs(rect.width - row[0].width) > 1))
+            throw Error('Lesson activity row has different card widths')
+        }
+      }
+    })
     await p.waitForSelector('.guide section.expressions')
     await p.waitForSelector('.guide .cultureCard .spokenExample')
     await p.evaluate(() => {
@@ -134,10 +189,34 @@ async function test() {
     ]) {
       await p.goto(base + '/' + url)
       await p.waitForSelector(selector)
+      if (url.startsWith('library/')) {
+        const kind = url.split('/')[1]
+        const sort = p.getByLabel('Sort ' + kind)
+        assert.equal(await sort.inputValue(), 'lesson')
+        assert.equal(await sort.locator('option[value="default"]').count(), 0)
+        assert.equal(await p.locator('#results .wordHeading .cefr').first().textContent(), 'A1')
+      }
       if (url === 'library/words' || url === 'library/expressions') {
         const kind = url.split('/')[1]
         const control = p.getByLabel('Sort ' + kind)
         await p.setViewportSize({ width: 390, height: 844 })
+        await p.locator('.courseFilters summary').click()
+        const scope = (field) => p.getByLabel('Filter ' + kind + ' by ' + field, { exact: true })
+        await scope('unit').selectOption('0')
+        await scope('lesson').selectOption('0')
+        await scope('vocabulary pack').selectOption('Greetings & Farewells 1')
+        const matches = await p.evaluate((kind) => [...scopedCards(kind)], kind)
+        assert(matches.length > 0)
+        assert.equal(await p.locator('.libraryList .entry').count(), matches.length)
+        await p.locator('.libraryActions button').click()
+        assert(
+          await p.evaluate(
+            (keys) => queue.length > 0 && queue.every((q) => keys.includes(q.item.id)),
+            matches,
+          ),
+        )
+        await p.evaluate(() => back())
+        await p.getByText('Clear course filters', { exact: true }).click()
         await control.selectOption('french')
         await p.evaluate((kind) => {
           const isWord = kind === 'words'
@@ -199,7 +278,7 @@ async function test() {
             if (initial.some((x, i) => x !== items[i])) throw Error('Changed original indices')
           } finally {
             db.history = old
-            setLibrarySort(kind, 'default')
+            setLibrarySort(kind, 'lesson')
           }
         }, kind)
         await p.locator('#results > button:last-child').scrollIntoViewIfNeeded()
@@ -216,11 +295,16 @@ async function test() {
           window.weakKeys = keys.slice(90, 92)
         }, kind)
         const filter = p.getByLabel('Filter ' + kind + ' by confidence')
-        await filter.selectOption('developing')
+        await filter.selectOption({ label: 'Known' })
         assert.equal(await p.locator('.libraryList .entry').count(), 1)
-        await filter.selectOption('high')
-        assert.equal(await p.locator('.libraryActions button').count(), 0)
-        await filter.selectOption('low')
+        await filter.selectOption({ label: 'Strong' })
+        assert.equal(await p.locator('.libraryList .entry').count(), 1)
+        await filter.selectOption({ label: 'Unknown' })
+        const unknown = p.locator('.accuracyBars').first()
+        assert.equal(await unknown.getAttribute('data-confidence'), 'unknown')
+        assert.equal(await unknown.textContent(), '')
+        assert.equal(await unknown.locator('i').count(), 3)
+        await filter.selectOption({ label: 'Weak' })
         assert.equal(await p.locator('.libraryList .entry').count(), 2)
         await p.locator('.libraryActions button').click()
         await p.evaluate(() => {
@@ -229,7 +313,7 @@ async function test() {
           back()
           db.history = window.savedHistory
         })
-        assert.equal(await filter.inputValue(), 'low')
+        assert.equal(await filter.inputValue(), 'weak')
         await filter.selectOption('all')
         await control.selectOption('-french')
         await p.setViewportSize({ width: 1280, height: 820 })
@@ -358,12 +442,16 @@ async function test() {
     )
     await p.goto(base + '/practice/settings')
     await p.locator('.preferences select').first().selectOption('10')
-    await p.locator('.preferences input').first().uncheck()
+    await p.getByLabel('Show French accent keys when typing').uncheck()
+    const showExamples = p.getByLabel('Show example sentences in lessons')
+    assert.equal(await showExamples.isChecked(), false)
+    await showExamples.check()
     await p.evaluate(() => Parlons.flushProgress())
     await p.reload()
     await p.waitForSelector('.preferences')
     await p.evaluate(() => {
-      if (limit() !== 10 || accentKeys()) throw Error('settings persistence')
+      if (limit() !== 10 || accentKeys() || db.showLessonSentences !== true)
+        throw Error('settings persistence')
       checkedProgress(JSON.stringify(db))
       let requests = 0,
         cancels = 0
@@ -384,6 +472,9 @@ async function test() {
       if (requests !== 1 || cancels !== 0) throw Error('delayed speech dispatch')
       Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: speech })
     })
+    await p.goto(base + '/lessons/0')
+    await p.waitForSelector('.lessonSentences .spokenExample')
+    await p.goto(base + '/practice/settings')
     await p.locator('.backup summary').click()
     p.once('dialog', (d) => d.accept())
     await p.locator('input[type=file]').setInputFiles('parlons-debug-unlocked.json')
@@ -525,7 +616,7 @@ async function test() {
       }
       if (column === 'fr') assert.equal(await p.evaluate(() => db.log.length), 0)
     }
-    await p.evaluate(() => {
+    await p.evaluate(async () => {
       if (db.log.length !== 4 || db.log[0].ok || db.log.slice(1).some((x) => !x.ok)) throw Error('table')
       checkedProgress(JSON.stringify(db))
       if (
@@ -564,9 +655,13 @@ async function test() {
           if (q.choices.length !== 4) throw Error('choices')
           submitAnswer(q.answers[0])
         } else {
-          for (const word of q.fr.split(/\s+/))
-            tiles(q.tiles.findIndex((t, i) => t === word && !q.order.includes(i)))
-          submitTiles()
+          for (const word of q.fr.split(/\s+/)) {
+            Array.from(document.querySelectorAll('.unusedTile'))
+              .find((b) => b.textContent === word)
+              .click()
+            await Promise.resolve()
+          }
+          $('#tiles .btn').click()
         }
         if (score !== 1) throw Error('mode ' + m)
       }
@@ -577,6 +672,55 @@ async function test() {
       grade(false, false)
       grade(true)
       if (marksFor(0, item, 0)) throw Error('correction credit')
+      const sample = {
+        fr: "C'est facile.",
+        prompt: "C'est facile.",
+        answers: ["It's easy."],
+        phrase: true,
+        m: 0,
+        area: 'Phrases',
+        id: 'feedback-example',
+      }
+      run([sample], 'Check', home)
+      $('#answer').value = 'This is easy.'
+      submitAnswer($('#answer').value)
+      if (
+        score !== 1 ||
+        !$('#response').textContent.includes('This is easy.') ||
+        !$('#response + p').textContent.includes("It's easy.")
+      )
+        throw Error('Alternative translation feedback')
+      run(
+        [
+          {
+            phrase: true,
+            area: 'Phrases',
+            id: 'diff-example',
+            fr: 'Le chat dort.',
+            answers: ['Le chat dort.'],
+            m: 2,
+            prompt: 'The cat sleeps.',
+          },
+        ],
+        'Check',
+        home,
+      )
+      $('#answer').value = 'La chat dort!'
+      submitAnswer($('#answer').value)
+      const lines = document.querySelectorAll('#response .spelling > span')
+      if (
+        lines.length !== 2 ||
+        !lines[0].textContent.endsWith('Le chat dort.') ||
+        !lines[1].textContent.endsWith('La chat dort!') ||
+        lines[0].querySelectorAll('ins').length !== 2 ||
+        lines[1].querySelectorAll('del').length !== 2
+      )
+        throw Error('Separate corrections ' + $('#feedback').innerHTML.slice(0, 650))
+      const pending = db.log.length
+      if (!$('#acceptTranslation')) throw Error('No self assessment')
+      $('#acceptTranslation').click()
+      if (score !== 1 || db.log.length !== pending + 1 || !db.log.at(-1).ok)
+        throw Error('Incorrect review score')
       const before = db.log.length
       run(
         [{ fr: 'bonjour', answers: ['bonjour'], m: 1, area: 'Hear it', id: 'single-attempt' }],

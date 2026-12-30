@@ -544,12 +544,6 @@ audio {
   min-height: 48px;
   padding: 12px;
 }
-.lessonWords {
-  margin: 24px 0;
-}
-.lessonWords h3 {
-  margin-bottom: 12px;
-}
 @media (max-width: 1150px) {
   aside {
     width: 184px;
@@ -1284,9 +1278,6 @@ footer a {
 .activityPanel .row:hover {
   border-color: #a597f6;
 }
-.activityPanel .row:last-child {
-  margin-bottom: 0;
-}
 .morePractice summary {
   font-size: 18px;
   font-weight: 650;
@@ -1631,11 +1622,6 @@ button.spokenExample {
   }
 }
 
-.lessonPart {
-  padding-top: 18px;
-  margin-top: 18px;
-  border-top: 1px solid var(--edge);
-}
 .guide :is(.expressions, .lessonSentences) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
@@ -1944,10 +1930,21 @@ body:has(#tour) {
   line-height: 1.6;
   margin-top: 6px;
 }
+.spelling > span {
+  display: block;
+  white-space: pre-wrap;
+}
+.spelling small {
+  display: block;
+  color: var(--muted);
+  margin-top: 0.45rem;
+  font-size: 0.76rem;
+}
 .spelling del,
 .spelling ins {
   border-radius: 4px;
-  padding-inline: 2px;
+  text-decoration: none;
+  box-shadow: inset 0 -2px currentColor;
 }
 .spelling del {
   background: #ff6b8026;
@@ -2011,30 +2008,28 @@ body:has(#tour) .lessonPhrases.tourRegion {
 .accuracyBars {
   display: inline-flex;
   align-items: end;
-  gap: 2px;
-  height: 17px;
-  vertical-align: middle;
+  gap: 3px;
 }
 .accuracyBars i {
-  background: #53536a;
   width: 4px;
-  height: 100%;
-  border-radius: 2px;
-}
-.accuracyBars i:nth-child(1) {
-  height: 25%;
+  height: 6px;
+  border-radius: 1px;
+  background: #737688;
 }
 .accuracyBars i:nth-child(2) {
-  height: 44%;
+  height: 10px;
 }
 .accuracyBars i:nth-child(3) {
-  height: 63%;
+  height: 14px;
 }
-.accuracyBars i:nth-child(4) {
-  height: 82%;
+.accuracyBars[data-confidence='weak'] i:first-child {
+  background: #ff7e87;
 }
-.accuracyBars .filled {
-  background: #92caff;
+.accuracyBars[data-confidence='known'] i:nth-child(-n + 2) {
+  background: #ffd166;
+}
+.accuracyBars[data-confidence='strong'] i {
+  background: #6ae1a0;
 }
 .statsPage {
   display: grid;
@@ -2257,13 +2252,13 @@ body:has(#tour) .lessonPhrases.tourRegion {
   background: var(--edge);
 }
 .distribution i {
-  background: #ff997e;
+  background: #ff7e87;
 }
 .distribution i:nth-child(2) {
-  background: #ad9aff;
+  background: #ffd166;
 }
-.distribution i:last-child {
-  background: #6ae1c3;
+.distribution i:nth-child(3) {
+  background: #6ae1a0;
 }
 .confidenceRow button {
   display: block;
@@ -2310,5 +2305,203 @@ body:has(#tour) .lessonPhrases.tourRegion {
   }
   .plotKey {
     gap: 9px;
+  }
+}
+
+.verbList,
+.courseFilters > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 12px;
+}
+.activityPanel :is(.lessonWords, .lessonPart) {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 10px;
+  row-gap: 10px;
+}
+.activityPanel .lessonWords + .lessonPart {
+  margin-top: 14px;
+}
+.verbList h2,
+.courseFilters small {
+  grid-column: 1/-1;
+}
+.activityPanel .row,
+.activityPanel h3 {
+  margin: 0;
+}
+.activityPanel h3 {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.activityPanel .row {
+  min-width: 0;
+  padding: 12px;
+  gap: 10px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.activityPanel .measureActivities .row {
+  width: max-content;
+}
+@media (max-width: 600px) {
+  .activityPanel .row {
+    padding: 8px;
+    gap: 6px;
+  }
+  .activityPanel .row .badge {
+    width: 28px;
+    height: 28px;
+  }
+  .activityPanel .row .badge svg {
+    width: 17px;
+  }
+  .activityPanel .row > svg {
+    display: none;
+  }
+}
+.verbList section,
+.contrast > div > div {
+  background: #222331;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  min-width: 0;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.verbList section h3 {
+  margin: 0 0 4px;
+  font-size: 1.04rem;
+}
+.verbList table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+  text-align: left;
+}
+.verbList tr {
+  border-top: 1px solid var(--edge);
+}
+.verbList th {
+  color: var(--muted);
+  font-weight: 500;
+  width: 30%;
+  text-align: right;
+  padding-inline: 0 6px;
+}
+.verbList :is(th, td) {
+  vertical-align: baseline;
+  padding-block: 5px;
+}
+.verbList td {
+  padding-inline: 0;
+}
+.verbList button.spokenExample {
+  vertical-align: baseline;
+}
+.verbList .spokenExample,
+.contrast .spokenExample {
+  white-space: normal;
+  text-align: left;
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.contrast {
+  margin: 22px auto 30px;
+  max-width: 48rem;
+  text-align: center;
+}
+.contrast figcaption {
+  display: inline-block;
+  padding: 7px 16px;
+  background: #322e50;
+  color: #e1daff;
+  border-radius: 20px;
+  font-weight: 650;
+}
+.contrast > svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  color: var(--muted);
+}
+.contrast > svg path {
+  vector-effect: non-scaling-stroke;
+}
+.contrast > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 5px;
+}
+.contrast > div > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border-top: 3px solid #ab98ff;
+}
+.contrast > div > div + div {
+  border-top-color: #60d9c6;
+}
+.contrast b {
+  color: #c3b5ff;
+  font-size: 0.88rem;
+}
+.contrast > div > div + div b {
+  color: #83e6d8;
+}
+.contrast .spokenExample {
+  text-align: center;
+}
+.grammarNotes p {
+  line-height: 1.7;
+}
+.courseFilters {
+  margin: 0 0 20px;
+}
+.courseFilters summary {
+  cursor: pointer;
+  color: #c3b5ff;
+}
+.courseFilters > div {
+  margin-top: 14px;
+  align-items: center;
+}
+.courseFilters select {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding: 12px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  font: inherit;
+}
+@media (min-width: 1024px) {
+  .lessonActions select {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .contrast > div {
+    gap: 8px;
+  }
+  .contrast > div > div {
+    padding: 10px 6px;
+  }
+  .contrast .spokenExample {
+    font-size: 0.93rem;
+  }
+  .contrast > svg {
+    height: 22px;
   }
 }

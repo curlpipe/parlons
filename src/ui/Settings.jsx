@@ -26,12 +26,12 @@ function SizeSetting({ field, label, value, sizes = sessionSizes, format = (n) =
 }
 
 export function Settings() {
-  function preference(key, label) {
+  function preference(key, label, fallback = true) {
     return (
       <label>
         <input
           type="checkbox"
-          defaultChecked={db[key] !== false}
+          defaultChecked={db[key] ?? fallback}
           onChange={(e) => {
             db[key] = e.target.checked
             save()
@@ -68,6 +68,7 @@ export function Settings() {
           format={(n) => n || 'Automatic · two thirds of daily practice'}
           help="The daily review cap is shared by Start practice and the global deck."
         />
+        {preference('showLessonSentences', 'Show example sentences in lessons', false)}
         {preference('accents', 'Show French accent keys when typing')}
         {preference('readBack', 'Play French audio after answering')}
       </article>

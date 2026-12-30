@@ -26563,6 +26563,7 @@
     "id": 3320,
     "french": "Nous sommes les propriétaires.",
     "english": "We're the owners.",
+    "acceptedEnglish": ["We are the landlords."],
     "type": "sentence",
     "explanation": null,
     "level": "A1"
