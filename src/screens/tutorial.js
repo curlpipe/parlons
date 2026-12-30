@@ -157,16 +157,11 @@ function tutorial() {
     oldPage = page
   const overlay = document.createElement('div')
   overlay.id = 'tour'
-  overlay.innerHTML = `<div class="spot"></div>
- <svg class="pointer" aria-hidden="true"><defs><marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="currentColor" stroke-width="2"/></marker></defs><path class="curl" marker-end="url(#tip)"/></svg>
- <section role="dialog" aria-labelledby="tourTitle" aria-describedby="tourText">
- <small></small><h2 id="tourTitle"></h2><p id="tourText"></p>
- <div class="tourControls"><button class="link skip">Skip tutorial</button><button class="outline prev">Back</button><button class="btn advance">Next</button></div></section>`
   document.body.append(overlay)
+  const tour = Parlons.mountTutorial(overlay, move, close)
   const panel = $('#tour section'),
     spot = $('#tour .spot'),
-    next = $('#tour .advance'),
-    prev = $('#tour .prev')
+    next = $('#tour .advance')
   let index = 0,
     target,
     screen,
@@ -237,12 +232,14 @@ function tutorial() {
       index++
       return render()
     }
-    $('#tour small').textContent = 'Getting started · ' + (index + 1) + ' / ' + tourSteps.length
-    $('#tourTitle').textContent = title
-    $('#tourText').textContent = copy
-    next.textContent = action || (index === tourSteps.length - 1 ? 'Finish' : 'Next')
-    prev.hidden = index === 0
-    $('#tour .skip').hidden = index === tourSteps.length - 1
+    tour.render({
+      title,
+      copy,
+      action,
+      progress: 'Getting started · ' + (index + 1) + ' / ' + tourSteps.length,
+      first: index === 0,
+      final: index === tourSteps.length - 1,
+    })
     panel.scrollTop = 0
     next.focus({ preventScroll: true })
     position()
@@ -251,6 +248,7 @@ function tutorial() {
     resetTarget()
     events.abort()
     cancelAnimationFrame(frame)
+    tour.unmount()
     overlay.remove()
     if (wasOpen) expandedUnits.add(unit.id)
     else expandedUnits.delete(unit.id)
@@ -265,9 +263,6 @@ function tutorial() {
     index += step
     render()
   }
-  next.onclick = () => move(1)
-  prev.onclick = () => move(-1)
-  $('#tour .skip').onclick = close
   function listen(event, handler) {
     window.addEventListener(event, handler, { capture: true, signal: events.signal })
   }

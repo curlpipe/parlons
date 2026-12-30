@@ -1,9 +1,3 @@
-function modeButtons(i, kind) {
-  return button(
-    'Practise',
-    'mixedDeck(' + i + ",'" + (kind === 'letter' || kind === 'number' ? kind : '') + "')",
-  )
-}
 const packCatalog = path.flatMap((i) =>
   Object.entries(modules[i].packs).map(([title, keys]) => ({ i, title, keys })),
 )
@@ -22,43 +16,8 @@ function openDeck(i, kind = '', restore = false) {
     '/decks/' + i + (kind ? '?kind=' + encodeURIComponent(kind) : ''),
   )
   const all = pool(i).filter((k) => !kind || cards[k].kind === kind)
-  const scope = new Set(all)
-  const reviews = due(scope)
-  view(
-    previous('deckBack()') +
-      head(
-        kind
-          ? kind === 'letter'
-            ? 'Alphabet'
-            : 'Numbers'
-          : i <= -10000
-            ? escapeText(packFor(i).title)
-            : i < 0
-              ? 'Global deck'
-              : 'All vocabulary · ' + escapeText(modules[i].title),
-        all.length + ' cards',
-      ) +
-      (all.length
-        ? '<div class="lessonActions">' +
-          modeButtons(i, kind) +
-          (reviews.length
-            ? button('Review due cards · ' + reviews.length, 'reviewDue(' + i + ')')
-            : '') +
-          '</div><article class="deckList">' +
-          all
-            .map((k) => {
-              let c = cards[k]
-              return `<div class="entry">${button(icon('Volume2', 17) + '<span class="sr">Listen</span>', 'readCard(' + keyIndex.get(k) + ')', 'sound')}<div class="grow"><b>${escapeText(nounLabel(c))}</b><p>${escapeText(c.en.join(' · '))}</p></div><small>${reviewSummary(cardItem(k))}</small></div>`
-            })
-            .join('') +
-          '</article>'
-        : '<article>Start a lesson or add today’s word to collect your first card. ' +
-          button('Go to Learn', 'go(0)', 'link') +
-          '</article>'),
-  )
-}
-function readCard(index) {
-  speak(cards[keys[index]].fr)
+  stopSound()
+  Parlons.showDeck(i, kind, all)
 }
 function reviewDue(i = -1) {
   const scope = new Set(pool(i))

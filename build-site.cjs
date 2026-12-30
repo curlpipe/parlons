@@ -53,8 +53,7 @@ write(courseFile, require('node:zlib').gzipSync(payload))
 write('course.js', 'const course = ' + payload)
 copy('src/load.js', 'load.js')
 
-// Classic exercise scripts still share one scope with their inline answer handlers.
-// Keep this order explicit until the remaining exercises are converted to components.
+// The course and exercise controllers initialise in dependency order before mounting React.
 const engine = [
   'content/icons',
   ...require('./scripts/answer-files.cjs').map((name) => 'engine/' + name),

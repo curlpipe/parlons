@@ -106,63 +106,6 @@ function globalDeck() {
   const plan = globalPlan(true)
   if (renderer !== globalDeck) deckBack = origin()
   remember(globalDeck, '/library/global')
-  const labels = {
-    verb: 'Conjugations',
-    word: 'Vocabulary',
-    idiom: 'Idioms',
-    sentence: 'Sentences',
-    expression: 'Expressions',
-  }
-  const sections = Object.entries(labels)
-    .map(([kind, label]) => {
-      const entries = plan.entries.filter((e) => e.item.kind === kind)
-      if (!entries.length) return ''
-      return (
-        '<article class="deckList"><h2>' +
-        label +
-        '</h2>' +
-        entries
-          .map(({ item }) => {
-            const c = cards[item.k],
-              f = item.form
-            const fr = f ? f.fr : c.fr,
-              en = f ? englishForm(f).answers[0] : c.en.join(' · ')
-            return (
-              '<div class="entry">' +
-              button(
-                icon('Volume2') + '<span class="sr">Listen</span>',
-                "speak(this.nextElementSibling.querySelector('b').textContent)",
-                'sound',
-              ) +
-              '<div class="grow"><b lang="fr">' +
-              escapeText(fr) +
-              '</b><p>' +
-              escapeText(en) +
-              '</p></div><small>' +
-              reviewSummary(item) +
-              '</small></div>'
-            )
-          })
-          .join('') +
-        '</article>'
-      )
-    })
-    .join('')
-  view(
-    previous('deckBack()') +
-      head(
-        'Global deck',
-        plan.entries.length +
-          ' items · ' +
-          plan.remaining +
-          ' of ' +
-          globalLimit() +
-          ' reviews left today',
-      ) +
-      (sections
-        ? (plan.remaining
-            ? '<div class="lessonActions">' + button('Practise', 'startGlobal()') + '</div>'
-            : '<p>Daily limit reached. More reviews tomorrow.</p>') + sections
-        : '<article>Practise a lesson or save a word to start your collection.</article>'),
-  )
+  stopSound()
+  Parlons.showGlobalDeck(plan)
 }

@@ -1,21 +1,8 @@
 function examHome(l) {
   if (!examReady(l)) return
   remember(() => examHome(l), '/exams/' + levels[l].toLowerCase())
-  const best = db.exams?.[l]
-  view(
-    previous('go(0)') +
-      head(levels[l] + ' final exam', '20 questions · 16 correct to pass') +
-      '<article><h3>Check your readiness</h3><p>Translate words, transcribe audio, translate sentences and conjugate verbs. Revealing an answer scores zero. Finish all 20 questions to record a result.</p>' +
-      (best != null
-        ? '<p>Best score ' +
-          best +
-          '/20 · ' +
-          (examPassed(l) ? 'Passed' : 'Below the pass mark.') +
-          '</p>'
-        : '') +
-      button('Start exam', 'startExam(' + l + ')') +
-      '</article>',
-  )
+  stopSound()
+  Parlons.showExam(l)
 }
 function examItems(l) {
   const band = bands()[l]

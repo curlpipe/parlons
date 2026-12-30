@@ -76,14 +76,8 @@ if (db.placement && !db.testScores && db.placedAt === undefined) {
 }
 function testHome() {
   remember(testHome, '/placement')
-  view(
-    previous('go(page)') +
-      head('Find your starting level', '60 questions · 10 per level from A1 to C2') +
-      '<article><h3>Vocabulary, listening, grammar, conjugation and sentences</h3><p>Start easy and work up to advanced French. Use headphones for dictation and include accents when typing.</p><p><b>Please don’t guess.</b> Choose “Not sure” whenever you need to. Guessing can put you in lessons that are too difficult.</p><p>This estimate unlocks lessons through your suggested starting point. Your completed lessons and previous access are safe.</p>' +
-      button('Begin level test', 'beginTest()') +
-      '</article>' +
-      (db.testScores ? placementResult() : ''),
-  )
+  stopSound()
+  Parlons.showPlacement()
 }
 function beginTest() {
   testItems = levels.flatMap((_, l) => placementRound(l))
@@ -101,35 +95,18 @@ function testQuestion() {
     level = activeLevel()
     save()
     remember(testHome, '/placement')
-    view(previous('go(page)') + placementResult())
+    stopSound()
+    Parlons.showPlacement(true)
     return
   }
-  const input = q.choices
-    ? shuffle(q.choices.map((_, i) => i))
-        .map((i, nth) => choiceButton(q.choices[i], nth, 'testAnswer(' + n + ',' + i + ')'))
-        .join('')
-    : `<form onsubmit="testTyped(${n});return false"><input id="answer" aria-label="Your answer" autocomplete="off" spellcheck="false" required>${accentKeys()}<button class="btn">Submit</button></form>`
-  view(`<div class="session"><div class="between">${previous('testHome()')}<b>Level test · ${levels[q.l]}</b><small>${n + 1} / ${testItems.length}</small></div>${meter((n * 100) / testItems.length)}
- <article class="quiz dialogue"><strong>${escapeText(q.task)}</strong><h1>${q.listen ? button('Play audio', 'speak(testItems[assessment.index].prompt)', 'outline') : escapeText(q.prompt)}</h1><small id="audioNote"></small>
- ${formCue(q)}${input}<p>Unsure? Please don’t guess.</p>${button('Not sure', 'testAnswer(' + n + ',-1)', 'outline')}</article></div>`)
+  stopSound()
+  const choices = q.choices ? shuffle(q.choices.map((_, i) => i)) : null
+  Parlons.showPlacementQuestion(q, n, choices)
   $('#answer,.answerChoice')?.focus()
-}
-function testTyped(n) {
-  const value = $('#answer').value.trim()
-  if (value) testAnswer(n, evaluateAnswer(testItems[n], value).ok ? 0 : 1)
 }
 function testAnswer(n, i) {
   if (n !== assessment.index) return
   if (i === 0) assessment.scores[testItems[n].l]++
   assessment.index++
   testQuestion()
-}
-function placementResult() {
-  const totals = db.testLength === 60 ? levels.map(() => 10) : legacyTotals
-  const i = recommendation(db.testScores),
-    l = pathLevel(i)
-  return `<article><h3>Suggested starting point · ${levels[l]}</h3><h2>${escapeText(modules[i].title)}</h2>
- <p>75% advances you to the next band. Partial scores help choose a unit within the first band below 75%.</p>
- ${db.testScores.map((v, j) => `<div class="between"><b>${levels[j]}</b><small>${v} / ${totals[j]}</small></div>${meter((100 * v) / totals[j])}`).join('')}
- ${!available(i) ? '<p>Pass your current final exam before advancing.</p>' + button('Go to exam', 'examHome(' + pendingExam() + ')') : '<p>Lessons through this point are unlocked. Only completed lessons count toward progress.</p>' + button('Start here ' + icon('ArrowRight'), 'page=0;level=' + l + ';lesson(' + i + ')')}</article>`
 }

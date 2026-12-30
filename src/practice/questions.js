@@ -185,12 +185,6 @@ function model(slow = false, after) {
   speak(q.fr, after, slow)
 }
 const manualAudio = (q) => q.placement || q.exam != null
-function choiceButton(label, index, action) {
-  return button('<kbd>' + (index + 1) + '</kbd>' + escapeText(label), action, 'outline answerChoice')
-}
-function formCue(q) {
-  return cueList(questionCues(q))
-}
 function questionCues(q) {
   const f = q.form || (q.verb && q.tense ? q : null)
   if (f) {
@@ -207,17 +201,6 @@ function questionCues(q) {
     ['Meaning', q.m === 7 ? q.hint : null],
   ]
   return cues
-}
-function cueList(cues) {
-  if (!cues.some(([, v]) => v)) return ''
-  return (
-    '<dl class="formCue">' +
-    cues
-      .filter(([, v]) => v)
-      .map(([label, v]) => '<div><dt>' + label + '</dt><dd>' + escapeText(v) + '</dd></div>')
-      .join('') +
-    '</dl>'
-  )
 }
 function showQuestion() {
   if (pos === queue.length) {
@@ -240,15 +223,6 @@ function showQuestion() {
   if (q.m === 1 && !manualAudio(q)) model()
 }
 const accentLetters = 'àâçéèêëîïôœùûü'
-function accentKeys() {
-  return db.accents === false
-    ? ''
-    : '<div class="accents">' +
-        [...accentLetters]
-          .map((c) => `<button type="button" onclick="accent('${c}')">${c}</button>`)
-          .join('') +
-        '</div>'
-}
 function accent(c) {
   const el = $('#answer') || $('.conji input.lastFrench') || $('#fr0')
   if (!el || el.disabled) return
@@ -320,26 +294,6 @@ function comparisonLines(value, model) {
     return { parts, label, tag }
   }
   return [line(a, common[0], 'ins', 'Course answer'), line(b, common[1], 'del', 'Your answer')]
-}
-function spellingDiff(value, model) {
-  return (
-    '<span class="spelling">' +
-    comparisonLines(value, model)
-      .map(
-        ({ parts, label, tag }) =>
-          '<span><small>' +
-          label +
-          '</small>' +
-          parts
-            .map(({ text, changed }) =>
-              changed ? '<' + tag + '>' + escapeText(text) + '</' + tag + '>' : escapeText(text),
-            )
-            .join('') +
-          '</span>',
-      )
-      .join('') +
-    '</span>'
-  )
 }
 function grade(ok, attempted = true, feedback = '', spelling, verdict) {
   if (locked) return

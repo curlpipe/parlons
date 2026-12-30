@@ -25,6 +25,60 @@ export function Meter({ ratio }) {
     </div>
   )
 }
+export function Back({ onClick }) {
+  return (
+    <button className="link" onClick={onClick}>
+      <Icon name="ArrowLeft" size={17} />
+      Back
+    </button>
+  )
+}
+export function Sound({ text }) {
+  return (
+    <button className="sound" onClick={() => speak(text)}>
+      <Icon name="Volume2" size={17} />
+      <span className="sr">Listen</span>
+    </button>
+  )
+}
+export function Accents() {
+  if (db.accents === false) return null
+  return (
+    <div className="accents">
+      {[...accentLetters].map((letter) => (
+        <button type="button" key={letter} onClick={() => accent(letter)}>
+          {letter}
+        </button>
+      ))}
+    </div>
+  )
+}
+export function Cues({ items }) {
+  const visible = items.filter(([, value]) => value)
+  if (!visible.length) return null
+  return (
+    <dl className="formCue">
+      {visible.map(([label, value], i) => (
+        <div key={i}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+export function Comparison({ answer, course }) {
+  return (
+    <span className="spelling">
+      {comparisonLines(answer, course).map(({ label, parts, tag: Tag }) => (
+        <span key={label}>
+          <small>{label}</small>
+          {parts.map(({ text, changed }, i) => (changed ? <Tag key={i}>{text}</Tag> : text))}
+        </span>
+      ))}
+    </span>
+  )
+}
 export function Row({ title, subtitle, name, tone, onClick, locked, done, current, ratio, ...props }) {
   const status = locked ? 'Locked' : done ? 'Complete' : current ? 'Up next' : ''
   return (

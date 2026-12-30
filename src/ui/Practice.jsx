@@ -1,6 +1,59 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import { Icon, Meter } from './shared'
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Accents, Comparison, Cues, Icon, Meter } from './shared'
 
+const initialSpeech = { status: 'idle', clip: null, comparing: false }
+let speech = initialSpeech
+const speechListeners = new Set()
+const subscribeSpeech = (listener) => {
+  speechListeners.add(listener)
+  return () => speechListeners.delete(listener)
+}
+export function setSpeech(change) {
+  speech = change ? { ...speech, ...change } : initialSpeech
+  speechListeners.forEach((listener) => listener())
+}
+function SpeechInput() {
+  const { status, clip, comparing } = useSyncExternalStore(subscribeSpeech, () => speech)
+  return (
+    <>
+      <button className="btn" id="record" disabled={status === 'pending'} onClick={() => record()}>
+        <Icon name={status === 'recording' ? 'Square' : 'Mic'} />
+        {status === 'recording' ? 'Stop recording' : clip ? 'Record again' : 'Record'}
+      </button>
+      <div id="listen">
+        {clip && (
+          <>
+            <p>Your recording</p>
+            <audio controls src={clip} />
+          </>
+        )}
+      </div>
+      <div id="compare">
+        {comparing ? (
+          <>
+            <button className="outline" onClick={() => compare()}>
+              <Icon name="Volume2" />
+              {clip ? 'Replay both' : 'Model audio'}
+            </button>
+            <p>How close was your pronunciation?</p>
+            <div className="speechRatings">
+              <button className="outline" onClick={() => grade(false)}>
+                Missed it
+              </button>
+              <button className="btn" onClick={() => grade(true)}>
+                Got it
+              </button>
+            </div>
+          </>
+        ) : (
+          <button className="link" onClick={() => compare()}>
+            Compare pronunciation
+          </button>
+        )}
+      </div>
+    </>
+  )
+}
 function Tiles({ tiles }) {
   const [order, setOrder] = useState([])
   const container = useRef(null)
@@ -36,21 +89,7 @@ function Tiles({ tiles }) {
 }
 function Input({ q }) {
   if (q.m === 6) return <Tiles tiles={q.tiles} />
-  if (q.m === 3)
-    return (
-      <>
-        <button className="btn" id="record" onClick={() => record()}>
-          <Icon name="Mic" />
-          Record
-        </button>
-        <div id="listen" />
-        <div id="compare">
-          <button className="link" onClick={() => compare()}>
-            Compare pronunciation
-          </button>
-        </div>
-      </>
-    )
+  if (q.m === 3) return <SpeechInput />
   if (q.choices)
     return q.choices.map((label, i) => (
       <button key={i} className="outline answerChoice" onClick={() => submitAnswer(label)}>
@@ -74,18 +113,9 @@ function Input({ q }) {
         spellCheck={false}
         required
       />
-      {db.accents !== false &&
-        (q.m === 2 ||
-          q.m === undefined ||
-          (q.m === 1 && (q.english || q.phrase || q.form || cards[q.k]?.kind === 'word'))) && (
-          <div className="accents">
-            {[...accentLetters].map((c) => (
-              <button type="button" key={c} onClick={() => accent(c)}>
-                {c}
-              </button>
-            ))}
-          </div>
-        )}
+      {(q.m === 2 ||
+        q.m === undefined ||
+        (q.m === 1 && (q.english || q.phrase || q.form || cards[q.k]?.kind === 'word'))) && <Accents />}
       <button className="btn">Check answer</button>
     </form>
   )
@@ -103,14 +133,7 @@ function Feedback({ q, result }) {
         {alt ? (
           'Your answer accepted · ' + answer
         ) : showDiff ? (
-          <span className="spelling">
-            {comparisonLines(answer, course).map(({ label, parts, tag: Tag }) => (
-              <span key={label}>
-                <small>{label}</small>
-                {parts.map(({ text, changed }, i) => (changed ? <Tag key={i}>{text}</Tag> : text))}
-              </span>
-            ))}
-          </span>
+          <Comparison answer={answer} course={course} />
         ) : answer && !ok ? (
           'Your answer · ' + answer
         ) : null}
@@ -150,7 +173,6 @@ function Feedback({ q, result }) {
   )
 }
 export function Practice({ q, result }) {
-  const cues = questionCues(q).filter(([, v]) => v)
   return (
     <div className="session">
       <div className="between">
@@ -191,16 +213,7 @@ export function Practice({ q, result }) {
           </button>
         ) : null}
         <small id="audioNote" />
-        {!!cues.length && (
-          <dl className="formCue">
-            {cues.map(([label, v], i) => (
-              <div key={i}>
-                <dt>{label}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
+        <Cues items={questionCues(q)} />
         <div id="controls" hidden={!!result}>
           {!result && (
             <>

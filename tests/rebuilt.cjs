@@ -125,21 +125,27 @@ async function test() {
     assert.equal(await p.locator('.lessonPart h3').textContent(), 'Other activities')
     assert.equal(await p.locator('.lessonWords [data-tour]:not([data-tour="word"])').count(), 0)
     assert.equal(
-      await p.locator('.verbList th').first().evaluate((th) => getComputedStyle(th).textAlign),
+      await p
+        .locator('.verbList th')
+        .first()
+        .evaluate((th) => getComputedStyle(th).textAlign),
       'right',
     )
     assert(
-      await p.locator('.verbList tr').first().evaluate((row) => {
-        const baseline = (element) => {
-          const marker = document.createElement('span')
-          marker.style.display = 'inline-block'
-          element.prepend(marker)
-          const { top } = marker.getBoundingClientRect()
-          marker.remove()
-          return top
-        }
-        return Math.abs(baseline(row.querySelector('th')) - baseline(row.querySelector('button'))) < 1
-      }),
+      await p
+        .locator('.verbList tr')
+        .first()
+        .evaluate((row) => {
+          const baseline = (element) => {
+            const marker = document.createElement('span')
+            marker.style.display = 'inline-block'
+            element.prepend(marker)
+            const { top } = marker.getBoundingClientRect()
+            marker.remove()
+            return top
+          }
+          return Math.abs(baseline(row.querySelector('th')) - baseline(row.querySelector('button'))) < 1
+        }),
     )
     assert(
       await p.evaluate(
@@ -391,6 +397,12 @@ async function test() {
       }
       beginTest()
       if (testItems.length !== 60) throw Error('placement')
+      $('.session .answerChoice').click()
+      if (assessment.index !== 1) throw Error('Placement choice did not advance')
+      ;[...document.querySelectorAll('.session button')]
+        .find((button) => button.textContent === 'Not sure')
+        .click()
+      if (assessment.index !== 2 || !$('#answer')) throw Error('Placement typing screen')
       for (const i of path) {
         for (const a of activities(i)) {
           if (!buildSession([a], null, 1).length) throw Error(i + ': ' + a.id)
@@ -450,7 +462,7 @@ async function test() {
     await p.reload()
     await p.waitForSelector('.preferences')
     await p.evaluate(() => {
-      if (limit() !== 10 || accentKeys() || db.showLessonSentences !== true)
+      if (limit() !== 10 || db.accents !== false || db.showLessonSentences !== true)
         throw Error('settings persistence')
       checkedProgress(JSON.stringify(db))
       let requests = 0,
@@ -831,7 +843,15 @@ async function test() {
       await p.evaluate(() => {
         const verb = activities(0).find((a) => a.kind === 'verb').items[0]
         const ask = (m) => makeQuestion(0, verb, m)
-        if (formCue(ask(3)) || formCue(ask(1)).includes('Tense') || formCue(ask(0)).includes('Pronoun'))
+        const cueLabels = (q) =>
+          questionCues(q)
+            .filter(([, value]) => value)
+            .map(([label]) => label)
+        if (
+          cueLabels(ask(3)).length ||
+          cueLabels(ask(1)).includes('Tense / mood') ||
+          cueLabels(ask(0)).includes('Pronoun')
+        )
           throw Error('Unexpected conjugation hints')
         run([ask(3)], 'Say it', home)
       })
@@ -840,6 +860,46 @@ async function test() {
       await p.keyboard.press(key)
       assert.equal(await p.locator('.quiz h1').innerText(), '1 / 1')
     }
+    await p.evaluate(() => {
+      const getUserMedia = navigator.mediaDevices.getUserMedia
+      const Recorder = window.MediaRecorder
+      const play = HTMLMediaElement.prototype.play
+      navigator.mediaDevices.getUserMedia = async () => ({
+        getTracks: () => [{ stop: () => {} }],
+      })
+      window.MediaRecorder = class {
+        constructor(stream) {
+          this.stream = stream
+          this.mimeType = 'audio/wav'
+        }
+        start() {
+          this.state = 'recording'
+        }
+        stop() {
+          this.state = 'inactive'
+          const header = [
+            82, 73, 70, 70, 38, 0, 0, 0, 87, 65, 86, 69, 102, 109, 116, 32, 16, 0, 0, 0, 1, 0, 1, 0, 64,
+            31, 0, 0, 128, 62, 0, 0, 2, 0, 16, 0, 100, 97, 116, 97, 2, 0, 0, 0, 0, 0,
+          ]
+          this.ondataavailable?.({ data: new Blob([new Uint8Array(header)], { type: 'audio/wav' }) })
+          this.onstop?.()
+        }
+      }
+      HTMLMediaElement.prototype.play = async () => {}
+      window.restoreRecording = () => {
+        navigator.mediaDevices.getUserMedia = getUserMedia
+        window.MediaRecorder = Recorder
+        HTMLMediaElement.prototype.play = play
+      }
+      const item = activities(0).find((a) => a.kind === 'verb').items[0]
+      run([makeQuestion(0, item, 3)], 'Record', home)
+    })
+    await p.getByRole('button', { name: 'Record', exact: true }).click()
+    await p.getByRole('button', { name: 'Stop recording' }).click()
+    await p.waitForSelector('#listen audio')
+    await p.getByRole('button', { name: 'Got it' }).click()
+    assert.equal(await p.locator('.quiz h1').innerText(), '1 / 1')
+    await p.evaluate(() => window.restoreRecording())
     await p.evaluate(() => {
       const item = path.flatMap(activities).find((a) => a.kind === 'sentence').items[0]
       run(

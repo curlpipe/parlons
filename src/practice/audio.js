@@ -63,19 +63,16 @@ function speak(fr, after, slow = false) {
   synth()
 }
 async function record() {
-  const btn = $('#record')
   if (recorder?.state === 'recording') {
-    btn.disabled = true
+    Parlons.updateSpeech({ status: 'pending' })
     recorder.stop()
     return
   }
   stopSound()
   const now = epoch
-  $('#listen').replaceChildren()
-  $('#compare').innerHTML = button('Compare pronunciation', 'compare()', 'link')
+  Parlons.updateSpeech({ status: 'pending', clip: null, comparing: false })
   let stream
   try {
-    btn.disabled = true
     stream = await navigator.mediaDevices.getUserMedia({ audio: true })
     if (epoch !== now) {
       stream.getTracks().forEach((t) => t.stop())
@@ -88,23 +85,20 @@ async function record() {
       stream.getTracks().forEach((t) => t.stop())
       if (now !== epoch) return
       recorder = null
-      btn.disabled = false
       if (clip) URL.revokeObjectURL(clip)
       clip = URL.createObjectURL(new Blob(parts, { type: rec.mimeType }))
-      $('#listen').innerHTML = '<p>Your recording</p><audio controls src="' + clip + '"></audio>'
-      btn.innerHTML = icon('Mic') + 'Record again'
+      Parlons.updateSpeech({ status: 'recorded', clip })
       compare()
     }
     rec.start()
-    btn.disabled = false
-    btn.innerHTML = icon('Square') + 'Stop recording'
+    Parlons.updateSpeech({ status: 'recording' })
     setTimeout(() => {
       if (rec.state === 'recording') rec.stop()
     }, 15000)
   } catch {
     stream?.getTracks().forEach((t) => t.stop())
     if (now === epoch) {
-      btn.disabled = false
+      Parlons.updateSpeech({ status: 'idle' })
       $('#audioNote').textContent = 'Microphone unavailable. Say it aloud, then compare.'
     }
   }
@@ -115,12 +109,7 @@ function compare() {
     return
   }
   const audio = $('#listen audio')
-  $('#compare').innerHTML =
-    button(icon('Volume2') + (audio ? 'Replay both' : 'Model audio'), 'compare()', 'outline') +
-    '<p>How close was your pronunciation?</p><div class="speechRatings">' +
-    button('Missed it', 'grade(false)', 'outline') +
-    button('Got it', 'grade(true)') +
-    '</div>'
+  Parlons.updateSpeech({ comparing: true })
   if (!audio) return model()
   cancelSpeech()
   const token = ++playback

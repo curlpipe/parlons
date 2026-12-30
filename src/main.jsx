@@ -1,4 +1,4 @@
-import { Practice, Results } from './ui/Practice'
+import { Practice, Results, setSpeech } from './ui/Practice'
 import { useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { flushSync } from 'react-dom'
@@ -11,6 +11,10 @@ import { Library } from './ui/Library'
 import { Lesson } from './ui/Lesson'
 import { Statistics } from './ui/Statistics'
 import { Icon } from './ui/shared'
+import { Catalog, refreshCatalog } from './ui/Catalog'
+import { Deck, Exam, GlobalDeck, Placement, PlacementQuestion } from './ui/Secondary'
+import { ConjiTable } from './ui/ConjiTable'
+export { mountTutorial } from './ui/Tutorial'
 export { changed, readProgress, saveProgress, flushProgress, download } from './storage/progress'
 
 const file = location.protocol === 'file:'
@@ -65,29 +69,32 @@ function Shell() {
           <a href={welcome}>About Parlons ↗</a>
         </footer>
       </aside>
-      {screen.html != null ? (
-        <main tabIndex={-1} key={screen.version} dangerouslySetInnerHTML={{ __html: screen.html }} />
-      ) : (
-        <main tabIndex={-1} key={screen.version}>
-          {screen.component}
-        </main>
-      )}
+      <main tabIndex={-1} key={screen.version}>
+        {screen.component}
+      </main>
     </>
   )
 }
 
-// Old exercise renderers initialise inputs and audio synchronously after view().
-// Keep that contract while React owns the page boundary and the four main views.
-function display(component, html) {
-  current = { component, html, tab: page, version: current.version + 1 }
+// Exercise controllers focus inputs and play audio once the screen is committed.
+function display(component) {
+  current = { component, tab: page, version: current.version + 1 }
   flushSync(() => listeners.forEach((fn) => fn()))
   window.scrollTo(0, 0)
 }
-export const showMarkup = (html) => display(null, html)
 export const showHome = () => display(<Learn picks={dailyPicks()} />)
 export const showLibrary = () => display(<Library />)
 export const showStatistics = () => display(<Statistics />)
 export const showLesson = (id) => display(<Lesson id={id} />)
+export const showCatalog = (kind) => display(<Catalog kind={kind} />)
+export const updateLibrary = (kind) => flushSync(() => refreshCatalog(kind))
+export const showDeck = (id, kind, items) => display(<Deck id={id} kind={kind} items={items} />)
+export const showGlobalDeck = (plan) => display(<GlobalDeck plan={plan} />)
+export const showExam = (band) => display(<Exam band={band} />)
+export const showPlacement = (resultOnly) => display(<Placement resultOnly={resultOnly} />)
+export const showPlacementQuestion = (q, index, choices) =>
+  display(<PlacementQuestion q={q} index={index} choices={choices} />)
+export const showConjiTable = (q) => display(<ConjiTable q={q} />)
 
 let dispatching = false
 export function visit(url) {
@@ -129,5 +136,9 @@ export function mount() {
   dispatch(router.state)
 }
 
-export const showPractice = (q, result) => display(<Practice q={q} result={result} />)
+export const updateSpeech = (change) => flushSync(() => setSpeech(change))
+export const showPractice = (q, result) => {
+  setSpeech(null)
+  display(<Practice q={q} result={result} />)
+}
 export const showResults = (message) => display(<Results message={message} />)

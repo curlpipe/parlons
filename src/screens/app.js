@@ -1,22 +1,4 @@
-const escapeText = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 const $ = (s) => document.querySelector(s)
-const icon = (name, size = 20) =>
-  `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icons[
-    name
-  ]
-    .map(
-      ([tag, a]) =>
-        '<' +
-        tag +
-        ' ' +
-        Object.entries(a)
-          .map(([k, v]) => k + '="' + v + '"')
-          .join(' ') +
-        '/>',
-    )
-    .join('')}</svg>`
-const button = (label, action, cls = 'btn') =>
-  `<button class="${cls}" onclick="${action}">${label}</button>`
 const modes = [
     'Read it',
     'Hear it',
@@ -75,11 +57,6 @@ let page = 0,
   locked,
   finish,
   sessionTitle
-function view(html) {
-  stopSound()
-  Parlons.showMarkup(html)
-  window.scrollTo(0, 0)
-}
 function go(i) {
   page = i
   ;[home, decks, stats, Parlons.settings][i]()
@@ -94,24 +71,6 @@ function streak() {
   while (days.has(d--)) n++
   return n
 }
-const meter = (p) => `<div class="meter"><i style="width:${p}%"></i></div>`
-const badge = (name, i = 0) => `<span class="badge c${i % 6}">${icon(name, 24)}</span>`
-const head = (title, sub = '') => `<h1>${title}</h1><p>${sub}</p>`
-function row(name, sub, ico, i, action, end = '') {
-  return button(
-    badge(ico, i) +
-      '<span class="grow"><b>' +
-      name +
-      '</b><small>' +
-      sub +
-      '</small></span>' +
-      end +
-      icon('ChevronRight', 18),
-    action,
-    'row',
-  )
-}
-const previous = (action) => button(icon('ArrowLeft', 17) + 'Back', action, 'link')
 function home() {
   page = 0
   remember(home, '/learn/' + levels[level].toLowerCase())

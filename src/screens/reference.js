@@ -35,50 +35,19 @@ let refGroup = 'All types',
 function browseExpressions(restore = false) {
   if (!restore) refBack = origin()
   remember(() => browseExpressions(true), '/library/expressions')
-  view(
-    previous('refBack()') +
-      head(
-        'Expressions & sentences',
-        'Search French text, English meanings or lesson titles. Levels are suggested study bands.',
-      ) +
-      `<div class="filters libraryFilters">
- <select aria-label="Expression type" onchange="refGroup=this.value;refreshLibrary('expressions')">${options(['All types', 'Idioms', 'Expressions', 'Sentences'], refGroup)}</select>
- <select aria-label="Expression level" onchange="refBand=this.value;setCourseFilter('expressions')">${options(['All levels', ...levels], refBand)}</select>
- ${confidenceControl('expressions')} ${sortControl('expressions')}
- <input type="search" aria-label="Find an expression" placeholder="Search the collection" oninput="refQuery=this.value;refreshLibrary('expressions')"></div>${advancedFilters('expressions')}<section id="results"></section>`,
-  )
-  $('.filters input').value = refQuery
-  renderEntries()
+  stopSound()
+  Parlons.showCatalog('expressions')
 }
-function renderEntries() {
+function expressionSelection() {
   const scope = scopedCards('expressions')
   const term = lookupText(refQuery.trim())
-  const filtered = sortedLibrary(
-    expressionIndex().filter(
-      (e) =>
-        (!scope || scope.has(e.key)) &&
-        (refGroup === 'All types' || refGroup === e.type) &&
-        (refBand === 'All levels' || levels[e.l] === refBand) &&
-        e.search.includes(term) &&
-        matchesConfidence(e.key, 'expressions'),
-    ),
-    'expressions',
-  )
-  renderLibrary(
-    'expressions',
-    filtered,
+  return expressionIndex().filter(
     (e) =>
-      libraryRow(
-        e.key,
-        button('Practise', 'practiceExpression(' + e.index + ')', 'link'),
-        e.type,
-        e.example,
-      ),
-    () =>
-      practiseCards(
-        filtered.map((e) => e.key),
-        'Expressions & sentences',
-      ),
+      (!scope || scope.has(e.key)) &&
+      (refGroup === 'All types' || refGroup === e.type) &&
+      (refBand === 'All levels' || levels[e.l] === refBand) &&
+      e.search.includes(term) &&
+      matchesConfidence(e.key, 'expressions'),
   )
 }
 
