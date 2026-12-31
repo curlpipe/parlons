@@ -1739,6 +1739,11 @@ button.spokenExample {
   margin-top: 1px;
   color: var(--accent);
 }
+.builderCheck .accuracyBars {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+}
 .builder .options,
 .activityChoices {
   display: grid;

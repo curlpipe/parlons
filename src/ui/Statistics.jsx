@@ -45,16 +45,7 @@ function report(span, today) {
     if (span == null) first = Math.min(first, e.day)
     tally(days, e.day, e.ok)
     const id = e.lesson ?? cards[e.k]?.module
-    if (modules[id]) {
-      const kind =
-        e.kind ??
-        (e.k ? cardItem(e.k).kind : ['Conjugation', 'ConjiTable'].includes(e.area) ? 'verb' : undefined)
-      if (kind) {
-        const key = id + '|' + kind
-        if (!lessonAreas.has(key)) lessonAreas.set(key, [])
-        keepConfidenceAnswer(lessonAreas.get(key), e.ok)
-      }
-    }
+    collectLessonConfidence(lessonAreas, e, id)
     if (e.day < first) {
       if (e.day >= first - span) {
         previous++
@@ -129,21 +120,7 @@ function LessonConfidence({ areas }) {
   const [lessonId, select] = useState(currentLesson)
   const detail = useRef(null)
   const confidenceByLesson = useMemo(
-    () =>
-      new Map(
-        path.map((id) => {
-          const byArea = new Map()
-          for (const kind of new Set(activities(id).map((group) => group.kind))) {
-            const window = areas.get(id + '|' + kind) || []
-            byArea.set(kind, confidenceScore(window.filter(Boolean).length, window.length))
-          }
-          const tried = [...byArea.values()].filter((area) => area.rate != null).length
-          const average = byArea.size
-            ? [...byArea.values()].reduce((sum, area) => sum + (area.rate ?? 0), 0) / byArea.size
-            : 0
-          return [id, { byArea, tried, average, level: confidenceLevel(tried ? average : null) }]
-        }),
-      ),
+    () => new Map(path.map((id) => [id, lessonConfidenceSummary(id, areas)])),
     [areas],
   )
   const current = confidenceByLesson.get(lessonId)

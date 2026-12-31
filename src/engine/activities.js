@@ -54,6 +54,41 @@ function activities(i) {
   plans.set(i, list)
   return list
 }
+// Unrated entries contribute zero once there is enough evidence to rate the
+// parent. Use equal weights at each level instead of pooling unrelated answers.
+function averageConfidence(rates) {
+  if (!rates.some((rate) => rate != null)) return null
+  return rates.reduce((sum, rate) => sum + (rate ?? 0), 0) / rates.length
+}
+function collectLessonConfidence(areas, answer, id) {
+  if (!modules[id]) return
+  const kind =
+    answer.kind ??
+    (answer.k
+      ? cardItem(answer.k).kind
+      : ['Conjugation', 'ConjiTable'].includes(answer.area)
+        ? 'verb'
+        : undefined)
+  if (!kind) return
+  const key = id + '|' + kind
+  if (!areas.has(key)) areas.set(key, [])
+  keepConfidenceAnswer(areas.get(key), answer.ok)
+}
+function lessonConfidenceSummary(id, areas) {
+  const byArea = new Map()
+  for (const kind of new Set(activities(id).map((group) => group.kind))) {
+    const window = areas.get(id + '|' + kind) || []
+    byArea.set(kind, confidenceScore(window.filter(Boolean).length, window.length))
+  }
+  const rates = [...byArea.values()].map(({ rate }) => rate)
+  const average = averageConfidence(rates)
+  return {
+    byArea,
+    tried: rates.filter((rate) => rate != null).length,
+    average,
+    level: confidenceLevel(average),
+  }
+}
 const marksFor = (i, item, mode) => db.mastery?.[i]?.[cardId(item.id, mode)] || ''
 function passes(i, item, mode) {
   const marks = marksFor(i, item, mode)

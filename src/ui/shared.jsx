@@ -25,10 +25,14 @@ export function Meter({ ratio }) {
     </div>
   )
 }
-export function AccuracyBars({ right = 0, total = 0, subject }) {
-  const { level } = confidenceScore(right, total)
-  const detail =
-    level !== 'unknown'
+export function AccuracyBars({ right = 0, total = 0, subject, rate }) {
+  const aggregate = rate !== undefined
+  const level = aggregate ? confidenceLevel(rate) : confidenceScore(right, total).level
+  const detail = aggregate
+    ? rate == null
+      ? 'Not enough recent answers'
+      : Math.round(100 * rate) + '% average'
+    : level !== 'unknown'
       ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
       : 'Need ' + confidenceMinimum + ' recent answers (' + total + ' recorded)'
   const label =

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Icon } from './shared'
+import { AccuracyBars, Icon } from './shared'
 
 const contentKinds = {
   word: ['Vocabulary packs', 'Layers'],
@@ -30,6 +30,7 @@ export function newBuilder(search = '') {
     kinds: [],
     types: modes.map((_, i) => i),
     search: '',
+    confidence: 'all',
     expanded: new Map(),
     verb: 'all',
     tense: 'All tenses',
@@ -117,7 +118,7 @@ function ShareCustom({ model }) {
     </>
   )
 }
-function Check({ title, detail, icon, checked, mixed = false, change, name }) {
+function Check({ title, detail, icon, checked, mixed = false, change, name, rate }) {
   const input = useRef(null)
   useLayoutEffect(() => {
     input.current.indeterminate = mixed
@@ -130,10 +131,11 @@ function Check({ title, detail, icon, checked, mixed = false, change, name }) {
         {title}
         {detail && <small>{detail}</small>}
       </span>
+      {rate !== undefined && <AccuracyBars rate={rate} />}
     </label>
   )
 }
-function Branch({ node, expanded, toggle, searching, checked, select, children }) {
+function Branch({ node, expanded, toggle, searching, checked, select, indicators, children }) {
   const count = node.groups.filter(checked).length
   const open = searching || expanded.get(node.id) === true
   return (
@@ -150,6 +152,8 @@ function Branch({ node, expanded, toggle, searching, checked, select, children }
         </button>
         <Check
           title={node.title}
+          name={node.title}
+          rate={indicators.branches.get(node.id)}
           checked={count === node.groups.length}
           mixed={count > 0 && count < node.groups.length}
           change={() => select(node.groups, count !== node.groups.length)}
@@ -161,6 +165,34 @@ function Branch({ node, expanded, toggle, searching, checked, select, children }
       {open && children}
     </li>
   )
+}
+function contentIndicators() {
+  const areas = new Map()
+  const today = day()
+  for (const answer of db.log) {
+    if (answer.day <= today)
+      collectLessonConfidence(areas, answer, answer.lesson ?? cards[answer.k]?.module)
+  }
+  const lessons = new Map(path.map((id) => [id, lessonConfidenceSummary(id, areas).average]))
+  const branches = new Map([...lessons].map(([id, rate]) => ['lesson-' + id, rate]))
+  for (const unit of units)
+    branches.set('unit-' + unit.id, averageConfidence(unit.core.map((id) => lessons.get(id))))
+  for (const [index, level] of levels.entries())
+    branches.set(level, averageConfidence(bands()[index].map((id) => lessons.get(id))))
+  const activities = new Map()
+  let forms
+  function activity(group) {
+    if (!activities.has(group)) {
+      const rates = group.items.map((item) => {
+        if (!item.form) return confidence(item.k).rate
+        forms ??= conjugationOverview().forms
+        return forms.get(formConfidenceKey(item.form))?.rate ?? null
+      })
+      activities.set(group, averageConfidence(rates))
+    }
+    return activities.get(group)
+  }
+  return { branches, activity }
 }
 function buildTree(locked, kinds) {
   const allowed = locked ? new Set(path) : new Set(path.filter(available))
@@ -200,17 +232,23 @@ function buildTree(locked, kinds) {
       : []
   })
 }
-function matchingTree(nodes, query, context = '') {
-  if (!query) return nodes
+function matchingTree(nodes, query, accept, context = '', ancestorMatches = !query) {
   return nodes.flatMap((node) => {
     const text = context + ' ' + node.title
-    if (lookupText(text).includes(query)) return [node]
+    const matches = ancestorMatches || lookupText(text).includes(query)
+    if (matches && !accept) return [node]
     if (node.children) {
-      const children = matchingTree(node.children, query, text)
-      return children.length ? [{ ...node, children }] : []
+      const children = matchingTree(node.children, query, accept, text, matches)
+      if (!children.length) return []
+      return [
+        { ...node, children, groups: accept ? children.flatMap((child) => child.groups) : node.groups },
+      ]
     }
-    const visible = node.groups.filter((group) => lookupText(text + ' ' + group.title).includes(query))
-    return visible.length ? [{ ...node, visible }] : []
+    const visible = node.groups.filter(
+      (group) =>
+        (matches || lookupText(text + ' ' + group.title).includes(query)) && (!accept || accept(group)),
+    )
+    return visible.length ? [{ ...node, visible, groups: accept ? visible : node.groups }] : []
   })
 }
 function ContentTree({ tree, ...props }) {
@@ -242,6 +280,8 @@ function ContentTree({ tree, ...props }) {
                                   <Check
                                     key={group.kind + group.title}
                                     title={group.title}
+                                    name={group.title}
+                                    rate={props.indicators.activity(group)}
                                     icon={contentKinds[group.kind][1]}
                                     checked={props.checked(group)}
                                     change={() => props.select([group], !props.checked(group))}
@@ -393,7 +433,21 @@ export function CustomLesson({ model }) {
   const ready =
     !needsLocked && (!useTables || formsReady) && (playable.length > 0 || selectedReferences.length > 0)
   const query = lookupText(model.search.trim())
-  const visible = step === 1 ? matchingTree(tree, query) : []
+  const indicators = useMemo(
+    () => (step === 1 && lessonKinds.length ? contentIndicators() : null),
+    [step, lessonKinds.length],
+  )
+  const filtering = model.confidence !== 'all'
+  const accepts = filtering
+    ? (group) => {
+        const level = confidenceLevel(indicators.activity(group))
+        return model.confidence === 'needs-practice'
+          ? level === 'weak' || level === 'unknown'
+          : level === model.confidence
+      }
+    : null
+  const visible = step === 1 ? matchingTree(tree, query, accepts) : []
+  const bulkGroups = filtering ? visible.flatMap((node) => node.groups) : groups
   function select(list, include) {
     const selected = new Set(model.selected)
     for (const group of list) {
@@ -477,16 +531,41 @@ export function CustomLesson({ model }) {
                     value={model.search}
                     onChange={(event) => update({ search: event.target.value })}
                   />
-                  <button className="link" onClick={() => select(groups, true)}>
-                    Select all
+                  <label className="tableContent">
+                    Confidence
+                    <select
+                      aria-label="Activity confidence"
+                      value={model.confidence}
+                      onChange={(event) => update({ confidence: event.target.value })}
+                    >
+                      <option value="all">All confidence levels</option>
+                      <option value="needs-practice">Weak or unknown</option>
+                      {Object.entries(confidenceLabels).map(([id, label]) => (
+                        <option key={id} value={id}>
+                          {label}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    className="link"
+                    disabled={!bulkGroups.length}
+                    onClick={() => select(bulkGroups, true)}
+                  >
+                    {filtering ? 'Select matches' : 'Select all'}
                   </button>
-                  <button className="link" onClick={() => select(groups, false)}>
-                    Clear selection
+                  <button
+                    className="link"
+                    disabled={!bulkGroups.some(checked)}
+                    onClick={() => select(bulkGroups, false)}
+                  >
+                    {filtering ? 'Clear matches' : 'Clear selection'}
                   </button>
                 </div>
                 {visible.length ? (
                   <ContentTree
                     tree={visible}
+                    indicators={indicators}
                     expanded={model.expanded}
                     toggle={toggle}
                     searching={!!query}
@@ -495,7 +574,7 @@ export function CustomLesson({ model }) {
                   />
                 ) : (
                   <p>
-                    {query
+                    {query || filtering
                       ? 'No lesson content matches your search.'
                       : 'No available lessons contain these practice areas.'}
                   </p>
