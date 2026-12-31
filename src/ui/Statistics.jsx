@@ -33,7 +33,6 @@ function report(span, today) {
   const days = new Map(),
     skills = new Map(),
     lessons = new Map(),
-    lessonHistory = new Map(),
     lessonAreas = new Map()
   let first = span == null ? today : today - span + 1
   let n = 0,
@@ -47,11 +46,14 @@ function report(span, today) {
     tally(days, e.day, e.ok)
     const id = e.lesson ?? cards[e.k]?.module
     if (modules[id]) {
-      tally(lessonHistory, id, e.ok)
       const kind =
         e.kind ??
         (e.k ? cardItem(e.k).kind : ['Conjugation', 'ConjiTable'].includes(e.area) ? 'verb' : undefined)
-      if (kind) tally(lessonAreas, id + '|' + kind, e.ok)
+      if (kind) {
+        const key = id + '|' + kind
+        if (!lessonAreas.has(key)) lessonAreas.set(key, [])
+        keepConfidenceAnswer(lessonAreas.get(key), e.ok)
+      }
     }
     if (e.day < first) {
       if (e.day >= first - span) {
@@ -109,7 +111,6 @@ function report(span, today) {
     best,
     active: active.filter((d) => d >= first).length,
     skills: [...skills.values()].sort((a, b) => a.right / a.n - b.right / b.n || b.n - a.n),
-    lessonHistory,
     lessonAreas,
     lessonsPractised: lessons.size,
     lessons: [...lessons.values()]
@@ -124,33 +125,35 @@ const lessonAreaLabels = {
   expression: 'Expressions',
   sentence: 'Sentences',
 }
-function areaConfidence(id, kind, areas) {
-  const recorded = areas.get(id + '|' + kind)
-  if (recorded) return recorded
-  // Older logs may lack an area. The lesson's saved marks still identify the content.
-  const keys = new Set(
-    activities(id)
-      .filter((group) => group.kind === kind)
-      .flatMap((group) =>
-        group.items.flatMap((item) => availableModes(item).map((mode) => cardId(item.id, mode))),
-      ),
-  )
-  let n = 0,
-    right = 0
-  for (const key of keys) {
-    const marks = db.mastery?.[id]?.[key] || ''
-    n += marks.length
-    right += marks.replaceAll('0', '').length
-  }
-  return { n, right }
-}
-function LessonConfidence({ history, areas }) {
+function LessonConfidence({ areas }) {
   const [lessonId, select] = useState(currentLesson)
   const detail = useRef(null)
-  const { n = 0, right = 0 } = history.get(lessonId) || {}
+  const confidenceByLesson = useMemo(
+    () =>
+      new Map(
+        path.map((id) => {
+          const byArea = new Map()
+          for (const kind of new Set(activities(id).map((group) => group.kind))) {
+            const window = areas.get(id + '|' + kind) || []
+            byArea.set(kind, confidenceScore(window.filter(Boolean).length, window.length))
+          }
+          const tried = [...byArea.values()].filter((area) => area.rate != null).length
+          const average = byArea.size
+            ? [...byArea.values()].reduce((sum, area) => sum + (area.rate ?? 0), 0) / byArea.size
+            : 0
+          return [id, { byArea, tried, average, level: confidenceLevel(tried ? average : null) }]
+        }),
+      ),
+    [areas],
+  )
+  const current = confidenceByLesson.get(lessonId)
   return (
     <article className="lessonConfidence">
       <h2>Lesson confidence</h2>
+      <small>
+        Each area uses its last {confidenceWindow} answers, with at least {confidenceMinimum} required.
+        Unknown areas count as zero in the lesson average.
+      </small>
       <div className="lessonConfidenceGrid">
         {levels.map((level, index) => (
           <div className="confidenceBand" key={level}>
@@ -161,8 +164,7 @@ function LessonConfidence({ history, areas }) {
                 .map((unit) => (
                   <div className="lessonSquares" key={unit.id} role="group" aria-label={unit.title}>
                     {unit.core.map((id) => {
-                      const { right = 0, n = 0 } = history.get(id) || {}
-                      const confidence = confidenceLevel(right, n)
+                      const confidence = confidenceByLesson.get(id).level
                       const label = lessonSource(id) + ' · ' + confidenceLabels[confidence]
                       return (
                         <button
@@ -199,8 +201,15 @@ function LessonConfidence({ history, areas }) {
           <div aria-live="polite">
             <b>{lessonSource(lessonId)}</b>
             <small>
-              {confidenceLabels[confidenceLevel(right, n)]} ·{' '}
-              {n ? right + '/' + n + ' correct' : 'No attempts'}
+              {confidenceLabels[current.level]} ·{' '}
+              {current.tried
+                ? pct(current.average, 1) +
+                  ' average · ' +
+                  current.tried +
+                  '/' +
+                  current.byArea.size +
+                  ' areas rated'
+                : 'Not enough recent answers'}
             </small>
           </div>
           {available(lessonId) && (
@@ -211,18 +220,21 @@ function LessonConfidence({ history, areas }) {
         </div>
         <dl className="confidenceAreas" aria-label="Confidence by lesson area" aria-live="polite">
           {Object.entries(lessonAreaLabels).map(([kind, label]) => {
-            const { n, right } = areaConfidence(lessonId, kind, areas)
-            const offered = activities(lessonId).some((group) => group.kind === kind)
+            const area = current.byArea.get(kind)
             return (
               <div key={kind}>
                 <dt>{label}</dt>
                 <dd>
-                  {offered || n ? (
+                  {area ? (
                     <>
-                      <AccuracyBars right={right} total={n} />
+                      <AccuracyBars right={area.right} total={area.total} />
                       <small>
-                        {confidenceLabels[confidenceLevel(right, n)]}
-                        {n ? ' · ' + pct(right, n) : ''}
+                        {area.rate == null
+                          ? 'Unknown · ' + area.total + '/' + confidenceMinimum + ' recent answers'
+                          : confidenceLabels[area.level] +
+                            ' · ' +
+                            pct(area.right, area.total) +
+                            ' correct'}
                       </small>
                     </>
                   ) : (
@@ -250,10 +262,16 @@ function ConjugationConfidence() {
       (form) =>
         (tense === 'all' || tense === form.tense) && (person === 'all' || person === form.person),
     )
-    .sort((a, b) => direction * (a.right / a.total - b.right / b.total) || b.total - a.total)
+    .sort((a, b) => {
+      if (a.rate == null || b.rate == null) return Number(a.rate == null) - Number(b.rate == null)
+      return direction * (a.rate - b.rate) || b.total - a.total
+    })
   return (
     <article className="conjugationStats">
       <h2>Conjugation confidence</h2>
+      <small>
+        Last {confidenceWindow} answers per form · at least {confidenceMinimum} required
+      </small>
       {!!forms.length && (
         <div className="conjugationFilters">
           <select
@@ -302,9 +320,11 @@ function ConjugationConfidence() {
                   </div>
                   <AccuracyBars right={right} total={total} />
                   <small>
-                    {right}/{total}
+                    {row.rate == null
+                      ? total + '/' + confidenceMinimum + ' answers'
+                      : right + '/' + total}
                   </small>
-                  <small>{pct(right, total)}</small>
+                  <small>{row.rate == null ? '—' : pct(right, total)}</small>
                 </div>
               </li>
             )
@@ -587,7 +607,9 @@ function Confidence() {
   return (
     <article>
       <h2>Confidence</h2>
-      <small>All attempts · practised items only</small>
+      <small>
+        Last {confidenceWindow} answers per item · at least {confidenceMinimum} required
+      </small>
       {Object.entries(summary).map(([name, [low, mid, high]]) => (
         <div key={name} className="confidenceRow">
           <b>{name === 'words' ? 'Vocabulary' : 'Sentences, expressions & idioms'}</b>
@@ -690,7 +712,7 @@ export function Statistics() {
         {!r.lessons.length && <p>Practise a lesson to see your results here.</p>}
       </article>
       <h2>All-time progress</h2>
-      <LessonConfidence history={r.lessonHistory} areas={r.lessonAreas} />
+      <LessonConfidence areas={r.lessonAreas} />
       <div className="statGrid">
         <Habit days={r.days} today={today} best={r.best} />
         <Confidence />

@@ -325,8 +325,8 @@ export function CustomLesson({ model }) {
     moveFocus.current = true
     update({ step: next })
   }
-  const onlyVerbs = kinds.length === 1 && kinds[0] === 'verb'
-  const useTables = onlyVerbs && source === 'tables'
+  const hasVerbs = kinds.includes('verb')
+  const useTables = hasVerbs && source === 'tables'
   const [verbLoad, setVerbLoad] = useState('')
   const [retry, setRetry] = useState(0)
   const formsReady = coursePartReady('verbs')
@@ -346,21 +346,25 @@ export function CustomLesson({ model }) {
       active = false
     }
   }, [useTables, step, formsReady, retry])
-  const tree = useMemo(() => buildTree(locked, kinds), [locked, kinds])
+  const lessonKinds = useMemo(
+    () => (useTables ? kinds.filter((kind) => kind !== 'verb') : kinds),
+    [kinds, useTables],
+  )
+  const tree = useMemo(() => buildTree(locked, lessonKinds), [locked, lessonKinds])
   const groups = useMemo(() => tree.flatMap((node) => node.groups), [tree])
   const groupModes = useMemo(
     () => new Map(groups.map((group) => [group, new Set(group.items.flatMap(availableModes))])),
     [groups],
   )
   const verbs = useMemo(() => {
-    if (!onlyVerbs || !useTables) return []
+    if (!useTables) return []
     const unlocked = new Set(
       path.filter(available).flatMap((id) => modules[id].keys.map((key) => cards[key].fr)),
     )
     return [...getVerbCatalog().values()]
       .filter((entry) => locked || unlocked.has(entry.verb))
       .sort((a, b) => frenchOrder.compare(a.verb, b.verb))
-  }, [onlyVerbs, useTables, locked])
+  }, [useTables, locked])
   const verb = verbs.find((entry) => entry.key === model.verb)
   const references = useMemo(() => {
     if (!useTables || !formsReady || (!verb && model.verb !== 'all')) return []
@@ -375,20 +379,21 @@ export function CustomLesson({ model }) {
     )
   }, [useTables, formsReady, verb, verbs, model.tense, model.verb])
   const checked = (group) => model.selected.has(group)
-  const selected = useTables ? [] : groups.filter(checked)
+  const selected = groups.filter(checked)
+  const referenceModes = new Set(references.length ? availableModes(references[0].items[0]) : [])
   const supported = new Set(selected.flatMap((group) => [...groupModes.get(group)]))
-  if (references.length) for (const type of availableModes(references[0].items[0])) supported.add(type)
+  for (const type of referenceModes) supported.add(type)
   const types = model.types.filter((type) => supported.has(type))
   const playable = selected.filter((group) => types.some((type) => groupModes.get(group).has(type)))
-  const selectedReferences = types.length ? references : []
+  const selectedReferences = types.some((type) => referenceModes.has(type)) ? references : []
   const needsLocked =
     !locked &&
-    (useTables
-      ? model.verb !== 'all' && !verb
-      : [...model.selected].some((group) => kinds.includes(group.kind) && !available(group.i)))
-  const ready = !needsLocked && (playable.length > 0 || selectedReferences.length > 0)
+    ((useTables && model.verb !== 'all' && !verb) ||
+      [...model.selected].some((group) => lessonKinds.includes(group.kind) && !available(group.i)))
+  const ready =
+    !needsLocked && (!useTables || formsReady) && (playable.length > 0 || selectedReferences.length > 0)
   const query = lookupText(model.search.trim())
-  const visible = step === 1 && !useTables ? matchingTree(tree, query) : []
+  const visible = step === 1 ? matchingTree(tree, query) : []
   function select(list, include) {
     const selected = new Set(model.selected)
     for (const group of list) {
@@ -426,7 +431,7 @@ export function CustomLesson({ model }) {
                 </button>
               </>
             ) : (
-              'Loading conjugation tables…'
+              <progress aria-label="Loading conjugation tables" />
             )}
           </p>
         )}
@@ -446,7 +451,7 @@ export function CustomLesson({ model }) {
         {step === 1 && (
           <>
             <div className="builderActions">
-              {onlyVerbs && (
+              {hasVerbs && (
                 <label className="tableContent">
                   Choose conjugations by
                   <select value={source} onChange={(event) => update({ source: event.target.value })}>
@@ -461,9 +466,8 @@ export function CustomLesson({ model }) {
                 change={() => update({ locked: !locked })}
               />
             </div>
-            {useTables ? (
-              <TableContent model={model} update={update} verbs={verbs} />
-            ) : (
+            {useTables && <TableContent model={model} update={update} verbs={verbs} />}
+            {!!lessonKinds.length && (
               <>
                 <div className="builderActions">
                   <input
@@ -532,12 +536,17 @@ export function CustomLesson({ model }) {
           <>
             {ready && (
               <>
-                <p>
-                  {useTables
-                    ? (verb?.verb ?? 'All available verbs') + ' · ' + tenseLabel(model.tense)
-                    : playable.length +
-                      (playable.length === 1 ? ' lesson activity' : ' lesson activities')}
-                </p>
+                {!!selectedReferences.length && (
+                  <p>
+                    {verb?.verb ?? 'All available verbs'} · {tenseLabel(model.tense)}
+                  </p>
+                )}
+                {!!playable.length && (
+                  <p>
+                    {playable.length}
+                    {playable.length === 1 ? ' lesson activity' : ' lesson activities'}
+                  </p>
+                )}
                 <p>{types.map((type) => modes[type]).join(' · ')}</p>
               </>
             )}
@@ -580,7 +589,7 @@ export function CustomLesson({ model }) {
                 step === 0
                   ? !kinds.length
                   : step === 1
-                    ? !selected.length && !references.length
+                    ? (useTables && !formsReady) || (!selected.length && !references.length)
                     : !types.length
               }
               onClick={() => goTo(step + 1)}

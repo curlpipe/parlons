@@ -26,10 +26,11 @@ export function Meter({ ratio }) {
   )
 }
 export function AccuracyBars({ right = 0, total = 0, subject }) {
-  const level = confidenceLevel(right, total)
-  const detail = total
-    ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
-    : 'No attempts yet'
+  const { level } = confidenceScore(right, total)
+  const detail =
+    level !== 'unknown'
+      ? right + ' of ' + total + ' correct (' + Math.round((100 * right) / total) + '%)'
+      : 'Need ' + confidenceMinimum + ' recent answers (' + total + ' recorded)'
   const label =
     (subject ? subject + ' · ' : '') + 'Confidence · ' + confidenceLabels[level] + ' · ' + detail
   return (

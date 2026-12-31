@@ -133,7 +133,9 @@ function availableModes(item) {
   if (item.kind === 'idiom') return [0, 1, 2, 3, 4]
   if (item.kind === 'verb') return [0, 1, 2, 3, 4, 5]
   const card = cards[item.k]
-  return isPhrase(item.k) && (card.tiles ?? card.fr.trim().includes(' ')) ? [0, 1, 2, 3, 4, 6] : [0, 1, 2, 3, 4]
+  return isPhrase(item.k) && (card.tiles ?? card.fr.trim().includes(' '))
+    ? [0, 1, 2, 3, 4, 6]
+    : [0, 1, 2, 3, 4]
 }
 function makeQuestion(i, item, m) {
   const base = { owner: i, lesson: i, item, m, id: cardId(item.id, m) }
@@ -291,9 +293,20 @@ function practise(groups, title, selected, size = limit()) {
   begin(items)
 }
 function practiseCustom(groups, types, references, size) {
-  if (!practiceContentReady()) return withPracticeContent(() => practiseCustom(groups, types, references, size))
+  if (!practiceContentReady())
+    return withPracticeContent(() => practiseCustom(groups, types, references, size))
   if (!references.length) return practise(groups, 'Custom lesson', types, size)
-  const questions = buildSession(references, types, size)
+  const lessonQuestions = groups.length ? buildSession(groups, types, Math.ceil(size / 2)) : []
+  const tableQuestions = buildSession(references, types, size - lessonQuestions.length)
+  if (groups.length && lessonQuestions.length + tableQuestions.length < size) {
+    const used = lessonQuestions.flatMap((q) =>
+      q.rows ? q.rows.map((row) => cardId(row.id, q.m)) : [q.id],
+    )
+    lessonQuestions.push(
+      ...buildSession(groups, types, size - lessonQuestions.length - tableQuestions.length, used),
+    )
+  }
+  const questions = shuffle([...lessonQuestions, ...tableQuestions])
   if (questions.length) run(questions, 'Custom lesson', origin())
 }
 function practicePhrase(key, title) {

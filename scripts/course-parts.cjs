@@ -6,6 +6,7 @@ module.exports = function splitCourse(data, asset) {
   const verbs = {}
   const cards = {}
   const phrases = {}
+  const levelByUnit = new Map(data.units.map((unit) => [unit.id, unit.level]))
   for (const [key, card] of Object.entries(data.cards)) {
     if (card.kind !== 'phrase') {
       cards[key] = card
@@ -17,8 +18,9 @@ module.exports = function splitCourse(data, asset) {
   }
   for (const [id, { notes, culture, diagram, ...lesson }] of Object.entries(data.modules)) {
     modules[id] = lesson
-    if (!readings.has(lesson.unit)) readings.set(lesson.unit, { modules: {}, cards: {} })
-    const reading = readings.get(lesson.unit)
+    const level = levelByUnit.get(lesson.unit)
+    if (!readings.has(level)) readings.set(level, { modules: {}, cards: {} })
+    const reading = readings.get(level)
     reading.modules[id] = { notes, culture, diagram }
     for (const key of lesson.phrases) reading.cards[key] = phrases[key]
     for (const { verb } of lesson.assignments) verbs[verb] = data.verbs[verb]
@@ -35,7 +37,7 @@ module.exports = function splitCourse(data, asset) {
     parts: Object.fromEntries([
       ['verbs', asset({ verbs: data.verbs })],
       ['phrases', asset({ cards: phrases })],
-      ...[...readings].map(([unit, reading]) => ['unit-' + unit, asset(reading)]),
+      ...[...readings].map(([level, reading]) => ['level-' + level, asset(reading)]),
     ]),
   }
 }

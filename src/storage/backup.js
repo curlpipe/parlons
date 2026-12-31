@@ -44,7 +44,21 @@ function checkedProgress(text) {
     data.history &&
     !bag(
       data.history,
-      (h) => record(h) && integer(h.total) && integer(h.wrong) && Number.isFinite(h.last),
+      (h) =>
+        record(h) &&
+        integer(h.total) &&
+        integer(h.wrong) &&
+        Number.isFinite(h.last) &&
+        (h.recent == null ||
+          (Array.isArray(h.recent) &&
+            h.recent.length <= confidenceWindow &&
+            h.recent.every(
+              (answer) =>
+                Array.isArray(answer) &&
+                answer.length === 2 &&
+                Number.isFinite(answer[0]) &&
+                typeof answer[1] === 'boolean',
+            ))),
     )
   )
     throw Error()

@@ -35,6 +35,42 @@ function priority(items, key) {
     .sort((a, b) => a.rank - b.rank)
     .map((x) => x.item)
 }
+const confidenceLabels = { unknown: 'Unknown', weak: 'Weak', known: 'Known', strong: 'Strong' }
+const confidenceMinimum = 3
+const confidenceWindow = 10
+function confidenceLevel(rate) {
+  if (rate == null) return 'unknown'
+  const percent = Math.round(100 * rate)
+  return percent > 70 ? 'strong' : percent >= 40 ? 'known' : 'weak'
+}
+function confidenceScore(right = 0, total = 0) {
+  const rate = total >= confidenceMinimum ? right / total : null
+  return { right, total, rate, level: confidenceLevel(rate) }
+}
+function keepConfidenceAnswer(window, answer) {
+  if (window.length >= confidenceWindow) window.shift()
+  window.push(answer)
+}
+function confidenceFromHistory(records) {
+  let total = 0,
+    right = 0
+  const recent = []
+  for (const record of records) {
+    if (!record) continue
+    total += record.total
+    right += record.total - record.wrong
+    if (record.recent) recent.push(...record.recent)
+  }
+  // A short lifetime history is already the complete window. Longer legacy
+  // totals cannot tell us which of those answers came last.
+  if (total <= confidenceWindow) return confidenceScore(right, total)
+  const window = recent.sort((a, b) => b[0] - a[0]).slice(0, confidenceWindow)
+  return confidenceScore(
+    window.reduce((sum, [, ok]) => sum + Number(ok), 0),
+    window.length,
+  )
+}
+let confidenceClock = 0
 function track(id, ok, now) {
   if (!id) return
   Parlons.changed('history', id)
@@ -42,6 +78,8 @@ function track(id, ok, now) {
   h.total++
   h.wrong += Number(!ok)
   h.last = now
+  confidenceClock = Math.max(now, confidenceClock + 0.01)
+  keepConfidenceAnswer((h.recent ??= []), [confidenceClock, !!ok])
 }
 function migrate() {
   if (db.history) return

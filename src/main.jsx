@@ -105,7 +105,11 @@ function display(component) {
   flushSync(() => listeners.forEach((fn) => fn()))
   window.scrollTo(0, 0)
 }
-export const showHome = () => display(<Learn picks={dailyPicks()} />)
+export function showHome() {
+  display(<Learn picks={dailyPicks()} />)
+  // Warm the level after committing Learn so the next lesson can open immediately.
+  loadCoursePart('level-' + (level + 1)).catch(() => {})
+}
 export const showLibrary = () => display(<Library />)
 export function showStatistics() {
   const show = () => display(<Statistics />)
@@ -113,7 +117,7 @@ export function showStatistics() {
   show()
 }
 export const showLesson = (id) =>
-  withCoursePart('unit-' + modules[id].unit, () => display(<Lesson id={id} />))
+  withCoursePart('level-' + (pathLevel(id) + 1), () => display(<Lesson id={id} />))
 export const showCatalog = (kind) => display(<Catalog kind={kind} />)
 export const updateLibrary = (kind) => flushSync(() => refreshCatalog(kind))
 export const showDeck = (id, kind, items) => display(<Deck id={id} kind={kind} items={items} />)

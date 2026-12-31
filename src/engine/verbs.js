@@ -43,10 +43,8 @@ function conjugationOverview() {
   const forms = new Map(),
     verbs = new Map()
   function add(map, key, row, history) {
-    if (!map.has(key)) map.set(key, { ...row, total: 0, right: 0 })
-    const entry = map.get(key)
-    entry.total += history.total
-    entry.right += history.total - history.wrong
+    if (!map.has(key)) map.set(key, { ...row, records: [] })
+    map.get(key).records.push(history)
   }
   for (const [id, history] of Object.entries(db.history)) {
     if (!id.startsWith('conj:') || !history.total) continue
@@ -55,5 +53,9 @@ function conjugationOverview() {
     add(forms, formConfidenceKey(row), row, history)
     add(verbs, row.verb, { verb: row.verb }, history)
   }
-  return { forms, verbs }
+  const calculate = (map) =>
+    new Map(
+      [...map].map(([key, { records, ...row }]) => [key, { ...row, ...confidenceFromHistory(records) }]),
+    )
+  return { forms: calculate(forms), verbs: calculate(verbs) }
 }

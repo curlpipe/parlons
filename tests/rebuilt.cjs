@@ -304,7 +304,7 @@ async function test() {
         }, kind)
         const filter = p.getByLabel('Filter ' + kind + ' by confidence')
         await filter.selectOption({ label: 'Known' })
-        assert.equal(await p.locator('.libraryList .entry').count(), 1)
+        assert.equal(await p.locator('.libraryList .entry').count(), 2)
         await filter.selectOption({ label: 'Strong' })
         assert.equal(await p.locator('.libraryList .entry').count(), 1)
         await filter.selectOption({ label: 'Unknown' })
@@ -313,7 +313,7 @@ async function test() {
         assert.equal(await unknown.textContent(), '')
         assert.equal(await unknown.locator('i').count(), 3)
         await filter.selectOption({ label: 'Weak' })
-        assert.equal(await p.locator('.libraryList .entry').count(), 2)
+        assert.equal(await p.locator('.libraryList .entry').count(), 1)
         await p.evaluate(() => {
           db.history = window.savedHistory
         })
@@ -364,8 +364,9 @@ async function test() {
       console.log(url)
     }
     await p.evaluate(async () => {
-      if (coursePartReady('verbs')) throw Error('Placement opening loaded the full verb tables')
-      await loadCoursePart('verbs')
+      if (coursePartReady('verbs') || coursePartReady('phrases'))
+        throw Error('Placement opening loaded practice data')
+      await Promise.all(['verbs', 'phrases'].map(loadCoursePart))
       const saved = db,
         oldLevel = level
       try {
@@ -411,7 +412,7 @@ async function test() {
       for (const l of levels.keys()) if (examItems(l).length !== 20) throw Error('exam')
     })
     await p.evaluate(async () => {
-      await Promise.all(units.map((unit) => loadCoursePart('unit-' + unit.id)))
+      await Promise.all(levels.map((_, index) => loadCoursePart('level-' + (index + 1))))
       for (const i of path) {
         db.done.push(i)
         Parlons.showLesson(i)
@@ -472,7 +473,7 @@ async function test() {
     const verbShare = await p.evaluate(() => navigator.clipboard.readText())
     await p.goto(verbShare)
     await p.getByRole('heading', { name: 'Review session' }).waitFor()
-    assert(await p.getByText('être · imparfait', { exact: true }).isVisible())
+    await p.getByText('être · imparfait', { exact: true }).waitFor()
     assert.equal(await p.getByLabel('Session length').inputValue(), '5')
     assert(await p.getByText('Write it', { exact: true }).isVisible())
     await p.getByRole('button', { name: 'Start custom lesson' }).click()
@@ -498,6 +499,29 @@ async function test() {
       await p.evaluate(
         () =>
           queue.length === 1 && question().form.verb === 'être' && question().form.tense === 'imparfait',
+      ),
+    )
+    await p.goto(base + '/practice/custom')
+    for (const area of ['Conjugations', 'Sentences'])
+      await p.getByRole('checkbox', { name: area, exact: true }).check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByLabel('Verb', { exact: true }).selectOption({ label: 'être' })
+    await p.getByLabel('Tense', { exact: true }).selectOption('plus-que-parfait')
+    await p.getByRole('searchbox', { name: 'Find lesson content' }).fill('Lesson 1.1')
+    await p.getByRole('checkbox', { name: 'Sentences', exact: true }).check()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByLabel('Session length').selectOption('5')
+    await p.getByRole('button', { name: 'Copy link' }).click()
+    await p.getByRole('button', { name: 'Link copied' }).waitFor()
+    await p.goto(await p.evaluate(() => navigator.clipboard.readText()))
+    await p.getByRole('button', { name: 'Start custom lesson' }).click()
+    await p.waitForSelector('.session')
+    assert(
+      await p.evaluate(
+        () =>
+          queue.some((q) => q.form?.tense === 'plus-que-parfait') &&
+          queue.some((q) => q.item?.kind === 'sentence' && q.lesson === 0),
       ),
     )
     await p.goto(base + '/practice/settings')
@@ -577,7 +601,7 @@ async function test() {
     await p.getByText('Backup loaded', { exact: false }).waitFor()
     await p.evaluate(() => Parlons.flushProgress())
     await p.evaluate(async () => {
-      await loadCoursePart('verbs')
+      await Promise.all(['verbs', 'phrases'].map(loadCoursePart))
       const saved = db
       db = {
         ...db,
@@ -670,6 +694,7 @@ async function test() {
     for (const area of ['Vocabulary', 'Conjugations', 'Idioms', 'Sentences', 'Expressions'])
       await p.getByRole('checkbox', { name: area, exact: true }).check()
     await p.getByRole('button', { name: 'Continue' }).click()
+    await p.getByLabel('Choose conjugations by').selectOption('lessons')
     const locked = p.getByRole('checkbox', { name: 'Include locked lessons' })
     assert.equal(await locked.isChecked(), false)
     assert.equal(await p.locator('.packPicker input:checked').count(), 0)
@@ -1052,11 +1077,13 @@ async function test() {
     }
     await p.goto(base + '/statistics')
     await p.waitForSelector('.lessonConfidence')
-    await p.evaluate(() => {
+    await p.evaluate(async () => {
+      await loadCoursePart('verbs')
       const old = db
       const make = (lesson, area, values) =>
-        values.map((ok) => ({ lesson, area, ok, day: day(), ms: 1000 }))
+        values.map((ok) => ({ lesson, area, kind: 'word', ok, day: day(), ms: 1000 }))
       const form = verbTasks(0)[0]
+      const imperfect = conjugated({ ...form, tense: 'imparfait', persons: [form.person] })[0]
       db = {
         ...old,
         done: [],
@@ -1068,7 +1095,10 @@ async function test() {
           ...make(path[1], 'Hear it', [true, false]),
           ...make(path[2], 'Write it', [true, true]),
         ],
-        history: { [cardId(form.id, '5:fr')]: { total: 1, wrong: 0, last: Date.now() } },
+        history: {
+          [cardId(form.id, '5:fr')]: { total: 1, wrong: 0, last: Date.now() },
+          [cardId(imperfect.id, 2)]: { total: 3, wrong: 3, last: Date.now() },
+        },
       }
       window.restoreStats = () => {
         db = old
@@ -1122,17 +1152,54 @@ async function test() {
       await p
         .locator('.lessonSquares button')
         .evaluateAll((buttons) => buttons.slice(0, 4).map((button) => button.dataset.confidence)),
-      ['weak', 'known', 'strong', 'unknown'],
+      ['unknown', 'unknown', 'unknown', 'unknown'],
     )
     assert.deepEqual(await p.locator('.skillBar span').allTextContents(), [
       'Read it',
       'Hear it',
       'Write it',
     ])
+    const tense = p.getByLabel('Conjugation confidence tense')
+    assert.equal(await p.locator('.conjugationStats li').count(), 2)
+    await tense.selectOption('imparfait')
+    assert.match(
+      await p.locator('.conjugationConfidenceRow').textContent(),
+      /imparfait.*je \+ .* = .*0\/3.*0%/,
+    )
+    await p.getByLabel('Conjugation confidence pronoun').selectOption('je')
     assert.equal(
       await p.locator('.conjugationStats li .accuracyBars').getAttribute('data-confidence'),
-      'strong',
+      'weak',
     )
+    await p.evaluate(() => {
+      const recent = confidenceFromHistory([
+        { total: 12, wrong: 12, recent: Array.from({ length: 10 }, (_, i) => [i, false]) },
+        { total: 7, wrong: 0, recent: Array.from({ length: 7 }, (_, i) => [10 + i, true]) },
+      ])
+      if (
+        recent.right !== 7 ||
+        recent.total !== 10 ||
+        recent.level !== 'known' ||
+        confidenceScore(4, 10).level !== 'known' ||
+        confidenceScore(8, 10).level !== 'strong'
+      )
+        throw Error('Confidence window or boundary')
+      db.log.push({ day: day(), lesson: 0, kind: 'idiom', area: 'Read it', ok: true, ms: 1000 })
+      Parlons.showStatistics()
+    })
+    await p.locator('.lessonSquares button').first().click()
+    const idiom = p
+      .locator('.confidenceAreas > div')
+      .filter({ has: p.getByText('Idioms', { exact: true }) })
+    assert.equal(await idiom.locator('small').textContent(), 'Unknown · 1/3 recent answers')
+    await p.evaluate(() => {
+      for (const ok of [...Array(5).fill(false), ...Array(10).fill(true)])
+        db.log.push({ day: day(), lesson: 0, kind: 'idiom', area: 'Read it', ok, ms: 1000 })
+      Parlons.showStatistics()
+    })
+    await p.locator('.lessonSquares button').first().click()
+    assert.equal(await idiom.locator('small').textContent(), 'Strong · 100% correct')
+    assert.equal(await idiom.getByRole('img').getAttribute('data-confidence'), 'strong')
     await p.setViewportSize({ width: 360, height: 820 })
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     await p.evaluate(() => window.restoreStats())
@@ -1166,6 +1233,7 @@ async function test() {
       ),
       { times: [4321, 4322], total: 2 },
     )
+    await p.context().setOffline(true)
     await p.goto(
       require('node:url').pathToFileURL(require('node:path').resolve('dist/app.html')).href + '#first',
     )

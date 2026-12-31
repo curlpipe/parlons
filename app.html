@@ -15,20 +15,16 @@ document.head.append(css)
 <body>
 <div id="app">
   <main class="opening">
-    <section class="openingCard" aria-labelledby="openingTitle">
-      <h1 id="openingTitle">Opening Parlons</h1>
-      <p id="openingStatus" role="status">Starting the app…</p>
-      <ul class="openingSteps">
-        <li id="openingCourse">Course content · Waiting to load</li>
-        <li id="openingSaved">Saved progress · Waiting to load</li>
-      </ul>
-      <small>Large backups can take longer to open.</small>
+    <section class="openingCard">
+      <progress aria-label="Opening Parlons"></progress>
+      <p id="openingStatus" class="sr" role="status">Starting the app…</p>
       <a id="openingReload" href="" hidden>Reload Parlons</a>
     </section>
   </main>
 </div>
 <div id="coursePartNotice" hidden>
-  <span role="status"></span>
+  <progress aria-label="Loading course content"></progress>
+  <span class="sr" role="status"></span>
   <button class="link" type="button" hidden>Try again</button>
 </div>
 <script data-course="dist/course.js">
@@ -39,6 +35,7 @@ function openingProgress(message, stage = 'openingStatus') {
 }
 function openingFailure(message) {
  openingProgress(message)
+ document.getElementById('openingStatus')?.classList.remove('sr')
  const retry = document.getElementById('openingReload')
  if (retry) retry.hidden = false
 }

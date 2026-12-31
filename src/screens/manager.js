@@ -189,11 +189,6 @@ function scopedCards(kind) {
   }
   return selected
 }
-const confidenceLabels = { unknown: 'Unknown', weak: 'Weak', known: 'Known', strong: 'Strong' }
-function confidenceLevel(right, total) {
-  const accuracy = right / total
-  return !total ? 'unknown' : accuracy <= 0.4 ? 'weak' : accuracy <= 0.6 ? 'known' : 'strong'
-}
 function matchesConfidence(k, kind) {
   const filter = confidenceFilter[kind]
   if (filter === 'all') return true
@@ -220,8 +215,7 @@ function sortedLibrary(items, kind) {
     if (field === 'lesson') rank = lessonOrder.get(c.module) ?? bandEnd.get(c.level)
     if (field === 'level') rank = levels.indexOf(c.level)
     if (field === 'confidence') {
-      const { right, total } = confidence(key)
-      rank = total ? right / total : null
+      rank = confidence(key).rate
     }
     return { item, fr: c.fr, rank: rank == null || rank < 0 ? Infinity : rank * direction }
   })
@@ -255,17 +249,7 @@ function selection() {
   })
 }
 function confidence(k) {
-  let total = 0,
-    wrong = 0
-  for (const m of availableModes(cardItem(k))) {
-    const h = db.history[cardId(k, m)]
-    if (h) {
-      total += h.total
-      wrong += h.wrong
-    }
-  }
-  const right = total - wrong
-  return { right, total, level: confidenceLevel(right, total) }
+  return confidenceFromHistory(availableModes(cardItem(k)).map((mode) => db.history[cardId(k, mode)]))
 }
 let conjugationBack,
   verbSearch = '',

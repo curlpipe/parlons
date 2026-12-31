@@ -73,8 +73,11 @@ function withCoursePart(name, action) {
   const request = (currentContentRequest = {})
   const notice = document.getElementById('coursePartNotice')
   const message = notice.querySelector('span')
+  const bar = notice.querySelector('progress')
   const retry = notice.querySelector('button')
   notice.hidden = false
+  bar.hidden = false
+  message.classList.add('sr')
   retry.hidden = true
   message.textContent = name === 'verbs' ? 'Loading conjugation tables…' : 'Loading course content…'
   return Promise.all(parts.map(loadCoursePart)).then(
@@ -90,6 +93,8 @@ function withCoursePart(name, action) {
         return
       }
       message.textContent = 'Could not load this content. Check your connection and try again.'
+      message.classList.remove('sr')
+      bar.hidden = true
       retry.hidden = false
       retry.onclick = () => withCoursePart(name, action)
     },
