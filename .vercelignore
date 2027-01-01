@@ -22,6 +22,8 @@
 !/data/course/
 /data/course/*
 !/data/course/*.json
+!/data/course/figures/
+!/data/course/figures/*.svg
 !/data/sources/
 /data/sources/*
 !/data/sources/README.md

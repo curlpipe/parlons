@@ -53,8 +53,11 @@ bundle('src/welcome/progress.js', 'welcome-progress.js')
 
 const stylesheet = versioned('style.css', read('src/styles/app.css'))
 for (const file of ['paris.svg', 'lucide-LICENSE.txt', 'welcome.html']) copy(file)
-for (const file of fs.readdirSync(path.join(__dirname, 'data/course/figures')))
-  copy('data/course/figures/' + file, 'lesson-figures/' + file)
+const figures = fs.readdirSync(path.join(__dirname, 'data/course/figures'))
+for (const file of figures) copy('data/course/figures/' + file, 'lesson-figures/' + file)
+const icons = fs.readdirSync(path.join(__dirname, 'src/pwa/icons'))
+for (const file of icons) copy('src/pwa/icons/' + file, 'icons/' + file)
+copy('src/pwa/manifest.webmanifest', 'manifest.webmanifest')
 for (const file of ['README.md', 'GPL-2.txt', 'LGPL-LR.txt', 'WordNet-LICENSE.txt'])
   copy('data/sources/' + file, 'sources/' + file)
 
@@ -66,10 +69,12 @@ write(
     ';\n' +
     read('src/welcome/samples.js'),
 )
+const courseAssets = []
 function courseAsset(data) {
   const payload = JSON.stringify(data)
   const name = 'course-' + fingerprint(payload) + '.bin'
   write(name, gzipSync(payload))
+  courseAssets.push(name)
   return name
 }
 const courseFile = courseAsset(require('./scripts/course-parts.cjs')(data, courseAsset))
@@ -108,9 +113,11 @@ const exercises = versioned(
     ';\n' +
     engine.map((name) => read('src/' + name + '.js')).join('\n;\n'),
 )
+const pwaHead = read('src/pwa/head.html').trim()
 write(
   'app.html',
   read('app.html')
+    .replace('<!-- PWA -->', pwaHead)
     .replaceAll('dist/application.js', application)
     .replaceAll('dist/exercises.js', exercises)
     .replaceAll('dist/style.css', stylesheet)
@@ -121,6 +128,7 @@ write(
 write(
   'index.html',
   read('index.html')
+    .replace('<!-- PWA -->', pwaHead)
     .replaceAll('dist/', '')
     .replace(
       '</body>',
@@ -131,5 +139,31 @@ if(location.protocol!=='file:'){
 }
 </script></body>`,
     ),
+)
+
+const shellUrl = '/app.html?pwa-shell'
+const pwaAssets = [
+  application,
+  stylesheet,
+  exercises,
+  loader,
+  ...courseAssets,
+  'paris.svg',
+  'manifest.webmanifest',
+  ...icons.map((file) => 'icons/' + file),
+  ...figures.map((file) => 'lesson-figures/' + file),
+]
+const worker = read('src/pwa/worker.js')
+const release = createHash('sha256').update(worker)
+for (const file of ['app.html', ...pwaAssets]) {
+  release.update(file).update(fs.readFileSync(path.join(dest, file)))
+}
+const cacheName = 'parlons-pwa-' + release.digest('hex').slice(0, 16)
+write(
+  'sw.js',
+  `const cacheName = ${JSON.stringify(cacheName)}\n` +
+    `const shellUrl = ${JSON.stringify(shellUrl)}\n` +
+    `const precache = ${JSON.stringify([shellUrl, ...pwaAssets.map((asset) => '/' + asset)])}\n` +
+    worker,
 )
 console.log('Built dist with ' + data.units.length + ' units.')

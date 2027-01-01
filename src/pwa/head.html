@@ -1,0 +1,25 @@
+<meta name="theme-color" content="#101118">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parlons">
+<script>
+if (/^https?:$/.test(location.protocol)) {
+  for (const [rel, href] of [
+    ['manifest', '/manifest.webmanifest'],
+    ['icon', '/icons/parlons-192.png'],
+    ['apple-touch-icon', '/icons/parlons-180.png'],
+  ]) {
+    const link = document.createElement('link')
+    link.rel = rel
+    link.href = href
+    document.head.append(link)
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch((error) => {
+        console.warn('Could not prepare Parlons for offline use', error)
+      })
+    }, { once: true })
+  }
+}
+</script>

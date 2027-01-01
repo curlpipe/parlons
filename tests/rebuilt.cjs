@@ -1279,7 +1279,45 @@ async function test() {
       ),
       { times: [4321, 4322], total: 2 },
     )
+    const manifestUrl = await p.locator('link[rel="manifest"]').getAttribute('href')
+    const manifestResponse = await p.request.get(base + manifestUrl)
+    assert.match(manifestResponse.headers()['content-type'], /^application\/manifest\+json/)
+    const manifest = await manifestResponse.json()
+    assert.equal(manifest.display, 'standalone')
+    assert.equal(manifest.start_url, '/learn')
+    const iconSizes = await p.evaluate(
+      (icons) =>
+        Promise.all(
+          icons.map(async ({ src }) => {
+            const image = new Image()
+            image.src = src
+            await image.decode()
+            return [image.naturalWidth, image.naturalHeight]
+          }),
+        ),
+      manifest.icons,
+    )
+    assert.deepEqual(iconSizes, [
+      [192, 192],
+      [512, 512],
+      [512, 512],
+    ])
+    await p.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated')
+    const protocol = await p.context().newCDPSession(p)
+    const { installabilityErrors } = await protocol.send('Page.getInstallabilityErrors')
+    assert.deepEqual(
+      installabilityErrors.filter(({ errorId }) => errorId !== 'in-incognito'),
+      [],
+    )
+    await protocol.detach()
     await p.context().setOffline(true)
+    await p.goto(base + manifest.start_url)
+    await p.waitForSelector('.levelTabs')
+    await p.goto(base + '/lessons/0')
+    await p.waitForSelector('.guide')
+    await p.locator('.grammarNotes .lessonFigure img').scrollIntoViewIfNeeded()
+    await p.waitForFunction(() => $('.grammarNotes .lessonFigure img')?.naturalWidth > 0)
+    assert.match(await p.evaluate(() => course.parts['level-6']), /^course-.*\.bin$/)
     await p.goto(
       require('node:url').pathToFileURL(require('node:path').resolve('dist/app.html')).href + '#first',
     )

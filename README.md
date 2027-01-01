@@ -28,6 +28,18 @@ Parlons saves your progress in this browser. Before you switch devices or
 clear your browser data, export a backup from **Settings**. You can restore
 it there too.
 
+### Add Parlons to your phone
+
+Open the hosted HTTPS site on your phone. On iPhone, open Safari’s share menu,
+choose **Add to Home Screen**, and enable **Open as Web App** if offered. On
+Android, open Chrome’s menu and choose **Install** from its install or
+home-screen options.
+
+Launch Parlons from its icon to open the course without the browser’s address
+bar. Once the course has cached during an online visit, it can also open and
+run local practice offline. Linked videos and optional AI answer checks still
+need a connection.
+
 ## The course
 
 There are 135 lessons in 46 units. Each level ends with a test.

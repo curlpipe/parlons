@@ -23,6 +23,14 @@ body {
     system-ui,
     sans-serif;
 }
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .opening {
+    min-height: calc(100svh - env(safe-area-inset-top, 0px));
+  }
+}
 button,
 input {
   font: inherit;

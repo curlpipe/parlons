@@ -9,6 +9,8 @@ const types = {
   '.js': 'text/javascript',
   '.css': 'text/css',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.webmanifest': 'application/manifest+json',
   '.mp3': 'audio/mpeg',
   '.md': 'text/plain',
 }
@@ -116,12 +118,15 @@ function server() {
       return
     }
     res.setHeader('Content-Type', (types[path.extname(file)] || 'text/plain') + '; charset=utf-8')
+    if (name === '/sw.js') res.setHeader('Cache-Control', 'no-cache')
     if (name === '/app.html') {
       res.setHeader('Cache-Control', 'no-store')
+      const html = fs.readFileSync(file, 'utf8')
+      // The offline shell uses the built course. Online development uses live edits.
       return res.end(
-        fs
-          .readFileSync(file, 'utf8')
-          .replace(/data-course="[^"]+"/, 'data-course="/__parlons/course.json"'),
+        url.pathname === '/app.html' && url.searchParams.has('pwa-shell')
+          ? html
+          : html.replace(/data-course="[^"]+"/, 'data-course="/__parlons/course.json"'),
       )
     }
     if (fingerprinted.test(name)) {
