@@ -1596,9 +1596,12 @@ button.spokenExample {
   color: var(--accent);
   flex-shrink: 0;
 }
-.guide .cultureCard h2,
+.guide > .lessonReading > h2,
 .activityPanel h2 {
   margin-top: 0;
+}
+.guide > .lessonReading + .lessonReading {
+  margin-block-start: clamp(1.75rem, 4vw, 2.5rem);
 }
 .guide .grammarNotes h2 svg {
   color: #ffca71;
@@ -2697,8 +2700,7 @@ body:has(#tour) .lessonPhrases.tourRegion {
     display: none;
   }
 }
-.verbList section,
-.contrast > div > div {
+.verbList section {
   background: #222331;
   border: 1px solid var(--edge);
   border-radius: 14px;
@@ -2736,67 +2738,122 @@ body:has(#tour) .lessonPhrases.tourRegion {
 .verbList button.spokenExample {
   vertical-align: baseline;
 }
-.verbList .spokenExample,
-.contrast .spokenExample {
+.verbList .spokenExample {
   white-space: normal;
   text-align: left;
   margin: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
 }
-.contrast {
-  margin: 22px auto 30px;
-  max-width: 48rem;
-  text-align: center;
+.lessonReading h3 {
+  margin: 1.35rem 0 0.45rem;
+  line-height: 1.25;
 }
-.contrast figcaption {
-  display: inline-block;
-  padding: 7px 16px;
-  background: #322e50;
-  color: #e1daff;
-  border-radius: 20px;
+.lessonReading p {
+  line-height: 1.7;
+}
+.lessonReading blockquote {
+  margin: 1.1rem 0;
+  padding: 0.1rem 0.9rem;
+  border-inline-start: 3px solid #9e8eee;
+  background: #242338;
+  border-radius: 0 8px 8px 0;
+}
+.lessonReading blockquote p {
+  margin: 0.6rem 0;
+}
+.lessonReading pre,
+.lessonTable {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.lessonTable {
+  margin: 1.2rem 0;
+}
+.lessonTable table {
+  margin: 0;
+}
+.lessonTable :is(th, td) {
+  vertical-align: top;
+}
+.lessonReading .spokenExample {
+  white-space: normal;
+  text-align: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.grammarNotes {
+  max-width: 76ch;
+}
+.grammarNotes > h3 {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--edge);
+}
+.grammarNotes > h2 + h3 {
+  margin-block-start: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.grammarNotes :is(ul, ol) {
+  padding-inline-start: 1.4rem;
+}
+.lessonExample {
+  margin: 0.9rem 0;
+  border-inline-start: 3px solid #83e4cd;
+  border-radius: 0 10px 10px 0;
+  background: #252739;
+  padding: 0.7rem 1rem;
+}
+.lessonExampleFrench .spokenExample {
+  display: inline;
+  margin: 0;
+  font-weight: 700;
+}
+.lessonExampleFrench .spokenExample svg {
+  vertical-align: -0.15em;
+}
+.lessonExample figcaption {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.lessonCheck {
+  margin-block: 0.75rem 1.5rem;
+  padding: 0.75rem 1rem;
+  background: #242338;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.lessonCheck summary {
+  color: #d4c9ff;
   font-weight: 650;
 }
-.contrast > svg {
+.lessonCheck[open] > p {
+  margin: 0;
+}
+.grammarNotes .lessonFigure {
+  max-width: 35rem;
+}
+.lessonFigure {
+  max-width: 48rem;
+  margin: 1.4rem 0;
+}
+.lessonFigure > a {
+  display: block;
+  border-radius: 12px;
+}
+.lessonFigure img {
   display: block;
   width: 100%;
-  height: 36px;
-  fill: none;
-  stroke-width: 2;
-  stroke-linecap: round;
+  height: auto;
+  border-radius: 12px;
+}
+.lessonFigure figcaption {
+  margin-top: 0.45rem;
   color: var(--muted);
-}
-.contrast > svg path {
-  vector-effect: non-scaling-stroke;
-}
-.contrast > div {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 5px;
-}
-.contrast > div > div {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  border-top: 3px solid #ab98ff;
-}
-.contrast > div > div + div {
-  border-top-color: #60d9c6;
-}
-.contrast b {
-  color: #c3b5ff;
-  font-size: 0.88rem;
-}
-.contrast > div > div + div b {
-  color: #83e6d8;
-}
-.contrast .spokenExample {
-  text-align: center;
-}
-.grammarNotes p {
-  line-height: 1.7;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 .courseFilters {
   margin: 0 0 20px;
@@ -2820,20 +2877,6 @@ body:has(#tour) .lessonPhrases.tourRegion {
   color: var(--ink);
   border: 1px solid var(--edge);
   font: inherit;
-}
-@media (max-width: 540px) {
-  .contrast > div {
-    gap: 8px;
-  }
-  .contrast > div > div {
-    padding: 10px 6px;
-  }
-  .contrast .spokenExample {
-    font-size: 0.93rem;
-  }
-  .contrast > svg {
-    height: 22px;
-  }
 }
 
 .translationSettings, .sentenceTester, .sentenceTester form {

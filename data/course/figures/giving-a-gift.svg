@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="240" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Du nom au pronom</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Give the gift a role before deciding where each word goes.</text>
+<text x="35" y="103" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Who gives</text>
+<text x="182" y="103" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Verb</text>
+<text x="329" y="103" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">What they give</text>
+<text x="476" y="103" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Who gets it</text>
+<rect x="30" y="114" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="39" y="137" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Je</text>
+<rect x="177" y="114" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="186" y="137" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">offre</text>
+<rect x="324" y="114" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="333" y="137" fill="#ffcb8c" font-size="17" font-weight="500" text-anchor="start">un cadeau</text>
+<rect x="471" y="114" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="480" y="137" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">à Léa</text>
+<path d="M532 150 V171 H182 V182" stroke="#83e4cd" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="188" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="39" y="211" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Je</text>
+<rect x="177" y="188" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="186" y="211" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">lui</text>
+<rect x="324" y="188" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="333" y="211" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">offre</text>
+<rect x="471" y="188" width="139" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="480" y="211" fill="#ffcb8c" font-size="17" font-weight="500" text-anchor="start">un cadeau</text>
+</svg>

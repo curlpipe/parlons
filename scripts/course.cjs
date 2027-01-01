@@ -114,7 +114,6 @@ module.exports = function buildCourse(read) {
         keys,
         phrases,
         notes: row.notes,
-        diagram: row.diagram,
         culture: row.culture,
         assignments,
         verbs: [...new Set(assignments.map((x) => x.verb))],

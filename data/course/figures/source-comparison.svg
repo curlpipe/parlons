@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 264" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="264" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Comparer deux sources</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Ask whether the claims use the same measure.</text>
+<rect x="32" y="88" width="281" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="41" y="111" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">A · les demandes déposées</text>
+<rect x="327" y="88" width="281" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="336" y="111" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">B · les demandes refusées</text>
+<text x="48" y="150" fill="#bdaaff" font-size="18" font-weight="500" text-anchor="start">↓  Applications submitted</text>
+<text x="344" y="150" fill="#83e4cd" font-size="18" font-weight="500" text-anchor="start">↑  Applications refused</text>
+<path d="M155 164 V180 H321 M469 164 V180 H321 V197" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="321" cy="197" r="4" fill="#ffcb8c"/>
+<text x="321" y="223" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="middle">Compare the period, the group and the total each rate uses.</text>
+<text x="321" y="248" fill="#ffcb8c" font-size="16" font-weight="500" text-anchor="middle">A refusal rate needs refusals ÷ all decisions.</text>
+</svg>

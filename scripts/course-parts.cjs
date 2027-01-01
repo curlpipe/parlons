@@ -16,12 +16,12 @@ module.exports = function splitCourse(data, asset) {
     cards[key] = { kind, type, level, module, archived, tiles: card.fr.trim().includes(' ') }
     phrases[key] = card
   }
-  for (const [id, { notes, culture, diagram, ...lesson }] of Object.entries(data.modules)) {
+  for (const [id, { notes, culture, ...lesson }] of Object.entries(data.modules)) {
     modules[id] = lesson
     const level = levelByUnit.get(lesson.unit)
     if (!readings.has(level)) readings.set(level, { modules: {}, cards: {} })
     const reading = readings.get(level)
-    reading.modules[id] = { notes, culture, diagram }
+    reading.modules[id] = { notes, culture }
     for (const key of lesson.phrases) reading.cards[key] = phrases[key]
     for (const { verb } of lesson.assignments) verbs[verb] = data.verbs[verb]
   }

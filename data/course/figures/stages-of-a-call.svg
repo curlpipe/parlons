@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 203" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="203" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Avant · pendant · après</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Three ways to place a call around the present</text>
+<rect x="32" y="95" width="188" height="77" rx="6" fill="#44395c" stroke="none"/>
+<text x="42" y="124" fill="#f5f1ff" font-size="15" font-weight="500" text-anchor="start">Elle va appeler</text>
+<text x="42" y="151" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="start">still to come</text>
+<rect x="234" y="95" width="188" height="77" rx="6" fill="#345650" stroke="none"/>
+<text x="244" y="124" fill="#f5f1ff" font-size="15" font-weight="500" text-anchor="start">Elle est en train de parler</text>
+<text x="244" y="151" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="start">happening now</text>
+<rect x="436" y="95" width="188" height="77" rx="6" fill="#443d50" stroke="none"/>
+<text x="446" y="124" fill="#f5f1ff" font-size="15" font-weight="500" text-anchor="start">Elle vient de raccrocher</text>
+<text x="446" y="151" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="start">just finished</text>
+</svg>

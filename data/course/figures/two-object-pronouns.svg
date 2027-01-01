@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 269" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="269" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Deux objets, trois constructions</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">La = la clé. Lui = à Léa. Moi = à la personne qui parle.</text>
+<text x="30" y="116" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Statement</text>
+<rect x="150" y="93" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="159" y="116" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Je</text>
+<rect x="264" y="93" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="273" y="116" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">la</text>
+<rect x="378" y="93" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="387" y="116" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">lui</text>
+<rect x="492" y="93" width="126" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="501" y="116" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">ai rendue.</text>
+<text x="30" y="164" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Negative</text>
+<rect x="150" y="141" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="159" y="164" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Je ne</text>
+<rect x="264" y="141" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="273" y="164" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">la</text>
+<rect x="378" y="141" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="387" y="164" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">lui</text>
+<rect x="492" y="141" width="126" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="501" y="164" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">ai pas rendue.</text>
+<text x="30" y="212" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Command</text>
+<rect x="150" y="189" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="159" y="212" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Rends</text>
+<rect x="264" y="189" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="273" y="212" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">-la</text>
+<rect x="378" y="189" width="105" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="387" y="212" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">-moi !</text>
+<text x="30" y="251" fill="#c2bfd4" font-size="16" font-weight="500" text-anchor="start">Before the helping verb in a statement · after the verb in a positive command</text>
+</svg>

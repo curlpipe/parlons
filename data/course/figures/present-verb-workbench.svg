@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="280" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Le verbe au présent</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Keep the stem. Choose an ending. Place the negative.</text>
+<text x="39" y="106" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Who</text>
+<text x="168" y="106" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Stem</text>
+<text x="270" y="106" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Ending</text>
+<text x="400" y="106" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Result</text>
+<rect x="30" y="118" width="118" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="39" y="141" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">je</text>
+<rect x="159" y="118" width="90" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="168" y="141" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">parl-</text>
+<rect x="259" y="118" width="103" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="268" y="141" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">-e</text>
+<rect x="389" y="118" width="220" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="398" y="141" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">je parle</text>
+<path d="M365 134 H382 l-8 -5 m8 5 l-8 5" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="157" width="118" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="39" y="180" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">nous</text>
+<rect x="159" y="157" width="90" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="168" y="180" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">parl-</text>
+<rect x="259" y="157" width="103" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="268" y="180" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">-ons</text>
+<rect x="389" y="157" width="220" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="398" y="180" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">nous parlons</text>
+<path d="M365 173 H382 l-8 -5 m8 5 l-8 5" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="196" width="118" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="39" y="219" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">vous</text>
+<rect x="159" y="196" width="90" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="168" y="219" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">parl-</text>
+<rect x="259" y="196" width="103" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="268" y="219" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">-ez</text>
+<rect x="389" y="196" width="220" height="33" rx="7" fill="#303048" stroke="none"/>
+<text x="398" y="219" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">vous parlez</text>
+<path d="M365 212 H382 l-8 -5 m8 5 l-8 5" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30 242 H610" stroke="#494560" stroke-width="1" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="32" y="264" fill="#c2bfd4" font-size="16" font-weight="500" text-anchor="start">Negative:</text>
+<text x="124" y="264" fill="#bdaaff" font-size="18" font-weight="500" text-anchor="start">je</text>
+<text x="161" y="264" fill="#ffcb8c" font-size="18" font-weight="500" text-anchor="start">n’</text>
+<text x="179" y="264" fill="#f5f1ff" font-size="18" font-weight="500" text-anchor="start">habite</text>
+<text x="239" y="264" fill="#ffcb8c" font-size="18" font-weight="500" text-anchor="start">pas</text>
+<text x="293" y="264" fill="#f5f1ff" font-size="18" font-weight="500" text-anchor="start">ici</text>
+<text x="362" y="264" fill="#c2bfd4" font-size="16" font-weight="500" text-anchor="start">ne → n’ before a vowel</text>
+</svg>

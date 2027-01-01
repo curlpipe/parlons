@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 215" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="215" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Départs</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Fictional station display</text>
+<rect x="30" y="89" width="580" height="99" rx="9" fill="#15272f" stroke="#487982"/>
+<text x="53" y="122" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Heure</text>
+<text x="53" y="161" fill="#83e4cd" font-size="23" font-weight="700" text-anchor="start">14 h 08</text>
+<text x="184" y="122" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Destination</text>
+<text x="184" y="161" fill="#83e4cd" font-size="23" font-weight="700" text-anchor="start">Lille Flandres</text>
+<text x="388" y="122" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Train</text>
+<text x="388" y="161" fill="#83e4cd" font-size="23" font-weight="700" text-anchor="start">TER</text>
+<text x="510" y="122" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Voie</text>
+<text x="510" y="161" fill="#83e4cd" font-size="23" font-weight="700" text-anchor="start">3</text>
+</svg>

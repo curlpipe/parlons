@@ -113,6 +113,10 @@ async function test() {
               throw Error('lesson actions')
             if (!near(box('.cultureCard p').width, box('.cultureCard').width))
               throw Error('Francophonie width')
+            if (!near(box('.grammarNotes > h2').top, box('.grammarNotes').top))
+              throw Error('Unexpected space above Lesson notes')
+            if (box('.cultureCard > h2').top - box('.grammarNotes').bottom < 24)
+              throw Error('Francophonie needs room above its heading')
           }
         }, container)
       }
@@ -124,7 +128,47 @@ async function test() {
     await p.waitForSelector('.guide')
     await checkLayout('.guide')
     assert.equal(await p.locator('.lessonSentences').count(), 0)
-    await p.waitForSelector('.grammarNotes .contrast svg')
+    const figure = p.locator('.grammarNotes .lessonFigure img')
+    await figure.scrollIntoViewIfNeeded()
+    await p.waitForFunction(() => $('.grammarNotes .lessonFigure img')?.naturalWidth > 0)
+    assert.match(await figure.getAttribute('alt'), /Ça va/)
+    assert.equal(await p.getByRole('button', { name: 'Listen to Je ne fais pas la bise' }).count(), 1)
+    const tablePage = await browser.newPage({ viewport: { width: 360, height: 820 } })
+    await tablePage.goto(base + '/learn')
+    await tablePage.waitForSelector('.levelTabs')
+    await tablePage.getByText('Skip tutorial').click()
+    await tablePage.evaluate(async () => {
+      await loadCoursePart('level-1')
+      Parlons.showLesson(300)
+    })
+    const cafeMenu = tablePage.locator('.cultureCard table')
+    await cafeMenu.waitFor()
+    assert.equal(await cafeMenu.locator('thead th').count(), 2)
+    assert.match(await cafeMenu.locator('tbody').innerText(), /Allongé/)
+    assert.equal(await tablePage.locator('.cultureCard a[href*="youtube.com"]').count(), 1)
+    await tablePage.evaluate(() => Parlons.showLesson(200))
+    const notes = tablePage.locator('.grammarNotes')
+    const preference = notes.locator('> .lessonExample').first()
+    assert.equal(
+      await preference
+        .getByRole('button', { name: 'Listen to J’aime le thé. J’aime aussi préparer le dîner.' })
+        .count(),
+      1,
+    )
+    assert.equal(
+      await preference.locator('figcaption').innerText(),
+      'I like tea. I also like making dinner.',
+    )
+    const model = notes.locator('.lessonCheck')
+    assert.equal(await model.locator('figcaption').isVisible(), false)
+    await model.getByText('Show model answer').click()
+    await model.locator('figcaption').waitFor()
+    assert.match(await model.locator('figcaption').innerText(), /^Me neither/)
+    await tablePage.evaluate(() => Parlons.showLesson(102))
+    const verbParadigm = notes.locator('table').first()
+    assert.equal(await verbParadigm.locator('tbody tr').count(), 6)
+    assert.match(await verbParadigm.innerText(), /nous parlons/)
+    await tablePage.close()
     await p.waitForSelector('.verbList table tr')
     assert.equal(await p.locator('.activityPanel h2').textContent(), 'Lesson activities')
     assert.equal(await p.locator('.lessonPart h3').textContent(), 'Other activities')
@@ -1241,6 +1285,8 @@ async function test() {
     )
     await p.getByText('Skip tutorial').click()
     await p.waitForSelector('.guide')
+    await p.locator('.grammarNotes .lessonFigure img').scrollIntoViewIfNeeded()
+    await p.waitForFunction(() => $('.grammarNotes .lessonFigure img')?.naturalWidth > 0)
     await p.evaluate(() => {
       const q = {
         phrase: true,

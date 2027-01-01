@@ -53,6 +53,8 @@ bundle('src/welcome/progress.js', 'welcome-progress.js')
 
 const stylesheet = versioned('style.css', read('src/styles/app.css'))
 for (const file of ['paris.svg', 'lucide-LICENSE.txt', 'welcome.html']) copy(file)
+for (const file of fs.readdirSync(path.join(__dirname, 'data/course/figures')))
+  copy('data/course/figures/' + file, 'lesson-figures/' + file)
 for (const file of ['README.md', 'GPL-2.txt', 'LGPL-LR.txt', 'WordNet-LICENSE.txt'])
   copy('data/sources/' + file, 'sources/' + file)
 

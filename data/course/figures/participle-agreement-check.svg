@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 316" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="316" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Quel accord écrire ?</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">A preceding object triggers a check, not an automatic ending.</text>
+<rect x="30" y="90" width="580" height="53" rx="8" fill="#312e47" stroke="none"/>
+<circle cx="53" cy="116" r="13" fill="#bdaaff"/>
+<text x="53" y="122" fill="#201f31" font-size="16" font-weight="750" text-anchor="middle">1</text>
+<text x="78" y="112" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Find what or whom the action reaches directly.</text>
+<text x="78" y="134" fill="#c2bfd4" font-size="16" font-weight="500" text-anchor="start">If it comes after the past participle, keep the ending.</text>
+<rect x="30" y="151" width="580" height="53" rx="8" fill="#312e47" stroke="none"/>
+<circle cx="53" cy="177" r="13" fill="#bdaaff"/>
+<text x="53" y="183" fill="#201f31" font-size="16" font-weight="750" text-anchor="middle">2</text>
+<text x="78" y="173" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">If you see a second action, such as chanter,</text>
+<text x="78" y="195" fill="#c2bfd4" font-size="16" font-weight="500" text-anchor="start">ask who does it.</text>
+<rect x="30" y="212" width="580" height="53" rx="8" fill="#312e47" stroke="none"/>
+<circle cx="53" cy="238" r="13" fill="#83e4cd"/>
+<text x="53" y="244" fill="#201f31" font-size="16" font-weight="750" text-anchor="middle">3</text>
+<text x="78" y="234" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Is the thing or person in front doing that action?</text>
+<text x="78" y="256" fill="#c2bfd4" font-size="16" font-weight="500" text-anchor="start">Yes → entendues chanter. No → entendu chanter.</text>
+<text x="32" y="293" fill="#ffcb8c" font-size="17" font-weight="500" text-anchor="start">Special case: keep fait unchanged before another verb.</text>
+</svg>

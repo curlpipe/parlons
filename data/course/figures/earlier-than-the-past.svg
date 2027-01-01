@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 277" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="277" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Placer les événements dans le passé</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Read from left to right. Tell the events in any order you need.</text>
+<path d="M53 130 H588 l-8 -5 m8 5 l-8 5" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M117 131 H401" stroke="#bdaaff" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="123" y="103" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">Il pleuvait   ·   background</text>
+<circle cx="155" cy="130" r="8" fill="#83e4cd"/>
+<text x="155" y="167" fill="#83e4cd" font-size="18" font-weight="700" text-anchor="middle">Le train était parti</text>
+<text x="155" y="191" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">earlier than the arrival</text>
+<circle cx="381" cy="130" r="8" fill="#ffcb8c"/>
+<text x="381" y="167" fill="#ffcb8c" font-size="18" font-weight="700" text-anchor="middle">Je suis arrivé</text>
+<text x="381" y="191" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">past reference point</text>
+<circle cx="550" cy="130" r="8" fill="#c2bfd4"/>
+<text x="550" y="167" fill="#c2bfd4" font-size="18" font-weight="700" text-anchor="middle">Maintenant</text>
+<text x="550" y="191" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">time of speaking</text>
+<rect x="30" y="216" width="580" height="39" rx="8" fill="#31304a" stroke="none"/>
+<text x="44" y="242" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">The story can mention the arrival first: Quand je suis arrivé…</text>
+</svg>

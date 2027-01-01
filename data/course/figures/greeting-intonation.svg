@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="180" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Une question, une réponse</text>
+<text x="30" y="110" fill="#f5f1ff" font-size="26" font-weight="500" text-anchor="start">Ça va ?</text>
+<text x="342" y="110" fill="#f5f1ff" font-size="26" font-weight="500" text-anchor="start">Ça va.</text>
+<path d="M139 114 Q211 114 268 63 l-13 3 m13 -3 l-4 13" stroke="#83e4cd" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446 63 Q516 68 579 114 l-13 -2 m13 2 l-4 -13" stroke="#bdaaff" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="151" fill="#83e4cd" font-size="18" font-weight="500" text-anchor="start">Voice rises</text>
+<text x="342" y="151" fill="#bdaaff" font-size="18" font-weight="500" text-anchor="start">Voice falls</text>
+</svg>

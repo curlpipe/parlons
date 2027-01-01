@@ -7,13 +7,20 @@ const load = (name) => JSON.parse(read(project.files[name]))
 const lessons = Object.values(load('courses')).flat()
 assert.equal(Object.keys(data.modules).length, lessons.length)
 const ids = data.units.flatMap((u) => u.core)
+const unitFinishers = new Set(data.units.map((u) => u.core.at(-1)))
 for (const [j, l] of lessons.entries()) {
   const m = data.modules[ids[j]]
   assert.equal(m.notes, l.notes)
-  assert(!m.notes.startsWith('- '))
-  assert.deepEqual(m.diagram, l.diagram)
-  assert.equal(m.diagram.examples.length, 2)
-  for (const parts of m.diagram.examples) assert(parts.length === 3 && parts.every((x) => x.trim()))
+  assert.match(m.notes, /^### \S/)
+  assert((m.notes.match(/^### /gm) || []).length >= 4, l.name)
+  const answers = m.notes.match(/^> \*\*Model answer\*\*$/gm) || []
+  assert.equal(answers.length, unitFinishers.has(ids[j]) ? 2 : 1, l.name)
+  assert.match(m.culture, /^### \S/)
+  for (const match of (m.notes + '\n' + m.culture).matchAll(
+    /!\[[^\]]+\]\(lesson-figures\/([a-z0-9-]+\.svg)/g,
+  )) {
+    assert(fs.existsSync('data/course/figures/' + match[1]), match[1])
+  }
   if (data.units.some((u) => u.id === ids[j])) assert(l.unitTitle && l.unitTitle !== m.title)
   assert.equal(m.culture, l.culture)
   assert.deepEqual(

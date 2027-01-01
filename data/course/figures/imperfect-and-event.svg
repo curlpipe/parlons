@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 258" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="258" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Au même moment, deux points de vue</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">The tense reflects how the narrator presents each action.</text>
+<text x="30" y="116" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Ongoing</text>
+<path d="M135 111 H592" stroke="#bdaaff" stroke-width="7" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="100" fill="#bdaaff" font-size="19" font-weight="500" text-anchor="start">Le public attendait</text>
+<text x="30" y="157" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Event</text>
+<path d="M371 111 V132" stroke="#ffcb8c" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="371" cy="132" r="7" fill="#ffcb8c"/>
+<text x="152" y="160" fill="#ffcb8c" font-size="18" font-weight="500" text-anchor="start">Les lumières se sont éteintes</text>
+<text x="30" y="199" fill="#c2bfd4" font-size="16" font-weight="650" text-anchor="start">Bounded</text>
+<path d="M146 192 v-7 H570 v7" stroke="#83e4cd" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="206" y="209" fill="#83e4cd" font-size="18" font-weight="500" text-anchor="start">Il a plu pendant deux heures</text>
+<path d="M135 227 H608 l-8 -5 m8 5 l-8 5" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="610" y="247" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="end">time</text>
+</svg>

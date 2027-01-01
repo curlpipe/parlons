@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 263" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="263" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Menu du midi</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Example chalkboard · choose two courses</text>
+<rect x="30" y="93" width="580" height="142" rx="9" fill="#293534" stroke="#6fb8aa"/>
+<text x="51" y="134" fill="#83e4cd" font-size="22" font-weight="700" text-anchor="start">Entrée</text>
+<text x="51" y="166" fill="#f5f1ff" font-size="19" font-weight="500" text-anchor="start">Soupe à l’oignon</text>
+<text x="245" y="134" fill="#83e4cd" font-size="22" font-weight="700" text-anchor="start">Plat</text>
+<text x="245" y="166" fill="#f5f1ff" font-size="19" font-weight="500" text-anchor="start">Poulet rôti</text>
+<text x="432" y="134" fill="#83e4cd" font-size="22" font-weight="700" text-anchor="start">Dessert</text>
+<text x="432" y="166" fill="#f5f1ff" font-size="19" font-weight="500" text-anchor="start">Tarte du jour</text>
+<path d="M51 183 v16 H366 v-16" stroke="#83e4cd" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 208 v12 H575 v-12" stroke="#ffcb8c" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

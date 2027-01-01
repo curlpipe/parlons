@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 218" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="218" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Chappe’s optical telegraph</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Each operator copies the visible signal.</text>
+<path d="M92 164 H150 M101 162 L108 116 H134 L141 162 M121 116 V90" stroke="#bdaaff" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M94 90 H148 l13 16 M94 90 l-13 16" stroke="#ffcb8c" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="121" y="191" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="middle">Signal sent</text>
+<path d="M174 119 H268 l-8 -5 m8 5 l-8 5" stroke="#83e4cd" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M291 164 H349 M300 162 L307 116 H333 L340 162 M320 116 V90" stroke="#bdaaff" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M293 90 H347 l13 16 M293 90 l-13 16" stroke="#ffcb8c" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320" y="191" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="middle">Copied</text>
+<path d="M373 119 H467 l-8 -5 m8 5 l-8 5" stroke="#83e4cd" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M490 164 H548 M499 162 L506 116 H532 L539 162 M519 116 V90" stroke="#bdaaff" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M492 90 H546 l13 16 M492 90 l-13 16" stroke="#ffcb8c" stroke-width="4" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="519" y="191" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="middle">Copied again</text>
+</svg>

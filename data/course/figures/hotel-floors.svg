@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 239" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="239" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">À quel étage ?</text>
+<rect x="35" y="72" width="220" height="40" rx="6" fill="#453c67" stroke="none"/>
+<text x="55" y="99" fill="#f5f1ff" font-size="19" font-weight="500" text-anchor="start">2e étage</text>
+<path d="M255 92 H300" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="99" fill="#f5f1ff" font-size="18" font-weight="500" text-anchor="start">two levels up</text>
+<rect x="35" y="118" width="220" height="40" rx="6" fill="#353356" stroke="none"/>
+<text x="55" y="145" fill="#f5f1ff" font-size="19" font-weight="500" text-anchor="start">1er étage</text>
+<path d="M255 138 H300" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="145" fill="#f5f1ff" font-size="18" font-weight="500" text-anchor="start">one level up</text>
+<rect x="35" y="164" width="220" height="40" rx="6" fill="#2c4d52" stroke="none"/>
+<text x="55" y="191" fill="#f5f1ff" font-size="19" font-weight="500" text-anchor="start">Rez-de-chaussée</text>
+<path d="M255 184 H300" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="315" y="191" fill="#f5f1ff" font-size="18" font-weight="500" text-anchor="start">street level</text>
+<path d="M29 207 H607" stroke="#83e4cd" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

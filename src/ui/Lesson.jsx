@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { AudioText, LessonMarkdown } from './LessonMarkdown'
 import { Icon, Row } from './shared'
 const lessonIcons = {
   word: 'Layers',
@@ -91,50 +92,6 @@ function Activities({ id }) {
     </article>
   )
 }
-function AudioText({ text }) {
-  return (
-    <button
-      className="link spokenExample"
-      lang="fr"
-      aria-label={'Listen to ' + text}
-      onClick={() => speak(text)}
-    >
-      {text} <Icon name="Volume2" size={15} />
-    </button>
-  )
-}
-function inline(line) {
-  return line
-    .split(/(<https:\/\/[^>]+>|\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]|"[^"]+"(?=\s*\("))/g)
-    .map((part, i) => {
-      if (part.startsWith('<https:'))
-        return (
-          <a key={i} href={part.slice(1, -1)} target="_blank" rel="noopener noreferrer">
-            Watch on YouTube ↗
-          </a>
-        )
-      if (part.startsWith('**')) return <strong key={i}>{inline(part.slice(2, -2))}</strong>
-      if (part.startsWith('*')) return <em key={i}>{part.slice(1, -1)}</em>
-      if (/^\[.+\]$|^"[^"]+"$/.test(part)) return <AudioText key={i} text={part.slice(1, -1)} />
-      return part
-    })
-}
-function Notes({ text }) {
-  return text.split(/\n\n+/).map((p, i) =>
-    p.startsWith('- ') ? (
-      <ul key={i}>
-        {p
-          .slice(2)
-          .split(/\n- /)
-          .map((line, n) => (
-            <li key={n}>{inline(line)}</li>
-          ))}
-      </ul>
-    ) : (
-      <p key={i}>{inline(p)}</p>
-    ),
-  )
-}
 function Examples({ m, type, label, section }) {
   const rows = m.phrases.filter((k) => cards[k].type === type)
   return (
@@ -150,7 +107,7 @@ function Examples({ m, type, label, section }) {
               <div>
                 <AudioText text={c.fr} />
                 <small>{c.en[0]}</small>
-                {c.explanation && <Notes text={c.explanation} />}
+                {c.explanation && <LessonMarkdown text={c.explanation} />}
               </div>
             </div>
           )
@@ -159,37 +116,18 @@ function Examples({ m, type, label, section }) {
     )
   )
 }
-// Each diagram contrasts two readings. Keep the text in HTML for reflow,
-// screen readers and the same pronunciation controls as the lesson.
-function Contrast({ diagram }) {
-  if (!diagram) return null
-  return (
-    <figure className="contrast">
-      <figcaption>{diagram.title}</figcaption>
-      <svg aria-hidden="true" viewBox="0 0 400 34" preserveAspectRatio="none">
-        <path d="M200 0 V5 Q200 16 186 16 H113 Q100 16 100 30" stroke="#ab98ff" />
-        <path d="M200 0 V5 Q200 16 214 16 H287 Q300 16 300 30" stroke="#60d9c6" />
-        <path d="M96 26L100 32L104 26M296 26L300 32L304 26" stroke="currentColor" />
-      </svg>
-      <div>
-        {diagram.examples.map(([label, fr, en]) => (
-          <div key={label}>
-            <b>{label}</b>
-            <AudioText text={fr} />
-            <small>{en}</small>
-          </div>
-        ))}
-      </div>
-    </figure>
-  )
-}
 function Reading({ m }) {
-  const [lead, ...body] = (m.notes || '').split(/\n\n+/)
   return (
     <>
       <article className="guide">
+        <section className="grammarNotes lessonReading">
+          <h2>
+            <Icon name="PenLine" /> Lesson notes
+          </h2>
+          <LessonMarkdown text={m.notes || ''} />
+        </section>
         {m.culture && (
-          <section className="cultureCard">
+          <section className="cultureCard lessonReading">
             <h2>
               <svg aria-hidden="true" width="26" height="22" viewBox="0 0 26 22">
                 <rect y="2" width="26" height="18" rx="3" fill="#fff" />
@@ -198,17 +136,9 @@ function Reading({ m }) {
               </svg>{' '}
               Francophonie
             </h2>
-            <Notes text={m.culture} />
+            <LessonMarkdown text={m.culture} />
           </section>
         )}
-        <section className="grammarNotes">
-          <h2>
-            <Icon name="PenLine" /> Lesson notes
-          </h2>
-          <Notes text={lead} />
-          <Contrast diagram={m.diagram} />
-          {body.length > 0 && <Notes text={body.join('\n\n')} />}
-        </section>
         <Examples m={m} type="expression" section="expressions" label="Expressions" />
         {!!m.assignments.length && (
           <section className="verbList">

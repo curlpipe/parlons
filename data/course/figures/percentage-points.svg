@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 205" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="205" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Une hausse de 10 % à 12 %</text>
+<rect x="35" y="80" width="280" height="32" rx="4" fill="#bdaaff" stroke="none"/>
+<text x="48" y="102" fill="#201f31" font-size="18" font-weight="750" text-anchor="start">10 %</text>
+<rect x="35" y="129" width="336" height="32" rx="4" fill="#83e4cd" stroke="none"/>
+<text x="48" y="151" fill="#201f31" font-size="18" font-weight="750" text-anchor="start">12 %</text>
+<path d="M315 119 H371 m-56 0 v22 m56 -22 v9" stroke="#ffcb8c" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="392" y="109" fill="#ffcb8c" font-size="22" font-weight="500" text-anchor="start">+2 points</text>
+<text x="392" y="151" fill="#f5f1ff" font-size="18" font-weight="500" text-anchor="start">+20 % relative to 10 %</text>
+</svg>

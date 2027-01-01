@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 231" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="231" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Quelle heure est-il ?</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">A timetable and a conversation can use different words.</text>
+<circle cx="130" cy="157" r="60" fill="#34314d"/>
+<text x="130" y="115" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">12</text>
+<text x="175" y="163" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">3</text>
+<text x="130" y="206" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">6</text>
+<text x="85" y="163" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="middle">9</text>
+<path d="M130 157 V182 M130 157 L123 181" stroke="#83e4cd" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="130" cy="157" r="5" fill="#f5f1ff"/>
+<text x="231" y="128" fill="#83e4cd" font-size="31" font-weight="700" text-anchor="start">18 h 30</text>
+<text x="231" y="163" fill="#f5f1ff" font-size="22" font-weight="500" text-anchor="start">dix-huit heures trente</text>
+<text x="231" y="198" fill="#f5f1ff" font-size="22" font-weight="500" text-anchor="start">six heures et demie du soir</text>
+</svg>

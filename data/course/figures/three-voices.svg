@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="280" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Qui parle dans ce passage ?</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">A line of narration can contain several points of view.</text>
+<rect x="30" y="92" width="580" height="48" rx="7" fill="#302e47" stroke="none"/>
+<text x="44" y="114" fill="#bdaaff" font-size="17" font-weight="500" text-anchor="start">Narrator</text>
+<text x="238" y="113" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Il relut le communiqué.</text>
+<text x="238" y="133" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="start">Reports a visible action.</text>
+<rect x="30" y="147" width="580" height="48" rx="7" fill="#302e47" stroke="none"/>
+<text x="44" y="169" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="start">Official statement</text>
+<text x="238" y="168" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">Une réussite…</text>
+<text x="238" y="188" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="start">The word may echo the institution’s claim.</text>
+<rect x="30" y="202" width="580" height="48" rx="7" fill="#302e47" stroke="none"/>
+<text x="44" y="224" fill="#ffcb8c" font-size="17" font-weight="500" text-anchor="start">Character</text>
+<text x="238" y="223" fill="#f5f1ff" font-size="17" font-weight="500" text-anchor="start">…vraiment ?</text>
+<text x="238" y="243" fill="#c2bfd4" font-size="15" font-weight="500" text-anchor="start">The question can signal the character’s doubt.</text>
+</svg>

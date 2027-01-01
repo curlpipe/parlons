@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 295" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="295" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Pour aller à la gare</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Allez tout droit, puis prenez la deuxième à gauche.</text>
+<path d="M47 119 H580" stroke="#3d3a54" stroke-width="15" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47 165 H580" stroke="#3d3a54" stroke-width="15" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M47 224 H580" stroke="#3d3a54" stroke-width="15" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 89 V260" stroke="#3d3a54" stroke-width="15" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446 89 V260" stroke="#3d3a54" stroke-width="15" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M446 196 V119 H197 l12 -8 m-12 8 l12 8" stroke="#83e4cd" stroke-width="5" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="446" cy="196" r="8" fill="#83e4cd"/>
+<text x="459" y="201" fill="#f5f1ff" font-size="16" font-weight="500" text-anchor="start">Vous êtes ici</text>
+<text x="48" y="101" fill="#83e4cd" font-size="18" font-weight="700" text-anchor="start">Gare</text>
+<text x="48" y="214" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Place</text>
+<text x="48" y="154" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Rue des Lilas</text>
+<text x="468" y="150" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Parc</text>
+</svg>

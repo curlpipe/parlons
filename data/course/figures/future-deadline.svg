@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 196" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="196" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">D’ici vendredi</text>
+<path d="M55 128 H589 l-8 -5 m8 5 l-8 5" stroke="#c2bfd4" stroke-width="2" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 110 v-13 H493 v13" stroke="#83e4cd" stroke-width="3" fill="none" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="82" fill="#83e4cd" font-size="17" font-weight="500" text-anchor="middle">The work can finish anywhere in this window</text>
+<circle cx="104" cy="128" r="7" fill="#bdaaff"/>
+<circle cx="493" cy="128" r="7" fill="#ffcb8c"/>
+<text x="104" y="162" fill="#bdaaff" font-size="19" font-weight="500" text-anchor="middle">Aujourd’hui</text>
+<text x="493" y="162" fill="#ffcb8c" font-size="19" font-weight="500" text-anchor="middle">Vendredi</text>
+</svg>

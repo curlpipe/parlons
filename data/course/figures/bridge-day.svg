@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 189" font-family="system-ui, sans-serif">
+<rect x="0" y="0" width="640" height="189" rx="14" fill="#201f31" stroke="none"/>
+<text x="30" y="42" fill="#f5f1ff" font-size="26" font-weight="700" text-anchor="start">Faire le pont</text>
+<text x="30" y="72" fill="#c2bfd4" font-size="17" font-weight="500" text-anchor="start">Illustrative calendar</text>
+<rect x="30" y="91" width="137" height="65" rx="6" fill="#51436c" stroke="none"/>
+<text x="42" y="117" fill="#f5f1ff" font-size="17" font-weight="700" text-anchor="start">Jeudi</text>
+<text x="42" y="143" fill="#f5f1ff" font-size="16" font-weight="500" text-anchor="start">Jour férié</text>
+<rect x="178" y="91" width="137" height="65" rx="6" fill="#6b4f49" stroke="none"/>
+<text x="190" y="117" fill="#f5f1ff" font-size="17" font-weight="700" text-anchor="start">Vendredi</text>
+<text x="190" y="143" fill="#f5f1ff" font-size="16" font-weight="500" text-anchor="start">Jour posé</text>
+<rect x="326" y="91" width="137" height="65" rx="6" fill="#345650" stroke="none"/>
+<text x="338" y="117" fill="#f5f1ff" font-size="17" font-weight="700" text-anchor="start">Samedi</text>
+<text x="338" y="143" fill="#f5f1ff" font-size="16" font-weight="500" text-anchor="start">Week-end</text>
+<rect x="474" y="91" width="137" height="65" rx="6" fill="#345650" stroke="none"/>
+<text x="486" y="117" fill="#f5f1ff" font-size="17" font-weight="700" text-anchor="start">Dimanche</text>
+<text x="486" y="143" fill="#f5f1ff" font-size="16" font-weight="500" text-anchor="start">Week-end</text>
+</svg>
