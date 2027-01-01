@@ -4,8 +4,7 @@
   "version": "1.0.0",
   "scripts": {
     "build": "node build-site.cjs",
-    "test": "node build-site.cjs && node tests/course.cjs && node tests/answers.cjs && node tests/progress.cjs && node tests/rebuilt.cjs",
-    "benchmark": "node tests/progress.cjs",
+    "test": "node build-site.cjs && node tests/course.cjs && node tests/answers.cjs && node tests/verification.cjs && node tests/roles.cjs && node tests/context-phrases.cjs && node tests/rebuilt.cjs",
     "start": "node scripts/serve.cjs",
     "dev": "node build-site.cjs && node scripts/serve.cjs",
     "format": "prettier --write src scripts tests build-site.cjs"

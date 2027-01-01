@@ -94,6 +94,7 @@ const engine = [
   'screens/tutorial',
   'practice/audio',
   'practice/conjitable',
+  'practice/verification',
   'practice/questions',
   'screens/start',
 ]

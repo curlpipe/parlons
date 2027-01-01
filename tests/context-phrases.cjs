@@ -1,0 +1,157 @@
+const assert = require('node:assert/strict')
+const { evaluateAnswer } = require('./answer-runtime.cjs')
+for (const [m, fr, en, yes, no] of [
+  [
+    0,
+    'On était le vingt-deux mai hier.',
+    'It was 22nd May yesterday.',
+    'Yesterday was May the twenty-second.',
+    'Yesterday was May the twenty-third.',
+  ],
+  [
+    0,
+    'Tu préfèrerais qu’on se voie à midi ?',
+    'Would you prefer it if we met at noon?',
+    'Would you prefer us to meet at noon?',
+    'Would you prefer us to meet at midnight?',
+  ],
+  [
+    0,
+    'Le musée ouvre à huit heures.',
+    'The museum opens at eight.',
+    'The museum opens at eight.',
+    'The museum closes at eight.',
+  ],
+
+  [
+    0,
+    'Où se trouve la gare ?',
+    'Where is the station?',
+    'Could you tell me where the station is?',
+    'Could you tell me where the station was?',
+  ],
+  [
+    0,
+    'Quand reviendront-ils ?',
+    'When will they return?',
+    'Would you mind telling me when they will return?',
+    'Would you mind telling me when we will return?',
+  ],
+  [
+    0,
+    'Pourriez-vous transmettre le dossier ?',
+    'Could you send the file?',
+    'Would you mind sending the file?',
+    'Would you mind deleting the file?',
+  ],
+  [
+    2,
+    'Vous pouvez fermer la fenêtre ?',
+    'Can you close the window?',
+    'Auriez-vous la gentillesse de fermer la fenêtre ?',
+    "Auriez-vous la gentillesse d'ouvrir la fenêtre ?",
+  ],
+  [
+    2,
+    'Je préfère le car au train.',
+    'I prefer the coach to the train.',
+    'Entre le car et le train, je préfère le car.',
+    'Entre le car et le train, je préfère le train.',
+  ],
+  [
+    2,
+    'Où se trouve le musée ?',
+    'Where is the museum?',
+    'Sauriez-vous où se trouve le musée ?',
+    'Sauriez-vous où se trouve la mairie ?',
+  ],
+  [
+    0,
+    'Je préfère les pommes aux poires.',
+    'I prefer apples to pears.',
+    'I like apples better than pears.',
+    'I like pears better than apples.',
+  ],
+  [0, 'Il a les yeux verts.', 'He has green eyes.', 'His eyes are green.', 'Her eyes are green.'],
+  [
+    0,
+    "C'est le train pour Lyon ?",
+    'Is this the train for Lyon?',
+    'Is this the Lyon train?',
+    'Is this the Paris train?',
+  ],
+  [
+    0,
+    'Elle a épuisé ses forces.',
+    'She wore herself out.',
+    'She wore herself out.',
+    'She wore him out.',
+  ],
+  [
+    0,
+    'Pourriez-vous me montrer la gare ?',
+    'Could you show me the station?',
+    'Would it be possible for you to show me the station?',
+    'Would it be possible for you to show me the airport?',
+  ],
+  [
+    2,
+    'Est-ce que vous pouvez ouvrir la porte ?',
+    'Can you open the door?',
+    "Vous serait-il possible d'ouvrir la porte ?",
+    'Vous serait-il possible de fermer la porte ?',
+  ],
+  [
+    0,
+    'Je préfère le thé au café.',
+    'I prefer tea to coffee.',
+    'I like tea better than coffee.',
+    'I like coffee better than tea.',
+  ],
+  [
+    2,
+    'On pourrait appeler Paul.',
+    'We could call Paul.',
+    "Une possibilité serait d'appeler Paul.",
+    "Une possibilité serait d'appeler Pierre.",
+  ],
+  [
+    0,
+    'Je voudrais réserver une table pour six.',
+    "I'd like to book a table for six.",
+    'I would very much like to book a table for six.',
+    'I would very much like to book a table for seven.',
+  ],
+  [
+    0,
+    'Le fossé ne cesse de se creuser.',
+    'The gap keeps widening.',
+    'The gap continues to widen.',
+    'The gap has stopped widening.',
+  ],
+  [
+    0,
+    'Il faut que nous fassions attention.',
+    'We need to be careful.',
+    "We've got to be careful.",
+    "We don't need to be careful.",
+  ],
+  [
+    0,
+    "J'aimerais mieux rester que partir.",
+    "I'd rather stay than leave.",
+    "I'd prefer to stay rather than leave.",
+    "I'd prefer to stay.",
+  ],
+]) {
+  const q = {
+    m,
+    fr,
+    prompt: m ? en : fr,
+    answers: [m ? fr : en],
+    phrase: true,
+    item: { kind: 'sentence' },
+  }
+  assert(evaluateAnswer(q, yes).ok, yes)
+  assert(!evaluateAnswer(q, no).ok, no)
+}

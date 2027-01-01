@@ -23,3 +23,7 @@ Thumbs.db
 
 # Personal development checklist
 /.todo.md
+
+# Local debug progress exports
+/debug-halfway.json
+/parlons-debug-unlocked.json

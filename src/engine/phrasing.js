@@ -31,6 +31,15 @@ function phrasingMatch(q, ref, value) {
     if (q.m === 2 && a.includes('à la recherche ') !== b.includes('à la recherche '))
       local = { ...local, searchFrame: true }
     const cue = norm(local.prompt || '')
+    if (q.m === 2 && text.includes('?') && (frenchQuestionVariant(a, b) || frenchInterrogative(a, b)))
+      return true
+    if (
+      q.m === 0 &&
+      englishConstruction(a, cue, text.includes('?')) === englishConstruction(b, cue, text.includes('?'))
+    )
+      return true
+    if (frontedPhrase(text, b, q.m === 2) || frontedPhrase(right[i], a, q.m === 2)) return true
+    if (phraseFrameKey(a, q.m === 2, cue) === phraseFrameKey(b, q.m === 2, cue)) return true
     const form = q.m === 2 ? spokenFrench : spokenEnglish
     const x = form(a, cue, local, text),
       y = form(b, cue, local, right[i])

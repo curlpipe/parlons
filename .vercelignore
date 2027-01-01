@@ -32,3 +32,6 @@
 # Runtime dictionary and attribution for the offline grader
 !/data/lexicon/
 !/data/lexicon/**
+
+!/api/
+!/api/verify.js

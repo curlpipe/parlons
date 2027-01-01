@@ -232,7 +232,7 @@ function accent(c) {
   el.setRangeText(c, el.selectionStart, el.selectionEnd, 'end')
   el.focus()
 }
-function submitAnswer(value) {
+async function submitAnswer(value) {
   const q = question()
   if (locked || !value.trim()) return
   if (q.format === 'email') return grade(value.trim().toLowerCase() === q.answers[0])
@@ -242,6 +242,27 @@ function submitAnswer(value) {
   if (q.format === 'digits') return grade(value.replace(/[ , ]/g, '') === q.answers[0])
   if (cards[q.k]?.kind === 'number' && [0, 1].includes(q.m)) value = value.replace(/[ , ]/g, '')
   const d = evaluateAnswer(q, value)
+  if (needsVerification(q, d, value) && $('#answer')?.value === value) {
+    const input = $('#answer')
+    if (!input) return
+    locked = true
+    input.disabled = true
+    const button = input.form.querySelector('button.btn')
+    button.disabled = true
+    button.textContent = 'Checking translation…'
+    const check = await verifyTranslation(q, value)
+    // Exiting practice or starting a different session discards a late grade.
+    if (!input.isConnected || queue[pos]?.prepared !== q) return
+    locked = false
+    return grade(
+      check.valid === true,
+      true,
+      d.feedback,
+      d.spelling,
+      check.valid ? 'valid alternative' : d.verdict,
+      check,
+    )
+  }
   grade(d.ok, true, d.feedback, d.spelling, d.verdict)
 }
 function recordAttempt(q, ok) {
@@ -272,8 +293,10 @@ function recordAttempt(q, ok) {
 // Highlight only the changed span. Text always passes through escapeText.
 // Align separate edits, with bounded memory for long pasted answers.
 function comparisonLines(value, model) {
-  const a = Array.from(model.trim().normalize('NFC')),
-    b = Array.from(value.trim().normalize('NFC'))
+  const reference = Array.from(model.trim().normalize('NFC')),
+    answer = Array.from(value.trim().normalize('NFC'))
+  const a = reference.map((char) => char.toLowerCase()),
+    b = answer.map((char) => char.toLowerCase())
   const width = b.length + 1
   const common = [new Set(), new Set()]
   if ((a.length + 1) * width <= 250000) {
@@ -302,25 +325,18 @@ function comparisonLines(value, model) {
     })
     return { parts, label, tag }
   }
-  return [line(a, common[0], 'ins', 'Course answer'), line(b, common[1], 'del', 'Your answer')]
+  return [
+    line(reference, common[0], 'ins', 'Course answer'),
+    line(answer, common[1], 'del', 'Your answer'),
+  ]
 }
-function grade(ok, attempted = true, feedback = '', spelling, verdict) {
+function grade(ok, attempted = true, feedback = '', spelling, verdict, verification) {
   if (locked) return
   locked = true
   const q = question()
   const k = q.k || q.numberKey || q.source
   const answer = $('#answer')?.value
-  const review = !!(
-    attempted &&
-    !ok &&
-    answer?.trim() &&
-    freeTranslation(q) &&
-    !manualAudio(q) &&
-    !q.format &&
-    !q.context &&
-    !q.scene &&
-    translationKind(q) === 'sentence'
-  )
+  const review = !!(attempted && !ok && answer?.trim() && sentenceReview(q))
   function commit(correct) {
     if (correct) score++
     if (attempted) recordAttempt(q, correct)
@@ -356,6 +372,7 @@ function grade(ok, attempted = true, feedback = '', spelling, verdict) {
     meaning,
     displayed,
     review,
+    verification,
     advance,
   })
   $('#next').focus()

@@ -9,11 +9,12 @@ for (const [, name] of source.matchAll(/^function (\w+)\(/gm)) {
   if (names.has(name)) throw Error('Duplicate grading function ' + name)
   names.add(name)
 }
-const createEvaluator = (lexicalEdges) =>
-  vm.runInNewContext(source + '\n;({evaluateAnswer,cardinal})', {
-    lexicalEdges,
+module.exports = {
+  data,
+  ...vm.runInNewContext(source + '\n;({evaluateAnswer,cardinal})', {
+    lexicalEdges: require('../data/lexicon/senses.json'),
     course: data,
     cards: data.cards,
     verbs: data.verbs,
-  })
-module.exports = { data, createEvaluator, ...createEvaluator(require('../data/lexicon/senses.json')) }
+  }),
+}

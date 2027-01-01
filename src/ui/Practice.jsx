@@ -116,7 +116,9 @@ function Input({ q }) {
       {(q.m === 2 ||
         q.m === undefined ||
         (q.m === 1 && (q.english || q.phrase || q.form || cards[q.k]?.kind === 'word'))) && <Accents />}
-      <button className="btn">Check answer</button>
+      <button className="btn" aria-live="polite">
+        Check answer
+      </button>
     </form>
   )
 }
@@ -159,6 +161,16 @@ function Feedback({ q, result }) {
       <p id="english" hidden={!meaning}>
         {meaning}
       </p>
+      {result.verification && (
+        <p className="translationReason">
+          <small role="status">
+            {result.verification.valid !== null && (
+              <strong>{result.verification.valid ? 'LLM verified' : 'LLM · Not accepted'} </strong>
+            )}
+            {result.verification.reason}
+          </small>
+        </p>
+      )}
       {q.explain && <p>{q.explain}</p>}
       {review && <p>Same meaning and grammar? You can count your answer for this question.</p>}
       <button id="next" className="btn" onClick={() => advance(false)}>

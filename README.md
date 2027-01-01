@@ -71,7 +71,6 @@ permission. Linked videos need an internet connection.
 | `npm run build` | Generate the static site in `dist/`. |
 | `npm start` | Serve the last build locally. |
 | `npm test` | Build and run course, grading and browser checks. |
-| `npm run benchmark` | Run the translation benchmarks without opening a browser. |
 
 The browser checks use Playwright and Chrome. Rebuild after editing the
 [course files](data/course/README.md). The React entry point is
@@ -79,7 +78,7 @@ The browser checks use Playwright and Chrome. Rebuild after editing the
 
 ## Answer checking
 
-Parlons checks answers locally. For example, *Nous sommes les propriétaires*
+Parlons checks answers locally first. For example, *Nous sommes les propriétaires*
 can mean “We're the owners” or “We're the landlords”. A dictionary can help
 with that distinction, but it can't decide every case.
 
@@ -87,5 +86,14 @@ If a sentence translation is missed in practice, compare it with the course
 answer and choose **My translation was valid** if it means the same thing.
 This counts for that attempt only. Dictation and exams stay strict.
 
-Run `npm run benchmark` to see how many alternative translations pass across eight test suites. The overall percentage counts each valid test once per suite. False passes are reported separately and fail the run, as does a drop below a suite’s previous acceptance count. See the
+Open **Settings → Test a translation** to filter sentences by level, unit and lesson and check an answer in either language without changing progress. The tester reports whether the course, the local grader or the LLM accepted the answer.
+
+### Optional LLM checks
+
+Set `GEMINI_API_KEY` in the Vercel project’s server environment or in an ignored local `.env` for `npm run dev` (Node 20.12+). Redeploy after changing the key. Static builds still grade locally.
+
+Enable **Settings → Translation checks** to send unresolved typed sentences and answers to the external LLM. This defaults to on only on localhost. Export up to 1,000 distinct decisions and explanations from this browser separately from progress.
+
+Each server process allows one new call per IP every four seconds and 400 per UTC day across clients (`GEMINI_DAILY_LIMIT`). Shared networks share a cooldown. Instances and restarts have separate counters. Set provider quotas for a hard spending limit.
+
 [WordNet and WOLF credits](data/lexicon/README.md).

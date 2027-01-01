@@ -1,4 +1,4 @@
-// The app, tests and local Answer Lab must evaluate the same classic scripts in order.
+// The app and tests must evaluate the same classic scripts in order.
 module.exports = [
   'verbs',
   'translations',
@@ -11,5 +11,15 @@ module.exports = [
   'englishPhrasing',
   'frenchPhrasing',
   'phrasing',
+  'quickreject',
+  'translationRisk',
+  'translationContrasts',
+  'lessonEvidence',
   'answers',
+  'phraseDictionary',
+  'contextPhrases',
+  'phraseFrames',
+  'pairedSpans',
+  'constructions',
+  'coursePhrases',
 ]

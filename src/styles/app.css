@@ -2835,3 +2835,20 @@ body:has(#tour) .lessonPhrases.tourRegion {
     height: 22px;
   }
 }
+
+.translationSettings, .sentenceTester, .sentenceTester form {
+ display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;overflow-wrap:anywhere;
+}
+.translationSettings > *, .sentenceTester :is(p,label,select,textarea,button), .checkExport button {margin:0;}
+.translationSettings label,.checkExport {display:flex;align-items:center;gap:.75rem;}
+.checkExport {justify-content:space-between;flex-wrap:wrap;padding-top:.5rem;}
+.sentenceTester {padding-top:1rem;}
+.sentenceFilters {display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));}
+.sentenceTester label {display:grid;min-width:0;gap:.4rem;grid-template-columns:minmax(0,1fr);}
+.sentenceTester :is(select,textarea) {width:100%;min-width:0;max-width:100%;font:inherit;color:inherit;}
+.sentenceTester select[size] {height:auto;padding:.4rem;}
+.sentenceTester option {padding:.4rem;}
+.sentenceTester textarea {resize:vertical;padding:.75rem;border:1px solid var(--accent);border-radius:12px;background:transparent;}
+.sentenceTester button {justify-self:start;}
+.sentenceTester [role=status]:empty {display:none;}
+.sentenceTester p+p {margin-top:.6rem;}

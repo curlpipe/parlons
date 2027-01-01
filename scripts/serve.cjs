@@ -28,6 +28,9 @@ function fresh(req, res, tag, cacheControl) {
 }
 // Re-project edited JSON on reload, without shipping the author's source folder.
 function server() {
+  const envFile = path.resolve(__dirname, '../.env')
+  if (fs.existsSync(envFile)) process.loadEnvFile?.(envFile)
+  const verify = require('../api/verify.js')
   const project = require('./course.cjs')
   const files = Object.values(project.files).map((file) => path.resolve(__dirname, '..', file))
   let cached,
@@ -77,6 +80,7 @@ function server() {
   }
   return http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost')
+    if (url.pathname === '/api/verify') return verify(req,res)
     if (url.pathname === '/__parlons/course.json') {
       try {
         sendJSON(req, res, liveCourse(), 'no-cache')

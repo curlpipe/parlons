@@ -15,6 +15,17 @@ function check(q, value, expected = true) {
 function phrase(fr, en, m = 0, kind = 'sentence') {
   return { phrase: true, fr, m, prompt: m === 0 ? fr : en, answers: [m === 0 ? en : fr], item: { kind } }
 }
+const shirtDictation = {
+  ...phrase('Elle porte un jean et un tee-shirt vert.', '', 1),
+  prompt: '',
+}
+check(shirtDictation, 'elle porte un jean et un t-shirt vert')
+check(shirtDictation, 'Elle porte un jean et un T‑shirt vert.')
+check(shirtDictation, 'Elle porte un jean et un t-shirt bleu', false)
+check(shirtDictation, 'Elle porte un jean et un t-shirts vert', false)
+check(shirtDictation, 'Elle a un jean et un t-shirt vert', false)
+check(shirtDictation, 'lle porte un jean et un t-shirt vert', false)
+check({ m: 1, fr: 'des t-shirts', answers: ['des t-shirts'] }, 'des tee-shirts')
 for (const [fr, en, valid, invalid] of [
   ["Moi, c'est Nina.", "Hi, I'm Nina.", 'My name is Nina', 'My name is Lina'],
   ['Ça va bien ?', 'Are you doing well?', 'Are you OK?', 'You are doing well.'],
@@ -752,7 +763,7 @@ check(
   'We are the landlords of this bike.',
   false,
 )
-// Generalisation checks use different objects and speakers from the benchmarks.
+// Vary the objects and speakers.
 for (const [fr, en, m, yes, no] of [
   [
     'Elle vient d’acheter un manteau.',
@@ -812,7 +823,7 @@ for (const [fr, en, m, yes, no] of [
 // A cue for an English paraphrase isn't a family of French synonyms.
 check(phrase('Nous partons lundi soir.', 'We leave Monday night.', 2), 'Nous partons jeudi soir.', false)
 check(phrase('La route est dangereuse.', 'The road is dangerous.', 2), 'La route est dangereux.', false)
-// Answer Lab reports. Pair each accepted expression with a meaning change.
+// Previously reported translations. Pair each accepted expression with a meaning change.
 for (const [fr, en, yes, no] of [
   [
     'Nous allons voir un film samedi.',
@@ -885,7 +896,7 @@ const contrasts = [
     ['ma', 'ta'],
   ],
 ]
-for (const [, id] of require('./lessons.json')) {
+for (const id of new Set(require('../scripts/phrase-sources.json').map(([id]) => id))) {
   const card = data.cards[id]
   for (const m of [0, 2]) {
     const q = { ...phrase(card.fr, card.en[0], m), phraseKey: id }
@@ -943,5 +954,110 @@ for (const [id, value] of [
 ]) {
   const c = data.cards[id]
   check({ ...phrase(c.fr, c.en[0]), phraseKey: id }, value, false)
+}
+// Transfer checks use new objects, recipients and times.
+for (const [fr, en, m, yes, no] of [
+  [
+    'Quand commence la réunion ?',
+    'When does the meeting start?',
+    2,
+    'La réunion commence quand ?',
+    'La réunion finit quand ?',
+  ],
+  [
+    'Combien de temps dure le spectacle ?',
+    'How long does the show last?',
+    2,
+    'Le spectacle dure combien de temps ?',
+    'Le spectacle durait combien de temps ?',
+  ],
+  [
+    'Il y a un canapé et une lampe.',
+    'There is a sofa and a lamp.',
+    2,
+    'Il y a une lampe et un canapé.',
+    'Il y a deux lampes et un canapé.',
+  ],
+  [
+    'Je préfère la veste bleue.',
+    'I prefer the blue jacket.',
+    2,
+    "C'est la veste bleue que je préfère.",
+    "C'est la veste noire que je préfère.",
+  ],
+  [
+    'Elle a envoyé une carte à son frère.',
+    'She sent her brother a card.',
+    0,
+    'She sent a card to her brother.',
+    'She sent a card to his brother.',
+  ],
+  [
+    'Je voudrais connaître les horaires pour Nantes.',
+    "I'd like to know the train times for Nantes.",
+    0,
+    "I'd like to know the train schedule for Nantes.",
+    "I'd like to know the train schedule for Lyon.",
+  ],
+]) {
+  check(phrase(fr, en, m), yes)
+  check(phrase(fr, en, m), no, false)
+}
+check(
+  phrase(
+    'Je vais prendre la mousse au chocolat comme dessert.',
+    "For dessert, I'll have the chocolate mousse.",
+  ),
+  "For dessert, I'd like have the chocolate mousse.",
+  false,
+)
+
+for (const [fr, en, m, yes, no] of [
+  [
+    'Veuillez signer ici, s’il vous plaît.',
+    'Please sign here.',
+    0,
+    'Could you sign here, please?',
+    'Could you sign there, please?',
+  ],
+  [
+    'Je mesure un mètre soixante-douze.',
+    'I am one metre seventy-two centimetres tall.',
+    0,
+    'I am 172 cm tall.',
+    'I am 173 cm tall.',
+  ],
+  ['Elle a les yeux verts.', 'She has green eyes.', 0, 'Her eyes are green.', 'His eyes are green.'],
+  [
+    'Mon frère a les yeux verts.',
+    'My brother has green eyes.',
+    2,
+    'Les yeux de mon frère sont verts.',
+    'Les yeux de ma sœur sont verts.',
+  ],
+  [
+    'Je ne les ai pas vus depuis six semaines.',
+    "I haven't seen them for six weeks.",
+    0,
+    'I last saw them six weeks ago.',
+    'I last saw them six days ago.',
+  ],
+  [
+    'Tu fais quoi demain ?',
+    'What are you doing tomorrow?',
+    2,
+    'Que fais-tu demain ?',
+    'Que fais-tu ce soir ?',
+  ],
+  [
+    'Je ne peux pas m’empêcher de rire.',
+    "I can't help laughing.",
+    0,
+    'I cannot help but laugh.',
+    "I can't help but laughed.",
+  ],
+]) {
+  check(phrase(fr, en, m), yes)
+  check(phrase(fr, en, m), no, false)
 }
 console.log(checked + ' answer checks passed')

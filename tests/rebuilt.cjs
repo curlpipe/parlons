@@ -7,6 +7,8 @@ async function test() {
     await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
     const base = 'http://127.0.0.1:' + server.address().port
     const p = await browser.newPage()
+    // Tests never spend a real API request, even if a developer has a local key.
+    await p.route('**/api/verify', (route) => route.abort())
     const errors = []
     p.on('pageerror', (e) => {
       errors.push(e.message)

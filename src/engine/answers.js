@@ -253,6 +253,8 @@ function conversational(x, q) {
   if (q.m === 0) {
     x = x
       .replace(/^(?:hey|hello)\b/, 'hi')
+      .replace(/\bma'am\b/g, 'madam')
+      .replace(/^good (?:morning|afternoon|day) (?=madam$|sir$)/, 'hi ')
       .replace(/\bthank you\b/g, 'thanks')
       .replace(/\bthanks (?:very much|a lot)\b/g, 'many thanks')
       .replace(/\bgoodbye\b/g, 'bye')
@@ -302,7 +304,13 @@ function equivalent(value, q) {
   let x = norm(value)
     .replace(/\s*'\s*/g, "'")
     .replace(/\s+/g, ' ')
-  if (q.m === 1 || q.m === 6 || q.choices) return x
+  if (q.choices || q.m === 6) return x
+  // Dictation accepts alternate spellings of the same word and preserves number.
+  if (q.m === 1)
+    return x.replace(
+      /(?<![\p{L}\p{N}])(?:tee|t)[ \u2010\u2011]shirt(s?)(?![\p{L}\p{N}])/gu,
+      'tee shirt$1',
+    )
   if (freeTranslation(q) && !q.context && translationKind(q) === 'sentence')
     x = frontedClause(questionSpan(value, q), q)
   if (q.m === 0 || (q.m === 4 && !q.reverse)) {
@@ -367,6 +375,17 @@ function closeSpelling(a, b) {
 function evaluateAnswer(q, value) {
   const c = cards[q.k],
     refs = translationRefs(q, [...q.answers, ...(q.reviewed || [])])
+  if (freeTranslation(q) && !q.context && translationKind(q) === 'sentence') {
+    const feedback = quickreject(value, refs, q.m)
+    if (feedback)
+      return {
+        ok: false,
+        verdict: 'incorrect',
+        quickRejected: true,
+        feedback,
+        risk: fixedRejection(feedback),
+      }
+  }
   if (q.m === 1 && c?.gender && q.fr === c.fr) refs.push(withArticle(c))
   if (q.m === 2 && c?.gender) {
     refs.push(withArticle(c), (c.plural ? 'des ' : c.gender === 'f' ? 'une ' : 'un ') + c.fr)
@@ -378,6 +397,7 @@ function evaluateAnswer(q, value) {
     q.context,
     !!q.form,
     q.item?.id || q.k || q.id,
+    q.phraseKey,
     q.m,
     q.reverse,
     q.form?.answer,
@@ -395,6 +415,7 @@ function evaluateAnswer(q, value) {
     /[.!]$/.test(value.trim()),
   ])
   if (decisions.has(key)) return decisions.get(key)
+  const sentence = freeTranslation(q) && !q.context && translationKind(q) === 'sentence'
   const x = equivalent(value, q)
   const normalized = refs.map((a) => equivalent(a, q))
   let match =
@@ -407,7 +428,7 @@ function evaluateAnswer(q, value) {
       return (q.m === 2 ? alternateSubject(expected, q) : presentAlternative(expected, q)) === x
     })
   // A separate pass keeps colloquial forms from masking a stricter grammar match.
-  if (!match && x && q.phrase && !q.context && freeTranslation(q) && translationKind(q) === 'sentence') {
+  if (!match && x && sentence) {
     const conversationalQuestion = { ...q, everyday: true }
     const alt = equivalent(value, conversationalQuestion)
     if (alt)
@@ -418,7 +439,7 @@ function evaluateAnswer(q, value) {
         )
       })
   }
-  if (!match && x && freeTranslation(q) && !q.context && translationKind(q) === 'sentence') {
+  if (!match && x && sentence) {
     const candidate = comparisonForm(value, q)
     match = refs.find((a) => {
       const reference = comparisonForm(a, q)
@@ -429,7 +450,15 @@ function evaluateAnswer(q, value) {
           alignedActions(reference, candidate, q) ||
           parallelSpans(q, reference, candidate) ||
           parallelSpans(q, norm(a), norm(value)) ||
-          phrasingMatch(q, a, value))
+          phrasingMatch(q, a, value) ||
+          bilingualPhraseMatch(q, a, value) ||
+          discoursePhraseMatch(q, a, value) ||
+          contextPhraseMatch(q, a, value) ||
+          constructionMatch(q, a, value) ||
+          sentenceFrameMatch(q, a, value) ||
+          requestSyntax(q, a, value) ||
+          composedSpan(q, a, value) ||
+          coursePhraseMatch(q, a, value))
       )
     })
   }
@@ -442,6 +471,7 @@ function evaluateAnswer(q, value) {
       [0, 2].includes(q.m) &&
       ((!match.includes('?') &&
         value.includes('?') &&
+        !(sentence && requestSyntax(q, match, value)) &&
         !(
           q.m === 0 &&
           /^(je voudrais|j'aimerais|je souhaiterais) /.test(norm(q.fr || '')) &&
@@ -481,6 +511,35 @@ function evaluateAnswer(q, value) {
             : 'Include the subject and the full verb form.',
         'valid alternative': 'Valid alternative',
       }[verdict] || reason,
+  }
+  if (sentence && verdict === 'incorrect') {
+    const conflict = quickConflict(value, refs, q.m)
+    if (conflict) {
+      decision.quickRejected = true
+      decision.risk = fixedRejection(conflict)
+      decision.afterGrading = true
+      decision.feedback ||= conflict
+    } else {
+      const words = courseWordCoverage(value, q.m, q.prompt)
+      const reason = words && courseWordLimit(words)
+      if (reason) {
+        decision.quickRejected = true
+        decision.coverage = { ...words, reason }
+        decision.risk = fixedRejection(reason)
+        decision.feedback ||= 'Check your wording and spelling.'
+      } else if (q.prompt && (!course.parts || practiceContentReady())) {
+        for (const ref of refs) {
+          const risk = translationRisk(q, value, ref, words)
+          if (!decision.risk || risk.score < decision.risk.score) decision.risk = risk
+          if (!risk.score) break
+        }
+        if (decision.risk && decision.risk.score >= decision.risk.threshold) {
+          decision.quickRejected = true
+          decision.afterGrading = true
+          decision.feedback ||= decision.risk.reasons.join(' ')
+        }
+      }
+    }
   }
   if (decisions.size >= 1000) decisions.delete(decisions.keys().next().value)
   decisions.set(key, decision)

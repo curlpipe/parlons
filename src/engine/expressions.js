@@ -8,7 +8,7 @@ const conversationalSpans = [
     'for a living|for work',
     'i quite like|i am quite fond of',
     'use tu with me|call me tu|address me as tu',
-    'go hiking|hike|go for hikes|go on hikes',
+    'go hiking|hike|go for a hike|go on a hike|take a hike|go for hikes|go on hikes',
     'go cycling|cycle|go for a bike ride',
     'play the guitar|play guitar',
     'do you play a musical instrument|do you play an instrument',
