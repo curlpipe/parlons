@@ -128,18 +128,22 @@ export function ConjiTable({ q }) {
               ))}
             </tbody>
           </table>
-          {id && (
-            <button className="btn" id="submitColumn">
-              Check {label}
-            </button>
-          )}
           {id === 'fr' && <Accents />}
+          {id && (
+            <div className="quizActions">
+              <button className="btn" id="submitColumn">
+                Check {label}
+              </button>
+              <button
+                type="button"
+                className="outline"
+                onClick={(event) => check(event.currentTarget.form, true)}
+              >
+                Reveal table
+              </button>
+            </div>
+          )}
         </form>
-        {id && (
-          <button className="link" onClick={() => check(container.current.querySelector('form'), true)}>
-            Reveal table
-          </button>
-        )}
         <div id="feedback" aria-live="polite">
           {!id && (
             <button

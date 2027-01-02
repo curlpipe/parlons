@@ -17,6 +17,7 @@ module.exports = function buildCourse(read) {
     idiomKeys = []
   const verbs = Object.create(null),
     bands = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+  const optionalPackSlots = new Set()
   const groups = { noun: 'Nouns', verb: 'Verbs', adj: 'Adjectives', adv: 'Adverbs' }
   for (const row of load('conjugations')) {
     if (verbs[row.verb]) throw Error('Duplicate verb ' + row.verb)
@@ -69,8 +70,30 @@ module.exports = function buildCourse(read) {
         units.push(unit)
       }
       unit.core.push(id)
+      const optionalPacks = Object.keys(row.optionalVocabulary || {})
+      for (const [title, { slot, theme }] of Object.entries(row.optionalPackMetadata ?? {})) {
+        if (
+          !optionalPacks.includes(title) ||
+          !Number.isSafeInteger(slot) ||
+          slot < 0 ||
+          optionalPackSlots.has(slot)
+        )
+          throw Error(row.name + ': invalid optional pack slot for ' + title)
+        if (theme != null && !Object.hasOwn(row.vocabulary, theme))
+          throw Error(row.name + ': unknown optional pack theme ' + theme)
+        optionalPackSlots.add(slot)
+      }
+      const requiredWords = new Set(Object.values(row.vocabulary).flat())
+      if (optionalPacks.some((theme) => Object.hasOwn(row.vocabulary, theme)))
+        throw Error(row.name + ': repeated vocabulary pack title')
+      const additionalWords = Object.values(row.optionalVocabulary ?? {}).flat()
+      if (
+        additionalWords.some((id) => requiredWords.has(id)) ||
+        additionalWords.length !== new Set(additionalWords).size
+      )
+        throw Error(row.name + ': repeated optional vocabulary card')
       const packs = Object.fromEntries(
-        Object.entries(row.vocabulary)
+        Object.entries({ ...row.vocabulary, ...row.optionalVocabulary })
           .map(([theme, ids]) => [
             theme,
             linked(
@@ -98,7 +121,7 @@ module.exports = function buildCourse(read) {
           const key = 'v' + n,
             verb = cards[key]?.fr
           const forms = verbs[verb]?.[tense === 'présent' ? 'present' : tense]
-          if (!forms || cards[key]?.type !== 'verb' || !keys.includes(key)) {
+          if (!forms || cards[key]?.type !== 'verb' || !requiredWords.has(+n)) {
             console.warn(row.name + ': missing conjugation ' + n + ' ' + tense)
             continue
           }
@@ -111,6 +134,8 @@ module.exports = function buildCourse(read) {
         icon: 'BookOpen',
         type: 'lesson',
         packs,
+        ...(optionalPacks.length ? { optionalPacks } : {}),
+        ...(row.optionalPackMetadata ? { optionalPackMetadata: row.optionalPackMetadata } : {}),
         keys,
         phrases,
         notes: row.notes,
@@ -120,6 +145,8 @@ module.exports = function buildCourse(read) {
       }
     }
   }
+  if ([...optionalPackSlots].some((slot) => slot >= optionalPackSlots.size))
+    throw Error('Optional pack slots must be contiguous and start at zero')
   for (const [key, card] of Object.entries(cards)) {
     if (card.type === 'idiom') {
       idioms.push([card.fr, card.en[0]])

@@ -40,9 +40,12 @@ def assign(data):
         for lesson in courses[level]:
             label = lesson["name"]
             decks = lesson["vocabulary"]
-            require(all(decks.values()), f"{label}: empty deck")
+            optional = lesson.get("optionalVocabulary", {})
+            require(not decks.keys() & optional.keys(), f"{label}: repeated deck title")
+            require(all(decks.values()) and all(optional.values()), f"{label}: empty deck")
             words = [key for deck in decks.values() for key in deck]
-            for name, keys in (("vocabulary", words), ("sentences", lesson["sentences"])):
+            extras = [key for deck in optional.values() for key in deck]
+            for name, keys in (("vocabulary", words + extras), ("sentences", lesson["sentences"])):
                 require(len(keys) == len(set(keys)), f"{label}: repeated {name} ID")
                 for key in keys:
                     require(type(key) is int and key in tables[name],

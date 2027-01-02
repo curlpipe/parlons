@@ -279,7 +279,7 @@ function ContentTree({ tree, ...props }) {
                                 {groups.map((group) => (
                                   <Check
                                     key={group.kind + group.title}
-                                    title={group.title}
+                                    title={group.title + (group.optional ? ' · Optional' : '')}
                                     name={group.title}
                                     rate={props.indicators.activity(group)}
                                     icon={contentKinds[group.kind][1]}

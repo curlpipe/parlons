@@ -40,10 +40,12 @@ function activities(i) {
   if (plans.has(i)) return plans.get(i)
   const m = modules[i],
     list = []
-  function add(title, kind, items) {
-    if (items.length) list.push({ i, title, kind, items, total: items.length })
+  function add(title, kind, items, optional = false) {
+    if (items.length) list.push({ i, title, kind, items, total: items.length, optional })
   }
-  for (const [title, keys] of Object.entries(m.packs)) add(title, 'word', keys.map(cardItem))
+  const packs = Object.entries(m.packs)
+  for (const [title, keys] of packs)
+    if (!optionalPack(i, title)) add(title, 'word', keys.map(cardItem))
   add('Conjugations', 'verb', conjugationItems(m.assignments))
   for (const [kind, title] of [
     ['idiom', 'Idioms'],
@@ -51,9 +53,13 @@ function activities(i) {
     ['expression', 'Expressions'],
   ])
     add(title, kind, m.phrases.filter((k) => cards[k].type === kind).map(cardItem))
+  // Optional packs come last so existing links to custom selections retain their slots.
+  for (const [title, keys] of packs)
+    if (optionalPack(i, title)) add(title, 'word', keys.map(cardItem), true)
   plans.set(i, list)
   return list
 }
+const requiredActivities = (i) => activities(i).filter((group) => !group.optional)
 // Unrated entries contribute zero once there is enough evidence to rate the
 // parent. Use equal weights at each level instead of pooling unrelated answers.
 function averageConfidence(rates) {
@@ -109,7 +115,7 @@ function result(i, a) {
   return { right, seen, passed, ratio: a.total ? right / a.total : 0 }
 }
 function activityRatio(i) {
-  const groups = activities(i)
+  const groups = requiredActivities(i)
   const total = groups.reduce((n, g) => n + g.total, 0)
   return total ? groups.reduce((n, g) => n + result(i, g).right, 0) / total : 0
 }
@@ -156,12 +162,14 @@ function credit(q, ok) {
   checkCompletion(i)
 }
 function checkCompletion(i) {
-  if (modules[i] && available(i) && !finished(i) && activities(i).every((a) => result(i, a).passed)) {
-    db.done.push(i)
-    ;(db.completedOn ??= {})[i] = day()
-    saveBest(i, Math.floor(Math.min(...activities(i).map((a) => (100 * result(i, a).right) / a.total))))
-    level = activeLevel()
-  }
+  if (!modules[i] || finished(i) || !available(i)) return false
+  const groups = requiredActivities(i)
+  if (!groups.length || !groups.every((a) => result(i, a).passed)) return false
+  db.done.push(i)
+  ;(db.completedOn ??= {})[i] = day()
+  saveBest(i, Math.floor(Math.min(...groups.map((a) => 100 * result(i, a).ratio))))
+  level = activeLevel()
+  return true
 }
 function availableModes(item) {
   if (item.kind === 'word' && cards[item.k].gender) return [0, 1, 2, 3, 4, 7]
@@ -353,7 +361,7 @@ function practicePhrase(key, title) {
 }
 function wholeLesson(i) {
   if (!requireLesson(i)) return
-  const all = activities(i)
+  const all = requiredActivities(i)
   const pending = all.filter((a) => !result(i, a).passed)
   practise(pending.length ? pending : all, modules[i].title)
 }

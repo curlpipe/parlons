@@ -41,7 +41,9 @@ function levelProgress(l) {
   const items = units.filter((u) => u.level === l + 1).flatMap((u) => u.core)
   return { total: items.length, done: items.filter(finished).length, locked: !items.some(available) }
 }
-const studyKeys = (i) => modules[i].keys.filter((k) => !isPhrase(k))
+const optionalPack = (i, name) => modules[i].optionalPacks?.includes(name) === true
+const studyKeys = (i) =>
+  Object.entries(modules[i].packs).flatMap(([name, keys]) => (optionalPack(i, name) ? [] : keys))
 const phraseKeys = (i) => modules[i].phrases
 const lessonKeys = (i) => modules[i].keys
 function saveBest(i, value) {

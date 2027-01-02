@@ -1,20 +1,29 @@
-const packCatalog = path.flatMap((i) =>
-  Object.entries(modules[i].packs).map(([title, keys]) => ({ i, title, keys })),
+const lessonDecks = path.flatMap((i) =>
+  Object.entries(modules[i].packs).map(([title, keys]) => ({
+    i,
+    title,
+    keys,
+    optional: optionalPack(i, title),
+  })),
 )
+// Keep saved URLs stable when optional packs are added to earlier lessons.
+const optionalSlot = ({ i, title }) =>
+  modules[i].optionalPackMetadata?.[title]?.slot ?? Number.MAX_SAFE_INTEGER
+const packCatalog = [
+  ...lessonDecks.filter((deck) => !deck.optional),
+  ...lessonDecks.filter((deck) => deck.optional).sort((a, b) => optionalSlot(a) - optionalSlot(b)),
+].map((deck, index) => ({ ...deck, id: -10000 - index }))
 const packFor = (i) => packCatalog[-10000 - i]
+const deckAddress = (i, kind = '') => '/decks/' + i + (kind ? '?kind=' + encodeURIComponent(kind) : '')
 const pool = (i) =>
   i <= -10000 ? packFor(i).keys : i === -1 ? globalKeys() : i === -2 ? selection() : studyKeys(i)
 function openDeck(i, kind = '', restore = false) {
   if (i === -1) return globalDeck()
   if (i >= 0 && !requireLesson(i)) return
-  if (i <= -10000 && !requireLesson(packFor(i).i)) return
   if (i <= -10000 && !packFor(i).keys.length) return lesson(packFor(i).i)
   if (path.includes(i) && !studyKeys(i).length) return lesson(i)
   if (!restore) deckBack = origin()
-  remember(
-    () => openDeck(i, kind, true),
-    '/decks/' + i + (kind ? '?kind=' + encodeURIComponent(kind) : ''),
-  )
+  remember(() => openDeck(i, kind, true), deckAddress(i, kind))
   const all = pool(i).filter((k) => !kind || cards[k].kind === kind)
   stopSound()
   Parlons.showDeck(i, kind, all)

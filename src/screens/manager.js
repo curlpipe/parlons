@@ -1,8 +1,12 @@
 // Keep the active selection stable across practice, retry and back.
 let libraryGroup = 'All words',
   wordLevel = 'All levels',
-  libraryQuery = ''
+  libraryQuery = '',
+  wordDeckType = 'all'
 const wordGroups = ['All words', 'Nouns', 'Adjectives', 'Adverbs', 'Verbs', 'Other']
+const wordDeckTypes = { all: 'All decks', core: 'Core decks only', optional: 'Optional decks only' }
+const matchesWordDeckType = (optional) =>
+  wordDeckType === 'all' || optional === (wordDeckType === 'optional')
 const normalizeSearch = (s) =>
   s
     .normalize('NFD')
@@ -13,6 +17,19 @@ const matches = (query, ...values) =>
   values.some((v) => normalizeSearch(v).includes(normalizeSearch(query.trim())))
 const vocabularyKeys = keys.filter((k) => cards[k].kind === 'word')
 const libraryKeys = vocabularyKeys
+let wordDeckIndex
+function wordDecks(key) {
+  if (!wordDeckIndex) {
+    wordDeckIndex = new Map()
+    for (const deck of packCatalog) {
+      for (const member of deck.keys) {
+        if (!wordDeckIndex.has(member)) wordDeckIndex.set(member, [])
+        wordDeckIndex.get(member).push(deck)
+      }
+    }
+  }
+  return wordDeckIndex.get(key) ?? []
+}
 const wordBand = (k) => levels.indexOf(cards[k].level)
 const wordGroup = (c) => c.group
 const lookupText = (s) =>
@@ -71,6 +88,7 @@ function libraryAddress(kind) {
         ['level', words ? wordLevel : refBand, 'All levels'],
         ['confidence', confidenceFilter[kind], 'all'],
         ['sort', libraryOrder[kind], 'lesson'],
+        ...(words ? [['deckType', wordDeckType, 'all']] : []),
         ...Object.entries(courseFilters[kind]),
       ]
   for (const [key, value, fallback] of fields) {
@@ -102,6 +120,7 @@ function readLibraryAddress(kind, search) {
     libraryGroup = choice('type', wordGroups, 'All words')
     wordLevel = selectedLevel
     libraryQuery = query
+    wordDeckType = choice('deckType', Object.keys(wordDeckTypes), 'all')
   } else {
     refGroup = choice('type', expressionGroups, 'All types')
     refBand = selectedLevel
@@ -161,16 +180,21 @@ const phraseTokens = (s) =>
   ' '
 function scopedCards(kind) {
   const { unit, lesson, pack } = courseFilters[kind]
-  if (!unit && !lesson && !pack) return null
+  const hasScope = unit || lesson || pack
+  if (!hasScope && (kind !== 'words' || wordDeckType === 'all')) return null
   const selected = new Set()
-  for (const i of scopeLessons(kind)) {
+  for (const i of hasScope ? scopeLessons(kind) : path) {
     const m = modules[i]
-    if (pack && !Object.hasOwn(m.packs, pack)) continue
-    const members = pack ? m.packs[pack] : Object.values(m.packs).flat()
     if (kind === 'words') {
-      for (const k of members) selected.add(k)
+      for (const [name, keys] of Object.entries(m.packs)) {
+        if ((!pack || pack === name) && matchesWordDeckType(optionalPack(i, name))) {
+          for (const k of keys) selected.add(k)
+        }
+      }
       continue
     }
+    if (pack && !Object.hasOwn(m.packs, pack)) continue
+    const members = pack ? m.packs[pack] : Object.values(m.packs).flat()
     if (!pack) {
       for (const k of m.phrases) selected.add(k)
       continue

@@ -8,7 +8,13 @@ function dailyPicks(date = utcDay()) {
     ids.sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
     return ids.length ? ids[((date % ids.length) + ids.length) % ids.length] : undefined
   }
-  const k = pickId(libraryKeys.filter((k) => wordBand(k) >= 0 && wordBand(k) <= band))
+  const k = pickId([
+    ...new Set(
+      bands()
+        .slice(0, band + 1)
+        .flatMap((lessons) => lessons.flatMap(studyKeys)),
+    ),
+  ])
   const key = pickId(
     course.idiomKeys.filter((_, j) => course.idiomBands[j] >= 0 && course.idiomBands[j] <= band),
   )
@@ -36,7 +42,7 @@ function idiom(id) {
 function dailyItems(dueOnly = true) {
   const reviews = globalQuestions(globalPlan(dueOnly))
   const i = path.findLast(available)
-  const groups = activities(i)
+  const groups = requiredActivities(i)
   const pending = groups.filter((a) => !result(i, a).passed)
   const ids = (q) => (q.rows ? q.rows.map((r) => cardId(r.id, q.m)) : [q.id])
   const excluded = reviews.flatMap(ids)
@@ -58,8 +64,17 @@ function dailyRun(dueOnly = true) {
   if (!practiceContentReady()) return withPracticeContent(() => dailyRun(dueOnly))
   const items = dailyItems(dueOnly)
   if (!items.length) return lesson(currentLesson())
-  run(items, 'Daily practice', origin(), () => {
-    db.daily[day()] = (db.daily[day()] || 0) + 1
-    return 'Daily practice complete. Your progress is saved.'
-  })
+  run(
+    items,
+    'Daily practice',
+    origin(),
+    () => {
+      db.daily[day()] = (db.daily[day()] || 0) + 1
+      nextSession = () => dailyRun(dueOnly)
+      return 'Daily practice complete. Your progress is saved.'
+    },
+    undefined,
+    undefined,
+    { daily: true },
+  )
 }

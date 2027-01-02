@@ -2,11 +2,11 @@ const legacyTotals = levels.map(() => 10)
 const totals = levels.map(() => 10)
 let assessment,
   testItems = []
-// Every form samples the full word list for the band. Fixed skill counts keep
+// Every form samples required vocabulary for the band. Fixed skill counts keep
 // results comparable even when the actual prompts vary between attempts.
 function placementRound(l) {
   const lessons = bands()[l].filter((i) => !isDrill(i))
-  const words = shuffle(libraryKeys.filter((k) => wordBand(k) === l))
+  const words = shuffle([...new Set(lessons.flatMap(studyKeys))])
   const meaning = (k) => cards[k].en[0]
   const vocab = words.slice(0, 2).map((k) => {
     const pool = words.filter((x) => cards[x].fr !== cards[k].fr && !cards[k].en.includes(meaning(x)))

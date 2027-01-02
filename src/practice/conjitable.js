@@ -68,6 +68,8 @@ function finishTable(q, results) {
       db.log.push({ day: day(), lesson: q.lesson ?? q.sourceLesson, area: q.area, kind: 'verb', ok, ms })
     }
   })
+  const rows = q.rows.filter((_, i) => !results[i].fr.ok || !results[i].en.ok)
+  if (rows.length) missed.push({ ...queue[pos], rows, prepared: undefined })
   score += points
   save()
   if (!answered) return 'Table revealed. No score recorded.'

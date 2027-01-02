@@ -99,7 +99,8 @@ function meaningData() {
   const themes = new Map()
   for (const lesson of Object.values(course.modules || {})) {
     for (const [pack, keys] of Object.entries(lesson.packs || {})) {
-      const theme = pack.replace(/\s+\d+$/, '')
+      // A pack split for progression still supplies evidence about the same topic.
+      const theme = (lesson.optionalPackMetadata?.[pack]?.theme ?? pack).replace(/\s+\d+$/, '')
       if (
         /^(verbs|nouns|adverbs|adjectives|other|general|miscellaneous|grammar|expressions|pronouns|prepositions|conjunctions)$/i.test(
           theme,

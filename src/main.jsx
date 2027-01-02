@@ -177,4 +177,4 @@ export const showPractice = (q, result) => {
   setSpeech(null)
   display(<Practice q={q} result={result} />)
 }
-export const showResults = (message) => display(<Results message={message} />)
+export const showResults = (result) => display(<Results {...result} />)

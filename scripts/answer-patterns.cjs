@@ -131,7 +131,7 @@ const terms = [
 ]
 module.exports = function compile(cards) {
   const corpus = Object.entries(cards)
-    .filter(([, c]) => c.kind === 'phrase' && c.type !== 'idiom' && !c.context)
+    .filter(([, c]) => c.kind === 'phrase' && c.type !== 'idiom')
     .map(([id, c]) => ({ id, fr: clean(c.fr), en: clean(c.en[0]), type: c.type }))
   const aligned = new Map()
   for (const { fr, en, type } of corpus)

@@ -87,9 +87,9 @@ export function Cues({ items }) {
     </dl>
   )
 }
-export function Comparison({ answer, course }) {
+export function Comparison({ answer, course, lang }) {
   return (
-    <span className="spelling">
+    <span className="spelling" lang={lang}>
       {comparisonLines(answer, course).map(({ label, parts, tag: Tag }) => (
         <span key={label}>
           <small>{label}</small>

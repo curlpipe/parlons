@@ -9,7 +9,13 @@ function addEntry(type, l, fr, en, extra = {}) {
     en,
     index: entries.length,
     search: lookupText(
-      [fr, ...(cards[extra.key]?.en || [en]), extra.example || '', extra.title || ''].join('|'),
+      [
+        fr,
+        ...(cards[extra.key]?.en || [en]),
+        cards[extra.key]?.context || '',
+        extra.example || '',
+        extra.title || '',
+      ].join('|'),
     ),
     ...extra,
   })

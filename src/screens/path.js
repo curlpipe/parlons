@@ -6,7 +6,10 @@ const lessonNumber = (i) => {
   return unit.number + '.' + (unit.core.indexOf(i) + 1)
 }
 const pathLevel = (i) => unitOf(i).level - 1
-const finished = (i) => db.done.includes(i) || !modules[i]?.keys.length
+const finished = (i) =>
+  db.done.includes(i) ||
+  !modules[i] ||
+  (!modules[i].phrases.length && !Object.keys(modules[i].packs).some((title) => !optionalPack(i, title)))
 const nextLesson = (u) =>
   u.core.includes(currentLesson())
     ? currentLesson()
@@ -21,6 +24,7 @@ function enterLesson(i) {
 function lesson(i, restore = false) {
   if (!restore) learnBack = null
   if (!requireLesson(i)) return
+  if (db.mastery?.[i] && checkCompletion(i)) save()
   level = pathLevel(i)
   page = 0
   remember(() => lesson(i, true), '/lessons/' + i)

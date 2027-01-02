@@ -55,12 +55,12 @@ function ActivityGroup({ title, className, rows, id }) {
   }, [id, rows.length])
   return (
     <section className={className} ref={section}>
-      <h3>{title}</h3>
+      {title && <h3>{title}</h3>}
       {activityOrder(rows).map((a, n) => (
         <Row
           key={a.title}
           style={{ gridColumn: 'span ' + 12 / (columns[n] || 1) }}
-          data-tour={a.kind}
+          data-tour={a.optional ? undefined : a.kind}
           title={a.title}
           subtitle={
             a.total +
@@ -80,14 +80,22 @@ function ActivityGroup({ title, className, rows, id }) {
 }
 function Activities({ id }) {
   const groups = activities(id)
+  const extras = groups.filter((a) => a.optional)
   return (
     <article className="activityPanel">
       <h2>Lesson activities</h2>
       {[
-        ['Vocabulary packs', 'lessonWords', groups.filter((a) => a.kind === 'word')],
+        ['Vocabulary packs', 'lessonWords', groups.filter((a) => a.kind === 'word' && !a.optional)],
         ['Other activities', 'lessonPart', groups.filter((a) => a.kind !== 'word')],
       ].map(([title, className, rows]) =>
         rows.length ? <ActivityGroup key={title} {...{ title, className, rows, id }} /> : null,
+      )}
+      {extras.length > 0 && (
+        <details className="optionalVocabulary">
+          <summary>Optional vocabulary · {extras.reduce((n, a) => n + a.total, 0)} words</summary>
+          <p>Explore these packs at your own pace. Core activities unlock the next lesson.</p>
+          <ActivityGroup className="lessonExtra" rows={extras} id={id} />
+        </details>
       )}
     </article>
   )
@@ -107,6 +115,7 @@ function Examples({ m, type, label, section }) {
               <div>
                 <AudioText text={c.fr} />
                 <small>{c.en[0]}</small>
+                {c.context && <small className="cardContext">{c.context}</small>}
                 {c.explanation && <LessonMarkdown text={c.explanation} />}
               </div>
             </div>

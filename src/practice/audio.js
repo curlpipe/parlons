@@ -36,7 +36,7 @@ function speak(fr, after, slow = false) {
   }
   const error = () => {
     if ($('#audioNote'))
-      $('#audioNote').textContent = 'Audio unavailable. Install a French voice or reveal the answer.'
+      $('#audioNote').textContent = 'Audio unavailable. Check your browser’s French voice settings.'
     else alert('French audio unavailable. Check your browser voices.')
   }
   function synth() {
@@ -95,10 +95,13 @@ async function record() {
     setTimeout(() => {
       if (rec.state === 'recording') rec.stop()
     }, 15000)
-  } catch {
+  } catch (error) {
     stream?.getTracks().forEach((t) => t.stop())
     if (now === epoch) {
-      Parlons.updateSpeech({ status: 'idle' })
+      Parlons.updateSpeech({
+        status: 'idle',
+        unavailable: ['NotAllowedError', 'NotFoundError'].includes(error?.name),
+      })
       $('#audioNote').textContent = 'Microphone unavailable. Say it aloud, then compare.'
     }
   }

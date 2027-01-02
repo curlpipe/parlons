@@ -5,7 +5,8 @@
     "english": "Hello, madam!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 1,
@@ -13,7 +14,8 @@
     "english": "Hi, how are you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 2,
@@ -21,7 +23,8 @@
     "english": "My name is Alex.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 3,
@@ -29,7 +32,8 @@
     "english": "How do you spell that?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 4,
@@ -37,7 +41,8 @@
     "english": "Bye, see you tomorrow!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 5,
@@ -45,7 +50,8 @@
     "english": "I'm fine, thanks. And you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a greeting"
   },
   {
     "id": 6,
@@ -53,7 +59,8 @@
     "english": "Is that spelt with one L or two? — Two Ls.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 7,
@@ -61,7 +68,8 @@
     "english": "all good",
     "type": "idiom",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Informal check-ins"
   },
   {
     "id": 8,
@@ -69,7 +77,8 @@
     "english": "and you?",
     "type": "expression",
     "explanation": "Return the question politely or to several people. \"Je vais bien. Et vous ?\" (\"I'm fine. And you?\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking the same question back · polite or plural"
   },
   {
     "id": 9,
@@ -77,7 +86,8 @@
     "english": "and you?",
     "type": "expression",
     "explanation": "Return a question to someone you address as *tu*. \"J'habite ici. Et toi ?\" (\"I live here. What about you?\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking the same question back · familiar speech"
   },
   {
     "id": 10,
@@ -85,7 +95,8 @@
     "english": "as in…",
     "type": "expression",
     "explanation": "Give a word that illustrates a letter or sound. \"L comme dans Léa.\" (\"L as in Léa.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 11,
@@ -109,7 +120,8 @@
     "english": "She's a teacher in Lyon.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing work or studies"
   },
   {
     "id": 14,
@@ -117,7 +129,8 @@
     "english": "We're from Manchester.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying where someone is from"
   },
   {
     "id": 15,
@@ -125,7 +138,8 @@
     "english": "Are you a student?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing work or studies"
   },
   {
     "id": 16,
@@ -181,7 +195,8 @@
     "english": "He has a mobile phone.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Phone and identity details"
   },
   {
     "id": 23,
@@ -189,7 +204,8 @@
     "english": "Do you have an ID card?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Phone and identity details"
   },
   {
     "id": 24,
@@ -205,7 +221,8 @@
     "english": "What's your phone number?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Exchanging contact details"
   },
   {
     "id": 26,
@@ -261,7 +278,8 @@
     "english": "Do you have any brothers?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Talking about siblings or pets"
   },
   {
     "id": 33,
@@ -269,7 +287,8 @@
     "english": "We have a dog and two cats.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Talking about siblings or pets"
   },
   {
     "id": 34,
@@ -349,7 +368,8 @@
     "english": "He has a short beard.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 44,
@@ -397,7 +417,8 @@
     "english": "I don't speak German.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Talking about languages you speak"
   },
   {
     "id": 50,
@@ -405,7 +426,8 @@
     "english": "She studies medicine in Luxembourg.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing work or studies"
   },
   {
     "id": 51,
@@ -453,7 +475,8 @@
     "english": "Do you prefer the cinema or the theatre?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking about entertainment preferences"
   },
   {
     "id": 57,
@@ -565,7 +588,8 @@
     "english": "Do you play the guitar?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Playing an instrument"
   },
   {
     "id": 71,
@@ -573,7 +597,8 @@
     "english": "We go hiking.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Outdoor activities"
   },
   {
     "id": 72,
@@ -581,7 +606,8 @@
     "english": "I can swim.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Talking about swimming ability"
   },
   {
     "id": 73,
@@ -597,7 +623,8 @@
     "english": "to have a lie-in",
     "type": "idiom",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Weekend routines"
   },
   {
     "id": 75,
@@ -661,7 +688,8 @@
     "english": "What's your favourite film?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking about entertainment preferences"
   },
   {
     "id": 83,
@@ -725,7 +753,8 @@
     "english": "I'd like a long coffee.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Ordering food or drinks"
   },
   {
     "id": 91,
@@ -741,7 +770,8 @@
     "english": "I'll have a hot chocolate.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Ordering food or drinks"
   },
   {
     "id": 93,
@@ -749,7 +779,8 @@
     "english": "How much is that?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking for the total at the till"
   },
   {
     "id": 94,
@@ -757,7 +788,8 @@
     "english": "The bill, please!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 95,
@@ -765,7 +797,8 @@
     "english": "Anything else? — A glass of water, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Ordering food or drinks"
   },
   {
     "id": 96,
@@ -805,7 +838,8 @@
     "english": "I'd like a kilo of apples.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying produce by weight"
   },
   {
     "id": 101,
@@ -821,7 +855,8 @@
     "english": "I don't eat meat.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing a dietary preference"
   },
   {
     "id": 103,
@@ -829,7 +864,8 @@
     "english": "Would you like some strawberries? — No, thanks, that'll be all.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Declining an offer at a stall"
   },
   {
     "id": 104,
@@ -877,7 +913,8 @@
     "english": "Do you have a table for two?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 110,
@@ -885,7 +922,8 @@
     "english": "I'll have the soup to start.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 111,
@@ -893,7 +931,8 @@
     "english": "We're having the dish of the day.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 112,
@@ -973,7 +1012,8 @@
     "english": "The bakery opens at seven.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Opening hours and start times"
   },
   {
     "id": 122,
@@ -981,7 +1021,8 @@
     "english": "The museum is closed on Tuesdays.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Opening hours and start times"
   },
   {
     "id": 123,
@@ -989,7 +1030,8 @@
     "english": "The film starts at eight in the evening.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Opening hours and start times"
   },
   {
     "id": 124,
@@ -1045,7 +1087,8 @@
     "english": "She has a shower in the morning.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Morning routines"
   },
   {
     "id": 131,
@@ -1053,7 +1096,8 @@
     "english": "We leave for work at eight.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Morning routines"
   },
   {
     "id": 132,
@@ -1149,7 +1193,8 @@
     "english": "It's lovely out today.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Weather and seasons"
   },
   {
     "id": 144,
@@ -1157,7 +1202,8 @@
     "english": "It often rains in autumn.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Weather and seasons"
   },
   {
     "id": 145,
@@ -1165,7 +1211,8 @@
     "english": "I go sailing in summer.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Outdoor activities"
   },
   {
     "id": 146,
@@ -1237,7 +1284,8 @@
     "english": "Turn left at the traffic lights.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking or giving directions"
   },
   {
     "id": 155,
@@ -1245,7 +1293,8 @@
     "english": "Go straight ahead!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking or giving directions"
   },
   {
     "id": 156,
@@ -1253,7 +1302,8 @@
     "english": "I'm going to the tourist office.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Getting information as a visitor"
   },
   {
     "id": 157,
@@ -1269,7 +1319,8 @@
     "english": "The easiest thing is to keep going straight ahead.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking or giving directions"
   },
   {
     "id": 159,
@@ -1317,7 +1368,8 @@
     "english": "I'd like a return ticket to Lille.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying a ticket or planning a journey"
   },
   {
     "id": 165,
@@ -1325,7 +1377,8 @@
     "english": "Which platform does the train leave from?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying a ticket or planning a journey"
   },
   {
     "id": 166,
@@ -1333,7 +1386,8 @@
     "english": "We're from the United Kingdom.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying where someone is from"
   },
   {
     "id": 167,
@@ -1341,7 +1395,8 @@
     "english": "I take the metro to work.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Commuting or catching a bus"
   },
   {
     "id": 168,
@@ -1349,7 +1404,8 @@
     "english": "The bus arrives in ten minutes.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Commuting or catching a bus"
   },
   {
     "id": 169,
@@ -1357,7 +1413,8 @@
     "english": "Actually, I'd like a single ticket.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying a ticket or planning a journey"
   },
   {
     "id": 170,
@@ -1365,7 +1422,8 @@
     "english": "The train's late. — In that case, I'll take the bus.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Travel disruption"
   },
   {
     "id": 171,
@@ -1405,7 +1463,8 @@
     "english": "I'd like to book a double room.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking or checking in"
   },
   {
     "id": 176,
@@ -1421,7 +1480,8 @@
     "english": "The bathroom is on the second floor.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing a room or a home"
   },
   {
     "id": 178,
@@ -1429,7 +1489,8 @@
     "english": "There's a bed and a wardrobe.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing a room or a home"
   },
   {
     "id": 179,
@@ -1437,7 +1498,8 @@
     "english": "We're looking for a flat.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing a room or a home"
   },
   {
     "id": 180,
@@ -1509,7 +1571,8 @@
     "english": "She's wearing a blue dress.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 189,
@@ -1517,7 +1580,8 @@
     "english": "These shoes are too small.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Trying shoes or clothes on"
   },
   {
     "id": 190,
@@ -1605,7 +1669,8 @@
     "english": "I've got a headache.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing symptoms or getting treatment"
   },
   {
     "id": 201,
@@ -1621,7 +1686,8 @@
     "english": "You must stay in bed.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Following health advice"
   },
   {
     "id": 203,
@@ -1629,7 +1695,8 @@
     "english": "You need to drink plenty of water.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Following health advice"
   },
   {
     "id": 204,
@@ -1637,7 +1704,8 @@
     "english": "Call 112!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Calling emergency services"
   },
   {
     "id": 205,
@@ -1645,7 +1713,8 @@
     "english": "What's wrong? — My back hurts.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing symptoms or getting treatment"
   },
   {
     "id": 206,
@@ -1701,7 +1770,8 @@
     "english": "Sorry, I can't.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Declining an invitation"
   },
   {
     "id": 213,
@@ -1709,7 +1779,8 @@
     "english": "We're going to see a film on Saturday.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Making plans to go out"
   },
   {
     "id": 214,
@@ -1717,7 +1788,8 @@
     "english": "Shall we meet outside the station?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Making plans to go out"
   },
   {
     "id": 215,
@@ -1813,7 +1885,8 @@
     "english": "She's sending her teacher an email.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Corresponding with a teacher"
   },
   {
     "id": 227,
@@ -1821,7 +1894,8 @@
     "english": "Are you replying to the invitation?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Replying to an invitation"
   },
   {
     "id": 228,
@@ -1829,7 +1903,8 @@
     "english": "Love and see you soon!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Closing a message to someone close"
   },
   {
     "id": 229,
@@ -1885,7 +1960,8 @@
     "english": "I don't understand this word.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking for clarification"
   },
   {
     "id": 236,
@@ -1893,7 +1969,8 @@
     "english": "What do you do for a living?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing work or studies"
   },
   {
     "id": 237,
@@ -1957,7 +2034,8 @@
     "english": "See you later!",
     "type": "expression",
     "explanation": "Use when you'll meet again later. \"À plus tard, Léa !\" (\"See you later, Léa!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 245,
@@ -1965,7 +2043,8 @@
     "english": "See you on Monday!",
     "type": "expression",
     "explanation": "*À* plus the next meeting day makes a quick farewell. \"Bon week-end et à lundi !\" (\"Have a good weekend and see you on Monday!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 246,
@@ -1973,7 +2052,8 @@
     "english": "Have a good evening!",
     "type": "expression",
     "explanation": "Use when parting in the evening. \"Merci, bonne soirée !\" (\"Thanks, have a nice evening!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 247,
@@ -1981,7 +2061,8 @@
     "english": "Are you doing well?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking how someone is"
   },
   {
     "id": 248,
@@ -1989,7 +2070,8 @@
     "english": "Not too bad!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a greeting"
   },
   {
     "id": 249,
@@ -1997,7 +2079,8 @@
     "english": "Thank you very much, madam!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Thanking someone"
   },
   {
     "id": 250,
@@ -2005,7 +2088,8 @@
     "english": "It's spelt with a double F.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 251,
@@ -2077,7 +2161,8 @@
     "english": "It's spelt with a B.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 260,
@@ -2165,7 +2250,8 @@
     "english": "She has blue eyes.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 271,
@@ -2173,7 +2259,8 @@
     "english": "He has grey hair.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 272,
@@ -2645,7 +2732,8 @@
     "english": "It's been raining for three days.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Weather and forecasts"
   },
   {
     "id": 331,
@@ -2813,7 +2901,8 @@
     "english": "Can I try them on?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Shopping for clothes"
   },
   {
     "id": 352,
@@ -2861,7 +2950,8 @@
     "english": "My stomach hurts.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing symptoms or getting treatment"
   },
   {
     "id": 358,
@@ -2869,7 +2959,8 @@
     "english": "She's got toothache.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing dental pain"
   },
   {
     "id": 359,
@@ -3045,7 +3136,8 @@
     "english": "Yesterday I watched a film.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about your weekend"
   },
   {
     "id": 381,
@@ -3053,7 +3145,8 @@
     "english": "We ate at some friends' house.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about your weekend"
   },
   {
     "id": 382,
@@ -3061,7 +3154,8 @@
     "english": "Did you work on Saturday?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about your weekend"
   },
   {
     "id": 383,
@@ -3077,7 +3171,8 @@
     "english": "I waited an hour for the bus.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Commuting or catching a bus"
   },
   {
     "id": 385,
@@ -3173,7 +3268,8 @@
     "english": "What did you do this summer?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about a holiday"
   },
   {
     "id": 397,
@@ -3181,7 +3277,8 @@
     "english": "I took lots of photos.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about a holiday"
   },
   {
     "id": 398,
@@ -3189,7 +3286,8 @@
     "english": "We didn't see the castle.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about a holiday"
   },
   {
     "id": 399,
@@ -3197,7 +3295,8 @@
     "english": "They drank cider in Brittany.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about a meal on holiday"
   },
   {
     "id": 400,
@@ -3317,7 +3416,8 @@
     "english": "We stayed by the lake.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about a holiday"
   },
   {
     "id": 415,
@@ -3325,7 +3425,8 @@
     "english": "She was born in Namur.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Saying where someone is from"
   },
   {
     "id": 416,
@@ -3429,7 +3530,8 @@
     "english": "When I was little, I had a rabbit.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Remembering childhood"
   },
   {
     "id": 429,
@@ -3437,7 +3539,8 @@
     "english": "We used to live in the countryside.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Remembering childhood"
   },
   {
     "id": 430,
@@ -3445,7 +3548,8 @@
     "english": "I used to play in the garden.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Remembering childhood"
   },
   {
     "id": 431,
@@ -3453,7 +3557,8 @@
     "english": "She used to walk to school.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "A childhood routine"
   },
   {
     "id": 432,
@@ -3461,7 +3566,8 @@
     "english": "My grandparents used to make jam.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "A childhood routine"
   },
   {
     "id": 433,
@@ -3541,7 +3647,8 @@
     "english": "It was raining when I went out.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Setting the scene in a story"
   },
   {
     "id": 443,
@@ -3549,7 +3656,8 @@
     "english": "I was watching TV when you called.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Setting the scene in a story"
   },
   {
     "id": 444,
@@ -3557,7 +3665,8 @@
     "english": "She wanted to come but she was ill.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Explaining why plans changed"
   },
   {
     "id": 445,
@@ -3565,7 +3674,8 @@
     "english": "Suddenly the light went out.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Telling a story about a sudden event"
   },
   {
     "id": 446,
@@ -3693,7 +3803,8 @@
     "english": "I woke up too late.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Describing a minor mishap"
   },
   {
     "id": 462,
@@ -3701,7 +3812,8 @@
     "english": "He broke his arm.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Describing an injury"
   },
   {
     "id": 463,
@@ -3709,7 +3821,8 @@
     "english": "I lost my wallet.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Reporting lost property"
   },
   {
     "id": 464,
@@ -3781,7 +3894,8 @@
     "english": "I've lost my passport.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Reporting lost property"
   },
   {
     "id": 473,
@@ -3829,7 +3943,8 @@
     "english": "Do you know Julie? — Yes, I know her well.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about mutual acquaintances"
   },
   {
     "id": 479,
@@ -3837,7 +3952,8 @@
     "english": "My neighbours invited us over.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about mutual acquaintances"
   },
   {
     "id": 480,
@@ -3845,7 +3961,8 @@
     "english": "I'm waiting for you outside the cinema.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Arranging where to meet"
   },
   {
     "id": 481,
@@ -3957,7 +4074,8 @@
     "english": "I'm giving her some chocolates.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Giving a gift"
   },
   {
     "id": 495,
@@ -3973,7 +4091,8 @@
     "english": "She gave me her address.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Sharing contact details"
   },
   {
     "id": 497,
@@ -3981,7 +4100,8 @@
     "english": "We received your invitation.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Replying to an invitation"
   },
   {
     "id": 498,
@@ -3989,7 +4109,8 @@
     "english": "What can I buy him?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Choosing a gift"
   },
   {
     "id": 499,
@@ -4005,7 +4126,8 @@
     "english": "to lend a hand",
     "type": "idiom",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Offering practical help"
   },
   {
     "id": 501,
@@ -4077,7 +4199,8 @@
     "english": "I have a friend who lives in Liège.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about mutual acquaintances"
   },
   {
     "id": 510,
@@ -4085,7 +4208,8 @@
     "english": "The film I saw was brilliant.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Recommending or reviewing a film"
   },
   {
     "id": 511,
@@ -4093,7 +4217,8 @@
     "english": "That's the town where I was born.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about where you’re from"
   },
   {
     "id": 512,
@@ -4101,7 +4226,8 @@
     "english": "My colleague is really funny.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about a colleague"
   },
   {
     "id": 513,
@@ -4221,7 +4347,8 @@
     "english": "Tomatoes? — I've got six.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Shopping for produce"
   },
   {
     "id": 528,
@@ -4229,7 +4356,8 @@
     "english": "How many would you like?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Offering or requesting a quantity"
   },
   {
     "id": 529,
@@ -4237,7 +4365,8 @@
     "english": "Add a pinch of salt.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Following a recipe"
   },
   {
     "id": 530,
@@ -4245,7 +4374,8 @@
     "english": "Mix the flour and the milk.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Following a recipe"
   },
   {
     "id": 531,
@@ -4317,7 +4447,8 @@
     "english": "I need a kilo of potatoes.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Buying food or measuring ingredients"
   },
   {
     "id": 540,
@@ -4365,7 +4496,8 @@
     "english": "This model is lighter than the other one.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Comparing products and prices"
   },
   {
     "id": 546,
@@ -4373,7 +4505,8 @@
     "english": "These trainers are cheaper.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Comparing products and prices"
   },
   {
     "id": 547,
@@ -4381,7 +4514,8 @@
     "english": "He runs as fast as I do.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Comparing sporting performance"
   },
   {
     "id": 548,
@@ -4389,7 +4523,8 @@
     "english": "It's the best value for money.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Comparing price and quality"
   },
   {
     "id": 549,
@@ -4397,7 +4532,8 @@
     "english": "I'm going to sell my old bike.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Selling something second-hand"
   },
   {
     "id": 550,
@@ -4493,7 +4629,8 @@
     "english": "Could you help me, please?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Making a polite request"
   },
   {
     "id": 562,
@@ -4501,7 +4638,8 @@
     "english": "I'd like to exchange this jumper.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Exchanging a purchase"
   },
   {
     "id": 563,
@@ -4509,7 +4647,8 @@
     "english": "The charger doesn't work.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Reporting a faulty device"
   },
   {
     "id": 564,
@@ -4517,7 +4656,8 @@
     "english": "I'd like a refund.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Asking for a refund"
   },
   {
     "id": 565,
@@ -4525,7 +4665,8 @@
     "english": "Would you happen to have the next size up?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Shopping for clothes"
   },
   {
     "id": 566,
@@ -4621,7 +4762,8 @@
     "english": "Do you go to the pool? — Yes, I go there often.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about places you visit regularly"
   },
   {
     "id": 578,
@@ -4637,7 +4779,8 @@
     "english": "The countryside is quieter than the city.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Comparing country and city life"
   },
   {
     "id": 580,
@@ -4653,7 +4796,8 @@
     "english": "You need to sort your rubbish.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Sorting household waste"
   },
   {
     "id": 582,
@@ -4733,7 +4877,8 @@
     "english": "Next year I'll go to Corsica.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Planning a future trip"
   },
   {
     "id": 592,
@@ -4749,7 +4894,8 @@
     "english": "Will you be here tomorrow?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Checking someone’s availability"
   },
   {
     "id": 594,
@@ -4757,7 +4903,8 @@
     "english": "They'll cycle around the lake.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Outdoor activities"
   },
   {
     "id": 595,
@@ -4765,7 +4912,8 @@
     "english": "I'll work abroad.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about working abroad"
   },
   {
     "id": 596,
@@ -4853,7 +5001,8 @@
     "english": "We'll have a picnic if the weather's nice.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Making plans around the weather"
   },
   {
     "id": 607,
@@ -4861,7 +5010,8 @@
     "english": "If you like, I'll come with you.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Offering to go with someone"
   },
   {
     "id": 608,
@@ -4869,7 +5019,8 @@
     "english": "There'll be thunderstorms this evening.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Making plans around the weather"
   },
   {
     "id": 609,
@@ -4877,7 +5028,8 @@
     "english": "We won't be able to camp if it rains.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Planning an outing around the weather"
   },
   {
     "id": 610,
@@ -4997,7 +5149,8 @@
     "english": "I've been feeling tired since Monday.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Describing how long you’ve felt unwell"
   },
   {
     "id": 625,
@@ -5005,7 +5158,8 @@
     "english": "Get some rest!",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Giving everyday health advice"
   },
   {
     "id": 626,
@@ -5013,7 +5167,8 @@
     "english": "You should drink more water.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Giving everyday health advice"
   },
   {
     "id": 627,
@@ -5029,7 +5184,8 @@
     "english": "I hurt my back.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Describing an injury"
   },
   {
     "id": 629,
@@ -5157,7 +5313,8 @@
     "english": "I've been looking for a work placement for two months.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Looking for an internship"
   },
   {
     "id": 645,
@@ -5165,7 +5322,8 @@
     "english": "I studied in Lausanne for three years.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about your studies"
   },
   {
     "id": 646,
@@ -5181,7 +5339,8 @@
     "english": "We work part-time.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Discussing working hours"
   },
   {
     "id": 648,
@@ -5189,7 +5348,8 @@
     "english": "What are the working hours?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Discussing working hours"
   },
   {
     "id": 649,
@@ -5285,7 +5445,8 @@
     "english": "I've just missed my train.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Travel disruption"
   },
   {
     "id": 661,
@@ -5293,7 +5454,8 @@
     "english": "She's on the phone.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 662,
@@ -5301,7 +5463,8 @@
     "english": "I'll call you back in five minutes.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 663,
@@ -5309,7 +5472,8 @@
     "english": "Can I leave a message?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 664,
@@ -5365,7 +5529,8 @@
     "english": "Who shall I say is calling?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 671,
@@ -5397,7 +5562,8 @@
     "english": "You can leave me a voicemail.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 675,
@@ -5413,7 +5579,8 @@
     "english": "In my opinion, this novel is too long.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Sharing an opinion about a book"
   },
   {
     "id": 677,
@@ -5421,7 +5588,8 @@
     "english": "I think you're right.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Agreeing with someone"
   },
   {
     "id": 678,
@@ -5429,7 +5597,8 @@
     "english": "I found the exhibition fascinating.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about an exhibition"
   },
   {
     "id": 679,
@@ -5445,7 +5614,8 @@
     "english": "I disagree with you.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Disagreeing with someone you know"
   },
   {
     "id": 681,
@@ -5589,7 +5759,8 @@
     "english": "Nobody's answering the phone.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 699,
@@ -5597,7 +5768,8 @@
     "english": "She never watches the news.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about news habits"
   },
   {
     "id": 700,
@@ -5605,7 +5777,8 @@
     "english": "I've downloaded a new app.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Using or troubleshooting a device"
   },
   {
     "id": 701,
@@ -5613,7 +5786,8 @@
     "english": "My computer won't turn on any more.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Using or troubleshooting a device"
   },
   {
     "id": 702,
@@ -5701,7 +5875,8 @@
     "english": "Thanks for inviting me.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Thanking someone for an invitation"
   },
   {
     "id": 713,
@@ -5709,7 +5884,8 @@
     "english": "I'm sorry I can't come.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Apologising for missing an event"
   },
   {
     "id": 714,
@@ -5717,7 +5893,8 @@
     "english": "We had a great time.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Talking about time spent together"
   },
   {
     "id": 715,
@@ -5725,7 +5902,8 @@
     "english": "Would you be free on Saturday?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Checking if someone can meet"
   },
   {
     "id": 716,
@@ -5733,7 +5911,8 @@
     "english": "Write back soon and tell me how you are!",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Asking someone to keep in touch"
   },
   {
     "id": 717,
@@ -5829,7 +6008,8 @@
     "english": "I'm going to tell you about my town.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Introducing your town to an audience"
   },
   {
     "id": 729,
@@ -5837,7 +6017,8 @@
     "english": "When I was a child, I spent the summer at my aunt's.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Remembering childhood"
   },
   {
     "id": 730,
@@ -5845,7 +6026,8 @@
     "english": "Could I ask for some information?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Making a polite request"
   },
   {
     "id": 731,
@@ -5853,7 +6035,8 @@
     "english": "What do you recommend?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Getting information as a visitor"
   },
   {
     "id": 732,
@@ -5861,7 +6044,8 @@
     "english": "Sorry, I didn't quite understand.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Asking for clarification"
   },
   {
     "id": 733,
@@ -6269,7 +6453,8 @@
     "english": "to sit an exam",
     "type": "expression",
     "explanation": "This means sitting the exam. *Réussir* tells you the candidate passed. \"Je passe un examen demain.\" (\"I'm taking an exam tomorrow.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "School or university"
   },
   {
     "id": 784,
@@ -6533,7 +6718,8 @@
     "english": "to sit the baccalaureate",
     "type": "expression",
     "explanation": "*Bac* is short for the French school-leaving exam. \"Elle passe son bac en juin.\" (\"She's sitting her school-leaving exams in June.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "School or university"
   },
   {
     "id": 817,
@@ -6781,7 +6967,8 @@
     "english": "to file a complaint",
     "type": "expression",
     "explanation": "Make a formal complaint to the police. \"Elle a porté plainte au commissariat.\" (\"She filed a complaint at the police station.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Court or legal proceedings"
   },
   {
     "id": 848,
@@ -7901,7 +8088,8 @@
     "english": "to have a temperature",
     "type": "expression",
     "explanation": "\"J'ai de la fièvre.\" (\"I've got a temperature.\") Use *de la* before *fièvre*.",
-    "level": "A2"
+    "level": "A2",
+    "context": "Describing symptoms or getting treatment"
   },
   {
     "id": 988,
@@ -8173,7 +8361,8 @@
     "english": "to apply for",
     "type": "expression",
     "explanation": "Name the post after *à*. \"Je postule à ce poste.\" (\"I'm applying for this position.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Applying for a job"
   },
   {
     "id": 1022,
@@ -8269,7 +8458,8 @@
     "english": "to pass an exam",
     "type": "expression",
     "explanation": "*Réussir* tells you the result was a pass. \"Tu as réussi ton examen ?\" (\"Did you pass your exam?\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "School or university"
   },
   {
     "id": 1034,
@@ -8293,7 +8483,8 @@
     "english": "to leave a message",
     "type": "expression",
     "explanation": "The caller leaves information for someone who's unavailable. \"Je peux laisser un message ?\" (\"Can I leave a message?\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 1037,
@@ -8405,7 +8596,8 @@
     "english": "to arrange an appointment",
     "type": "expression",
     "explanation": "Agree on the date and time of an appointment. \"On peut fixer un rendez-vous ?\" (\"Can we arrange an appointment?\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Making or changing an appointment"
   },
   {
     "id": 1051,
@@ -8413,7 +8605,8 @@
     "english": "to cancel an appointment",
     "type": "expression",
     "explanation": "Call off a scheduled appointment. \"Je dois annuler mon rendez-vous.\" (\"I need to cancel my appointment.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Making or changing an appointment"
   },
   {
     "id": 1052,
@@ -8693,7 +8886,8 @@
     "english": "to type a password",
     "type": "expression",
     "explanation": "Enter a password using the keyboard. \"Tapez votre mot de passe.\" (\"Enter your password.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Accounts and devices"
   },
   {
     "id": 1087,
@@ -8733,7 +8927,8 @@
     "english": "to create an account",
     "type": "expression",
     "explanation": "Register for a service by setting up an account. \"Il faut créer un compte.\" (\"You need to create an account.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Accounts and devices"
   },
   {
     "id": 1092,
@@ -8741,7 +8936,8 @@
     "english": "to forget one's password",
     "type": "expression",
     "explanation": "The possessive identifies whose password it is. \"J'ai oublié mon mot de passe.\" (\"I've forgotten my password.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "Accounts and devices"
   },
   {
     "id": 1093,
@@ -9349,7 +9545,8 @@
     "english": "goodbye",
     "type": "expression",
     "explanation": "A standard goodbye in most situations. \"Au revoir, madame !\" (\"Goodbye, madam!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1169,
@@ -9357,7 +9554,8 @@
     "english": "please",
     "type": "expression",
     "explanation": "Use this for a polite request or with a group. \"Un café, s'il vous plaît.\" (\"A coffee, please.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Making a polite request"
   },
   {
     "id": 1170,
@@ -9381,7 +9579,8 @@
     "english": "have a nice day",
     "type": "expression",
     "explanation": "Wish someone a good day as you leave. \"Bonne journée à tous !\" (\"Have a good day, everyone!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1173,
@@ -9389,7 +9588,8 @@
     "english": "good night",
     "type": "expression",
     "explanation": "Say this to someone going to bed. \"Bonne nuit, maman !\" (\"Good night, Mum!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1174,
@@ -9397,7 +9597,8 @@
     "english": "have a nice afternoon",
     "type": "expression",
     "explanation": "Wish someone a pleasant afternoon as you leave. \"Merci, bon après-midi !\" (\"Thanks, have a nice afternoon!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1175,
@@ -9405,7 +9606,8 @@
     "english": "have a good weekend",
     "type": "expression",
     "explanation": "Often said as you leave work on Friday. \"Bon week-end à vous aussi !\" (\"Have a good weekend too!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1176,
@@ -9413,7 +9615,8 @@
     "english": "see you later today",
     "type": "expression",
     "explanation": "Use for another meeting later the same day. \"À tout à l'heure, Léa !\" (\"See you later, Léa!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1177,
@@ -9421,7 +9624,8 @@
     "english": "see you tonight",
     "type": "expression",
     "explanation": "Use when you'll see someone again this evening. \"À ce soir, papa !\" (\"See you tonight, Dad!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1178,
@@ -9429,7 +9633,8 @@
     "english": "see you later",
     "type": "expression",
     "explanation": "An informal short form of *à plus tard*. \"Salut, à plus !\" (\"Bye, see you!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1179,
@@ -9437,7 +9642,8 @@
     "english": "see you in a moment",
     "type": "expression",
     "explanation": "Use when you'll see someone in a few moments. \"J'arrive. À tout de suite !\" (\"I'm on my way. See you in a minute!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 1180,
@@ -9445,7 +9651,8 @@
     "english": "please",
     "type": "expression",
     "explanation": "Use with someone you address as *tu*. \"Le sel, s'il te plaît.\" (\"The salt, please.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Making a polite request"
   },
   {
     "id": 1181,
@@ -9453,7 +9660,8 @@
     "english": "thank you very much",
     "type": "expression",
     "explanation": "A warm way of thanking someone. \"Merci beaucoup pour le café.\" (\"Thanks very much for the coffee.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Thanking someone"
   },
   {
     "id": 1182,
@@ -9461,7 +9669,8 @@
     "english": "thanks a lot",
     "type": "expression",
     "explanation": "A brief way of acknowledging a favour. \"Merci bien, monsieur.\" (\"Thank you, sir.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Thanking someone"
   },
   {
     "id": 1183,
@@ -9469,7 +9678,8 @@
     "english": "you're welcome",
     "type": "expression",
     "explanation": "A common reply to thanks. \"Merci ! — De rien !\" (\"Thanks! — You're welcome!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to thanks"
   },
   {
     "id": 1184,
@@ -9477,7 +9687,8 @@
     "english": "you're welcome",
     "type": "expression",
     "explanation": "A polite reply to thanks. It can also invite someone to go ahead. \"Merci, madame. — Je vous en prie.\" (\"Thank you, madam. — You're welcome.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to thanks"
   },
   {
     "id": 1185,
@@ -9485,7 +9696,8 @@
     "english": "help",
     "type": "expression",
     "explanation": "Call out when you need immediate help. \"Au secours ! Je suis ici !\" (\"Help! I'm here!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Calling for help"
   },
   {
     "id": 1186,
@@ -9493,7 +9705,8 @@
     "english": "no problem",
     "type": "expression",
     "explanation": "Reassure someone that a request is fine. \"À demain ? — Pas de problème.\" (\"Tomorrow? — No problem.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Reassuring someone"
   },
   {
     "id": 1187,
@@ -9501,7 +9714,8 @@
     "english": "never mind",
     "type": "expression",
     "explanation": "Accept a disappointing outcome and move on. \"C'est fermé ? Tant pis !\" (\"It's closed? Oh well!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a disappointment"
   },
   {
     "id": 1188,
@@ -9509,7 +9723,8 @@
     "english": "good luck with it",
     "type": "expression",
     "explanation": "Encourage someone facing a task or a long day. \"Bon courage pour demain !\" (\"Good luck tomorrow!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Encouraging someone"
   },
   {
     "id": 1189,
@@ -9589,7 +9804,8 @@
     "english": "how are you?",
     "type": "expression",
     "explanation": "With rising intonation, ask how someone is doing. \"Salut Paul, ça va ?\" (\"Hi Paul, how are you?\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 1199,
@@ -9597,7 +9813,8 @@
     "english": "thanks again",
     "type": "expression",
     "explanation": "Thank someone again at the end of a conversation. \"Merci encore pour tout.\" (\"Thanks again for everything.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Thanking someone"
   },
   {
     "id": 1200,
@@ -9605,7 +9822,8 @@
     "english": "no thank you",
     "type": "expression",
     "explanation": "Decline an offer politely. \"Un thé ? — Non, merci.\" (\"Tea? — No, thanks.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Accepting or declining an offer"
   },
   {
     "id": 1201,
@@ -9613,7 +9831,8 @@
     "english": "yes please",
     "type": "expression",
     "explanation": "Accept an offer politely. \"Un café ? — Oui, merci.\" (\"Coffee? — Yes, thanks.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Accepting or declining an offer"
   },
   {
     "id": 1202,
@@ -9621,7 +9840,8 @@
     "english": "yes of course",
     "type": "expression",
     "explanation": "Say yes and reassure the person asking. \"Ça va ? — Oui, bien sûr.\" (\"Are you OK? — Yes, of course.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Agreeing with someone"
   },
   {
     "id": 1203,
@@ -9629,7 +9849,8 @@
     "english": "not bad",
     "type": "expression",
     "explanation": "A casual response meaning something is quite good. \"Ça va ? — Pas mal !\" (\"How are you? — Not bad!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a greeting"
   },
   {
     "id": 1204,
@@ -9653,7 +9874,8 @@
     "english": "hold the line",
     "type": "expression",
     "explanation": "On the phone, ask the caller to hold. \"Ne quittez pas, je vous le passe.\" (\"Hold on, I'll put him on.\")",
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 1207,
@@ -9845,7 +10067,8 @@
     "english": "Excuse me",
     "type": "expression",
     "explanation": "Use with a stranger or a group to attract attention or apologise. \"Excusez-moi, madame !\" (\"Excuse me, madam!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Getting someone’s attention · polite or plural"
   },
   {
     "id": 1231,
@@ -9853,7 +10076,8 @@
     "english": "Excuse me",
     "type": "expression",
     "explanation": "Use with one person you address as *tu*. \"Excuse-moi, Paul !\" (\"Sorry, Paul!\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Getting someone’s attention · familiar speech"
   },
   {
     "id": 1232,
@@ -10053,7 +10277,8 @@
     "english": "absolutely",
     "type": "expression",
     "explanation": "A short reply showing complete agreement. \"Tu es d'accord ? — Tout à fait.\" (\"Do you agree? — Absolutely.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Agreeing with someone"
   },
   {
     "id": 1257,
@@ -10069,7 +10294,8 @@
     "english": "so-so",
     "type": "expression",
     "explanation": "A lukewarm reply to a question about how you're doing. \"Ça va ? — Comme ci, comme ça.\" (\"How are you? — So-so.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a greeting"
   },
   {
     "id": 1259,
@@ -10109,7 +10335,8 @@
     "english": "in a good mood",
     "type": "expression",
     "explanation": "Use *être* to describe how someone feels at the moment. \"Elle est de bonne humeur.\" (\"She's in a good mood.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s mood"
   },
   {
     "id": 1264,
@@ -10117,7 +10344,8 @@
     "english": "in a bad mood",
     "type": "expression",
     "explanation": "Use with *être* for someone's mood at a particular moment. \"Il est de mauvaise humeur ce matin.\" (\"He's in a bad mood this morning.\")",
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s mood"
   },
   {
     "id": 1265,
@@ -11509,7 +11737,8 @@
     "english": "When I arrived, the train had already left.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Explaining why you missed the train"
   },
   {
     "id": 1439,
@@ -11525,7 +11754,8 @@
     "english": "We'd booked before we left.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Booking ahead"
   },
   {
     "id": 1441,
@@ -11613,7 +11843,8 @@
     "english": "We could always go to the lost property office.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting lost property"
   },
   {
     "id": 1452,
@@ -11645,7 +11876,8 @@
     "english": "We moved last month.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Moving house"
   },
   {
     "id": 1456,
@@ -11653,7 +11885,8 @@
     "english": "The rent includes service charges.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Renting a home"
   },
   {
     "id": 1457,
@@ -11661,7 +11894,8 @@
     "english": "You need a guarantor to rent this studio.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Renting a home with others"
   },
   {
     "id": 1458,
@@ -11669,7 +11903,8 @@
     "english": "The boiler broke down.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting a heating problem"
   },
   {
     "id": 1459,
@@ -11677,7 +11912,8 @@
     "english": "I share a flat with three other people.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Renting a home with others"
   },
   {
     "id": 1460,
@@ -11773,7 +12009,8 @@
     "english": "What interests me is working with people.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Explaining what you value at work"
   },
   {
     "id": 1472,
@@ -11781,7 +12018,8 @@
     "english": "What I love is my freedom.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Explaining what you value at work"
   },
   {
     "id": 1473,
@@ -11789,7 +12027,8 @@
     "english": "My dream job doesn't exist yet.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Talking about ambitions and qualifications"
   },
   {
     "id": 1474,
@@ -11797,7 +12036,8 @@
     "english": "I managed to get my degree.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Talking about ambitions and qualifications"
   },
   {
     "id": 1475,
@@ -11893,7 +12133,8 @@
     "english": "If I were you, I'd talk to your boss.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Giving advice to someone you know"
   },
   {
     "id": 1487,
@@ -11901,7 +12142,8 @@
     "english": "You could take some time off.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Giving advice to someone you know"
   },
   {
     "id": 1488,
@@ -11909,7 +12151,8 @@
     "english": "He should get more exercise.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Giving advice to someone you know"
   },
   {
     "id": 1489,
@@ -11917,7 +12160,8 @@
     "english": "It would do you good.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Giving advice to someone you know"
   },
   {
     "id": 1490,
@@ -12037,7 +12281,8 @@
     "english": "If I had time, I'd learn to play the piano.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Imagining a different situation"
   },
   {
     "id": 1505,
@@ -12045,7 +12290,8 @@
     "english": "If you won the lottery, what would you do?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Imagining a different situation"
   },
   {
     "id": 1506,
@@ -12053,7 +12299,8 @@
     "english": "We'd travel more if we saved up.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Making travel plans on a budget"
   },
   {
     "id": 1507,
@@ -12061,7 +12308,8 @@
     "english": "If she lived here, we'd see each other often.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Imagining a visit or a move"
   },
   {
     "id": 1508,
@@ -12069,7 +12317,8 @@
     "english": "It would be great if you came.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Imagining a visit or a move"
   },
   {
     "id": 1509,
@@ -12173,7 +12422,8 @@
     "english": "I need to fill up the tank.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Refuelling a vehicle"
   },
   {
     "id": 1522,
@@ -12181,7 +12431,8 @@
     "english": "You need to have insurance.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Explaining an insurance requirement"
   },
   {
     "id": 1523,
@@ -12301,7 +12552,8 @@
     "english": "I'm glad you're here.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Welcoming someone you know"
   },
   {
     "id": 1538,
@@ -12317,7 +12569,8 @@
     "english": "It's a shame you can't come.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Responding to a declined invitation"
   },
   {
     "id": 1540,
@@ -12461,7 +12714,8 @@
     "english": "Can you lend them to me?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Asking to borrow something"
   },
   {
     "id": 1558,
@@ -12477,7 +12731,8 @@
     "english": "Apologise before it's too late.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Making up after an argument"
   },
   {
     "id": 1560,
@@ -12485,7 +12740,8 @@
     "english": "We made up yesterday.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Making up after an argument"
   },
   {
     "id": 1561,
@@ -12581,7 +12837,8 @@
     "english": "He says he'll be here soon.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Passing on someone’s plans"
   },
   {
     "id": 1573,
@@ -12589,7 +12846,8 @@
     "english": "She asked me if I was free.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Passing on a question about availability"
   },
   {
     "id": 1574,
@@ -12597,7 +12855,8 @@
     "english": "They replied that they'd come.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Passing on a reply or question"
   },
   {
     "id": 1575,
@@ -12605,7 +12864,8 @@
     "english": "I asked him what he wanted.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Passing on a reply or question"
   },
   {
     "id": 1576,
@@ -12613,7 +12873,8 @@
     "english": "You told me you'd finished.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Passing on a reply or question"
   },
   {
     "id": 1577,
@@ -12709,7 +12970,8 @@
     "english": "I learnt a lot working for them.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Talking about work experience"
   },
   {
     "id": 1589,
@@ -12717,7 +12979,8 @@
     "english": "I'd like to join your team.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Applying to join a team"
   },
   {
     "id": 1590,
@@ -12725,7 +12988,8 @@
     "english": "I'm used to working under pressure.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Discussing a job and salary"
   },
   {
     "id": 1591,
@@ -12733,7 +12997,8 @@
     "english": "Could you tell me what the salary is?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Discussing a job and salary"
   },
   {
     "id": 1592,
@@ -12837,7 +13102,8 @@
     "english": "The meeting was cancelled.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Sharing an office update"
   },
   {
     "id": 1605,
@@ -12845,7 +13111,8 @@
     "english": "The file will be sent tomorrow.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Sharing an office update"
   },
   {
     "id": 1606,
@@ -12853,7 +13120,8 @@
     "english": "Management checks the files.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Sharing an update on a work project"
   },
   {
     "id": 1607,
@@ -12861,7 +13129,8 @@
     "english": "We need to finish before Friday.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Sharing an update on a work project"
   },
   {
     "id": 1608,
@@ -12869,7 +13138,8 @@
     "english": "I've been put in charge of a new project.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Sharing an update on a work project"
   },
   {
     "id": 1609,
@@ -12965,7 +13235,8 @@
     "english": "There'll be major disruption to services tomorrow.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Travel disruption"
   },
   {
     "id": 1621,
@@ -12973,7 +13244,8 @@
     "english": "The employees are asking for a pay rise.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Pay negotiations"
   },
   {
     "id": 1622,
@@ -12989,7 +13261,8 @@
     "english": "The line may be closed.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Possible travel disruption"
   },
   {
     "id": 1624,
@@ -12997,7 +13270,8 @@
     "english": "The negotiations led to an agreement.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting a negotiation outcome"
   },
   {
     "id": 1625,
@@ -13109,7 +13383,8 @@
     "english": "The forest is under threat from drought.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Discussing drought and forests"
   },
   {
     "id": 1639,
@@ -13237,7 +13512,8 @@
     "english": "That's the project I'm involved in.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Discussing a joint project"
   },
   {
     "id": 1655,
@@ -13357,7 +13633,8 @@
     "english": "If you feel any pain, see a doctor.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Medical advice"
   },
   {
     "id": 1670,
@@ -13365,7 +13642,8 @@
     "english": "The researchers have discovered a new treatment.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting a medical finding"
   },
   {
     "id": 1671,
@@ -13373,7 +13651,8 @@
     "english": "Initial results suggest this remedy may be effective.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting preliminary research"
   },
   {
     "id": 1672,
@@ -13501,7 +13780,8 @@
     "english": "It's the most beautiful film at the festival.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Talking about a film"
   },
   {
     "id": 1688,
@@ -13509,7 +13789,8 @@
     "english": "The ending made me cry.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Talking about a film"
   },
   {
     "id": 1689,
@@ -13533,7 +13814,8 @@
     "english": "The actor everyone's talking about is Belgian.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Talking about a film actor"
   },
   {
     "id": 1692,
@@ -13621,7 +13903,8 @@
     "english": "According to the police, two people are reported to have been injured.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting a developing news story"
   },
   {
     "id": 1703,
@@ -13629,7 +13912,8 @@
     "english": "A fire broke out last night.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting a developing news story"
   },
   {
     "id": 1704,
@@ -13637,7 +13921,8 @@
     "english": "After checking the source, I deleted the message.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Checking a source before sharing"
   },
   {
     "id": 1705,
@@ -13645,7 +13930,8 @@
     "english": "The residents were evacuated.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting an evacuation"
   },
   {
     "id": 1706,
@@ -13653,7 +13939,8 @@
     "english": "This information isn't reliable.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Checking a source before sharing"
   },
   {
     "id": 1707,
@@ -13773,7 +14060,8 @@
     "english": "I highly recommend it.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Giving a strong recommendation"
   },
   {
     "id": 1722,
@@ -13861,7 +14149,8 @@
     "english": "If the flight is cancelled, we'll get a refund.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Travel disruption"
   },
   {
     "id": 1733,
@@ -13869,7 +14158,8 @@
     "english": "I'd like you to refund my ticket.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Requesting a travel refund"
   },
   {
     "id": 1734,
@@ -13877,7 +14167,8 @@
     "english": "My suitcase still hasn't arrived.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reporting missing luggage"
   },
   {
     "id": 1735,
@@ -13885,7 +14176,8 @@
     "english": "Before we leave, check the times.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Planning for a trip or claim"
   },
   {
     "id": 1736,
@@ -13893,7 +14185,8 @@
     "english": "Whatever happens, keep your receipts.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Planning for a trip or claim"
   },
   {
     "id": 1737,
@@ -13997,7 +14290,8 @@
     "english": "If the weather changed, we'd turn back.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Planning a safe outing"
   },
   {
     "id": 1750,
@@ -14005,7 +14299,8 @@
     "english": "Don't leave without telling anyone.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Planning a safe outing"
   },
   {
     "id": 1751,
@@ -14013,7 +14308,8 @@
     "english": "He sprained his ankle on the way down.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Describing an injury"
   },
   {
     "id": 1752,
@@ -14029,7 +14325,8 @@
     "english": "The rescue team arrived quickly.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Describing an emergency response"
   },
   {
     "id": 1754,
@@ -14125,7 +14422,8 @@
     "english": "Could you tell me how to open an account?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Opening a bank account"
   },
   {
     "id": 1766,
@@ -14133,7 +14431,8 @@
     "english": "The parcel I was waiting for was lost.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Following up on a delivery"
   },
   {
     "id": 1767,
@@ -14141,7 +14440,8 @@
     "english": "I would be grateful for a reply.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Following up on paperwork"
   },
   {
     "id": 1768,
@@ -14149,7 +14449,8 @@
     "english": "I'm missing a supporting document.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Following up on paperwork"
   },
   {
     "id": 1769,
@@ -14157,7 +14458,8 @@
     "english": "As soon as I've received it, I'll let you know.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Following up on paperwork"
   },
   {
     "id": 1770,
@@ -14269,7 +14571,8 @@
     "english": "On the one hand it's convenient, but on the other it's expensive.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Weighing up two sides"
   },
   {
     "id": 1784,
@@ -14277,7 +14580,8 @@
     "english": "I understand what you mean. However, I doubt it's fair.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Weighing up two sides"
   },
   {
     "id": 1785,
@@ -14285,7 +14589,8 @@
     "english": "Let's take transport as an example.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Introducing an example in a discussion"
   },
   {
     "id": 1786,
@@ -14293,7 +14598,8 @@
     "english": "Personally, I'd prefer another solution.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Offering a different proposal"
   },
   {
     "id": 1787,
@@ -14301,7 +14607,8 @@
     "english": "To sum up, I'd say it all depends on the context.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Closing an argument or presentation"
   },
   {
     "id": 1788,
@@ -14389,7 +14696,8 @@
     "english": "I understand your point of view, even though I don't share it.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Discussing someone’s view"
   },
   {
     "id": 1799,
@@ -14397,7 +14705,8 @@
     "english": "I'd like to share an experience that had a lasting impact on me.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Telling a personal story"
   },
   {
     "id": 1800,
@@ -14405,7 +14714,8 @@
     "english": "At first I wasn't convinced at all.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Telling a personal story"
   },
   {
     "id": 1801,
@@ -14413,7 +14723,8 @@
     "english": "Since that day, the way I see things has changed.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reflecting on an experience"
   },
   {
     "id": 1802,
@@ -14421,7 +14732,8 @@
     "english": "If I had to do it all over again, I would.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reflecting on an experience"
   },
   {
     "id": 1803,
@@ -14429,7 +14741,8 @@
     "english": "I hope you find my account useful.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Reflecting on an experience"
   },
   {
     "id": 1804,
@@ -14509,7 +14822,8 @@
     "english": "The document I've chosen is about working from home.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Introducing a source to an audience"
   },
   {
     "id": 1814,
@@ -14517,7 +14831,8 @@
     "english": "Here's the question it raises.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Introducing a source to an audience"
   },
   {
     "id": 1815,
@@ -14525,7 +14840,8 @@
     "english": "Could you rephrase the question?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Asking for clarification"
   },
   {
     "id": 1816,
@@ -14533,7 +14849,8 @@
     "english": "What I mean is that nothing is simple.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Clarifying what you mean"
   },
   {
     "id": 1817,
@@ -14541,7 +14858,8 @@
     "english": "Thank you for listening.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Closing an argument or presentation"
   },
   {
     "id": 1818,
@@ -14597,7 +14915,8 @@
     "english": "Could you give a specific example?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Asking for a specific illustration"
   },
   {
     "id": 1825,
@@ -14637,7 +14956,8 @@
     "english": "I should have accepted that job.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Looking back on a career decision"
   },
   {
     "id": 1830,
@@ -14645,7 +14965,8 @@
     "english": "You could have warned me!",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Responding to an unexpected change"
   },
   {
     "id": 1831,
@@ -14661,7 +14982,8 @@
     "english": "We should never have sold the house.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Expressing regret about a decision"
   },
   {
     "id": 1833,
@@ -14669,7 +14991,8 @@
     "english": "In his place, I wouldn't have said anything.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Expressing regret about a decision"
   },
   {
     "id": 1834,
@@ -14757,7 +15080,8 @@
     "english": "If I'd known, I'd have come earlier.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Looking back on missed chances"
   },
   {
     "id": 1845,
@@ -14765,7 +15089,8 @@
     "english": "If it hadn't rained, we'd have gone out.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Looking back on missed chances"
   },
   {
     "id": 1846,
@@ -14773,7 +15098,8 @@
     "english": "If she had applied, she'd be working in Geneva.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Imagining a different job outcome"
   },
   {
     "id": 1847,
@@ -14893,7 +15219,8 @@
     "english": "Take an umbrella in case it rains.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Preparing for possible rain"
   },
   {
     "id": 1862,
@@ -14901,7 +15228,8 @@
     "english": "I'll come unless there's a strike.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Planning around possible disruptions"
   },
   {
     "id": 1863,
@@ -14925,7 +15253,8 @@
     "english": "You can cancel provided you give advance notice.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Setting conditions for cancellation"
   },
   {
     "id": 1866,
@@ -15029,7 +15358,8 @@
     "english": "Try as I might, I can't manage it.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Describing a problem that persists"
   },
   {
     "id": 1879,
@@ -15037,7 +15367,8 @@
     "english": "Even if it's expensive, I'll buy it.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Deciding whether to buy something"
   },
   {
     "id": 1880,
@@ -15173,7 +15504,8 @@
     "english": "Prices seem to have gone up.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing rising prices"
   },
   {
     "id": 1897,
@@ -15293,7 +15625,8 @@
     "english": "The problem is the lack of resources.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Identifying what went wrong"
   },
   {
     "id": 1912,
@@ -15317,7 +15650,8 @@
     "english": "The measure led to a noticeable drop.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Summing up the effect of a policy"
   },
   {
     "id": 1915,
@@ -15325,7 +15659,8 @@
     "english": "Not only is it slow, it's expensive too.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Criticising a product or service"
   },
   {
     "id": 1916,
@@ -15429,7 +15764,8 @@
     "english": "They phoned each other last night.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Keeping in touch"
   },
   {
     "id": 1929,
@@ -15437,7 +15773,8 @@
     "english": "The letters they wrote to each other have disappeared.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Keeping in touch"
   },
   {
     "id": 1930,
@@ -15445,7 +15782,8 @@
     "english": "She hurt herself when she fell.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Describing an injury"
   },
   {
     "id": 1931,
@@ -15453,7 +15791,8 @@
     "english": "The dresses I had repaired are ready.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Getting clothes repaired"
   },
   {
     "id": 1932,
@@ -15557,7 +15896,8 @@
     "english": "I got my hair cut.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "At the hairdresser"
   },
   {
     "id": 1945,
@@ -15565,7 +15905,8 @@
     "english": "We're having the living room repainted.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Arranging home repairs"
   },
   {
     "id": 1946,
@@ -15589,7 +15930,8 @@
     "english": "Have your brakes checked before you leave.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Having a car checked"
   },
   {
     "id": 1949,
@@ -15685,7 +16027,8 @@
     "english": "People with a ticket may enter.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Admission to an event"
   },
   {
     "id": 1961,
@@ -15701,7 +16044,8 @@
     "english": "While I understand your reasons, I can't accept your proposal.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Declining a formal proposal"
   },
   {
     "id": 1963,
@@ -15821,7 +16165,8 @@
     "english": "The king was surprised by the news.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 1978,
@@ -15829,7 +16174,8 @@
     "english": "She was born in a small village.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 1979,
@@ -15837,7 +16183,8 @@
     "english": "They had many children.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 1980,
@@ -15845,7 +16192,8 @@
     "english": "After he had spoken, everyone fell silent.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 1981,
@@ -15853,7 +16201,8 @@
     "english": "The dragon disappeared for ever.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 1982,
@@ -15933,7 +16282,8 @@
     "english": "The town was reportedly destroyed in a matter of hours.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reporting a developing news story"
   },
   {
     "id": 1992,
@@ -15941,7 +16291,8 @@
     "english": "Thousands of families had been forced to flee.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reporting a developing news story"
   },
   {
     "id": 1993,
@@ -15949,7 +16300,8 @@
     "english": "It's essential that we remember.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Remembering a historical event"
   },
   {
     "id": 1994,
@@ -15957,7 +16309,8 @@
     "english": "This museum was created to bear witness.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Remembering a historical event"
   },
   {
     "id": 1995,
@@ -15965,7 +16318,8 @@
     "english": "My grandfather never spoke about that time.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Remembering a historical event"
   },
   {
     "id": 1996,
@@ -16069,7 +16423,8 @@
     "english": "He had barely arrived when the storm broke.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 2009,
@@ -16077,7 +16432,8 @@
     "english": "She declared that she would return before nightfall.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Literary storytelling"
   },
   {
     "id": 2010,
@@ -16085,7 +16441,8 @@
     "english": "Silence reigned throughout the house.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Describing a scene or atmosphere"
   },
   {
     "id": 2011,
@@ -16093,7 +16450,8 @@
     "english": "It looked like a painting.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Describing a scene or atmosphere"
   },
   {
     "id": 2012,
@@ -16101,7 +16459,8 @@
     "english": "Whatever the season, the light is beautiful.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Describing a scene or atmosphere"
   },
   {
     "id": 2013,
@@ -16189,7 +16548,8 @@
     "english": "Ten years from now, the neighbourhood will have changed a lot.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing changes to a neighbourhood"
   },
   {
     "id": 2024,
@@ -16197,7 +16557,8 @@
     "english": "The council is considering pedestrianising the town centre.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing changes to a neighbourhood"
   },
   {
     "id": 2025,
@@ -16205,7 +16566,8 @@
     "english": "When the work is finished, we'll breathe more easily.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing the impact of street works"
   },
   {
     "id": 2026,
@@ -16213,7 +16575,8 @@
     "english": "It would have been better to consult the residents.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Consulting residents about changes"
   },
   {
     "id": 2027,
@@ -16221,7 +16584,8 @@
     "english": "The more bikes there are, the less noise there is.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing cycling and street noise"
   },
   {
     "id": 2028,
@@ -16317,7 +16681,8 @@
     "english": "Livestock farmers say they're worried.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reporting concerns from farmers"
   },
   {
     "id": 2040,
@@ -16333,7 +16698,8 @@
     "english": "We urgently need to protect the soil.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing land and local food"
   },
   {
     "id": 2042,
@@ -16349,7 +16715,8 @@
     "english": "By buying local produce, we support producers.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing land and local food"
   },
   {
     "id": 2044,
@@ -16461,7 +16828,8 @@
     "english": "This law aims to reduce inequalities.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing equality and policy"
   },
   {
     "id": 2058,
@@ -16469,7 +16837,8 @@
     "english": "Very few buildings are truly accessible.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing access and fair treatment"
   },
   {
     "id": 2059,
@@ -16485,7 +16854,8 @@
     "english": "We demand that everyone be treated fairly.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing access and fair treatment"
   },
   {
     "id": 2061,
@@ -16581,7 +16951,8 @@
     "english": "We'd be willing to review our rates.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Negotiating prices or terms"
   },
   {
     "id": 2073,
@@ -16589,7 +16960,8 @@
     "english": "It would be advisable to set a deadline.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Negotiating prices or terms"
   },
   {
     "id": 2074,
@@ -16597,7 +16969,8 @@
     "english": "Provided you accept these conditions, we're ready to sign.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Accepting terms before signing"
   },
   {
     "id": 2075,
@@ -16733,7 +17106,8 @@
     "english": "Will machines eventually replace us?",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Debating automation at work"
   },
   {
     "id": 2092,
@@ -16741,7 +17115,8 @@
     "english": "Using these tools so much makes us lose certain skills.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Debating automation at work"
   },
   {
     "id": 2093,
@@ -16757,7 +17132,8 @@
     "english": "There's no proof that this data is protected.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Questioning data protection"
   },
   {
     "id": 2095,
@@ -16837,7 +17213,8 @@
     "english": "I've been working for myself for three years now.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Talking about self-employment"
   },
   {
     "id": 2105,
@@ -16845,7 +17222,8 @@
     "english": "It was only after resigning that he understood.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reflecting on leaving a job"
   },
   {
     "id": 2106,
@@ -16853,7 +17231,8 @@
     "english": "Even if it means earning less, I'd rather be free.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Discussing a career trade-off"
   },
   {
     "id": 2107,
@@ -16973,7 +17352,8 @@
     "english": "That's all I needed!",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reacting with frustration · informal speech"
   },
   {
     "id": 2122,
@@ -16981,7 +17361,8 @@
     "english": "It's not that I'm against it, but I have my doubts.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Expressing reservations"
   },
   {
     "id": 2123,
@@ -16989,7 +17370,8 @@
     "english": "You can hardly say he wore himself out.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Understating a criticism"
   },
   {
     "id": 2124,
@@ -17005,7 +17387,8 @@
     "english": "As if we had a choice!",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reacting with sarcasm"
   },
   {
     "id": 2126,
@@ -17109,7 +17492,8 @@
     "english": "Dunno what he wants, really.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Expressing uncertainty · informal speech"
   },
   {
     "id": 2139,
@@ -17117,7 +17501,8 @@
     "english": "I'm afraid I couldn't tell you how things stand.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Expressing uncertainty · formal usage"
   },
   {
     "id": 2140,
@@ -17125,7 +17510,8 @@
     "english": "Have you seen the car he bought himself?",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Informal conversation"
   },
   {
     "id": 2141,
@@ -17133,7 +17519,8 @@
     "english": "Please wait a few moments.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Asking someone to wait · formal speech"
   },
   {
     "id": 2142,
@@ -17141,7 +17528,8 @@
     "english": "There's nobody home.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Informal conversation"
   },
   {
     "id": 2143,
@@ -17277,7 +17665,8 @@
     "english": "It's a work as ambitious as it is disconcerting.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Talking about a film"
   },
   {
     "id": 2160,
@@ -17285,7 +17674,8 @@
     "english": "The director manages to move us.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Talking about a film"
   },
   {
     "id": 2161,
@@ -17293,7 +17683,8 @@
     "english": "Although the plot is thin, the acting is remarkable.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reviewing a performance or book"
   },
   {
     "id": 2162,
@@ -17301,7 +17692,8 @@
     "english": "The author is criticised for a lack of boldness.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reviewing a performance or book"
   },
   {
     "id": 2163,
@@ -17309,7 +17701,8 @@
     "english": "This novel deserves a closer look.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Reviewing a performance or book"
   },
   {
     "id": 2164,
@@ -17413,7 +17806,8 @@
     "english": "The author argues that the model has run out of steam.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2177,
@@ -17421,7 +17815,8 @@
     "english": "The two surveys don't cover the same period.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2178,
@@ -17429,7 +17824,8 @@
     "english": "In other words, the question remains open.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Summarising or rephrasing"
   },
   {
     "id": 2179,
@@ -17437,7 +17833,8 @@
     "english": "As a result, nothing has been settled.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Summarising or rephrasing"
   },
   {
     "id": 2180,
@@ -17533,7 +17930,8 @@
     "english": "I'm writing to you about the project.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Writing to raise a concern"
   },
   {
     "id": 2192,
@@ -17541,7 +17939,8 @@
     "english": "As a resident, I want to express my concern.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Writing to raise a concern"
   },
   {
     "id": 2193,
@@ -17549,7 +17948,8 @@
     "english": "It would be desirable for the decision to be reconsidered.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Writing a formal request or demand"
   },
   {
     "id": 2194,
@@ -17557,7 +17957,8 @@
     "english": "We request a reply before Monday, failing which we'll refer the matter to the council.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Writing a formal request or demand"
   },
   {
     "id": 2195,
@@ -17565,7 +17966,8 @@
     "english": "Yours sincerely, Madam Mayor.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Formal correspondence"
   },
   {
     "id": 2196,
@@ -17661,7 +18063,8 @@
     "english": "The question this article raises is as follows.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Outlining an argument for an audience"
   },
   {
     "id": 2208,
@@ -17669,7 +18072,8 @@
     "english": "I'll present the advantages before moving on to the limitations.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Outlining an argument for an audience"
   },
   {
     "id": 2209,
@@ -17677,7 +18081,8 @@
     "english": "I grant you that point. Nevertheless, I stand by my position.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Acknowledging and challenging a point"
   },
   {
     "id": 2210,
@@ -17685,7 +18090,8 @@
     "english": "If I've followed you correctly, you think it's too late.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Checking that you understood an argument"
   },
   {
     "id": 2211,
@@ -17693,7 +18099,8 @@
     "english": "Allow me to qualify what I said.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Qualifying your own statement"
   },
   {
     "id": 2212,
@@ -17789,7 +18196,8 @@
     "english": "I find this argument questionable, to say the least.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Expressing reservations"
   },
   {
     "id": 2224,
@@ -17797,7 +18205,8 @@
     "english": "The figures may well have been inflated.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning reported figures"
   },
   {
     "id": 2225,
@@ -17805,7 +18214,8 @@
     "english": "The government is reported to have abandoned its plan.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reporting an unconfirmed decision"
   },
   {
     "id": 2226,
@@ -17925,7 +18335,8 @@
     "english": "Some speak of a restructuring plan where others see redundancies.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing the wording of job cuts"
   },
   {
     "id": 2241,
@@ -17933,7 +18344,8 @@
     "english": "This so-called progress leaves a lot of people behind.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning political rhetoric"
   },
   {
     "id": 2242,
@@ -17941,7 +18353,8 @@
     "english": "Far from reassuring anyone, his speech caused unease.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning political rhetoric"
   },
   {
     "id": 2243,
@@ -17949,7 +18362,8 @@
     "english": "As for the promises, they've evaporated.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning political rhetoric"
   },
   {
     "id": 2244,
@@ -18037,7 +18451,8 @@
     "english": "That is not the speaker's view.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reporting a speaker’s position"
   },
   {
     "id": 2255,
@@ -18045,7 +18460,8 @@
     "english": "Although she doesn't say so openly, she's against it.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reporting a speaker’s position"
   },
   {
     "id": 2256,
@@ -18053,7 +18469,8 @@
     "english": "It's more of a gradual change than a break with the past.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Minimising or challenging a claim"
   },
   {
     "id": 2257,
@@ -18061,7 +18478,8 @@
     "english": "However appealing the idea may be, it doesn't stand up.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Minimising or challenging a claim"
   },
   {
     "id": 2258,
@@ -18069,7 +18487,8 @@
     "english": "Some see it as a passing fad.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Minimising or challenging a claim"
   },
   {
     "id": 2259,
@@ -18149,7 +18568,8 @@
     "english": "The two texts approach the same phenomenon from different angles.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2269,
@@ -18157,7 +18577,8 @@
     "english": "The first emphasises the causes.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2270,
@@ -18165,7 +18586,8 @@
     "english": "The second focuses on measuring its effects.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Comparing two sources"
   },
   {
     "id": 2271,
@@ -18173,7 +18595,8 @@
     "english": "Both agree that action is urgently needed.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Comparing two sources"
   },
   {
     "id": 2272,
@@ -18181,7 +18604,8 @@
     "english": "Only one of them proposes remedies.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Comparing two sources"
   },
   {
     "id": 2273,
@@ -18253,7 +18677,8 @@
     "english": "Soaring rents are forcing young people to move further away.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing housing costs"
   },
   {
     "id": 2282,
@@ -18261,7 +18686,8 @@
     "english": "The rise of remote working is transforming people's habits.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing remote work"
   },
   {
     "id": 2283,
@@ -18269,7 +18695,8 @@
     "english": "Faced with the shortage, companies are reviewing their methods.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing how policies are implemented"
   },
   {
     "id": 2284,
@@ -18277,7 +18704,8 @@
     "english": "It took two years to put the scheme in place.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing how policies are implemented"
   },
   {
     "id": 2285,
@@ -18285,7 +18713,8 @@
     "english": "The same goes for the public sector.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing how policies are implemented"
   },
   {
     "id": 2286,
@@ -18357,7 +18786,8 @@
     "english": "How can we explain such enthusiasm?",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2295,
@@ -18365,7 +18795,8 @@
     "english": "This question lies at the heart of both documents.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2296,
@@ -18373,7 +18804,8 @@
     "english": "While there's agreement on the problem, the solutions are divisive.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Showing where sources agree or differ"
   },
   {
     "id": 2297,
@@ -18381,7 +18813,8 @@
     "english": "This rapid growth is accompanied by mounting concerns.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Showing where sources agree or differ"
   },
   {
     "id": 2298,
@@ -18461,7 +18894,8 @@
     "english": "Does that mean we can rely on progress alone?",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning an assumption"
   },
   {
     "id": 2308,
@@ -18469,7 +18903,8 @@
     "english": "We'd first have to agree on what the terms mean.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning an assumption"
   },
   {
     "id": 2309,
@@ -18477,7 +18912,8 @@
     "english": "A distinction needs to be made from the outset.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Opening or structuring an argument"
   },
   {
     "id": 2310,
@@ -18565,7 +19001,8 @@
     "english": "Admittedly, the argument carries weight, but it isn't enough.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Acknowledging and challenging a point"
   },
   {
     "id": 2321,
@@ -18573,7 +19010,8 @@
     "english": "It's not that I'm against it, but the timing is poor.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Acknowledging and challenging a point"
   },
   {
     "id": 2322,
@@ -18589,7 +19027,8 @@
     "english": "The fact remains that the problem persists.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Expressing a qualification or objection"
   },
   {
     "id": 2324,
@@ -18597,7 +19036,8 @@
     "english": "Assuming it were possible, should we do it?",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Expressing a qualification or objection"
   },
   {
     "id": 2325,
@@ -18701,7 +19141,8 @@
     "english": "What's the point of legislating if nobody enforces the law?",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Questioning how a law is enforced"
   },
   {
     "id": 2338,
@@ -18717,7 +19158,8 @@
     "english": "May this debate lead to real action!",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Hoping a debate will lead to action"
   },
   {
     "id": 2340,
@@ -18789,7 +19231,8 @@
     "english": "I'll consider the limitations of this model.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Outlining an argument for an audience"
   },
   {
     "id": 2349,
@@ -18797,7 +19240,8 @@
     "english": "My talk will be organised around three main themes.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Outlining an argument for an audience"
   },
   {
     "id": 2350,
@@ -18805,7 +19249,8 @@
     "english": "First, I'll take stock of the current situation.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Opening a talk with an overview"
   },
   {
     "id": 2351,
@@ -18813,7 +19258,8 @@
     "english": "These figures bring me to my second point.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Opening or structuring an argument"
   },
   {
     "id": 2352,
@@ -18821,7 +19267,8 @@
     "english": "I now turn to the outlook.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Opening or structuring an argument"
   },
   {
     "id": 2353,
@@ -18893,7 +19340,8 @@
     "english": "Allow me a brief aside.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Managing a digression in a talk"
   },
   {
     "id": 2362,
@@ -18901,7 +19349,8 @@
     "english": "I won't dwell on this point.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Managing a digression in a talk"
   },
   {
     "id": 2363,
@@ -18925,7 +19374,8 @@
     "english": "To put it another way, we don't yet have enough perspective.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Summarising or rephrasing"
   },
   {
     "id": 2366,
@@ -19021,7 +19471,8 @@
     "english": "That's an objection I won't dismiss out of hand.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Acknowledging and challenging a point"
   },
   {
     "id": 2378,
@@ -19029,7 +19480,8 @@
     "english": "I'm afraid I haven't made myself clear.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Clarifying a misunderstanding"
   },
   {
     "id": 2379,
@@ -19037,7 +19489,8 @@
     "english": "You're putting words in my mouth.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Responding to a misquotation"
   },
   {
     "id": 2380,
@@ -19045,7 +19498,8 @@
     "english": "Let's assume that's the case.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Acknowledging agreement · formal discussion"
   },
   {
     "id": 2381,
@@ -19053,7 +19507,8 @@
     "english": "On that point, I readily agree with you.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Acknowledging agreement · formal discussion"
   },
   {
     "id": 2382,
@@ -19141,7 +19596,8 @@
     "english": "It would have been better if he had kept quiet.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Literary usage"
   },
   {
     "id": 2393,
@@ -19157,7 +19613,8 @@
     "english": "Even if he were a minister, he would have to answer for his actions.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Holding someone legally accountable"
   },
   {
     "id": 2395,
@@ -19173,7 +19630,8 @@
     "english": "Ignorance of the law is no excuse.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Holding someone legally accountable"
   },
   {
     "id": 2397,
@@ -19269,7 +19727,8 @@
     "english": "He took off without warning.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Talking about leaving suddenly · informal speech"
   },
   {
     "id": 2409,
@@ -19277,7 +19736,8 @@
     "english": "Honestly, it's doing my head in.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reacting with frustration · informal speech"
   },
   {
     "id": 2410,
@@ -19285,7 +19745,8 @@
     "english": "Some surprise that was!",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Dismissal or frustration · informal speech"
   },
   {
     "id": 2411,
@@ -19293,7 +19754,8 @@
     "english": "Forget it, it's not worth it.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Informal conversation"
   },
   {
     "id": 2412,
@@ -19301,7 +19763,8 @@
     "english": "I couldn't care less about their problems.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Dismissal or frustration · informal speech"
   },
   {
     "id": 2413,
@@ -19429,7 +19892,8 @@
     "english": "Wherever you go, accents speak volumes.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing accents and regional usage"
   },
   {
     "id": 2429,
@@ -19437,7 +19901,8 @@
     "english": "That turn of phrase is considered incorrect in Paris.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing accents and regional usage"
   },
   {
     "id": 2430,
@@ -19453,7 +19918,8 @@
     "english": "You'd think nobody spoke the same French.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing how French varies"
   },
   {
     "id": 2432,
@@ -19461,7 +19927,8 @@
     "english": "The standard doesn't matter as long as we understand each other.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing how French varies"
   },
   {
     "id": 2433,
@@ -19565,7 +20032,8 @@
     "english": "Had we acted sooner, the crisis would have been averted.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Literary usage"
   },
   {
     "id": 2446,
@@ -19573,7 +20041,8 @@
     "english": "All it would take is a drought for everything to change.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing drought risks"
   },
   {
     "id": 2447,
@@ -19589,7 +20058,8 @@
     "english": "Once the law is passed, nothing will be the same.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing legislation or an agreement"
   },
   {
     "id": 2449,
@@ -19597,7 +20067,8 @@
     "english": "In the absence of an agreement, the status quo will prevail.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing legislation or an agreement"
   },
   {
     "id": 2450,
@@ -19685,7 +20156,8 @@
     "english": "Most subscribers complained.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reporting customer complaints"
   },
   {
     "id": 2461,
@@ -19813,7 +20285,8 @@
     "english": "Yet the very city whose virtues are praised is losing its population.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing population change"
   },
   {
     "id": 2477,
@@ -19837,7 +20310,8 @@
     "english": "The mayor intends to stay the course.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reporting a local political decision"
   },
   {
     "id": 2480,
@@ -19917,7 +20391,8 @@
     "english": "The results still need to be confirmed.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Assessing research findings"
   },
   {
     "id": 2490,
@@ -19925,7 +20400,8 @@
     "english": "All the evidence suggests the hypothesis will be borne out.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Assessing research findings"
   },
   {
     "id": 2491,
@@ -19933,7 +20409,8 @@
     "english": "The team managed to isolate the molecule.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Describing a research result"
   },
   {
     "id": 2492,
@@ -19941,7 +20418,8 @@
     "english": "It's important to distinguish correlation from causation.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Evaluating a causal claim"
   },
   {
     "id": 2493,
@@ -19949,7 +20427,8 @@
     "english": "This breakthrough raises as many hopes as fears.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Describing a research result"
   },
   {
     "id": 2494,
@@ -20005,7 +20484,8 @@
     "english": "I've never had a headache like this. — What matters is knowing when the pain started.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Describing a symptom and when it began"
   },
   {
     "id": 2501,
@@ -20029,7 +20509,8 @@
     "english": "The deficit keeps widening.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing public finances"
   },
   {
     "id": 2504,
@@ -20037,7 +20518,8 @@
     "english": "No one can invoke their own wrongdoing to their advantage.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Legal argument"
   },
   {
     "id": 2505,
@@ -20045,7 +20527,8 @@
     "english": "Subject to a favourable vote, the reform will come into force.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Discussing legislation or an agreement"
   },
   {
     "id": 2506,
@@ -20053,7 +20536,8 @@
     "english": "Households have seen their purchasing power decline.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Household finances and the economy"
   },
   {
     "id": 2507,
@@ -20061,7 +20545,8 @@
     "english": "The court ruled in favour of the employees.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Reporting a court ruling"
   },
   {
     "id": 2508,
@@ -20133,7 +20618,8 @@
     "english": "The cathedral reopened to the public after five years of work.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Debating historic restoration"
   },
   {
     "id": 2517,
@@ -20141,7 +20627,8 @@
     "english": "Should it have been rebuilt exactly as it was?",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Debating historic restoration"
   },
   {
     "id": 2518,
@@ -20149,7 +20636,8 @@
     "english": "Purists vehemently oppose any innovation.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Debating heritage and restoration"
   },
   {
     "id": 2519,
@@ -20157,7 +20645,8 @@
     "english": "Much more will be written about this debate.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Debating heritage and restoration"
   },
   {
     "id": 2520,
@@ -20165,7 +20654,8 @@
     "english": "Be that as it may, the work commands admiration.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Debating heritage and restoration"
   },
   {
     "id": 2521,
@@ -20245,7 +20735,8 @@
     "english": "The guest revisits the remarks made the day before.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "On a news programme"
   },
   {
     "id": 2531,
@@ -20253,7 +20744,8 @@
     "english": "The journalist implies that she has little faith in it.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "On a news programme"
   },
   {
     "id": 2532,
@@ -20261,7 +20753,8 @@
     "english": "The poll shows that opinion is divided.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Summarising polling results"
   },
   {
     "id": 2533,
@@ -20365,7 +20858,8 @@
     "english": "One thing becomes clear at the end of this analysis.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Structuring an essay or analysis"
   },
   {
     "id": 2546,
@@ -20373,7 +20867,8 @@
     "english": "Before going any further, let's define our terms.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Structuring an essay or analysis"
   },
   {
     "id": 2547,
@@ -20381,7 +20876,8 @@
     "english": "It would be premature to draw a conclusion, to say the least.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Caution about drawing a conclusion"
   },
   {
     "id": 2548,
@@ -20389,7 +20885,8 @@
     "english": "Let's take care not to confuse speed with haste.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Caution about drawing a conclusion"
   },
   {
     "id": 2549,
@@ -20397,7 +20894,8 @@
     "english": "The two experts contradict each other, so the question remains wide open.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Comparing conflicting expert views"
   },
   {
     "id": 2550,
@@ -20469,7 +20967,8 @@
     "english": "The material invites us to consider the role of work.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Opening a debate"
   },
   {
     "id": 2559,
@@ -20477,7 +20976,8 @@
     "english": "I'll take the opposite view to this widely held belief.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Opening a debate"
   },
   {
     "id": 2560,
@@ -20485,7 +20985,8 @@
     "english": "That's worth pausing to consider.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Responding to a point in a discussion"
   },
   {
     "id": 2561,
@@ -20493,7 +20994,8 @@
     "english": "I'd be inclined to say yes.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Responding to a point in a discussion"
   },
   {
     "id": 2562,
@@ -20501,7 +21003,8 @@
     "english": "I'd be grateful if you could clarify your question.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Asking for clarification"
   },
   {
     "id": 2563,
@@ -20597,7 +21100,8 @@
     "english": "They're trotting out the story of the cicada and the ant again.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Alluding to a fable"
   },
   {
     "id": 2575,
@@ -20605,7 +21109,8 @@
     "english": "He crossed the Rubicon without even realising it.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Making a historical allusion"
   },
   {
     "id": 2576,
@@ -20613,7 +21118,8 @@
     "english": "Let's not play Cassandra just yet.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Using a classical allusion"
   },
   {
     "id": 2577,
@@ -20621,7 +21127,8 @@
     "english": "The reform has all the makings of a bottomless pit.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Using a classical allusion"
   },
   {
     "id": 2578,
@@ -20629,7 +21136,8 @@
     "english": "You know who I mean.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Understating an implied criticism"
   },
   {
     "id": 2579,
@@ -20709,7 +21217,8 @@
     "english": "It makes you wonder whether anyone has read the file.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Criticising indirectly"
   },
   {
     "id": 2589,
@@ -20717,7 +21226,8 @@
     "english": "Well, that's bound to fix everything.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Making an ironic remark"
   },
   {
     "id": 2590,
@@ -20725,7 +21235,8 @@
     "english": "You could almost feel sorry for him.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Reacting with sarcasm"
   },
   {
     "id": 2591,
@@ -20733,7 +21244,8 @@
     "english": "Why on earth didn't anyone say so sooner!",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Understating an implied criticism"
   },
   {
     "id": 2592,
@@ -20821,7 +21333,8 @@
     "english": "Who exactly is speaking in this paragraph?",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Discussing the narrator’s viewpoint"
   },
   {
     "id": 2603,
@@ -20829,7 +21342,8 @@
     "english": "The narrator makes a show of agreeing with his character.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Discussing the narrator’s viewpoint"
   },
   {
     "id": 2604,
@@ -20837,7 +21351,8 @@
     "english": "The author puts caricatured arguments into his opponents' mouths.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Critiquing how an author presents opponents"
   },
   {
     "id": 2605,
@@ -20845,7 +21360,8 @@
     "english": "It sounds like a sales brochure.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Understating an implied criticism"
   },
   {
     "id": 2606,
@@ -20925,7 +21441,8 @@
     "english": "He would have come had he been asked.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary usage"
   },
   {
     "id": 2616,
@@ -20933,7 +21450,8 @@
     "english": "She would have had to know about it in the first place.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary usage"
   },
   {
     "id": 2617,
@@ -20941,7 +21459,8 @@
     "english": "He went away without a word.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary or elevated phrasing"
   },
   {
     "id": 2618,
@@ -20949,7 +21468,8 @@
     "english": "There's no need to insist.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary or elevated phrasing"
   },
   {
     "id": 2619,
@@ -20957,7 +21477,8 @@
     "english": "Were it not for his shyness, he'd shine.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary or elevated phrasing"
   },
   {
     "id": 2620,
@@ -21037,7 +21558,8 @@
     "english": "To put it more mildly, the situation is a cause for concern.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Expressing concern in measured terms"
   },
   {
     "id": 2630,
@@ -21045,7 +21567,8 @@
     "english": "It's up to each of us to take responsibility.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Making a formal public statement"
   },
   {
     "id": 2631,
@@ -21053,7 +21576,8 @@
     "english": "In short, we're being taken for a ride.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Reacting to being misled · informal speech"
   },
   {
     "id": 2632,
@@ -21061,7 +21585,8 @@
     "english": "We have to acknowledge our share of the responsibility.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Making a formal public statement"
   },
   {
     "id": 2633,
@@ -21149,7 +21674,8 @@
     "english": "The English expression doesn't lend itself readily to translation.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Discussing translation choices"
   },
   {
     "id": 2644,
@@ -21157,7 +21683,8 @@
     "english": "This term covers two distinct realities.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Clarifying the meaning of a term"
   },
   {
     "id": 2645,
@@ -21173,7 +21700,8 @@
     "english": "At present, there's no sign of an agreement.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Reporting the state of negotiations"
   },
   {
     "id": 2647,
@@ -21253,7 +21781,8 @@
     "english": "Under the guise of objectivity, the report takes sides.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Criticising indirectly"
   },
   {
     "id": 2657,
@@ -21261,7 +21790,8 @@
     "english": "The documents are more in dialogue than in opposition.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Summarising or comparing sources"
   },
   {
     "id": 2658,
@@ -21269,7 +21799,8 @@
     "english": "There's a blind spot here.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Critiquing evidence or framing"
   },
   {
     "id": 2659,
@@ -21277,7 +21808,8 @@
     "english": "You do need to know what position you're speaking from, though.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Critiquing evidence or framing"
   },
   {
     "id": 2660,
@@ -21285,7 +21817,8 @@
     "english": "This figure deserves to be put back in context.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Critiquing evidence or framing"
   },
   {
     "id": 2661,
@@ -21357,7 +21890,8 @@
     "english": "I will argue that neutrality is not indifference.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Stating a position in a debate"
   },
   {
     "id": 2670,
@@ -21365,7 +21899,8 @@
     "english": "We can no longer carry on as though nothing had happened.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Stating a position in a debate"
   },
   {
     "id": 2671,
@@ -21381,7 +21916,8 @@
     "english": "Allow me to put forward another hypothesis.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Proposing a different hypothesis · formal discussion"
   },
   {
     "id": 2673,
@@ -21389,7 +21925,8 @@
     "english": "The battle is far from won.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary or elevated phrasing"
   },
   {
     "id": 2674,
@@ -21469,7 +22006,8 @@
     "english": "The day after the vote, everything remains to be done.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Taking stock after a vote"
   },
   {
     "id": 2684,
@@ -21477,7 +22015,8 @@
     "english": "Three measures could be implemented without delay.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Arguing for action in an editorial"
   },
   {
     "id": 2685,
@@ -21485,7 +22024,8 @@
     "english": "It's up to us to build on that initial success.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Arguing for action in an editorial"
   },
   {
     "id": 2686,
@@ -21493,7 +22033,8 @@
     "english": "That, at least, is this newspaper's conviction.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Arguing for action in an editorial"
   },
   {
     "id": 2687,
@@ -21565,7 +22106,8 @@
     "english": "The speaker starts from an observation that's paradoxical to say the least.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Reporting another speaker’s argument"
   },
   {
     "id": 2696,
@@ -21573,7 +22115,8 @@
     "english": "He takes care to distinguish two meanings of the word.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Reporting another speaker’s argument"
   },
   {
     "id": 2697,
@@ -21581,7 +22124,8 @@
     "english": "A lengthy warning follows.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Restating a speaker’s reasoning"
   },
   {
     "id": 2698,
@@ -21589,7 +22133,8 @@
     "english": "He cites three examples to back up his claims.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Restating a speaker’s reasoning"
   },
   {
     "id": 2699,
@@ -21597,7 +22142,8 @@
     "english": "In short, his argument is meant to be more nuanced than it appears.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Summarising or rephrasing"
   },
   {
     "id": 2700,
@@ -21669,7 +22215,8 @@
     "english": "I'd like to shift the focus of the question a little.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Changing the focus of a discussion"
   },
   {
     "id": 2709,
@@ -21677,7 +22224,8 @@
     "english": "Let's take the opposite case.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Changing the focus of a discussion"
   },
   {
     "id": 2710,
@@ -21685,7 +22233,8 @@
     "english": "My experience across the Channel inclines me to think otherwise.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Disagreeing from personal experience"
   },
   {
     "id": 2711,
@@ -21773,7 +22322,8 @@
     "english": "You've raised a thorny point there.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Responding diplomatically in a discussion"
   },
   {
     "id": 2722,
@@ -21781,7 +22331,8 @@
     "english": "I hear what you're saying, but allow me to disagree.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Acknowledging and challenging a point"
   },
   {
     "id": 2723,
@@ -21789,7 +22340,8 @@
     "english": "I probably spoke a little too hastily.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Qualifying your own statement"
   },
   {
     "id": 2724,
@@ -21797,7 +22349,8 @@
     "english": "Let's take that reasoning to its logical conclusion.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Developing an argument jointly"
   },
   {
     "id": 2725,
@@ -21805,7 +22358,8 @@
     "english": "Let's leave it there, if you don't mind.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Closing a disagreement tactfully"
   },
   {
     "id": 2726,
@@ -21877,7 +22431,8 @@
     "english": "We doubted, then hoped, then acted.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Speaking to an audience"
   },
   {
     "id": 2735,
@@ -21885,7 +22440,8 @@
     "english": "What fear destroys, trust rebuilds.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Speaking to an audience"
   },
   {
     "id": 2736,
@@ -21893,7 +22449,8 @@
     "english": "Let the time for proof come.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Literary or elevated phrasing"
   },
   {
     "id": 2737,
@@ -21901,7 +22458,8 @@
     "english": "The only true wealth is wealth that's shared.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Creating emphasis in a speech"
   },
   {
     "id": 2738,
@@ -21909,7 +22467,8 @@
     "english": "Neither yesterday nor tomorrow, but now.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Creating emphasis in a speech"
   },
   {
     "id": 2739,
@@ -21981,7 +22540,8 @@
     "english": "No sooner said than done.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Using a proverb or saying"
   },
   {
     "id": 2748,
@@ -21989,7 +22549,8 @@
     "english": "As many opinions as there are people.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Using a proverb or saying"
   },
   {
     "id": 2749,
@@ -22005,7 +22566,8 @@
     "english": "Desperate times call for desperate measures.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Using a proverb or maxim"
   },
   {
     "id": 2751,
@@ -22013,7 +22575,8 @@
     "english": "Everyone has their own truth.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Using a proverb or maxim"
   },
   {
     "id": 2752,
@@ -22085,7 +22648,8 @@
     "english": "Without constraints, no invention.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Writing a maxim"
   },
   {
     "id": 2761,
@@ -22093,7 +22657,8 @@
     "english": "Everything's there except what matters.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Giving editorial feedback"
   },
   {
     "id": 2762,
@@ -22101,7 +22666,8 @@
     "english": "The loser wins.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Playing with a familiar formula"
   },
   {
     "id": 2763,
@@ -22189,7 +22755,8 @@
     "english": "In my capacity as spokesperson, I wish to clarify our position.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Speaking on behalf of an organisation"
   },
   {
     "id": 2774,
@@ -22197,7 +22764,8 @@
     "english": "This report is intended to inform your decision.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Introducing a commissioned report"
   },
   {
     "id": 2775,
@@ -22205,7 +22773,8 @@
     "english": "Ladies and gentlemen, the time for taking stock is over.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Making a formal public statement"
   },
   {
     "id": 2776,
@@ -22213,7 +22782,8 @@
     "english": "Three priorities emerge from the documents.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Opening or structuring an argument"
   },
   {
     "id": 2777,
@@ -22221,7 +22791,8 @@
     "english": "I invite you to draw the appropriate conclusions.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Closing a discussion with a call to action"
   },
   {
     "id": 2778,
@@ -22293,7 +22864,8 @@
     "english": "I'll begin by retracing the line of reasoning.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Moving from a summary to your own view"
   },
   {
     "id": 2787,
@@ -22301,7 +22873,8 @@
     "english": "I now come to my own view.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Moving from a summary to your own view"
   },
   {
     "id": 2788,
@@ -22309,7 +22882,8 @@
     "english": "I'd be hard pressed to decide.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Responding to a difficult audience question"
   },
   {
     "id": 2789,
@@ -22317,7 +22891,8 @@
     "english": "That's a question I wasn't expecting.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Responding to a difficult audience question"
   },
   {
     "id": 2790,
@@ -22325,7 +22900,8 @@
     "english": "Perhaps we're saying the same thing after all.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Finding common ground"
   },
   {
     "id": 2791,
@@ -22397,7 +22973,8 @@
     "english": "You never finish learning a language.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Closing a talk with encouragement"
   },
   {
     "id": 2800,
@@ -22405,7 +22982,8 @@
     "english": "May you keep that curiosity alive!",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Closing a talk with encouragement"
   },
   {
     "id": 2801,
@@ -22421,7 +22999,8 @@
     "english": "It's entirely up to you to keep going.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Encouraging further learning"
   },
   {
     "id": 2803,
@@ -22429,7 +23008,8 @@
     "english": "The rest is yet to be written.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Encouraging further learning"
   },
   {
     "id": 2804,
@@ -23333,7 +23913,8 @@
     "english": "My name's Jo, with a J as in Julie. And you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 2917,
@@ -23405,7 +23986,8 @@
     "english": "Six euros for a coffee? That's not cheap! I'll have tea.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Ordering food or drinks"
   },
   {
     "id": 2926,
@@ -23453,7 +24035,8 @@
     "english": "Looking for the post office? Turn left, it's just a short walk.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking or giving directions"
   },
   {
     "id": 2932,
@@ -23469,7 +24052,8 @@
     "english": "Is it possible to book a room on the garden side?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking or checking in"
   },
   {
     "id": 2934,
@@ -23821,7 +24405,8 @@
     "english": "According to the local press, this photo apparently made the front page without the family's consent.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Attributing local news"
   },
   {
     "id": 2978,
@@ -23837,7 +24422,8 @@
     "english": "The last flight's cancelled? We're in a fine mess, the wedding's tomorrow!",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Travel disruption"
   },
   {
     "id": 2980,
@@ -24413,7 +24999,8 @@
     "english": "Hello, Pierre.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 3052,
@@ -24421,7 +25008,8 @@
     "english": "Hi, Olivier!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 3053,
@@ -24429,7 +25017,8 @@
     "english": "Goodbye, sir.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 3054,
@@ -24437,7 +25026,8 @@
     "english": "My name is Jean-Pierre Métayer.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 3055,
@@ -24445,7 +25035,8 @@
     "english": "His name is André.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 3056,
@@ -24453,7 +25044,8 @@
     "english": "What's your name?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 3057,
@@ -24461,7 +25053,8 @@
     "english": "Hi, I'm Liam.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 3058,
@@ -24509,7 +25102,8 @@
     "english": "He has brown hair.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 3064,
@@ -24869,7 +25463,8 @@
     "english": "I want to organize a surprise party.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Organising a surprise celebration"
   },
   {
     "id": 3109,
@@ -25709,7 +26304,8 @@
     "english": "Go straight on till you get to the traffic lights.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking or giving directions"
   },
   {
     "id": 3214,
@@ -25869,7 +26465,8 @@
     "english": "Which platform does the train for Sarlat leave from?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying a ticket or planning a journey"
   },
   {
     "id": 3234,
@@ -25965,7 +26562,8 @@
     "english": "A single, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying a ticket or planning a journey"
   },
   {
     "id": 3246,
@@ -25997,7 +26595,8 @@
     "english": "Where's the nearest taxi rank, please?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Finding a taxi in town"
   },
   {
     "id": 3250,
@@ -26133,7 +26732,8 @@
     "english": "How much is a double room per night?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking or checking in"
   },
   {
     "id": 3267,
@@ -26421,7 +27021,8 @@
     "english": "Can I have the key to my room, please?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking or checking in"
   },
   {
     "id": 3303,
@@ -26461,7 +27062,8 @@
     "english": "I'm looking for a B&B for tonight.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking a guesthouse"
   },
   {
     "id": 3308,
@@ -26493,7 +27095,8 @@
     "english": "How many beds are there in the family room?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking a room for a family"
   },
   {
     "id": 3312,
@@ -26563,7 +27166,9 @@
     "id": 3320,
     "french": "Nous sommes les propriétaires.",
     "english": "We're the owners.",
-    "acceptedEnglish": ["We are the landlords."],
+    "acceptedEnglish": [
+      "We are the landlords."
+    ],
     "type": "sentence",
     "explanation": null,
     "level": "A1"
@@ -26574,7 +27179,8 @@
     "english": "My name is Brian Gallagher.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 3322,
@@ -26670,7 +27276,8 @@
     "english": "We prefer youth hostels to campsites.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Budget accommodation"
   },
   {
     "id": 3334,
@@ -26934,7 +27541,8 @@
     "english": "Breakfast is included in the price.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Booking or checking in"
   },
   {
     "id": 3367,
@@ -27230,7 +27838,8 @@
     "english": "As a starter, I'll have the rabbit terrine.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3404,
@@ -27238,7 +27847,8 @@
     "english": "For the main course, I'll have salmon.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3405,
@@ -27246,7 +27856,8 @@
     "english": "For dessert, I'll have the chocolate mousse.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3406,
@@ -27590,7 +28201,8 @@
     "english": "I'd like a jug of water, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Ordering food or drinks"
   },
   {
     "id": 3449,
@@ -27646,7 +28258,8 @@
     "english": "What is there for dessert?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3456,
@@ -27686,7 +28299,8 @@
     "english": "A table for two, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3461,
@@ -27846,7 +28460,8 @@
     "english": "What do you recommend as a starter?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3481,
@@ -27926,7 +28541,8 @@
     "english": "Could I have the bill, please?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3491,
@@ -28302,7 +28918,8 @@
     "english": "Today's special is on the board.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "At a restaurant or café"
   },
   {
     "id": 3538,
@@ -29238,7 +29855,8 @@
     "english": "In my opinion, this lipstick is slightly too dark.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Comparing make-up shades"
   },
   {
     "id": 3655,
@@ -29278,7 +29896,8 @@
     "english": "Do you have it in a smaller size?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Shopping for clothes"
   },
   {
     "id": 3660,
@@ -29446,7 +30065,8 @@
     "english": "Do you have a student card?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Showing student ID"
   },
   {
     "id": 3681,
@@ -29590,7 +30210,8 @@
     "english": "I like visiting modern art galleries.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Visiting art galleries"
   },
   {
     "id": 3699,
@@ -29758,7 +30379,8 @@
     "english": "Could I have a kilo of oranges, please?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Buying food or measuring ingredients"
   },
   {
     "id": 3720,
@@ -30222,7 +30844,8 @@
     "english": "Shall I look for a larger size for you?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Shopping for clothes"
   },
   {
     "id": 3778,
@@ -30270,7 +30893,8 @@
     "english": "I'd like to buy a SIM card without a contract.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Accounts and devices"
   },
   {
     "id": 3784,
@@ -30358,7 +30982,8 @@
     "english": "How do we register with Social Security?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Registering for social protection"
   },
   {
     "id": 3795,
@@ -30806,7 +31431,8 @@
     "english": "I'm going to buy a new SIM card.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Accounts and devices"
   },
   {
     "id": 3851,
@@ -30846,7 +31472,8 @@
     "english": "Do you think I should change money at the bank or the bureau de change?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Changing money on a trip"
   },
   {
     "id": 3856,
@@ -30926,7 +31553,8 @@
     "english": "I'd like to make an appointment for Tuesday afternoon.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Making or changing an appointment"
   },
   {
     "id": 3866,
@@ -31526,7 +32154,8 @@
     "english": "I like to keep my hair short.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 3941,
@@ -31558,7 +32187,8 @@
     "english": "They both have brown eyes.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing someone’s appearance"
   },
   {
     "id": 3945,
@@ -31574,7 +32204,8 @@
     "english": "Do you have some identification?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Showing identification"
   },
   {
     "id": 3947,
@@ -31766,7 +32397,8 @@
     "english": "We've run out of petrol.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Running out of fuel on the road"
   },
   {
     "id": 3971,
@@ -31806,7 +32438,8 @@
     "english": "Excuse me, do you have a lost property office?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Reporting lost property"
   },
   {
     "id": 3976,
@@ -31942,7 +32575,8 @@
     "english": "How are you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 3993,
@@ -32182,7 +32816,8 @@
     "english": "Do you have an email address?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking for contact details"
   },
   {
     "id": 4023,
@@ -32358,7 +32993,8 @@
     "english": "Would you like to leave a message?",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 4045,
@@ -32374,7 +33010,8 @@
     "english": "Please hold the line.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 4047,
@@ -32390,7 +33027,8 @@
     "english": "Hello, this is Mrs Devernois.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "On the phone"
   },
   {
     "id": 4049,
@@ -32398,7 +33036,8 @@
     "english": "Hi Tarik, Flo here.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "On the phone"
   },
   {
     "id": 4050,
@@ -32406,7 +33045,8 @@
     "english": "I'm fine, thanks, what about you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a greeting"
   },
   {
     "id": 4051,
@@ -32414,7 +33054,8 @@
     "english": "I'm fine, thanks, and you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Responding to a greeting"
   },
   {
     "id": 4052,
@@ -32422,7 +33063,8 @@
     "english": "Goodbye Laurent!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 4053,
@@ -32430,7 +33072,8 @@
     "english": "B for Bordeaux.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 4054,
@@ -32438,7 +33081,8 @@
     "english": "That's Moreau with a capital M.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 4055,
@@ -32446,7 +33090,8 @@
     "english": "Is that with one L or two?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 4056,
@@ -32662,7 +33307,8 @@
     "english": "Can you pass on a message, please?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 4083,
@@ -32830,7 +33476,8 @@
     "english": "Please leave a message after the tone.",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "On the phone or leaving a message"
   },
   {
     "id": 4104,
@@ -33102,7 +33749,8 @@
     "english": "I'd like two hundred grams of mince.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying meat by weight"
   },
   {
     "id": 4138,
@@ -33846,7 +34494,8 @@
     "english": "What's the number of the letting agency?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking for a local business’s number"
   },
   {
     "id": 4231,
@@ -33902,7 +34551,8 @@
     "english": "Do you have an email address?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Contact details on a form"
   },
   {
     "id": 4238,
@@ -33982,7 +34632,8 @@
     "english": "A single to Lille, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying a ticket or planning a journey"
   },
   {
     "id": 4248,
@@ -34094,7 +34745,8 @@
     "english": "How are you?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 4262,
@@ -34102,7 +34754,8 @@
     "english": "What's your name?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Introducing yourself or someone else"
   },
   {
     "id": 4263,
@@ -34110,7 +34763,8 @@
     "english": "Goodbye everyone!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Saying goodbye"
   },
   {
     "id": 4264,
@@ -34118,7 +34772,8 @@
     "english": "Welcome to France!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Greetings"
   },
   {
     "id": 4265,
@@ -34126,7 +34781,8 @@
     "english": "Yes, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Accepting or declining an offer"
   },
   {
     "id": 4266,
@@ -34278,7 +34934,8 @@
     "english": "We'd like a flat with a sea view.",
     "type": "sentence",
     "explanation": null,
-    "level": "A2"
+    "level": "A2",
+    "context": "Requesting accommodation with a sea view"
   },
   {
     "id": 4285,
@@ -34382,7 +35039,8 @@
     "english": "Two kilos of oranges, please.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Buying produce by weight"
   },
   {
     "id": 4298,
@@ -34678,7 +35336,8 @@
     "english": "How about if I asked the police officer?",
     "type": "sentence",
     "explanation": null,
-    "level": "B1"
+    "level": "B1",
+    "context": "Suggesting asking a police officer for help"
   },
   {
     "id": 4335,
@@ -35406,7 +36065,8 @@
     "english": "When they've finished the cycle path, the children will be able to cycle to school.",
     "type": "sentence",
     "explanation": null,
-    "level": "B2"
+    "level": "B2",
+    "context": "Cycling and street design"
   },
   {
     "id": 4426,
@@ -35766,7 +36426,8 @@
     "english": "The author takes care to cite his sources, including those that contradict his account of events.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Checking sources or evidence"
   },
   {
     "id": 4471,
@@ -35838,7 +36499,8 @@
     "english": "What's your name? — Sam, with an S as in “salut”.",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Spelling out a name or word"
   },
   {
     "id": 4480,
@@ -35854,7 +36516,8 @@
     "english": "I have two numbers. Do you have my mobile number?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Checking which mobile number someone has"
   },
   {
     "id": 4482,
@@ -35958,7 +36621,8 @@
     "english": "Take the first street on the right, then cross the square. You're there!",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Asking or giving directions"
   },
   {
     "id": 4495,
@@ -35990,7 +36654,8 @@
     "english": "What's wrong? — My back hurts. Do I have to stay standing?",
     "type": "sentence",
     "explanation": null,
-    "level": "A1"
+    "level": "A1",
+    "context": "Describing symptoms or getting treatment"
   },
   {
     "id": 4499,
@@ -37550,7 +38215,8 @@
     "english": "I'll turn now to the preliminary results.",
     "type": "sentence",
     "explanation": null,
-    "level": "C1"
+    "level": "C1",
+    "context": "Evaluating research or data"
   },
   {
     "id": 4694,
@@ -38374,7 +39040,8 @@
     "english": "The report mentions no conflict of interest. Was the author asked about that?",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Questioning a potential conflict of interest"
   },
   {
     "id": 4797,
@@ -38446,7 +39113,8 @@
     "english": "A catchy headline won't turn a hypothesis into a certainty.",
     "type": "sentence",
     "explanation": null,
-    "level": "C2"
+    "level": "C2",
+    "context": "Evaluating news headlines"
   },
   {
     "id": 4806,

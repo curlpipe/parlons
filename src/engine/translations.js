@@ -9,7 +9,7 @@ function parallelAnswers(q) {
   if (!parallelCourse) {
     parallelCourse = new Map()
     for (const card of Object.values(cards)) {
-      if (card.type !== 'sentence' || card.context) continue
+      if (card.type !== 'sentence') continue
       for (const text of card.en) {
         const key = promptKey(text)
         if (!parallelCourse.has(key)) parallelCourse.set(key, new Set())

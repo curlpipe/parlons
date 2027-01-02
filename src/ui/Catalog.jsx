@@ -73,7 +73,7 @@ function Filters({ kind }) {
   }
   return (
     <>
-      <div className="filters libraryFilters">
+      <div className={'filters libraryFilters' + (words ? ' wordFilters' : '')}>
         {words ? (
           <Select
             label="Word group"
@@ -154,6 +154,16 @@ function Filters({ kind }) {
             refreshLibrary(kind)
           }}
         />
+        {words && (
+          <Select
+            label="Deck type"
+            value={wordDeckType}
+            choices={Object.entries(wordDeckTypes)}
+            change={refresh((value) => {
+              wordDeckType = value
+            })}
+          />
+        )}
       </div>
       {!isVerb && <CourseFilters kind={kind} />}
     </>
@@ -161,6 +171,36 @@ function Filters({ kind }) {
 }
 function LevelBadge({ card }) {
   return levels.includes(card.level) && <span className="cefr">{card.level}</span>
+}
+function WordDecks({ id }) {
+  const decks = wordDecks(id)
+  const visibleDecks = decks.filter((deck) => matchesWordDeckType(deck.optional))
+  if (!visibleDecks.length) return null
+  return (
+    <ul className="libraryDecks" aria-label="Vocabulary decks" role="list">
+      {visibleDecks.map(({ id, i, title, optional }) => (
+        <li key={id}>
+          <a
+            href={Parlons.shareUrl(deckAddress(id))}
+            title={lessonSource(i)}
+            onClick={(event) => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                return
+              event.preventDefault()
+              openDeck(id)
+            }}
+          >
+            <Icon name={optional ? 'Sparkles' : 'Layers'} size={13} />
+            <span>
+              {title}
+              {decks.length > 1 && ' · Lesson ' + lessonNumber(i)}
+              {optional && ' · Optional'}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
 }
 function CardEntry({ id, expression }) {
   const card = cards[id]
@@ -180,8 +220,10 @@ function CardEntry({ id, expression }) {
           </span>
         </div>
         <p>{card.en.join(' · ')}</p>
+        {card.context && <small className="cardContext">{card.context}</small>}
         {expression?.example && <p>{expression.example}</p>}
         {card.module != null && <small className="librarySource">{lessonSource(card.module)}</small>}
+        {!expression && <WordDecks id={id} />}
       </div>
       {!expression && (
         <div className="libraryAction">
@@ -265,7 +307,7 @@ const descriptions = {
   ],
   expressions: [
     'Expressions & sentences',
-    () => 'Search French text, English meanings or lesson titles. Levels are suggested study bands.',
+    () => 'Search French text, English meanings, context or lesson titles.',
     () => refBack(),
   ],
   verbs: [

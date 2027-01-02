@@ -29,7 +29,8 @@ function globalItems() {
 }
 const dailySizes = [5, 10, 15, 20, 30, 40, 50, 60, 75, 90, 120, 150, 180]
 const dailySize = () => db.dailySize || 50
-const dailyDuration = (n) => 'About ' + Math.round(n / 6) + ' min'
+const dailyPracticeMinutes = (n) => Math.max(1, Math.round(n / 6))
+const dailyDuration = (n) => 'About ' + dailyPracticeMinutes(n) + ' min'
 const reviewTarget = () => Math.round((dailySize() * 2) / 3)
 const globalLimit = () => db.globalLimit || reviewTarget()
 const usedReviews = () => (db.reviewBudget?.day === day() ? db.reviewBudget.used : [])

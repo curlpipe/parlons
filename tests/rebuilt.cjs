@@ -79,6 +79,12 @@ async function test() {
     await p.waitForSelector('.guide')
     console.log(await p.locator('h1').innerText())
     await p.waitForSelector('.verbList section')
+    const optionalPacks = p.locator('.optionalVocabulary')
+    assert.equal(await optionalPacks.locator('button').first().isVisible(), false)
+    await optionalPacks.locator('summary').click()
+    assert(await optionalPacks.getByRole('button', { name: /spelling and punctuation/i }).isVisible())
+    assert(await p.locator('.example .cardContext').filter({ hasText: 'Greetings' }).first().isVisible())
+    await optionalPacks.locator('summary').click()
     await p.locator('.lessonWords button').first().click()
     await p.waitForSelector('.session')
     await p.evaluate(() => {
@@ -896,7 +902,7 @@ async function test() {
       if (
         score !== 1 ||
         !$('#response').textContent.includes('This is easy.') ||
-        !$('#response + p').textContent.includes("It's easy.")
+        !$('#english').textContent.includes("It's easy.")
       )
         throw Error('Alternative translation feedback')
       run(
@@ -1017,8 +1023,20 @@ async function test() {
       if (evaluateAnswer({ m: 1, answers: ['où'] }, 'ou').ok) throw Error('accents')
       const original = db
       db = { done: [], mastery: {}, log: [], reviews: {}, history: {}, seen: {} }
-      const last = groups.find((g) => g.kind === 'word' && g.items.length >= 5).items.at(-1)
-      for (const g of groups)
+      const core = requiredActivities(0)
+      const optional = groups.find((g) => g.optional)
+      const optionalKeys = new Set(optional.items.map((item) => item.k))
+      if (studyKeys(0).some((k) => optionalKeys.has(k))) throw Error('optional cards in core deck')
+      if (!buildSession([optional], [1], 1).some((q) => optionalKeys.has(q.k)))
+        throw Error('cannot practise an optional pack')
+      const cue = makeQuestion(0, cardItem('s0'), 1)
+      if (
+        cue.context ||
+        !questionCues(cue).some(([label, value]) => label === 'Context' && value === 'Greetings')
+      )
+        throw Error('descriptive context cue')
+      const last = core.find((g) => g.kind === 'word' && g.items.length >= 5).items.at(-1)
+      for (const g of core)
         for (const entry of g.items.filter((t) => t.id !== last.id))
           for (const mode of rules[entry.kind].required) {
             for (let attempt = 0; attempt < 3; attempt++)
@@ -1027,6 +1045,7 @@ async function test() {
       if (finished(0)) throw Error('unseen vocabulary')
       expose({ owner: 0, item: last })
       if (!finished(0) || !available(path[1]) || available(path[2])) throw Error('unlock progression')
+      if (result(0, optional).seen) throw Error('optional credit required for unlock')
       if (activityRatio(0) >= 1) throw Error('Unlock should not imply 100% mastery')
       db = original
       for (const i of path)
@@ -1054,11 +1073,18 @@ async function test() {
       })
       await p.keyboard.press(key)
       await p.waitForSelector('.speechRatings')
+      await p.getByRole('button', { name: 'Got it' }).focus()
       await p.keyboard.press(key)
+      assert(await p.locator('#english').textContent())
+      await p.locator('#next').click()
       assert.equal(await p.locator('.quiz h1').innerText(), '1 / 1')
     }
     await p.evaluate(() => {
       const getUserMedia = navigator.mediaDevices.getUserMedia
+      const queryPermission = navigator.permissions.query
+      navigator.permissions.query = async () => null
+      const enumerateDevices = navigator.mediaDevices.enumerateDevices
+      navigator.mediaDevices.enumerateDevices = async () => [{ kind: 'audioinput' }]
       const Recorder = window.MediaRecorder
       const play = HTMLMediaElement.prototype.play
       navigator.mediaDevices.getUserMedia = async () => ({
@@ -1085,6 +1111,8 @@ async function test() {
       HTMLMediaElement.prototype.play = async () => {}
       window.restoreRecording = () => {
         navigator.mediaDevices.getUserMedia = getUserMedia
+        navigator.mediaDevices.enumerateDevices = enumerateDevices
+        navigator.permissions.query = queryPermission
         window.MediaRecorder = Recorder
         HTMLMediaElement.prototype.play = play
       }
@@ -1095,6 +1123,7 @@ async function test() {
     await p.getByRole('button', { name: 'Stop recording' }).click()
     await p.waitForSelector('#listen audio')
     await p.getByRole('button', { name: 'Got it' }).click()
+    await p.locator('#next').click()
     assert.equal(await p.locator('.quiz h1').innerText(), '1 / 1')
     await p.evaluate(() => window.restoreRecording())
     await p.evaluate(() => {
@@ -1109,6 +1138,32 @@ async function test() {
         $('#next').click()
       }
       if ($('.quiz h1').textContent !== '4 / 5') throw Error('Dropped incorrect translation')
+      const retry = () =>
+        [...document.querySelectorAll('.quiz button')].find(
+          (button) => button.textContent.trim() === 'Practice missed questions',
+        )
+      retry().click()
+      if (queue.length !== 1) throw Error('Retry should contain only the missed question')
+      submitAnswer('wrong unrelated translation')
+      $('#next').click()
+      retry().click()
+      submitAnswer(question().answers[0])
+      $('#next').click()
+      if (retry() || !$('.quiz').textContent.includes('All missed questions answered correctly'))
+        throw Error('Missed-question retry did not finish')
+
+      run([{ k: 'v430', m: 2 }], 'Greetings', home)
+      if (!$('.formCue').textContent.includes('phone') || !evaluateAnswer(question(), 'bonjour').ok)
+        throw Error('Missing greeting context or accepted greeting')
+      run([{ k: 'v20', m: 2 }], 'Vocabulary', home)
+      if ($('.quiz h1').textContent !== 'to be' || $('.wordType').textContent !== 'verb')
+        throw Error('Verb infinitive vocabulary prompt')
+      run([{ k: 'v0', m: 1 }], 'Listening', home)
+      if ($('.listeningActions').children.length !== 2 || $('#english'))
+        throw Error('Listening controls or answer leakage')
+      submitAnswer('bonjour')
+      if ($('#english').textContent !== 'hello' || !$('.answerPair [lang="fr"]'))
+        throw Error('Missing bilingual listening feedback')
     })
     for (const key of [1, 2, 3, 4]) {
       await p.evaluate((n) => {
@@ -1157,35 +1212,32 @@ async function test() {
     assert.equal(await p.locator('.confidenceAreas dt').count(), 5)
     assert.equal(await p.locator('.finishEstimates [data-scope]').count(), 4)
     const estimate = p.locator('.finishEstimates [data-scope="course"] strong')
-    assert.equal(await estimate.textContent(), 'About 1 year 2 months')
-    const slow = await estimate.textContent()
+    const calendarEstimate = p.locator('.finishEstimates [data-scope="course"] small')
+    const studyTime = await estimate.textContent()
+    const slow = await calendarEstimate.textContent()
+    assert.match(studyTime, /^About .* hours/)
     await p.evaluate(() => {
       db.dailySize = 120
       Parlons.showStatistics()
     })
-    assert.notEqual(await estimate.textContent(), slow)
+    assert.equal(await estimate.textContent(), studyTime)
+    assert.notEqual(await calendarEstimate.textContent(), slow)
     await p.evaluate(() => {
       db.done = path.slice(0, 40)
       db.completedOn = Object.fromEntries(db.done.map((id, i) => [id, day() - (39 - i) * 3]))
       Parlons.showStatistics()
     })
-    assert.equal(await estimate.textContent(), 'About 10 months')
-    assert.match(
-      await p.locator('.courseEstimate > small').textContent(),
-      /your recorded lesson completions/,
-    )
+    assert.notEqual(await estimate.textContent(), studyTime)
     await p.evaluate(() => {
       db.placedAt = path.at(-1)
       db.log.push({ day: day() - 400, area: 'Read it', ok: true, ms: 1000 })
       Parlons.showStatistics()
     })
+    assert.equal(await estimate.textContent(), 'About 9 hours 3 minutes')
+    assert.match(await calendarEstimate.textContent(), /20 min\/day.*28 days/)
     assert.equal(
-      await p.locator('.finishEstimates [data-scope="course"] small').textContent(),
-      '1 lesson · 1 exam',
-    )
-    assert.equal(
-      await p.locator('.finishEstimates [data-scope="lesson"] small').textContent(),
-      '1 lesson',
+      await p.locator('.finishEstimates [data-scope="lesson"] strong').textContent(),
+      'About 9 hours',
     )
     for (const label of ['6 months', '1 year']) {
       await p.getByRole('button', { name: label, exact: true }).click()
@@ -1337,6 +1389,35 @@ async function test() {
         throw Error('Offline mood')
       if (!course.language?.patterns.length) throw Error('Missing offline patterns')
     })
+    await p.evaluate(async () => {
+      await withPracticeContent(() => {})
+      db = { ...emptyProgress(), history: {} }
+      const core = requiredActivities(0)
+      const last = core.find((group) => group.kind === 'word' && group.items.length >= 5).items.at(-1)
+      for (const group of core)
+        for (const item of group.items.filter((entry) => entry.id !== last.id))
+          for (const mode of rules[item.kind].required)
+            for (let attempt = 0; attempt < 3; attempt++) credit({ owner: 0, item, m: mode }, true)
+      run([makeQuestion(0, last, 0)], 'Daily practice', origin(), undefined, undefined, undefined, {
+        daily: true,
+      })
+      submitAnswer(question().answers[0])
+      $('#next').click()
+    })
+    await p.locator('.unlockConfetti').waitFor()
+    await p.getByRole('button', { name: 'Open lesson', exact: true }).click()
+    await p.getByRole('heading', { name: 'Lesson notes' }).waitFor()
+    await p.getByRole('heading', { name: 'Francophonie' }).waitFor()
+    await p.evaluate(() => {
+      db.done = [...bands()[0]]
+      startExam(0)
+      while (pos < queue.length) {
+        submitAnswer(question().answers[0])
+        $('#next').click()
+      }
+    })
+    await p.locator('.levelConfetti').waitFor()
+    assert.match(await p.locator('.unlockMessage').textContent(), /A2 unlocked/)
     assert.deepEqual(errors, [])
   } finally {
     await browser.close()

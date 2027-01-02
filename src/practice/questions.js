@@ -1,12 +1,48 @@
-let nextSession, activeLesson
-function run(items, title, returnTo, complete, lessonId, restore) {
+let nextSession, activeLesson, missed, sessionFrontier, dailySession, retrying
+const vocabularyGloss = (card, gloss = card.en[0]) =>
+  card.type === 'verb'
+    ? splitGloss(gloss)
+        .map((word) => (/^to /i.test(word) ? word : 'to ' + word))
+        .join(' / ')
+    : gloss
+const greetingContexts = {
+  bonjour: 'Greeting someone politely in person during the day',
+  allô: 'Greeting someone when answering the phone',
+  salut: 'Greeting a friend informally',
+}
+let wordsByGloss
+function vocabularyAlternatives(card) {
+  if (!wordsByGloss) {
+    wordsByGloss = new Map()
+    for (const word of Object.values(cards)) {
+      if (word.kind !== 'word') continue
+      for (const gloss of word.en.flatMap(splitGloss)) {
+        const key = word.type + ':' + norm(vocabularyGloss(word, gloss))
+        if (!wordsByGloss.has(key)) wordsByGloss.set(key, new Set())
+        wordsByGloss.get(key).add(word)
+      }
+    }
+  }
+  const key = card.type + ':' + norm(vocabularyGloss(card))
+  return [...(wordsByGloss.get(key) || [])].filter((word) => norm(word.fr) !== norm(card.fr))
+}
+function run(items, title, returnTo, complete, lessonId, restore, options = {}) {
   if (!practiceContentReady()) {
-    return withPracticeContent(() => run(items, title, returnTo, complete, lessonId, restore))
+    return withPracticeContent(() => run(items, title, returnTo, complete, lessonId, restore, options))
   }
   nextSession = undefined
   activeLesson = lessonId
+  missed = []
+  sessionFrontier = frontier()
+  dailySession = !!options.daily
+  retrying = !!options.retry
   queue =
-    items[0]?.activity === 'review' || items[0]?.round || items[0]?.placement || items[0]?.exam != null
+    dailySession ||
+    retrying ||
+    items[0]?.activity === 'review' ||
+    items[0]?.round ||
+    items[0]?.placement ||
+    items[0]?.exam != null
       ? items
       : items.slice(0, limit())
   sessionTitle = title
@@ -30,6 +66,38 @@ function question() {
   const raw = queue[pos]
   if (raw.prepared) return raw.prepared
   const q = { ...baseQuestion() }
+  if (cards[q.k || q.source]?.kind === 'word') {
+    const card = cards[q.k || q.source]
+    q.wordType = { adj: 'adjective', adv: 'adverb' }[card.type] || card.type
+    q.meaning = vocabularyGloss(card)
+    if (q.m === 2 || q.reverse) {
+      const alternatives = vocabularyAlternatives(card)
+      const otherGloss = card.en
+        .slice(1)
+        .find((gloss) =>
+          alternatives.every((word) => !word.en.some((value) => norm(value) === norm(gloss))),
+        )
+      q.vocabularyContext =
+        greetingContexts[card.fr] ||
+        card.context ||
+        (alternatives.length && otherGloss
+          ? 'Also means “' + vocabularyGloss(card, otherGloss) + '”'
+          : null)
+      q.reviewed = alternatives
+        .filter((word) => !card.context || word.context === card.context)
+        .flatMap((word) => [
+          word.fr,
+          ...(word.gender
+            ? [
+                withArticle(word),
+                (word.plural ? 'des ' : word.gender === 'f' ? 'une ' : 'un ') + word.fr,
+              ]
+            : []),
+        ])
+      if (greetingContexts[card.fr])
+        q.reviewed.push(...Object.keys(greetingContexts).filter((word) => word !== card.fr))
+    }
+  }
   if (q.m === 4 && !q.choices) {
     const lessonId = q.owner ?? q.sourceLesson
     const pool = q.form
@@ -59,7 +127,7 @@ function question() {
     const free =
       q.phrase &&
       (q.reverse ? { ...q, m: 2, prompt: english[0], answers: [q.fr] } : { ...q, m: 0, prompt: q.fr })
-    const french = new Set([norm(q.fr)])
+    const french = new Set([q.fr, ...(q.reverse ? q.reviewed || [] : [])].map(norm))
     const local = modules[q.owner]?.keys || []
     for (let n = 0; n < 120 && choices.length < 4; n++) {
       const c =
@@ -74,13 +142,14 @@ function question() {
         continue
       if (free && evaluateAnswer(free, q.reverse ? c.fr : c.en[0]).ok) continue
       if (!q.phrase && !q.form && c.kind === 'phrase') continue
-      choices.push(q.reverse ? c.fr : c.en[0])
+      choices.push(q.reverse ? c.fr : vocabularyGloss(c))
       french.add(norm(c.fr))
       c.en.flatMap(splitGloss).forEach((a) => excluded.add(englishKey(a)))
     }
     if (q.reverse) {
       q.prompt = english[0]
       q.answers = [q.fr]
+      delete q.reviewed
     }
     q.choices = shuffle(choices)
     q.hint = q.reverse ? 'Choose the French equivalent' : 'Choose the English equivalent'
@@ -91,7 +160,7 @@ function question() {
 
     q.hint = 'Build the French sentence. Tap a chosen word to put it back.'
   }
-  if (q.m === 1 && cards[q.k]?.kind === 'word') {
+  if (q.m === 1 && !manualAudio(q) && cards[q.k]?.kind === 'word') {
     const sounds = [
       'ver vers vert verre',
       'mer mère maire',
@@ -136,7 +205,6 @@ function question() {
         }
       }
     }
-    if (family && !q.example) q.clue = cards[q.k].en[0]
   }
   if (q.item?.kind === 'idiom' || cards[q.phraseKey]?.type === 'idiom') {
     if (q.m === 2 || q.reverse)
@@ -161,15 +229,8 @@ function baseQuestion() {
     ...q,
     fr: c.fr,
     area: modes[m],
-    prompt:
-      m === 1
-        ? ''
-        : m === 2
-          ? letter
-            ? 'Letter ' + c.en[0]
-            : c.en[0] + (c.gender ? ' (' + c.gender + ')' : '')
-          : nounLabel(c),
-    answers: dictation || m === 2 || m === 3 ? [c.fr] : c.en,
+    prompt: m === 1 ? '' : m === 2 ? (letter ? 'Letter ' + c.en[0] : vocabularyGloss(c)) : nounLabel(c),
+    answers: dictation || m === 2 || m === 3 ? [c.fr] : c.en.map((gloss) => vocabularyGloss(c, gloss)),
     hint: dictation
       ? 'Write in French'
       : m === 3
@@ -187,30 +248,61 @@ function model(slow = false, after) {
   const q = question()
   speak(q.fr, after, slow)
 }
-const manualAudio = (q) => q.placement || q.exam != null
+const manualAudio = (q) => q.placement || q.exam != null || q.manualAudio
 function questionCues(q) {
-  const f = q.form || (q.verb && q.tense ? q : null)
-  if (f) {
-    const person = ['Pronoun', f.person]
-    if (q.m === 2) return [person, ['Tense / mood', f.tense]]
-    if (q.m === 1) return [person, ['English form', q.meaning || englishForm(f).answers[0]]]
-    if (q.m === 0) return [['English form', englishForm(f).label]]
-    return []
+  if (q.m === 1) {
+    const card = cards[q.k || q.phraseKey]
+    const context = card?.context
+    const isGloss = context && card.en.flatMap(splitGloss).some((gloss) => norm(gloss) === norm(context))
+    return [
+      ['Context', !isGloss && context],
+      ['Example', q.example],
+    ]
   }
-  const cues = [
-    ['Context', q.m === 1 && cards[q.k]?.context],
-    ['Example', q.example],
-    ['Meaning', q.clue],
-    ['Meaning', q.m === 7 ? q.hint : null],
+  const f = q.form || (q.verb && q.tense ? q : null)
+  return [
+    ['Context', q.vocabularyContext || ((q.m === 2 || q.reverse) && cards[q.phraseKey]?.context)],
+    ['Pronoun', q.m === 2 && f?.person],
+    ['Tense / mood', q.m === 2 && f?.tense],
   ]
-  return cues
 }
 function showQuestion() {
   if (pos === queue.length) {
-    const message = finish?.() || 'Practice complete!'
+    const message =
+      finish?.() ||
+      (retrying && !missed.length ? 'All missed questions answered correctly.' : 'Practice complete!')
+    const unlockedIndex = frontier()
+    const unlocked =
+      unlockedIndex > sessionFrontier && unlockedIndex < path.length && pendingExam() < 0
+        ? path[unlockedIndex]
+        : null
+    const newLevel = unlocked != null && pathLevel(unlocked) > pathLevel(path[sessionFrontier])
+    const openLesson = dailySession && unlocked != null ? () => enterLesson(unlocked) : null
+    const continuePractice = nextSession
+    const done = openLesson || (queue[0]?.exam != null ? () => go(0) : back)
+    const retry = missed.length
+      ? () => {
+          const questions = missed.map(({ prepared, exam, ...raw }) => ({
+            ...raw,
+            manualAudio: exam != null || raw.manualAudio,
+          }))
+          run(
+            questions,
+            'Practice missed questions',
+            done,
+            () => {
+              nextSession = continuePractice
+              return missed.length ? 'Keep practising the questions you missed.' : undefined
+            },
+            activeLesson,
+            done,
+            { retry: true, daily: dailySession },
+          )
+        }
+      : null
     save()
     stopSound()
-    Parlons.showResults(message)
+    Parlons.showResults({ message, unlocked, newLevel, openLesson, done, retry })
     $('.quiz button')?.focus()
     return
   }
@@ -221,7 +313,7 @@ function showQuestion() {
   stopSound()
   Parlons.showPractice(q)
 
-  $('#answer, #controls .answerChoice, #record, #tiles .unusedTile')?.focus()
+  $('#answer, #controls .answerChoice, #compareAudio, #tiles .unusedTile')?.focus()
   start = Date.now()
   if (q.m === 1 && !manualAudio(q)) model()
 }
@@ -339,6 +431,7 @@ function grade(ok, attempted = true, feedback = '', spelling, verdict, verificat
   const review = !!(attempted && !ok && answer?.trim() && sentenceReview(q))
   function commit(correct) {
     if (correct) score++
+    else missed.push(queue[pos])
     if (attempted) recordAttempt(q, correct)
   }
   if (!review) commit(ok)
@@ -350,14 +443,16 @@ function grade(ok, attempted = true, feedback = '', spelling, verdict, verificat
     pos++
     showQuestion()
   }
-  if (q.m === 3 && attempted) return advance(false)
   stopSound()
   const displayed = cards[k]?.gender ? nounLabel(cards[k]) : q.fr || ''
   const meaning =
-    (q.form ? q.meaning : '') ||
+    q.meaning ||
     q.english ||
-    (q.k && [2, 3].includes(q.m) ? cards[q.k].en[0] : '') ||
-    (q.m === 1 && (q.phrase ? q.meaning : cards[q.k]?.kind === 'word' ? cards[q.k].en[0] : ''))
+    (q.verb && q.tense && englishForm(q).answers[0]) ||
+    cards[q.phraseKey]?.en[0] ||
+    cards[k]?.en[0] ||
+    ([0, 4].includes(q.m) && !q.reverse && q.fr ? q.answers[0] : '') ||
+    (q.m === 2 && q.fr && q.prompt !== q.fr ? q.prompt : '')
   const showDiff = !!(
     answer &&
     (spelling ||
@@ -376,7 +471,7 @@ function grade(ok, attempted = true, feedback = '', spelling, verdict, verificat
     advance,
   })
   $('#next').focus()
-  if (db.readBack === false || q.m === 1 || manualAudio(q)) return
+  if (db.readBack === false || [1, 3].includes(q.m) || manualAudio(q)) return
   if (q.fr) model()
   else if (q.answers?.[0]) speak(q.answers[0])
 }
@@ -395,16 +490,14 @@ document.addEventListener('keydown', (e) => {
     document.querySelector('dialog[open]')
   )
     return
-  if ((e.key === ' ' || e.key === 'Enter') && $('#compare') && !locked) {
-    if (
-      e.target.closest('button, a, audio') &&
-      !e.target.closest('#record, #compare > button, .speechRatings .btn')
-    )
-      return
+  if (
+    (e.key === ' ' || e.key === 'Enter') &&
+    $('#compareAudio') &&
+    !locked &&
+    !e.target.closest('button, a, audio')
+  ) {
     e.preventDefault()
-    const gotIt = $('.speechRatings .btn')
-    if (gotIt) gotIt.click()
-    else compare()
+    compare()
     return
   }
   if (!/^[1-9]$/.test(e.key)) return

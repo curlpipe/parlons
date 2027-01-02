@@ -213,8 +213,8 @@ function SentenceBrowser() {
           <label>
             Course sentence
             <select
+              aria-label="Course sentence"
               key={level + ':' + unit + ':' + lesson}
-              size={6}
               value={id}
               onChange={(e) => select(e.target.value)}
             >

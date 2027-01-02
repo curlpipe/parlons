@@ -1,12 +1,14 @@
 import { Accents, Back, Cues, Icon, Meter, Sound } from './shared'
 
 function DeckEntry({ fr, title = fr, en, item }) {
+  const context = cards[item.k]?.context
   return (
     <div className="entry">
       <Sound text={fr} />
       <div className="grow">
         <b lang="fr">{title}</b>
         <p>{en}</p>
+        {context && <small className="cardContext">{context}</small>}
       </div>
       <small>{reviewSummary(item)}</small>
     </div>
@@ -21,8 +23,9 @@ export function Deck({ id, kind, items }) {
       ? packFor(id).title
       : id < 0
         ? 'Global deck'
-        : 'All vocabulary · ' + modules[id].title
+        : 'Core vocabulary · ' + modules[id].title
   const reviews = due(new Set(items))
+  const practiceLocked = id <= -10000 && !available(packFor(id).i)
   return (
     <>
       <Back onClick={() => deckBack()} />
@@ -30,19 +33,23 @@ export function Deck({ id, kind, items }) {
       <p>{items.length} cards</p>
       {items.length ? (
         <>
-          <div className="lessonActions">
-            <button
-              className="btn"
-              onClick={() => mixedDeck(id, ['letter', 'number'].includes(kind) ? kind : '')}
-            >
-              Practise
-            </button>
-            {!!reviews.length && (
-              <button className="btn" onClick={() => reviewDue(id)}>
-                Review due cards · {reviews.length}
-              </button>
-            )}
-          </div>
+          {practiceLocked ? (
+            <p>Unlock lesson {lessonNumber(packFor(id).i)} to practise this deck.</p>
+          ) : (
+            <div className="lessonActions">
+              <button
+                className="btn"
+                onClick={() => mixedDeck(id, ['letter', 'number'].includes(kind) ? kind : '')}
+              >
+                Practise
+                </button>
+              {!!reviews.length && (
+                <button className="btn" onClick={() => reviewDue(id)}>
+                  Review due cards · {reviews.length}
+                </button>
+              )}
+            </div>
+          )}
           <article className="deckList">
             {items.map((key) => (
               <DeckEntry
@@ -232,28 +239,33 @@ export function PlacementQuestion({ q, index, choices }) {
       <Meter ratio={index / testItems.length} />
       <article className="quiz dialogue">
         <strong>{q.task}</strong>
-        <h1>
-          {q.listen ? (
-            <button className="outline" onClick={() => speak(q.prompt)}>
-              Play audio
+        {q.listen ? (
+          <div className="quizActions listeningActions">
+            <button className="outline" onClick={() => speak(q.fr)}>
+              <Icon name="Volume2" /> Replay
             </button>
-          ) : (
-            q.prompt
-          )}
-        </h1>
+            <button className="outline" onClick={() => speak(q.fr, undefined, true)}>
+              <Icon name="Clock" /> Slower replay
+            </button>
+          </div>
+        ) : (
+          <h1>{q.prompt}</h1>
+        )}
         <small id="audioNote" />
         <Cues items={questionCues(q)} />
         {choices ? (
-          choices.map((choice, n) => (
-            <button
-              key={choice}
-              className="outline answerChoice"
-              onClick={() => testAnswer(index, choice)}
-            >
-              <kbd>{n + 1}</kbd>
-              {q.choices[choice]}
-            </button>
-          ))
+          <div className="quizActions answerChoices">
+            {choices.map((choice, n) => (
+              <button
+                key={choice}
+                className="outline answerChoice"
+                onClick={() => testAnswer(index, choice)}
+              >
+                <kbd>{n + 1}</kbd>
+                {q.choices[choice]}
+              </button>
+            ))}
+          </div>
         ) : (
           <form
             onSubmit={(event) => {

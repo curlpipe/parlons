@@ -7,6 +7,12 @@ These four JSON files are the source for both the online and offline app.
 - `sentences.json` defines sentences, expressions and idioms. The `english` string is the primary answer. Add reviewed translations for that specific card to the optional `acceptedEnglish` array.
 - `conjugations.json` supplies verb forms. Keep each verb spelling consistent with its vocabulary entry.
 
+Use the optional `context` string on a vocabulary or sentence card for a specific use, setting, or register. For example, use “Paying in cash” for `pièce` meaning “coin” and “Theatre and performance” for `pièce` meaning “play”. Word type and gender have their own fields. Leave off the label when the card can be used in many unrelated situations.
+
+Put the words learners need for a lesson in `vocabulary`. Add related enrichment under `optionalVocabulary` with its own pack title and vocabulary IDs. Optional packs are available for practice and review. Core packs supply required vocabulary for lesson completion, daily lesson practice, placement and exams. Keep assigned conjugation verbs and words learners already need for core sentences in the core packs.
+
+Keep the `slot` in `optionalPackMetadata` when editing a pack so existing deck links work. Give new packs the next unused slot. When splitting a core pack, set the new optional pack’s `theme` to the original title so the translation checker keeps the same context for its words.
+
 Write `notes` and `culture` as Markdown strings. Use third-level headings below the built-in section headings and leave a blank line before tables and figures. In lesson notes, introduce the rule before the matching examples. Use short tables for inflection or side-by-side comparisons and lists for steps or sets of distinct choices.
 
 Start with what the learner wants to say, then show the French pattern. Keep a grammar term when it helps the learner recognise the pattern again. Give its plain-English meaning next to a short example, such as calling **ai** the helping verb in **j’ai regardé**. Use plain wording in practice prompts and diagram labels too.

@@ -26,8 +26,8 @@ function deckRoute({ id }, url) {
   if (!Number.isInteger(i) || !['', 'letter', 'number', 'word'].includes(kind)) return decks()
   if (i <= -10000) {
     const parent = packFor(i)?.i
-    if (parent == null || !available(parent)) return decks()
-    renderer = () => lesson(parent)
+    if (parent == null) return decks()
+    renderer = available(parent) ? () => lesson(parent) : decks
   } else if (!path.includes(i) || !available(i)) return home()
   else renderer = () => lesson(i)
   openDeck(i, kind)

@@ -27,7 +27,8 @@ for (const [j, l] of lessons.entries()) {
     m.phrases,
     l.sentences.map((n) => 's' + n),
   )
-  for (const [theme, deck] of Object.entries(l.vocabulary))
+  assert.deepEqual(m.optionalPacks ?? [], Object.keys(l.optionalVocabulary ?? {}), l.name)
+  for (const [theme, deck] of Object.entries({ ...l.vocabulary, ...l.optionalVocabulary }))
     if (deck.length)
       assert.deepEqual(
         m.packs[theme],
@@ -39,6 +40,25 @@ for (const [j, l] of lessons.entries()) {
       assert.deepEqual(a.persons, people)
     }
   }
+}
+for (const [word, number, phrase] of [
+  [1494, '12.2', /presque autant/i],
+  [644, '15.2', /mot de passe/i],
+  [2387, '15.2', /carte SIM/i],
+  [5122, '1.3', /numéro de téléphone/i],
+  [4934, '7.2', /mal aux dents/i],
+  [9011, '23.3', /s'inscrit à la Sécurité sociale/i],
+  [2645, '29.1', /piste cyclable/i],
+  [10636, '43.3', /titre accrocheur/i],
+]) {
+  const index = lessons.findIndex((lesson) => lesson.name.startsWith(number + ':'))
+  const lesson = lessons[index]
+  assert(Object.values(lesson.vocabulary).flat().includes(word), lesson.name)
+  assert(
+    lesson.sentences.some((id) => phrase.test(data.cards['s' + id].fr)),
+    lesson.name,
+  )
+  assert.equal(data.cards['v' + word].module, ids[index])
 }
 for (const [table, prefix] of [
   ['vocabulary', 'v'],

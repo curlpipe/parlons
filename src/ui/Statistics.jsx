@@ -317,130 +317,106 @@ function ConjugationConfidence() {
     </article>
   )
 }
-function lessonPace(today) {
+const baselineLessonMinutes = 9 * 60
+function studyMinutesPerLesson() {
   const completed = new Set(db.done)
-  const dated = [...completed]
-    .map((id) => db.completedOn?.[id])
-    .filter((date) => Number.isInteger(date) && date <= today)
-  function average(dates) {
-    if (dates.length < 3) return null
-    const elapsed = Math.max(...dates) - Math.min(...dates)
-    return elapsed >= 7 ? elapsed / (dates.length - 1) : null
-  }
-  const measured = average(dated)
-  if (measured != null)
-    return { days: measured, source: 'your recorded lesson completions', sample: dated.length }
-
-  // Older progress has no completion dates. First practice dates approximate
-  // the pace of moving through lessons without counting later review.
-  const firstPractice = new Map()
+  const elapsed = new Map()
   for (const event of db.log) {
-    const id = event.lesson ?? cards[event.k]?.module
-    if (!completed.has(id) || event.day > today) continue
-    firstPractice.set(id, Math.min(firstPractice.get(id) ?? event.day, event.day))
+    const lesson = event.lesson ?? cards[event.k]?.module
+    if (!completed.has(lesson) || !(event.ms > 0)) continue
+    if (event.day > (db.completedOn?.[lesson] ?? Infinity)) continue
+    elapsed.set(lesson, (elapsed.get(lesson) || 0) + Math.min(event.ms, 120000))
   }
-  const inferred = average([...firstPractice.values()])
-  if (inferred != null)
-    return {
-      days: inferred,
-      source: 'the first practice dates of your completed lessons',
-      sample: firstPractice.size,
-    }
-  return { days: 150 / dailySize() }
+  const samples = [...elapsed.values()].filter((ms) => ms >= 60000).sort((a, b) => a - b)
+  if (samples.length < 3) return baselineLessonMinutes
+  const median =
+    (samples[Math.floor((samples.length - 1) / 2)] + samples[Math.floor(samples.length / 2)]) / 2
+  return median / 60000
+}
+function durationPart(count, unit) {
+  return count ? count + ' ' + unit + (count === 1 ? '' : 's') : ''
 }
 function formatDuration(days) {
-  const unit = (n, name) => n + ' ' + name + (n === 1 ? '' : 's')
-  if (days < 30) return unit(days, 'day')
-  const months = Math.round(days / (365.25 / 12))
-  if (months < 12) return unit(months, 'month')
-  const years = Math.floor(months / 12)
-  const remainder = months % 12
-  return unit(years, 'year') + (remainder ? ' ' + unit(remainder, 'month') : '')
+  const years = Math.floor(days / 365)
+  const months = Math.min(11, Math.floor((days % 365) / 30))
+  const remainder = (days % 365) - months * 30
+  return [durationPart(years, 'year'), durationPart(months, 'month'), durationPart(remainder, 'day')]
+    .filter(Boolean)
+    .join(', ')
 }
 function lessonFraction(id) {
-  let required = 0,
-    credited = 0
-  for (const activity of activities(id)) {
-    const { coverage } = rules[activity.kind]
-    const target = Math.ceil((activity.total * coverage) / 100)
-    const { right, seen } = result(id, activity)
-    const exposure = activity.kind === 'word' ? seen / activity.total : 1
+  let required = 0
+  let credited = 0
+  for (const activity of requiredActivities(id)) {
+    const rule = rules[activity.kind]
+    const target = Math.ceil((activity.total * rule.coverage) / 100)
+    const { seen } = result(id, activity)
+    const progress = activity.items
+      .map((item) => {
+        const modes = rule.required.map((mode) => {
+          if (passes(id, item, mode)) return 1
+          const marks = marksFor(id, item, mode)
+          return Math.min(2, marks.replaceAll('0', '').length) / 3
+        })
+        return modes.reduce((total, value) => total + value, 0) / modes.length
+      })
+      .sort((a, b) => b - a)
+    const mastered = progress.slice(0, target).reduce((total, value) => total + value, 0)
     required += target
-    credited += target * Math.min(1, right / target, exposure)
+    credited +=
+      activity.kind === 'word' ? Math.min(mastered, (target * seen) / activity.total) : mastered
   }
   return required ? credited / required : 0
 }
-function CourseEstimate({ today }) {
-  const placement = path.indexOf(db.placedAt)
+function CourseEstimate() {
+  const placement = Math.max(0, path.indexOf(db.placedAt))
   const at = currentLesson()
   const unit = unitOf(at)
   const band = pathLevel(at)
-  const remainingPath = new Set(path.slice(Math.max(0, placement)).filter((id) => !finished(id)))
-  const pendingExams = new Set(
-    bands().flatMap((lessons, index) =>
-      path.indexOf(lessons.at(-1)) >= placement && !examPassed(index) ? [index] : [],
-    ),
+  const pace = studyMinutesPerLesson()
+  const dailyMinutes = dailyPracticeMinutes(dailySize())
+  const remaining = new Map(
+    path
+      .slice(placement)
+      .filter((id) => !finished(id))
+      .map((id) => [id, 1 - lessonFraction(id)]),
   )
-  const progress = remainingPath.has(at) ? lessonFraction(at) : 0
-  const pace = useMemo(() => lessonPace(today), [today])
-  const paceText = pace.days.toLocaleString(undefined, { maximumFractionDigits: 1 })
   const rows = [
-    ['lesson', 'Lesson ' + lessonNumber(at), [at], 0],
-    ['unit', 'Unit ' + unit.number, unit.core, 0],
-    ['level', levels[band] + ' level', bands()[band], Number(pendingExams.has(band))],
-    ['course', 'Entire course', path, pendingExams.size],
-  ].map(([id, title, scope, exams]) => {
-    const remaining = scope.filter((lesson) => remainingPath.has(lesson)).length
-    const fraction = scope.includes(at) ? progress : 0
-    const days = Math.ceil((remaining ? Math.max(1, (remaining - fraction) * pace.days) : 0) + exams)
-    return { id, title, remaining, exams, days }
-  })
-  const course = rows.at(-1)
+    ['lesson', 'Lesson ' + lessonNumber(at), [at], []],
+    ['unit', 'Unit ' + unit.number, unit.core, []],
+    ['level', levels[band] + ' level', bands()[band], [band]],
+    ['course', 'Entire course', path, bands().map((_, index) => index)],
+  ]
   return (
     <article className="courseEstimate">
-      <h2>Estimated time to finish</h2>
+      <h2>Estimated study time remaining</h2>
       <dl className="finishEstimates">
-        {rows.map(({ id, title, remaining, exams, days }) => (
-          <div key={id} data-scope={id}>
-            <dt>{title}</dt>
-            <dd>
-              <strong>{days ? 'About ' + formatDuration(days) : 'Complete'}</strong>
-              {!!(remaining || exams) && (
-                <small>
-                  {remaining > 0 && remaining + (remaining === 1 ? ' lesson' : ' lessons')}
-                  {remaining > 0 && exams > 0 && ' · '}
-                  {exams > 0 && exams + (exams === 1 ? ' exam' : ' exams')}
-                </small>
-              )}
-            </dd>
-          </div>
-        ))}
+        {rows.map(([id, title, scope, exams]) => {
+          const lessons = scope.reduce((total, lesson) => total + (remaining.get(lesson) || 0), 0)
+          const pending = exams.filter(
+            (index) => !examPassed(index) && path.indexOf(bands()[index].at(-1)) >= placement,
+          ).length
+          const study = Math.ceil(lessons * pace + pending * dailyPracticeMinutes(20))
+          const time = [durationPart(Math.floor(study / 60), 'hour'), durationPart(study % 60, 'minute')]
+            .filter(Boolean)
+            .join(' ')
+          return (
+            <div key={id} data-scope={id}>
+              <dt>{title}</dt>
+              <dd>
+                <strong>{study ? 'About ' + time : 'Complete'}</strong>
+                {study > 0 && (
+                  <small>
+                    At current daily practice time ({dailyMinutes} min/day)
+                    <br />
+                    {formatDuration(Math.ceil(study / dailyMinutes))}
+                  </small>
+                )}
+              </dd>
+            </div>
+          )
+        })}
       </dl>
-      {course.days ? (
-        <small>
-          {course.remaining > 0 &&
-            (pace.sample
-              ? 'At your pace of ' +
-                paceText +
-                ' days per lesson, based on ' +
-                pace.source +
-                ' (' +
-                pace.sample +
-                ' lessons).'
-              : 'Planning estimate of ' +
-                paceText +
-                ' days per lesson at ' +
-                dailySize() +
-                ' questions per day.')}
-          {course.exams > 0 && ' Allows one day per remaining exam.'}
-        </small>
-      ) : (
-        <p>
-          {placement > 0 && path.some((id) => !finished(id))
-            ? 'Your course path from placement is complete.'
-            : 'All lessons and final exams are complete.'}
-        </p>
-      )}
     </article>
   )
 }
@@ -660,7 +636,7 @@ export function Statistics() {
           </article>
         ))}
       </div>
-      <CourseEstimate today={today} />
+      <CourseEstimate />
       <div className="statGrid">
         <Activity periods={r.periods} width={r.periodWidth} key={periodLabel} />
         <BySkill skills={r.skills} />
